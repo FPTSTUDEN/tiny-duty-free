@@ -8,13 +8,23 @@ The design lives in [`mockups/`](mockups).
 - **No payments yet:** checkout creates an order with status `new`, and you follow up with the customer.
 - **No R2:** product art is plain files in `public/images/`.
 
+## Screenshots
+
+| Home | Shop | Product |
+|---|---|---|
+| ![Home](docs/screenshots/home.png) | ![Shop](docs/screenshots/shop.png) | ![Product](docs/screenshots/product.png) |
+
+| Home (mobile) | Shop (mobile) | Product (mobile) |
+|---|---|---|
+| ![Home on mobile](docs/screenshots/home-mobile.png) | ![Shop on mobile](docs/screenshots/shop-mobile.png) | ![Product on mobile](docs/screenshots/product-mobile.png) |
+
 ## Docs
 
 - [Architecture](docs/architecture.md)
 - [Data model](docs/data-model.md)
 - [Routes](docs/routes.md)
 - [Admin guide](docs/admin-guide.md)
-- Specs: [product variants](.kiro/specs/product-variants/requirements.md) (not built yet)
+- Specs: [product variants](.kiro/specs/product-variants/requirements.md) (deferred; sell sizes and colours as separate products for now)
 
 ## Run locally
 

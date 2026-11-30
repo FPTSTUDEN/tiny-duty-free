@@ -1,5 +1,8 @@
 # Product variants: requirements
 
+> **Status: deferred.** For now each size or colour is sold as its own product (see `docs/admin-guide.md`).
+> Revisit when several products need options. A lighter version (one option type, per-option stock) is also possible.
+
 Source: `mockups/retro_70s_mrd_product_detail_page.svg` shows colour swatches and size pills on the product page.
 
 ## Assumptions (confirm before building)

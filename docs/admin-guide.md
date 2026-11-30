@@ -27,6 +27,11 @@ Open **Products → New product** (or click a product to edit).
 2. Commit and deploy.
 3. Enter the filename in the product's **Image filename** field.
 
+## Sizes and colours
+The store has no variants yet. Sell each option as its own product, with the option in the name:
+`tin travel mug 350 ml`, `tin travel mug 500 ml`. Give each its own stock and put them in the same category.
+Each one shows up under "pairs well with" on the others when they're the newest items in the category.
+
 ## Categories
 There is no category screen yet. Edit `seed.sql` for a fresh database, or run:
 ```bash

@@ -1,6 +1,6 @@
 # Product variants: tasks
 
-Do not start until the open questions in `requirements.md` are answered.
+**Deferred.** Do not start until the open questions in `requirements.md` are answered and variants are needed.
 
 - [ ] 1. Schema
   - [ ] 1.1 Add `migrations/0003_variants.sql` (variants table, `order_items.variant_id`, `variant_label`)
