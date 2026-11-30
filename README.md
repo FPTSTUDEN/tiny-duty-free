@@ -8,6 +8,14 @@ The design lives in [`mockups/`](mockups).
 - **No payments yet:** checkout creates an order with status `new`, and you follow up with the customer.
 - **No R2:** product art is plain files in `public/images/`.
 
+## Docs
+
+- [Architecture](docs/architecture.md)
+- [Data model](docs/data-model.md)
+- [Routes](docs/routes.md)
+- [Admin guide](docs/admin-guide.md)
+- Specs: [product variants](.kiro/specs/product-variants/requirements.md) (not built yet)
+
 ## Run locally
 
 ```bash
