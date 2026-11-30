@@ -1,5 +1,32 @@
-INSERT INTO products (slug, name, description, price_cents, image, stock) VALUES
-  ('canvas-tote', 'Canvas Tote', 'Sturdy cotton tote bag with reinforced handles.', 1800, 'placeholder.svg', 25),
-  ('enamel-mug', 'Enamel Mug', 'Lightweight camp mug, 350 ml.', 1400, 'placeholder.svg', 40),
-  ('notebook-set', 'Notebook Set', 'Three A5 dot-grid notebooks.', 2200, 'placeholder.svg', 12),
-  ('sticker-pack', 'Sticker Pack', 'Ten vinyl stickers, waterproof.', 600, 'placeholder.svg', 100);
+INSERT INTO categories (slug, name, icon, tone, blurb, sort) VALUES
+  ('souvenirs',    'souvenirs',    'cat-souvenirs.svg',    'teal',    'little things to bring home', 1),
+  ('travel-goods', 'travel goods', 'cat-travel-goods.svg', 'orange',  'everything for the gate',     2),
+  ('sleep',        'sleep',        'cat-sleep.svg',        'olive',   'rest easy at 35,000 feet',    3),
+  ('snacks',       'snacks',       'cat-snacks.svg',       'mustard', 'tax-free treats',             4),
+  ('gift-cards',   'gift cards',   'cat-gift-cards.svg',   'brown',   'for the traveller who has everything', 5);
+
+INSERT INTO products (slug, name, description, price_cents, compare_at_cents, image, stock, category_id, details) VALUES
+  ('luggage-tag', 'luggage tag',
+   'Bright enamel-look tag with a window for your details. Impossible to miss on the carousel.',
+   1200, NULL, 'luggage-tag.svg', 40, (SELECT id FROM categories WHERE slug = 'travel-goods'),
+   'tough PVC with a reinforced loop' || char(10) || 'clear window for your name and number' || char(10) || 'fits any handle'),
+  ('passport-cover', 'passport cover',
+   'Teal faux-leather cover with a gold globe stamp. Slips into a jacket pocket.',
+   2400, NULL, 'passport-cover.svg', 4, (SELECT id FROM categories WHERE slug = 'travel-goods'),
+   'faux leather, wipe clean' || char(10) || 'two card slots inside' || char(10) || 'fits standard passports'),
+  ('tin-travel-mug', 'tin travel mug',
+   'Enamelled steel with a screw lid and a mustard stripe. Keeps coffee hot from gate to gate.',
+   1800, NULL, 'tin-travel-mug.svg', 30, (SELECT id FROM categories WHERE slug = 'travel-goods'),
+   'double-wall, keeps heat for 6 hours' || char(10) || 'screw lid, leak-resistant' || char(10) || 'fits most cup holders and tray tables'),
+  ('neck-pillow', 'neck pillow',
+   'Soft memory-foam pillow in teal, with a snap closure so it stays put.',
+   2800, NULL, 'neck-pillow.svg', 15, (SELECT id FROM categories WHERE slug = 'travel-goods'),
+   'memory foam core' || char(10) || 'removable washable cover' || char(10) || 'clips to a bag when not in use'),
+  ('sleep-mask', 'sleep mask',
+   'Contoured eye mask that blocks the cabin lights.',
+   1400, 1800, 'sleep-mask.svg', 50, (SELECT id FROM categories WHERE slug = 'sleep'),
+   'light-blocking contoured fit' || char(10) || 'adjustable elastic strap'),
+  ('air-mail-cards', 'air mail cards',
+   'A set of six postcards with classic air mail borders.',
+   900, NULL, 'air-mail-cards.svg', 80, (SELECT id FROM categories WHERE slug = 'souvenirs'),
+   'six cards, blank on the back' || char(10) || 'heavy matte stock');

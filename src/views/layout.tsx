@@ -1,53 +1,122 @@
 import type { FC, PropsWithChildren } from 'hono/jsx'
 import { raw } from 'hono/html'
+import type { Site } from '../lib/site'
+import { COPY } from '../copy'
+
+const Head: FC<{ title: string; description?: string; noindex?: boolean }> = ({ title, description, noindex }) => (
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+)
+
+const CartIcon: FC<{ count: number }> = ({ count }) => (
+  <a class="cart" href="/cart" aria-label={`Bag, ${count} item${count === 1 ? '' : 's'}`}>
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#E8A33D" stroke="#F3E3B8" stroke-width="2" />
+      <path d="M8 14 H24 L22 26 H10 Z" fill="#F3E3B8" stroke="#5B3A29" stroke-width="1.5" stroke-linejoin="round" />
+    </svg>
+    {count > 0 && <span class="cart-count">{count}</span>}
+  </a>
+)
 
 type LayoutProps = PropsWithChildren<{
-  title: string
-  storeName: string
+  site: Site
+  title?: string
   description?: string
-  admin?: boolean
+  /** Category slug to highlight in the nav. */
+  active?: string
 }>
 
-export const Layout: FC<LayoutProps> = ({ title, storeName, description, admin, children }) => (
+/** Storefront layout. */
+export const Layout: FC<LayoutProps> = ({ site, title, description, active, children }) => (
   <>
     {raw('<!doctype html>')}
     <html lang="en">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{admin ? `${title} · Admin` : `${title} · ${storeName}`}</title>
-        {description && <meta name="description" content={description} />}
-        {admin && <meta name="robots" content="noindex" />}
-        <link rel="stylesheet" href="/styles.css" />
-      </head>
+      <Head title={title ? `${title} · ${site.storeName}` : site.storeName} description={description} />
       <body>
-        <header class="site">
-          <div class="wrap">
-            <a class="brand" href={admin ? '/admin' : '/'}>
-              {admin ? `${storeName} Admin` : storeName}
+        <div class="page">
+          <header class="topbar">
+            <a class="brand" href="/">
+              <img src="/ui/logo-mark.svg" width="30" height="30" alt="" />
+              <span>{site.storeName}</span>
             </a>
-            {admin ? (
-              <>
-                <a href="/admin">Orders</a>
-                <a href="/admin/products">Products</a>
-                <a href="/">View store</a>
-                <form method="post" action="/admin/logout" class="inline-form">
-                  <button class="secondary" type="submit">Log out</button>
-                </form>
-              </>
-            ) : (
-              <>
-                <a href="/">Shop</a>
-                <a href="/track">Track order</a>
-                <a href="/cart">Cart</a>
-              </>
-            )}
-          </div>
-        </header>
-        <main class="wrap">{children}</main>
-        <footer>
-          <div class="wrap">© {new Date().getFullYear()} {storeName}</div>
-        </footer>
+            <nav aria-label="Categories">
+              {site.categories.map((c) => (
+                <a href={`/shop/${c.slug}`} class={active === c.slug ? 'on' : ''}>
+                  {c.name}
+                </a>
+              ))}
+            </nav>
+            <CartIcon count={site.cartCount} />
+          </header>
+
+          <main>{children}</main>
+
+          <footer class="footer">
+            <div class="footer-in">
+              <div class="footer-brand">{site.storeName}</div>
+              <div class="footer-links">
+                <div>
+                  <h2>shop</h2>
+                  {site.categories.map((c) => (
+                    <a href={`/shop/${c.slug}`}>{c.name}</a>
+                  ))}
+                </div>
+                <div>
+                  <h2>help</h2>
+                  <a href="/track">track an order</a>
+                  <a href="/cart">your bag</a>
+                </div>
+              </div>
+              <p class="footer-note">
+                {[site.airport, site.storeName, site.est ? `EST. ${site.est}` : '', COPY.footerNote]
+                  .filter(Boolean)
+                  .join(' · ')
+                  .toUpperCase()}
+              </p>
+            </div>
+          </footer>
+        </div>
+      </body>
+    </html>
+  </>
+)
+
+/** Back-office layout. Plain on purpose. */
+export const AdminLayout: FC<PropsWithChildren<{ title: string; storeName: string }>> = ({
+  title,
+  storeName,
+  children,
+}) => (
+  <>
+    {raw('<!doctype html>')}
+    <html lang="en">
+      <Head title={`${title} · Admin`} noindex />
+      <body class="admin">
+        <div class="page">
+          <header class="topbar">
+            <a class="brand" href="/admin">
+              <img src="/ui/logo-mark.svg" width="30" height="30" alt="" />
+              <span>{storeName} admin</span>
+            </a>
+            <nav aria-label="Admin">
+              <a href="/admin">Orders</a>
+              <a href="/admin/products">Products</a>
+              <a href="/">View store</a>
+            </nav>
+            <form method="post" action="/admin/logout" class="inline-form">
+              <button class="secondary" type="submit">Log out</button>
+            </form>
+          </header>
+          <main>{children}</main>
+        </div>
       </body>
     </html>
   </>

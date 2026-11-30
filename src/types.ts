@@ -4,9 +4,21 @@ export type Bindings = {
   SESSION_SECRET: string
   STORE_NAME?: string
   CURRENCY?: string
+  AIRPORT_CODE?: string
+  EST_YEAR?: string
 }
 
 export type AppEnv = { Bindings: Bindings }
+
+export type Category = {
+  id: number
+  slug: string
+  name: string
+  icon: string
+  tone: string
+  blurb: string
+  sort: number
+}
 
 export type Product = {
   id: number
@@ -14,10 +26,19 @@ export type Product = {
   name: string
   description: string
   price_cents: number
+  compare_at_cents: number | null
   image: string
   stock: number
   active: number
+  category_id: number | null
+  details: string
   created_at: string
+}
+
+/** Product row joined with its category, as used by catalog pages. */
+export type CatalogProduct = Product & {
+  category_name: string | null
+  category_slug: string | null
 }
 
 export type Order = {

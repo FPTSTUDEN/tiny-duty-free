@@ -3,10 +3,11 @@ import { csrf } from 'hono/csrf'
 import { HTTPException } from 'hono/http-exception'
 import { secureHeaders } from 'hono/secure-headers'
 import type { AppEnv } from './types'
+import { catalog } from './routes/catalog'
 import { store } from './routes/store'
 import { admin } from './routes/admin'
 import { Layout } from './views/layout'
-import { getConfig } from './lib/format'
+import { loadSite } from './lib/site'
 
 const app = new Hono<AppEnv>()
 
@@ -14,18 +15,20 @@ app.use(secureHeaders())
 // Rejects cross-origin form POSTs (checks Origin header).
 app.use(csrf())
 
+app.route('/', catalog)
 app.route('/', store)
 app.route('/admin', admin)
 
-app.notFound((c) =>
-  c.html(
-    <Layout title="Not found" storeName={getConfig(c.env).storeName}>
-      <h1>Page not found</h1>
-      <p><a href="/">Back to the shop</a></p>
+app.notFound(async (c) => {
+  const site = await loadSite(c)
+  return c.html(
+    <Layout site={site} title="Not found">
+      <h1 class="page-title">page not found</h1>
+      <p><a href="/">Back to the lounge</a></p>
     </Layout>,
     404,
-  ),
-)
+  )
+})
 
 app.onError((err, c) => {
   if (err instanceof HTTPException) return err.getResponse()

@@ -5,8 +5,10 @@
   // Files in ./public are served directly and don't invoke the Worker.
   "assets": { "directory": "./public" },
   "vars": {
-    "STORE_NAME": "Tiny Store",
-    "CURRENCY": "USD"
+    "STORE_NAME": "duty free",
+    "CURRENCY": "USD",
+    "AIRPORT_CODE": "MRD",
+    "EST_YEAR": "1974"
   },
   "d1_databases": [
     {

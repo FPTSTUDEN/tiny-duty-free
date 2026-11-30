@@ -1,11 +1,12 @@
-# Tiny Store
+# duty free (tiny store)
 
-A small online store that runs entirely on free Cloudflare services.
+A small online store in a 1970s airport-lounge style, running entirely on free Cloudflare services.
+The design lives in [`mockups/`](mockups).
 
 - **Worker + Static Assets:** Hono with server-rendered JSX. Files in `public/` are served without invoking the Worker.
-- **D1:** products, orders, order items.
+- **D1:** categories, products, orders, order items.
 - **No payments yet:** checkout creates an order with status `new`, and you follow up with the customer.
-- **No R2:** product images are files in `public/images/`.
+- **No R2:** product art is plain files in `public/images/`.
 
 ## Run locally
 
@@ -13,7 +14,7 @@ A small online store that runs entirely on free Cloudflare services.
 npm install
 cp .dev.vars.example .dev.vars   # then edit both values
 npm run db:migrate:local
-npm run db:seed:local            # optional sample products
+npm run db:seed:local            # sample categories and products
 npm run dev                      # http://localhost:8787
 ```
 
@@ -31,17 +32,35 @@ npx wrangler secret put SESSION_SECRET # long random string
 npm run deploy
 ```
 
-Change `STORE_NAME` and `CURRENCY` under `vars` in `wrangler.jsonc`.
+## Customising
 
-## Adding product images
+| What | Where |
+|---|---|
+| Store name, currency, airport code, founding year | `vars` in `wrangler.jsonc` |
+| Marketing copy (hero, perks, tax and shipping claims) | `src/copy.ts`. These are claims about shipping, returns and tax from the mockups, so change them to match what you offer. |
+| Colours | CSS variables at the top of `public/styles.css` |
+| Categories (name, tile colour, icon, blurb) | `categories` table. Edit `seed.sql` or use `wrangler d1 execute`. There's no category admin yet. |
+| Products | `/admin/products`: category, price, original price (shows a sale badge), stock, details bullets, image |
 
-Copy the file into `public/images/`, deploy, then set the filename on the product in the admin
-(Products → edit → Image filename).
+## Art and assets
+
+| Folder | Contents |
+|---|---|
+| `public/images/` | Product illustrations (128×128 viewBox, transparent). The product's **Image filename** field points here. |
+| `public/ui/` | Logo mark, hero illustration, category icons |
+| `public/fonts/` | Caprasimo (OFL), a free stand-in for the Cooper Black used in the mockups |
+| `public/favicon.svg` | Favicon |
+
+The product art is extracted from the symbols in the mockup files. To add a product image, drop an SVG, PNG or JPG
+into `public/images/`, deploy, then set the filename on the product. Cards draw a rainbow arch behind the art;
+the arch colours cycle by product id (see `.arch-0` to `.arch-4` in the CSS).
 
 ## How it works
 
 | Piece | Where |
 |---|---|
+| Shop | `/shop` and `/shop/:category`: search, price range, in-stock and on-sale filters, sort and pagination (12 per page), all as plain GET forms |
+| Badges | `sold out`, `sale` (original price above price), `low stock` (5 or fewer), `new` (added in the last 30 days). One per product, in that order. |
 | Cart | Signed cookie holding `{productId: qty}`. Prices are always read from D1. |
 | Checkout | One atomic D1 batch inserts the order and items and decrements stock. `CHECK (stock >= 0)` rolls the whole batch back if something sold out. |
 | Cancel order | Admin sets status to `cancelled`, which returns stock once. Cancelled orders are locked. |
@@ -56,9 +75,11 @@ Limits change, so check the current [Workers pricing](https://developers.cloudfl
 and [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/). Known constraints that shaped the design:
 
 - Workers free plan has a small per-request CPU budget, so there's no image processing in the Worker.
-- Static asset requests don't count toward Worker request limits.
+- Static asset requests (CSS, fonts, SVGs) don't count toward Worker request limits.
+- Categories are cached in memory for 60 seconds per isolate to save D1 reads.
 - There's no login rate limiting. Use a long admin password.
 
-## Ideas for later
+## In the mockups but not built yet
 
-Stripe Checkout + webhook, order emails (Resend), discount codes, product categories, Turnstile on checkout.
+Colour and size variants, reviews and ratings, wishlist hearts, newsletter sign-up, and the flash-sale countdown.
+Each needs its own data model.

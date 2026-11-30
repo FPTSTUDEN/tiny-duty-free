@@ -1,7 +1,7 @@
 import { Hono } from 'hono'
 import type { FC } from 'hono/jsx'
-import { ORDER_STATUSES, type AppEnv, type Order, type OrderItem, type Product } from '../types'
-import { Layout } from '../views/layout'
+import { ORDER_STATUSES, type AppEnv, type Category, type Order, type OrderItem, type Product } from '../types'
+import { AdminLayout } from '../views/layout'
 import {
   getConfig,
   imageUrl,
@@ -11,6 +11,7 @@ import {
   slugify,
   str,
 } from '../lib/format'
+import { loadCategories } from '../lib/site'
 import { endAdminSession, requireAdmin, safeEqual, startAdminSession } from '../lib/auth'
 
 export const admin = new Hono<AppEnv>()
@@ -20,7 +21,7 @@ export const admin = new Hono<AppEnv>()
 admin.get('/login', (c) => {
   const { storeName } = getConfig(c.env)
   return c.html(
-    <Layout title="Log in" storeName={storeName} admin>
+    <AdminLayout title="Log in" storeName={storeName}>
       <h1>Admin login</h1>
       {c.req.query('error') && <p class="error">Wrong password.</p>}
       <form method="post" action="/admin/login" class="stack">
@@ -30,7 +31,7 @@ admin.get('/login', (c) => {
         </label>
         <button type="submit">Log in</button>
       </form>
-    </Layout>,
+    </AdminLayout>,
   )
 })
 
@@ -62,7 +63,7 @@ admin.get('/', async (c) => {
     .all<Order>()
 
   return c.html(
-    <Layout title="Orders" storeName={storeName} admin>
+    <AdminLayout title="Orders" storeName={storeName}>
       <h1>Orders</h1>
       <p>
         <a href="/admin">All</a>
@@ -96,7 +97,7 @@ admin.get('/', async (c) => {
         </tbody>
       </table>
       {results.length === 0 && <p class="muted">No orders yet.</p>}
-    </Layout>,
+    </AdminLayout>,
   )
 })
 
@@ -111,7 +112,7 @@ admin.get('/orders/:id', async (c) => {
   const locked = order.status === 'cancelled'
 
   return c.html(
-    <Layout title={`Order ${order.code}`} storeName={storeName} admin>
+    <AdminLayout title={`Order ${order.code}`} storeName={storeName}>
       <h1>Order {order.code}</h1>
       <p>
         <strong>{order.name}</strong> · <a href={`mailto:${order.email}`}>{order.email}</a>
@@ -147,7 +148,7 @@ admin.get('/orders/:id', async (c) => {
           <button type="submit">Update status</button>
         </form>
       )}
-    </Layout>,
+    </AdminLayout>,
   )
 })
 
@@ -182,27 +183,38 @@ admin.post('/orders/:id/status', async (c) => {
 
 admin.get('/products', async (c) => {
   const { storeName, currency } = getConfig(c.env)
-  const { results } = await c.env.DB.prepare('SELECT * FROM products ORDER BY id DESC').all<Product>()
+  const { results } = await c.env.DB.prepare(
+    `SELECT p.*, c.name AS category_name FROM products p
+     LEFT JOIN categories c ON c.id = p.category_id ORDER BY p.id DESC`,
+  ).all<Product & { category_name: string | null }>()
   return c.html(
-    <Layout title="Products" storeName={storeName} admin>
+    <AdminLayout title="Products" storeName={storeName}>
       <h1>Products</h1>
       <p><a class="btn" href="/admin/products/new">New product</a></p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th class="num">Price</th><th class="num">Stock</th><th>Visible</th></tr>
-        </thead>
-        <tbody>
-          {results.map((p) => (
-            <tr>
-              <td><a href={`/admin/products/${p.id}`}>{p.name}</a></td>
-              <td class="num">{money(p.price_cents, currency)}</td>
-              <td class="num">{p.stock}</td>
-              <td>{p.active ? 'yes' : 'no'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </Layout>,
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th class="num">Price</th><th class="num">Stock</th><th>Visible</th></tr>
+          </thead>
+          <tbody>
+            {results.map((p) => (
+              <tr>
+                <td><a href={`/admin/products/${p.id}`}>{p.name}</a></td>
+                <td>{p.category_name ?? '–'}</td>
+                <td class="num">
+                  {money(p.price_cents, currency)}
+                  {p.compare_at_cents && p.compare_at_cents > p.price_cents && (
+                    <> <s class="muted">{money(p.compare_at_cents, currency)}</s></>
+                  )}
+                </td>
+                <td class="num">{p.stock}</td>
+                <td>{p.active ? 'yes' : 'no'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </AdminLayout>,
   )
 })
 
@@ -210,25 +222,47 @@ type ProductValues = {
   name: string
   slug: string
   description: string
+  details: string
   price: string
+  comparePrice: string
+  category: string
   image: string
   stock: string
   active: boolean
 }
 
-const BLANK: ProductValues = { name: '', slug: '', description: '', price: '', image: '', stock: '0', active: true }
+const BLANK: ProductValues = {
+  name: '',
+  slug: '',
+  description: '',
+  details: '',
+  price: '',
+  comparePrice: '',
+  category: '',
+  image: '',
+  stock: '0',
+  active: true,
+}
 
 const toValues = (p: Product): ProductValues => ({
   name: p.name,
   slug: p.slug,
   description: p.description,
+  details: p.details,
   price: (p.price_cents / 100).toFixed(2),
+  comparePrice: p.compare_at_cents ? (p.compare_at_cents / 100).toFixed(2) : '',
+  category: p.category_id ? String(p.category_id) : '',
   image: p.image,
   stock: String(p.stock),
   active: p.active === 1,
 })
 
-const ProductForm: FC<{ action: string; values: ProductValues; errors: string[] }> = ({ action, values, errors }) => (
+const ProductForm: FC<{ action: string; values: ProductValues; errors: string[]; categories: Category[] }> = ({
+  action,
+  values,
+  errors,
+  categories,
+}) => (
   <>
     {errors.length > 0 && (
       <ul class="error">{errors.map((e) => <li>{e}</li>)}</ul>
@@ -239,12 +273,29 @@ const ProductForm: FC<{ action: string; values: ProductValues; errors: string[] 
         Slug (URL part, auto-generated if empty)
         <input name="slug" value={values.slug} maxlength={80} pattern="[a-z0-9\-]*" />
       </label>
-      <label>Description<textarea name="description" rows={5} maxlength={2000}>{values.description}</textarea></label>
+      <label>
+        Category
+        <select name="category">
+          <option value="">(none)</option>
+          {categories.map((cat) => (
+            <option value={String(cat.id)} selected={String(cat.id) === values.category}>{cat.name}</option>
+          ))}
+        </select>
+      </label>
+      <label>Description<textarea name="description" rows={4} maxlength={2000}>{values.description}</textarea></label>
+      <label>
+        Details (one bullet per line)
+        <textarea name="details" rows={4} maxlength={1500}>{values.details}</textarea>
+      </label>
       <label>Price<input name="price" value={values.price} required inputmode="decimal" placeholder="12.50" /></label>
+      <label>
+        Original price (optional, shows a sale badge when higher than price)
+        <input name="comparePrice" value={values.comparePrice} inputmode="decimal" placeholder="18.00" />
+      </label>
       <label>Stock<input type="number" name="stock" value={values.stock} min="0" required /></label>
       <label>
         Image filename (file in public/images/)
-        <input name="image" value={values.image} placeholder="mug.jpg" maxlength={100} />
+        <input name="image" value={values.image} placeholder="tin-travel-mug.svg" maxlength={100} />
       </label>
       {values.image && <img src={imageUrl(values.image)} alt="" width="120" />}
       <label class="inline"><input type="checkbox" name="active" value="1" checked={values.active} /> Visible in store</label>
@@ -254,54 +305,76 @@ const ProductForm: FC<{ action: string; values: ProductValues; errors: string[] 
 )
 
 /** Validates form input. Returns either errors or the values ready for D1. */
-function parseProduct(body: Record<string, unknown>) {
+function parseProduct(body: Record<string, unknown>, categories: Category[]) {
   const values: ProductValues = {
     name: str(body.name, 120),
     slug: slugify(str(body.slug, 80) || str(body.name, 120)),
     description: str(body.description, 2000),
+    details: str(body.details, 1500),
     price: str(body.price, 12),
+    comparePrice: str(body.comparePrice, 12),
+    category: str(body.category, 10),
     image: str(body.image, 100),
     stock: str(body.stock, 9),
     active: str(body.active) === '1',
   }
   const errors: string[] = []
   const cents = parsePriceToCents(values.price)
+  const compare = values.comparePrice ? parsePriceToCents(values.comparePrice) : null
   const stock = /^\d{1,9}$/.test(values.stock) ? Number(values.stock) : null
+  const categoryId = values.category ? Number(values.category) : null
   if (!values.name) errors.push('Name is required.')
   if (!values.slug) errors.push('Slug could not be generated; enter one.')
   if (cents === null) errors.push('Price must look like 12 or 12.50.')
+  if (values.comparePrice && compare === null) errors.push('Original price must look like 18 or 18.00.')
+  if (cents !== null && compare !== null && compare <= cents) errors.push('Original price must be higher than the price.')
   if (stock === null) errors.push('Stock must be a whole number, 0 or more.')
-  if (!isSafeImageName(values.image)) errors.push('Image must be a plain filename like mug.jpg.')
-  return { values, errors, cents, stock }
+  if (categoryId !== null && !categories.some((c) => c.id === categoryId)) errors.push('Pick a valid category.')
+  if (!isSafeImageName(values.image)) errors.push('Image must be a plain filename like mug.svg.')
+  return { values, errors, cents, compare, stock, categoryId }
 }
 
-admin.get('/products/new', (c) => {
+admin.get('/products/new', async (c) => {
   const { storeName } = getConfig(c.env)
+  const categories = await loadCategories(c.env.DB)
   return c.html(
-    <Layout title="New product" storeName={storeName} admin>
+    <AdminLayout title="New product" storeName={storeName}>
       <h1>New product</h1>
-      <ProductForm action="/admin/products" values={BLANK} errors={[]} />
-    </Layout>,
+      <ProductForm action="/admin/products" values={BLANK} errors={[]} categories={categories} />
+    </AdminLayout>,
   )
 })
 
 admin.post('/products', async (c) => {
   const { storeName } = getConfig(c.env)
-  const { values, errors, cents, stock } = parseProduct(await c.req.parseBody())
+  const categories = await loadCategories(c.env.DB)
+  const { values, errors, cents, compare, stock, categoryId } = parseProduct(await c.req.parseBody(), categories)
   const fail = (errs: string[]) =>
     c.html(
-      <Layout title="New product" storeName={storeName} admin>
+      <AdminLayout title="New product" storeName={storeName}>
         <h1>New product</h1>
-        <ProductForm action="/admin/products" values={values} errors={errs} />
-      </Layout>,
+        <ProductForm action="/admin/products" values={values} errors={errs} categories={categories} />
+      </AdminLayout>,
       400,
     )
   if (errors.length > 0) return fail(errors)
   try {
     await c.env.DB.prepare(
-      'INSERT INTO products (slug, name, description, price_cents, image, stock, active) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      `INSERT INTO products (slug, name, description, details, price_cents, compare_at_cents, category_id, image, stock, active)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
-      .bind(values.slug, values.name, values.description, cents, values.image, stock, values.active ? 1 : 0)
+      .bind(
+        values.slug,
+        values.name,
+        values.description,
+        values.details,
+        cents,
+        compare,
+        categoryId,
+        values.image,
+        stock,
+        values.active ? 1 : 0,
+      )
       .run()
   } catch {
     return fail(['That slug is already used by another product.'])
@@ -313,32 +386,47 @@ admin.get('/products/:id', async (c) => {
   const { storeName } = getConfig(c.env)
   const p = await c.env.DB.prepare('SELECT * FROM products WHERE id = ?').bind(Number(c.req.param('id'))).first<Product>()
   if (!p) return c.notFound()
+  const categories = await loadCategories(c.env.DB)
   return c.html(
-    <Layout title={`Edit ${p.name}`} storeName={storeName} admin>
+    <AdminLayout title={`Edit ${p.name}`} storeName={storeName}>
       <h1>Edit product</h1>
-      <ProductForm action={`/admin/products/${p.id}`} values={toValues(p)} errors={[]} />
-    </Layout>,
+      <ProductForm action={`/admin/products/${p.id}`} values={toValues(p)} errors={[]} categories={categories} />
+    </AdminLayout>,
   )
 })
 
 admin.post('/products/:id', async (c) => {
   const { storeName } = getConfig(c.env)
   const id = Number(c.req.param('id'))
-  const { values, errors, cents, stock } = parseProduct(await c.req.parseBody())
+  const categories = await loadCategories(c.env.DB)
+  const { values, errors, cents, compare, stock, categoryId } = parseProduct(await c.req.parseBody(), categories)
   const fail = (errs: string[]) =>
     c.html(
-      <Layout title="Edit product" storeName={storeName} admin>
+      <AdminLayout title="Edit product" storeName={storeName}>
         <h1>Edit product</h1>
-        <ProductForm action={`/admin/products/${id}`} values={values} errors={errs} />
-      </Layout>,
+        <ProductForm action={`/admin/products/${id}`} values={values} errors={errs} categories={categories} />
+      </AdminLayout>,
       400,
     )
   if (errors.length > 0) return fail(errors)
   try {
     const res = await c.env.DB.prepare(
-      'UPDATE products SET slug = ?, name = ?, description = ?, price_cents = ?, image = ?, stock = ?, active = ? WHERE id = ?',
+      `UPDATE products SET slug = ?, name = ?, description = ?, details = ?, price_cents = ?, compare_at_cents = ?,
+         category_id = ?, image = ?, stock = ?, active = ? WHERE id = ?`,
     )
-      .bind(values.slug, values.name, values.description, cents, values.image, stock, values.active ? 1 : 0, id)
+      .bind(
+        values.slug,
+        values.name,
+        values.description,
+        values.details,
+        cents,
+        compare,
+        categoryId,
+        values.image,
+        stock,
+        values.active ? 1 : 0,
+        id,
+      )
       .run()
     if (res.meta.changes === 0) return c.notFound()
   } catch {
