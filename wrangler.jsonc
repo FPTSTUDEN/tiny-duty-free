@@ -1,0 +1,21 @@
+{
+  "name": "tiny-store",
+  "main": "src/index.tsx",
+  "compatibility_date": "2025-11-01",
+  // Files in ./public are served directly and don't invoke the Worker.
+  "assets": { "directory": "./public" },
+  "vars": {
+    "STORE_NAME": "Tiny Store",
+    "CURRENCY": "USD"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tiny-store",
+      // Replace after running: npx wrangler d1 create tiny-store
+      // (any value works for local dev)
+      "database_id": "REPLACE_WITH_REAL_ID",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
