@@ -1,0 +1,44 @@
+# Offline payments (VietQR + COD): tasks
+
+Phase 1 is tasks 1 to 9. Task 10 is optional.
+
+- [ ] 1. Money refactor to minor units
+  - [ ] 1.1 Add currency exponent helper, `toMinor`, `formatMoney` with `LOCALE`
+  - [ ] 1.2 Migration `0003_money_minor_units.sql`: rename `*_cents` columns to `*_minor`; update types, queries, admin forms, cart, orders
+  - [ ] 1.3 Admin accepts whole numbers only when the exponent is 0
+  - [ ] 1.4 Switch config to VND/vi-VN; update seed prices and `src/copy.ts` amounts
+  - [ ] 1.5 Typecheck, smoke test, screenshot check
+- [ ] 2. Payment schema
+  - [ ] 2.1 Add `0004_payments.sql` with payment columns and `payment_events`
+  - [ ] 2.2 Types for payment method and status
+- [ ] 3. Config
+  - [ ] 3.1 Add bank and payment vars to `wrangler.jsonc`; typed accessor with validation (clamp minutes, require bank vars when `vietqr` is enabled)
+- [ ] 4. VietQR
+  - [ ] 4.1 `lib/vietqr.ts`: TLV builder, CRC16, content builder
+  - [ ] 4.2 Unit checks against known-good payloads
+  - [ ] 4.3 SVG QR rendering; measure Worker CPU time; decide cache or client-side fallback
+  - [ ] 4.4 Scan test in at least three banking apps
+- [ ] 5. Checkout
+  - [ ] 5.1 Payment method radio; required phone; COD cap
+  - [ ] 5.2 Set `pay_by`, store `qr_svg`, write initial `payment_events`
+- [ ] 6. Customer pages
+  - [ ] 6.1 Payment panel on `/order/:code` for each state
+  - [ ] 6.2 Same panel on `/track`
+  - [ ] 6.3 Copy buttons, countdown and QR download (progressive enhancement)
+- [ ] 7. Expiry
+  - [ ] 7.1 `expireDueOrders` with idempotent restock
+  - [ ] 7.2 Call it from checkout, order page and admin list
+  - [ ] 7.3 Cron Trigger (every 5 minutes) in `wrangler.jsonc` and a `scheduled` handler
+- [ ] 8. Admin
+  - [ ] 8.1 Payment filter, search by code, columns
+  - [ ] 8.2 Mark paid, mark refunded, reopen expired (with stock check), event history
+  - [ ] 8.3 Confirm before shipping an unpaid VietQR order
+- [ ] 9. Verify and document
+  - [ ] 9.1 Smoke flow: VietQR order, expiry, reopen, COD order, refund, double-expiry safety
+  - [ ] 9.2 Screenshots of the payment panel on desktop and mobile
+  - [ ] 9.3 Update `docs/` (data model, routes, admin guide, architecture) and the README
+- [ ] 10. Optional, phase 2: automatic confirmation
+  - [ ] 10.1 Read the chosen provider's current docs: authentication, payload, retry rules, pricing, supported banks
+  - [ ] 10.2 `bank_transactions` table and `POST /webhooks/bank` with authentication and idempotency
+  - [ ] 10.3 Matching rules and admin review list for underpaid, overpaid, late and unmatched transfers
+  - [ ] 10.4 Tests, including replay and forged requests

@@ -24,6 +24,7 @@ The design lives in [`mockups/`](mockups).
 - [Data model](docs/data-model.md)
 - [Routes](docs/routes.md)
 - [Admin guide](docs/admin-guide.md)
+- Specs: [offline payments, VietQR and cash on delivery](.kiro/specs/offline-payments-vietqr/requirements.md) (planned)
 - Specs: [product variants](.kiro/specs/product-variants/requirements.md) (deferred; sell sizes and colours as separate products for now)
 
 ## Run locally
