@@ -16,7 +16,7 @@
       "database_name": "tiny-store",
       // Replace after running: npx wrangler d1 create tiny-store
       // (any value works for local dev)
-      "database_id": "REPLACE_WITH_REAL_ID",
+      "database_id": "2453dfe9-b1e3-4c31-9bcc-1491db613ac6",
       "migrations_dir": "migrations"
     }
   ]
