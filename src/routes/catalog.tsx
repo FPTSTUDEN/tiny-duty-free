@@ -34,7 +34,7 @@ catalog.get('/', async (c) => {
             {COPY.heroCta} <span aria-hidden="true">›</span>
           </a>
         </div>
-        <img class="hero-art" src="/ui/hero.svg" alt="" width="350" height="172" />
+        <img class="hero-art" src="/ui/hero.png" alt="" width="350" height="172" />
         <p class="hero-band">{COPY.heroBand.join(' • ')}</p>
       </section>
 
