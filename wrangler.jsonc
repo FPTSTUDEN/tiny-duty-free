@@ -1,5 +1,5 @@
 {
-  "name": "tiny-store",
+  "name": "tiny-duty-free",
   "main": "src/index.tsx",
   "compatibility_date": "2025-11-01",
   // Files in ./public are served directly and don't invoke the Worker.
