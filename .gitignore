@@ -2,3 +2,6 @@ node_modules
 .wrangler
 .dev.vars
 dist
+
+# for now, ignoring lock files to avoid conflicts between local and CI/CD environments
+pnpm-lock.yaml
