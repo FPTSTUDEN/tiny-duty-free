@@ -100,5 +100,5 @@ and [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/). Known 
 
 ## In the mockups but not built yet
 
-Colour and size variants, reviews and ratings, wishlist hearts, newsletter sign-up, and the flash-sale countdown.
-Each needs its own data model.
+- [ ] Build the reviews page and functionality from [`mockups/retro_70s_mrd_shop_review_page_postcards.svg`](mockups/retro_70s_mrd_shop_review_page_postcards.svg): rating summary and breakdown, filter/sort controls, paginated postcard reviews with product and verified-purchase details, and a review form with star rating, product, name, and photo attachment. Add the required review data model and persistence.
+- [ ] Add colour and size variants, wishlist hearts, newsletter sign-up, and the flash-sale countdown. Each needs its own data model.
