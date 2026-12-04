@@ -1,0 +1,11 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "pnpm": true,
+    "npm": true,
+    "npx": true,
+    "git": true,
+    "tsc": true,
+    "wrangler": true,
+    "playwright": true
+  }
+}

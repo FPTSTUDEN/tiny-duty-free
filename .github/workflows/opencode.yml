@@ -1,0 +1,268 @@
+name: opencode
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+concurrency:
+  group: opencode-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  opencode:
+    if: |
+      startsWith(github.event.comment.body || github.event.review.body, '${{ vars.OPENCODE_TRIGGER_PHRASE || 'oc' }} ') &&
+      contains(fromJSON('${{ vars.OPENCODE_AUTHORS || '["OWNER","MEMBER","COLLABORATOR"] }}'),
+        github.event.comment.author_association || github.event.review.author_association)
+    runs-on: ubuntu-latest
+    outputs:
+      # The PR head before the agent ran: what its commits are measured against (summary, verify-tests).
+      pr_head_before: ${{ steps.note.outputs.pr_head_before }}
+    # Longer than the agent step so the steps below still run (and upload the patch) when the agent step times out.
+    timeout-minutes: ${{ vars.OPENCODE_AGENT_TIMEOUT_MINUTES || 30 }}
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      # Read-only, so the agent can look up the PR's checks and failure logs with gh (see .github/opencode-ci.md).
+      actions: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: true
+
+      # Read per-repo settings from .github/opencode-config.yml (fall back to workflow defaults).
+      - name: Load opencode config
+        id: config
+        shell: python3
+        continue-on-error: true
+        run: |
+          import os, sys, json
+          try:
+            import yaml
+          except ImportError:
+            sys.exit(0)  # PyYAML not installed; workflow defaults apply
+          path = os.path.join(os.getcwd(), ".github", "opencode-config.yml")
+          if not os.path.exists(path):
+            sys.exit(0)
+          with open(path, encoding="utf-8") as f:
+            cfg = yaml.safe_load(f) or {}
+
+          def flatten(prefix, obj):
+            for key, value in obj.items():
+                full = f"{prefix}_{key}" if prefix else key
+                if isinstance(value, dict):
+                    flatten(full, value)
+                elif isinstance(value, list):
+                    os.environ[f"OPENCODE_{full.upper()}"] = json.dumps(value)
+                else:
+                    os.environ[f"OPENCODE_{full.upper()}"] = str(value)
+          flatten("", cfg)
+
+          env_path = os.environ.get("GITHUB_ENV", "")
+          if env_path:
+            with open(env_path, "a", encoding="utf-8") as f:
+              for key, value in os.environ.items():
+                if key.startswith("OPENCODE_"):
+                  f.write(f"{key}={value}\n")
+
+      # The opencode action commits and pushes the agent's changes itself, and with use_github_token it doesn't set a
+      # git identity: without this step its `git commit` fails ("empty ident name") and the whole run is lost.
+      - name: Set git identity
+        run: |
+          git config --global user.name "${{ env.OPENCODE_GIT_USER_NAME || 'github-actions[bot]' }}"
+          git config --global user.email "${{ env.OPENCODE_GIT_USER_EMAIL || 'github-actions[bot]@users.noreply.github.com' }}"
+
+      # The action checks out the PR branch before the agent starts, and older branches don't have these files.
+      # Copy main's versions outside the repo so the same rules and scripts are used on every branch.
+      - name: Copy CI rules and scripts
+        run: cp .github/opencode-ci.md .github/opencode-report.sh .github/opencode-cleanup.sh .github/opencode_tools.py "$RUNNER_TEMP/"
+
+      # The agent has no clock of its own: the CI rules tell it to check minutes used against OPENCODE_RUN_STARTED.
+      # PR_HEAD_BEFORE is the PR's head before the agent pushes anything: its commits are compared against it.
+      - name: Note the start time and the PR head
+        id: note
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+        run: |
+          echo "OPENCODE_RUN_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+          head=$(gh pr view "$NUMBER" --repo "$GITHUB_REPOSITORY" --json headRefOid -q .headRefOid 2>/dev/null || true)
+          echo "PR_HEAD_BEFORE=$head" >> "$GITHUB_ENV"
+          echo "pr_head_before=$head" >> "$GITHUB_OUTPUT"
+
+      # A local copy of anomalyco/opencode/github@github-v1.2.28 whose version lookup can't fail the run (see its
+      # description). Local actions are read when the step starts, before the PR branch is checked out.
+      - name: Run opencode
+        id: opencode
+        timeout-minutes: ${{ env.OPENCODE_AGENT_TIMEOUT_MINUTES || 20 }}
+        uses: ./.github/actions/opencode
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # gh in the agent's shell uses this token; the job's permissions above limit what it can do.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # API key for the model. Create a repo secret named OPENCODE_API_KEY (or change the secret name below).
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY || secrets.NVIDIA_API_KEY }}
+          # CI-only opencode config, merged over opencode.json; local sessions don't set it. Denies reads outside the
+          # repo and the question tool (nobody can answer a prompt here, so a run would wait until the timeout) and
+          # loads the CI rules copied from .github/opencode-ci.md above.
+          OPENCODE_CONFIG_CONTENT: >-
+            {"permission": {"external_directory": "deny", "question": "deny"},
+            "instructions": ["${{ runner.temp }}/opencode-ci.md"]}
+        with:
+          model: ${{ env.OPENCODE_AGENT_MODEL || 'nim/nvidia/nemotron-3.5-super-vl-120b-a12b' }}
+          use_github_token: true
+          mentions: ${{ env.OPENCODE_AGENT_MENTIONS || 'oc,nim,opencode' }}
+
+      # The action commits and pushes the agent's changes itself, so a rule like "don't commit lock files or
+      # test-results" can't be left to the agent (it kept doing it): this step takes them out with a follow-up commit
+      # and says so on the PR.
+      - name: Remove files that shouldn't be committed
+        if: steps.opencode.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          STRAY_FILES: ${{ env.OPENCODE_CLEANUP_STRAY_FILES || '["package-lock.json","yarn.lock","test-results/","playwright-report/"]' }}
+        run: STRAY_FILES='$STRAY_FILES' bash "$RUNNER_TEMP/opencode-cleanup.sh"
+
+      # What the run did, worked out without the model: time, context size, reads, test runs, ticks flipped. One PR
+      # comment, updated in place, so the next run sees its own last run without the PR collecting a comment per run.
+      - name: Summarise the run
+        if: always() && steps.opencode.outcome != 'skipped'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOME: ${{ steps.opencode.outcome }}
+          EXPORT_FILE: ${{ runner.temp }}/opencode-session.json
+          TEST_GLOB: ${{ env.OPENCODE_PROJECT_TEST_GLOB || 'tests/*.spec.mjs' }}
+          SOURCE_DIR: ${{ env.OPENCODE_PROJECT_SOURCE_DIR || 'src' }}
+        run: python3 "$RUNNER_TEMP/opencode_tools.py" summary
+
+      # The session with sensitive data redacted (opencode export --sanitize), to look at what the agent did.
+      - name: Upload the session
+        if: always() && steps.opencode.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencode-session
+          path: ${{ runner.temp }}/opencode-session.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Any error in the action (including its final commit or push) fails the run and the runner is thrown away.
+      # Keep the agent's uncommitted changes as a patch: download the artifact, then `git apply opencode-work.patch`.
+      - name: Save unpushed work
+        if: failure() || cancelled()
+        run: |
+          # Leave out what the agent's own checks produce: lock files from `npm install` and Playwright's test-results.
+          git add -A -- . ':!package-lock.json' ':!test-results'
+          git diff --cached --binary > "$RUNNER_TEMP/opencode-work.patch"
+          git diff --cached --name-only > "$RUNNER_TEMP/opencode-work-files.txt"
+          if [ -s "$RUNNER_TEMP/opencode-work.patch" ]; then echo "Saved $(wc -l < "$RUNNER_TEMP/opencode-work-files.txt") changed files"; else echo "No uncommitted changes"; fi
+
+      - name: Upload unpushed work
+        id: upload
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencode-work
+          path: ${{ runner.temp }}/opencode-work.patch
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Comment on the issue or PR: which step failed, the error messages, and the saved work. The action only comments
+      # when its own code catches an error, so failures before or around it (like the version lookup) said nothing.
+      - name: Report the failed run
+        if: failure() || cancelled()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+          JOB_STATUS: ${{ job.status }}
+          # Keep in step with the opencode step's timeout-minutes: the report uses it to tell a timeout from an error.
+          AGENT_TIMEOUT_MINUTES: ${{ env.OPENCODE_AGENT_TIMEOUT_MINUTES || 20 }}
+          PATCH: ${{ runner.temp }}/opencode-work.patch
+          FILES: ${{ runner.temp }}/opencode-work-files.txt
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: bash "$RUNNER_TEMP/opencode-report.sh"
+
+  # Runs the browser tests the agent added or changed with and without its changes to src/. A test that still passes
+  # without them can't prove the change, however many ticks claim it. Its own job: the agent's 20 minutes aren't spent
+  # on it, and nothing here depends on the model following a rule.
+  verify-tests:
+    needs: opencode
+    if: needs.opencode.result == 'success' && needs.opencode.outputs.pr_head_before != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ vars.OPENCODE_VERIFY_TIMEOUT_MINUTES || 25 }}
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+      RUN_ID: ${{ github.run_id }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      BASE: ${{ needs.opencode.outputs.pr_head_before }}
+      CI: 'true'
+      TEST_GLOB: ${{ env.OPENCODE_PROJECT_TEST_GLOB || 'tests/*.spec.mjs' }}
+      SOURCE_DIR: ${{ env.OPENCODE_PROJECT_SOURCE_DIR || 'src' }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      # Keep the script from the default branch, then move to the PR branch as the agent left it.
+      - name: Check out the PR branch
+        run: |
+          cp .github/opencode_tools.py "$RUNNER_TEMP/"
+          branch=$(gh pr view "$NUMBER" --json headRefName -q .headRefName)
+          git fetch --no-tags origin "$branch"
+          git checkout -q -f FETCH_HEAD
+          git fetch --no-tags origin "$BASE" || true
+          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Are there browser tests to check?
+        id: plan
+        run: python3 "$RUNNER_TEMP/opencode_tools.py" verify-tests --plan
+
+      - name: Set up pnpm
+        if: steps.plan.outputs.proceed == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.OPENCODE_PROJECT_PACKAGE_MANAGER_VERSION || '10.20.0' }}
+
+      - name: Set up Node.js
+        if: steps.plan.outputs.proceed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.OPENCODE_PROJECT_NODE_VERSION || '22' }}
+          cache: ${{ env.OPENCODE_PROJECT_PACKAGE_MANAGER || 'pnpm' }}
+
+      - name: Install dependencies
+        if: steps.plan.outputs.proceed == 'true'
+        run: ${{ env.OPENCODE_PROJECT_PACKAGE_MANAGER || 'pnpm' }} install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        if: steps.plan.outputs.proceed == 'true'
+        run: ${{ env.OPENCODE_PROJECT_PACKAGE_MANAGER || 'pnpm' }} exec playwright install --with-deps chromium
+
+      - name: Check the changed tests with and without the change
+        if: steps.plan.outputs.proceed == 'true'
+        run: python3 "$RUNNER_TEMP/opencode_tools.py" verify-tests

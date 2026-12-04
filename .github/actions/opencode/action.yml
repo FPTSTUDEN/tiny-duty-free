@@ -1,0 +1,99 @@
+name: "opencode (local copy)"
+description: >-
+  Copy of anomalyco/opencode/github@github-v1.2.28 with one fix. Its "Get opencode version" step asked GitHub's API for
+  the latest release without a token; when the shared runner IP was rate-limited, `grep` found nothing and the step
+  failed under `pipefail` before the agent started. This copy reads the version from npm (as opencode's installer does)
+  and never fails on it. The run itself is unchanged: `opencode github run`.
+
+inputs:
+  model:
+    description: "Model to use"
+    required: true
+  agent:
+    description: "Agent to use. Must be a primary agent."
+    required: false
+  share:
+    description: "Share the opencode session (defaults to true for public repos)"
+    required: false
+  prompt:
+    description: "Custom prompt to override the default prompt"
+    required: false
+  use_github_token:
+    description: "Use GITHUB_TOKEN directly instead of OpenCode App token exchange"
+    required: false
+    default: "false"
+  mentions:
+    description: "Comma-separated list of trigger phrases (case-insensitive)"
+    required: false
+  variant:
+    description: "Model variant for provider-specific reasoning effort"
+    required: false
+  oidc_base_url:
+    description: "Base URL for OIDC token exchange API"
+    required: false
+
+runs:
+  using: "composite"
+  steps:
+    # The opencode-ai npm package is OpenCode 1, the line `opencode github run` belongs to. An empty version just
+    # skips the cache; the installer then picks the version itself.
+    - name: Get opencode version
+      id: version
+      shell: bash
+      run: |
+        VERSION=$(curl -fsSL --max-time 10 https://registry.npmjs.org/opencode-ai/latest 2>/dev/null | grep -o '"version": *"[^"]*"' | head -n 1 | cut -d'"' -f4 || true)
+        if [[ "$VERSION" =~ ^1\.[0-9]+\.[0-9]+$ ]]; then echo "version=$VERSION" >> "$GITHUB_OUTPUT"; else echo "Couldn't read the opencode version; installing without the cache."; fi
+
+    # Restore and save are separate steps, not actions/cache: its save runs as a post step at the end of the job, and
+    # GitHub then reads this file again. By then the agent has checked out the PR branch, which may not have this
+    # copy ("Can't find 'action.yml' under .github/actions/opencode", run 46333697692). Neither step has a post step.
+    - name: Restore cached opencode
+      id: cache
+      if: steps.version.outputs.version != ''
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: ~/.opencode/bin
+        key: opencode-${{ runner.os }}-${{ runner.arch }}-${{ steps.version.outputs.version }}
+
+    - name: Install opencode
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        VERSION: ${{ steps.version.outputs.version }}
+      # The error annotation names the problem in the run report (otherwise it only says "exit code 1").
+      run: |
+        curl -fsSL https://opencode.ai/install | bash || {
+          echo "::error title=opencode install failed::Couldn't install opencode ${VERSION:-(latest)} from opencode.ai/install. Usually a network problem on the runner: run the oc comment again."
+          exit 1
+        }
+
+    - name: Cache opencode
+      if: steps.version.outputs.version != '' && steps.cache.outputs.cache-hit != 'true'
+      continue-on-error: true
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      with:
+        path: ~/.opencode/bin
+        key: opencode-${{ runner.os }}-${{ runner.arch }}-${{ steps.version.outputs.version }}
+
+    - name: Add opencode to PATH
+      shell: bash
+      run: echo "$HOME/.opencode/bin" >> "$GITHUB_PATH"
+
+    - name: Run opencode
+      shell: bash
+      id: run_opencode
+      run: |
+        opencode github run || {
+          status=$?
+          echo "::error title=opencode exited with code $status::The agent run stopped with an error. Its own message, if it had one, is above this one and in its comment on the issue or PR."
+          exit $status
+        }
+      env:
+        MODEL: ${{ inputs.model }}
+        AGENT: ${{ inputs.agent }}
+        SHARE: ${{ inputs.share }}
+        PROMPT: ${{ inputs.prompt }}
+        USE_GITHUB_TOKEN: ${{ inputs.use_github_token }}
+        MENTIONS: ${{ inputs.mentions }}
+        VARIANT: ${{ inputs.variant }}
+        OIDC_BASE_URL: ${{ inputs.oidc_base_url }}

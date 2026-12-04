@@ -1,0 +1,54 @@
+# OpenCode CI configuration
+# Customize these values for your repository. The workflow reads this file on
+# every run and exports each setting as an OPENCODE_* environment variable.
+# GitHub repository variables (Settings > Secrets and variables > Actions) of
+# the same name take precedence over values in this file.
+
+trigger:
+  # Comment prefix that starts an agent run (e.g. "oc fix the nav bug")
+  phrase: "oc"
+  # GitHub author associations allowed to trigger runs
+  authors: ["OWNER", "MEMBER", "COLLABORATOR"]
+
+git:
+  # Identity used when the workflow commits on behalf of the agent
+  user_name: "github-actions[bot]"
+  user_email: "github-actions[bot]@users.noreply.github.com"
+
+agent:
+  # Model identifier passed to opencode
+  model: "nim/nvidia/nemotron-3.5-super-vl-120b-a12b"
+  # Repo secret holding the model API key (create Settings > Secrets > OPENCODE_API_KEY).
+  # The workflow falls back to secrets.NVIDIA_API_KEY for backward compatibility.
+  api_key_secret: "OPENCODE_API_KEY"
+  # Mention names that summon the agent on issues / pull requests
+  mentions: ["oc", "nim", "opencode"]
+  # Minutes before the agent step is stopped
+  timeout_minutes: 20
+  # Minutes for the verify-tests job
+  verify_timeout_minutes: 25
+
+project:
+  # Package manager: pnpm | npm | yarn
+  package_manager: "pnpm"
+  # Package manager version (for pnpm/action-setup)
+  package_manager_version: "10.20.0"
+  # Node.js version
+  node_version: "22"
+  # Directory containing source code changed by the agent
+  source_dir: "src"
+  # Glob for browser test spec files
+  test_glob: "tests/*.spec.mjs"
+  # Typecheck command (referenced by .github/opencode-ci.md). Matches package.json "typecheck" script.
+  typecheck_cmd: "tsc --noEmit"
+  # Unit test command
+  unit_test_cmd: "npm run test:unit"
+
+cleanup:
+  # File patterns removed by the post-run cleanup commit.
+  # This repo uses pnpm exclusively (pnpm.lock.yaml); Playwright writes test-results/ and playwright-report/.
+  stray_files:
+    - "pnpm-lock.yaml"
+    - "package-lock.json"
+    - "test-results/"
+    - "playwright-report/"
