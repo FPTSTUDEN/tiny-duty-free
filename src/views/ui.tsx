@@ -25,19 +25,35 @@ export function badgeFor(p: CatalogProduct): { label: string; tone: string } | n
 export const ProductCard: FC<{ p: CatalogProduct; currency: string }> = ({ p, currency }) => {
   const badge = badgeFor(p)
   return (
-    <a class="pcard" href={`/products/${p.slug}`}>
-      <span class="no">{catalogNo(p.id)}</span>
-      {badge && <span class={`tag tag-${badge.tone}`}>{badge.label}</span>}
-      <div class="thumb">
-        <Arch n={p.id} />
-        <img src={imageUrl(p.image)} alt="" loading="lazy" width="128" height="128" />
-      </div>
-      <div class="pname">{p.name}</div>
-      <div class="prices">
-        <span class="price-pill">{money(p.price_cents, currency)}</span>
-        {isOnSale(p) && <s class="was">{money(p.compare_at_cents as number, currency)}</s>}
-      </div>
-    </a>
+    <article
+      class="pcard"
+      data-product-id={String(p.id)}
+      data-product-name={p.name}
+      data-product-image={imageUrl(p.image)}
+      draggable={p.stock > 0 ? 'true' : undefined}
+    >
+      <a class="pcard-link" href={`/products/${p.slug}`} aria-label={`View ${p.name}`} draggable="false">
+        <span class="no">{catalogNo(p.id)}</span>
+        {badge && <span class={`tag tag-${badge.tone}`}>{badge.label}</span>}
+        <span class="drag-handle" aria-hidden="true">⠿</span>
+        <div class="thumb">
+          <Arch n={p.id} />
+          <img src={imageUrl(p.image)} alt="" loading="lazy" width="128" height="128" draggable="false" />
+        </div>
+        <div class="pname">{p.name}</div>
+        <div class="prices">
+          <span class="price-pill">{money(p.price_cents, currency)}</span>
+          {isOnSale(p) && <s class="was">{money(p.compare_at_cents as number, currency)}</s>}
+        </div>
+      </a>
+      {p.stock > 0 && (
+        <form method="post" action="/cart/add" class="card-add" data-add-form>
+          <input type="hidden" name="id" value={String(p.id)} />
+          <input type="hidden" name="qty" value="1" />
+          <button type="submit" aria-label={`Add ${p.name} to bag`}>add to bag</button>
+        </form>
+      )}
+    </article>
   )
 }
 

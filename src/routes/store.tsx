@@ -16,10 +16,35 @@ store.post('/cart/add', async (c) => {
   const body = await c.req.parseBody()
   const id = Math.floor(Number(body.id))
   const qty = clampQty(body.qty)
-  if (!Number.isInteger(id) || id <= 0 || qty === 0) return c.redirect('/cart')
+  const wantsJson = c.req.header('Accept')?.includes('application/json') ?? false
+  if (!Number.isInteger(id) || id <= 0 || qty === 0) {
+    return wantsJson ? c.json({ error: 'Choose a valid quantity.' }, 400) : c.redirect('/cart')
+  }
+
+  const product = await c.env.DB.prepare('SELECT id, name, price_cents, stock FROM products WHERE id = ? AND active = 1')
+    .bind(id)
+    .first<{ id: number; name: string; price_cents: number; stock: number }>()
+  if (!product || product.stock <= 0) {
+    return wantsJson ? c.json({ error: 'This item is no longer available.' }, 409) : c.redirect('/cart?error=stock')
+  }
+
   const cart = await readCart(c)
-  cart[String(id)] = Math.min((cart[String(id)] ?? 0) + qty, 99)
+  const previousQty = cart[String(id)] ?? 0
+  const nextQty = Math.min(previousQty + qty, product.stock, 99)
+  if (nextQty === previousQty) {
+    return wantsJson ? c.json({ error: `Only ${product.stock} available; your bag already has the maximum.` }, 409) : c.redirect('/cart?error=stock')
+  }
+  cart[String(id)] = nextQty
   await writeCart(c, cart)
+
+  if (wantsJson) {
+    const lines = await cartLines(c.env.DB, cart)
+    return c.json({
+      name: product.name,
+      count: lines.reduce((sum, line) => sum + line.qty, 0),
+      totalCents: lines.reduce((sum, line) => sum + line.product.price_cents * line.qty, 0),
+    })
+  }
   return c.redirect('/cart')
 })
 

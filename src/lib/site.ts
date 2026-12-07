@@ -1,11 +1,12 @@
 import type { Context } from 'hono'
 import type { AppEnv, Category } from '../types'
 import { getConfig } from './format'
-import { readCart } from './cart'
+import { cartLines, readCart } from './cart'
 
 export type Site = ReturnType<typeof getConfig> & {
   categories: Category[]
   cartCount: number
+  cartTotalCents: number
 }
 
 // Categories change rarely. Cache per isolate to save a D1 read on every page.
@@ -22,6 +23,8 @@ export async function loadCategories(db: D1Database): Promise<Category[]> {
 /** Everything the storefront layout needs on every page. */
 export async function loadSite(c: Context<AppEnv>): Promise<Site> {
   const [categories, cart] = await Promise.all([loadCategories(c.env.DB), readCart(c)])
-  const cartCount = Object.values(cart).reduce((s, n) => s + n, 0)
-  return { ...getConfig(c.env), categories, cartCount }
+  const lines = await cartLines(c.env.DB, cart)
+  const cartCount = lines.reduce((sum, line) => sum + line.qty, 0)
+  const cartTotalCents = lines.reduce((sum, line) => sum + line.product.price_cents * line.qty, 0)
+  return { ...getConfig(c.env), categories, cartCount, cartTotalCents }
 }

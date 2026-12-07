@@ -80,7 +80,7 @@ the arch colours cycle by product id (see `.arch-0` to `.arch-4` in the CSS).
 |---|---|
 | Shop | `/shop` and `/shop/:category`: search, price range, in-stock and on-sale filters, sort and pagination (12 per page), all as plain GET forms |
 | Badges | `sold out`, `sale` (original price above price), `low stock` (5 or fewer), `new` (added in the last 30 days). One per product, in that order. |
-| Cart | Signed cookie holding `{productId: qty}`. Prices are always read from D1. |
+| Cart | Signed cookie holding `{productId: qty}`. Prices are always read from D1. The physical cart rests half-hidden at the right edge and opens on hover, focus, tap or drag. Product cards support drag/drop and an add button; `public/cart.js` updates the count and total without a page reload. |
 | Checkout | One atomic D1 batch inserts the order and items and decrements stock. `CHECK (stock >= 0)` rolls the whole batch back if something sold out. |
 | Cancel order | Admin sets status to `cancelled`, which returns stock once. Cancelled orders are locked. |
 | Order pages | `/order/:code` uses an unguessable 10-character code. `/track` looks it up by code plus email. |

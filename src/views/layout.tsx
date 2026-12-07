@@ -2,6 +2,7 @@ import type { FC, PropsWithChildren } from 'hono/jsx'
 import { raw } from 'hono/html'
 import type { Site } from '../lib/site'
 import { COPY } from '../copy'
+import { money } from '../lib/format'
 
 const Head: FC<{ title: string; description?: string; noindex?: boolean }> = ({ title, description, noindex }) => (
   <head>
@@ -24,6 +25,41 @@ const CartIcon: FC<{ count: number }> = ({ count }) => (
     </svg>
     {count > 0 && <span class="cart-count">{count}</span>}
   </a>
+)
+
+const PhysicalCart: FC<{ site: Site }> = ({ site }) => (
+  <aside
+    id="physical-cart"
+    class="physical-cart"
+    data-count={String(site.cartCount)}
+    data-total-cents={String(site.cartTotalCents)}
+    data-currency={site.currency}
+    aria-label="Physical shopping cart"
+  >
+    <button
+      class="physical-cart-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="physical-cart-details"
+      aria-label="Open shopping cart"
+    >
+      <span class="physical-cart-peek-label">your cart</span>
+      <span class="physical-cart-count" data-cart-count>{site.cartCount}</span>
+      <img class="physical-cart-art" src="/ui/shopping_cart.svg" alt="" width="440" height="313" draggable="false" />
+      <span class="physical-cart-hint" data-cart-hint>hover or drag to open <span aria-hidden="true">←</span></span>
+    </button>
+    <div id="physical-cart-details" class="physical-cart-details">
+      <p class="physical-cart-eyebrow">physical drop zone</p>
+      <p class="physical-cart-message" data-cart-message aria-live="polite" aria-atomic="true">
+        {site.cartCount === 0 ? 'drag something good this way' : 'ready for another find?'}
+      </p>
+      <div class="physical-cart-summary">
+        <span><span data-cart-count>{site.cartCount}</span> <span data-cart-items>items</span></span>
+        <strong data-cart-total>{money(site.cartTotalCents, site.currency)}</strong>
+      </div>
+      <a class="physical-cart-view" href="/cart">view bag & checkout <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
 )
 
 type LayoutProps = PropsWithChildren<{
@@ -84,6 +120,8 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
             </div>
           </footer>
         </div>
+        <PhysicalCart site={site} />
+        <script src="/cart.js" defer />
       </body>
     </html>
   </>
