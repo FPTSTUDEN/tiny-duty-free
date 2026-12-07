@@ -102,18 +102,23 @@
     })
   })
 
+  const isOverCart = (event, tolerance = 0) => {
+    const bounds = cart.getBoundingClientRect()
+    return event.clientX >= bounds.left - tolerance && event.clientX <= bounds.right + tolerance &&
+      event.clientY >= bounds.top - tolerance && event.clientY <= bounds.bottom + tolerance
+  }
+
   const moveGhost = (event) => {
     if (!ghost) return
     event.preventDefault()
     ghost.style.left = `${event.clientX}px`
     ghost.style.top = `${event.clientY}px`
-    const bounds = cart.getBoundingClientRect()
-    const over = event.clientX >= bounds.left && event.clientX <= bounds.right && event.clientY >= bounds.top && event.clientY <= bounds.bottom
+    const over = isOverCart(event)
     cart.classList.toggle('is-dragging', over)
     hint.textContent = over ? 'release to add' : 'drag into the cart'
   }
 
-  const stopDrag = () => {
+  const resetDrag = () => {
     draggedCard?.classList.remove('is-dragging')
     draggedCard = null
     ghost?.remove()
@@ -122,15 +127,14 @@
     hint.textContent = 'hover or drag to open ←'
     document.removeEventListener('pointermove', moveGhost)
     document.removeEventListener('pointerup', dropProduct)
-    document.removeEventListener('pointercancel', stopDrag)
+    document.removeEventListener('pointercancel', resetDrag)
   }
 
   const dropProduct = (event) => {
     const card = draggedCard
-    const bounds = cart.getBoundingClientRect()
-    const over = event.clientX >= bounds.left - 12 && event.clientX <= bounds.right + 12 && event.clientY >= bounds.top - 12 && event.clientY <= bounds.bottom + 12
-    stopDrag()
-    if (card && over) addProduct(card.dataset.productId, card)
+    const shouldAdd = isOverCart(event, 12)
+    resetDrag()
+    if (card && shouldAdd) addProduct(card.dataset.productId, card)
   }
 
   cards.forEach((card) => {
@@ -149,12 +153,7 @@
       cart.classList.add('is-dragging')
       hint.textContent = 'release to add'
     })
-    card.addEventListener('dragend', () => {
-      card.classList.remove('is-dragging')
-      cart.classList.remove('is-dragging')
-      draggedCard = null
-      hint.textContent = 'hover or drag to open ←'
-    })
+    card.addEventListener('dragend', resetDrag)
 
     // Pointer dragging keeps the same interaction available on touch screens.
     card.querySelector('.thumb').addEventListener('pointerdown', (event) => {
@@ -178,7 +177,7 @@
       moveGhost(event)
       document.addEventListener('pointermove', moveGhost, { passive: false })
       document.addEventListener('pointerup', dropProduct)
-      document.addEventListener('pointercancel', stopDrag)
+      document.addEventListener('pointercancel', resetDrag)
       touchStart = null
     })
     card.querySelector('.thumb').addEventListener('pointerup', () => { touchStart = null })
@@ -194,10 +193,8 @@
   cart.addEventListener('drop', (event) => {
     event.preventDefault()
     const card = draggedCard
-    card?.classList.remove('is-dragging')
-    cart.classList.remove('is-dragging')
-    draggedCard = null
-    hint.textContent = 'hover or drag to open ←'
-    if (card) addProduct(card.dataset.productId, card)
+    const shouldAdd = isOverCart(event, 12)
+    resetDrag()
+    if (card && shouldAdd) addProduct(card.dataset.productId, card)
   })
 })()

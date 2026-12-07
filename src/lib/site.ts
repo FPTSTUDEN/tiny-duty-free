@@ -1,7 +1,7 @@
 import type { Context } from 'hono'
 import type { AppEnv, Category } from '../types'
 import { getConfig } from './format'
-import { cartLines, readCart } from './cart'
+import { cartLines, readCart, summarizeCart } from './cart'
 
 export type Site = ReturnType<typeof getConfig> & {
   categories: Category[]
@@ -24,7 +24,6 @@ export async function loadCategories(db: D1Database): Promise<Category[]> {
 export async function loadSite(c: Context<AppEnv>): Promise<Site> {
   const [categories, cart] = await Promise.all([loadCategories(c.env.DB), readCart(c)])
   const lines = await cartLines(c.env.DB, cart)
-  const cartCount = lines.reduce((sum, line) => sum + line.qty, 0)
-  const cartTotalCents = lines.reduce((sum, line) => sum + line.product.price_cents * line.qty, 0)
+  const { count: cartCount, totalCents: cartTotalCents } = summarizeCart(lines)
   return { ...getConfig(c.env), categories, cartCount, cartTotalCents }
 }

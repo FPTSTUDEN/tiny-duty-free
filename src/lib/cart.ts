@@ -6,6 +6,13 @@ import type { AppEnv, Product } from '../types'
 export type Cart = Record<string, number>
 export type CartLine = { product: Product; qty: number }
 
+export function summarizeCart(lines: CartLine[]) {
+  return {
+    count: lines.reduce((sum, line) => sum + line.qty, 0),
+    totalCents: lines.reduce((sum, line) => sum + line.product.price_cents * line.qty, 0),
+  }
+}
+
 const COOKIE = 'cart'
 const MAX_QTY = 99
 const MAX_LINES = 50
