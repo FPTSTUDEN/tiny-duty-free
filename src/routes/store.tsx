@@ -49,8 +49,15 @@ store.post('/cart/set', async (c) => {
   const id = String(Math.floor(Number(body.id)))
   const qty = clampQty(body.qty)
   const cart = await readCart(c)
-  if (qty === 0) delete cart[id]
-  else if (id in cart) cart[id] = qty
+  if (qty === 0) {
+    delete cart[id]
+  } else if (id in cart) {
+    const product = await c.env.DB.prepare('SELECT stock FROM products WHERE id = ? AND active = 1')
+      .bind(id)
+      .first<{ stock: number }>()
+    if (!product || product.stock <= 0) return c.redirect('/cart?error=stock')
+    cart[id] = Math.min(qty, product.stock)
+  }
   await writeCart(c, cart)
   return c.redirect('/cart')
 })
@@ -95,7 +102,7 @@ const LinesTable: FC<{ lines: CartLine[]; currency: string; editable: boolean }>
   </div>
 )
 
-const total = (lines: CartLine[]) => lines.reduce((s, l) => s + l.product.price_cents * l.qty, 0)
+const total = (lines: CartLine[]) => summarizeCart(lines).totalCents
 
 store.get('/cart', async (c) => {
   const site = await loadSite(c)

@@ -11,8 +11,10 @@
   let draggedCard = null
   let ghost = null
   let addedTimer
+  let retractTimer
   let requestPending = false
   let touchStart = null
+  let keyboardFocus = false
 
   const money = (cents) => new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -22,16 +24,34 @@
   }).format(cents / 100)
 
   const setOpen = (open) => {
+    clearTimeout(retractTimer)
     cart.classList.toggle('is-open', open)
     toggle.setAttribute('aria-expanded', String(open))
     toggle.setAttribute('aria-label', open ? 'Close shopping cart' : 'Open shopping cart')
   }
 
+  const syncFocusState = () => {
+    if (keyboardFocus && cart.contains(document.activeElement)) setOpen(true)
+    else if (!cart.classList.contains('is-added')) setOpen(false)
+  }
+
   const setMessage = (text) => { message.textContent = text }
 
-  toggle.addEventListener('click', () => setOpen(!cart.classList.contains('is-open')))
+  toggle.addEventListener('click', (event) => {
+    if (event.detail === 0) setOpen(true)
+    else setOpen(!cart.classList.contains('is-open'))
+  })
+  toggle.addEventListener('pointerdown', (event) => {
+    keyboardFocus = false
+    if (event.pointerType === 'mouse') event.preventDefault()
+  })
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
+    if (event.key === 'Tab') keyboardFocus = true
+  })
+  cart.addEventListener('focusin', syncFocusState)
+  cart.addEventListener('focusout', () => setTimeout(syncFocusState, 0))
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && cart.classList.contains('is-open')) {
       setOpen(false)
       toggle.focus()
     }
@@ -63,6 +83,9 @@
     cart.classList.add('is-added')
     clearTimeout(addedTimer)
     addedTimer = setTimeout(() => cart.classList.remove('is-added'), 2400)
+    retractTimer = setTimeout(() => {
+      if (!cart.matches(':hover') && !cart.contains(document.activeElement)) setOpen(false)
+    }, 3200)
   }
 
   const addProduct = async (id, sourceCard) => {
@@ -137,6 +160,14 @@
     if (card && shouldAdd) addProduct(card.dataset.productId, card)
   }
 
+  const dropNativeProduct = (event) => {
+    event.preventDefault()
+    const card = draggedCard
+    const shouldAdd = isOverCart(event, 12)
+    resetDrag()
+    if (card && shouldAdd) addProduct(card.dataset.productId, card)
+  }
+
   cards.forEach((card) => {
     card.addEventListener('dragstart', (event) => {
       if (event.target.closest('button, input, form')) {
@@ -190,11 +221,5 @@
     event.dataTransfer.dropEffect = 'copy'
     cart.classList.add('is-dragging')
   })
-  cart.addEventListener('drop', (event) => {
-    event.preventDefault()
-    const card = draggedCard
-    const shouldAdd = isOverCart(event, 12)
-    resetDrag()
-    if (card && shouldAdd) addProduct(card.dataset.productId, card)
-  })
+  cart.addEventListener('drop', dropNativeProduct)
 })()
