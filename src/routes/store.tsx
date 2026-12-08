@@ -3,7 +3,7 @@ import type { FC } from 'hono/jsx'
 import type { AppEnv, Order, OrderItem } from '../types'
 import { Layout } from '../views/layout'
 import { imageUrl, money, str } from '../lib/format'
-import { cartLines, clampQty, readCart, summarizeCart, writeCart, type CartLine } from '../lib/cart'
+import { cartLines, cartPreview, clampQty, readCart, summarizeCart, writeCart, type CartLine } from '../lib/cart'
 import { loadSite, type Site } from '../lib/site'
 import { newOrderCode } from '../lib/codes'
 
@@ -39,7 +39,7 @@ store.post('/cart/add', async (c) => {
 
   if (wantsJson) {
     const lines = await cartLines(c.env.DB, cart)
-    return c.json({ name: product.name, ...summarizeCart(lines) })
+    return c.json({ name: product.name, items: cartPreview(lines), ...summarizeCart(lines) })
   }
   return c.redirect('/cart')
 })

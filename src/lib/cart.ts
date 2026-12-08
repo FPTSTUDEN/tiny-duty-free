@@ -1,10 +1,21 @@
 import type { Context } from 'hono'
 import { getSignedCookie, setSignedCookie } from 'hono/cookie'
 import type { AppEnv, Product } from '../types'
+import { imageUrl } from './format'
 
 /** productId -> quantity. Stored in a signed cookie; prices always come from D1. */
 export type Cart = Record<string, number>
 export type CartLine = { product: Product; qty: number }
+export type CartPreviewItem = { id: number; name: string; image: string; qty: number }
+
+export function cartPreview(lines: CartLine[]): CartPreviewItem[] {
+  return lines.map(({ product, qty }) => ({
+    id: product.id,
+    name: product.name,
+    image: imageUrl(product.image),
+    qty,
+  }))
+}
 
 export function summarizeCart(lines: CartLine[]) {
   return {

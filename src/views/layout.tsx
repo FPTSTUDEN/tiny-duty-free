@@ -27,40 +27,55 @@ const CartIcon: FC<{ count: number }> = ({ count }) => (
   </a>
 )
 
-const PhysicalCart: FC<{ site: Site }> = ({ site }) => (
-  <aside
-    id="physical-cart"
-    class="physical-cart"
-    data-count={String(site.cartCount)}
-    data-total-cents={String(site.cartTotalCents)}
-    data-currency={site.currency}
-    aria-label="Physical shopping cart"
-  >
-    <button
-      class="physical-cart-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="physical-cart-details"
-      aria-label="Open shopping cart"
+const PhysicalCart: FC<{ site: Site }> = ({ site }) => {
+  const visibleItems = site.cartItems.slice(0, 5)
+  const overflow = site.cartItems.length - visibleItems.length
+
+  return (
+    <aside
+      id="physical-cart"
+      class="physical-cart"
+      data-count={String(site.cartCount)}
+      data-total-cents={String(site.cartTotalCents)}
+      data-currency={site.currency}
+      aria-label="Physical shopping cart"
     >
-      <span class="physical-cart-peek-label">your cart</span>
-      <span class="physical-cart-count" data-cart-count>{site.cartCount}</span>
-      <img class="physical-cart-art" src="/ui/shopping_cart.svg" alt="" width="440" height="313" draggable="false" />
-      <span class="physical-cart-hint" data-cart-hint>hover or drag to open <span aria-hidden="true">←</span></span>
-    </button>
-    <div id="physical-cart-details" class="physical-cart-details">
-      <p class="physical-cart-eyebrow">physical drop zone</p>
-      <p class="physical-cart-message" data-cart-message aria-live="polite" aria-atomic="true">
-        {site.cartCount === 0 ? 'drag something good this way' : 'ready for another find?'}
-      </p>
-      <div class="physical-cart-summary">
-        <span><span data-cart-count>{site.cartCount}</span> <span data-cart-items>items</span></span>
-        <strong data-cart-total>{money(site.cartTotalCents, site.currency)}</strong>
+      <button
+        class="physical-cart-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="physical-cart-details"
+        aria-label="Open shopping cart"
+      >
+        <span class="physical-cart-peek-label">your cart</span>
+        <span class="physical-cart-count" data-cart-count>{site.cartCount}</span>
+        <span class="physical-cart-products" data-cart-products aria-hidden="true">
+          {visibleItems.map((item, index) => (
+            <span class={`physical-cart-product slot-${index + 1}`} data-product-id={String(item.id)}>
+              <img src={item.image} alt="" width="96" height="96" draggable="false" />
+              {item.qty > 1 && <span class="physical-cart-product-qty">×{item.qty}</span>}
+            </span>
+          ))}
+        </span>
+        <img class="physical-cart-art" src="/ui/shopping_cart.svg" alt="" width="440" height="313" draggable="false" />
+        <img class="physical-cart-art physical-cart-art-front" src="/ui/shopping_cart_front.svg" alt="" width="440" height="313" draggable="false" aria-hidden="true" />
+        <span class="physical-cart-overflow" data-cart-overflow hidden={overflow === 0}>+{overflow}</span>
+        <span class="physical-cart-hint" data-cart-hint>hover or drag to open <span aria-hidden="true">←</span></span>
+      </button>
+      <div id="physical-cart-details" class="physical-cart-details">
+        <p class="physical-cart-eyebrow">physical drop zone</p>
+        <p class="physical-cart-message" data-cart-message aria-live="polite" aria-atomic="true">
+          {site.cartCount === 0 ? 'drag something good this way' : 'ready for another find?'}
+        </p>
+        <div class="physical-cart-summary">
+          <span><span data-cart-count>{site.cartCount}</span> <span data-cart-items>items</span></span>
+          <strong data-cart-total>{money(site.cartTotalCents, site.currency)}</strong>
+        </div>
+        <a class="physical-cart-view" href="/cart">view bag & checkout <span aria-hidden="true">→</span></a>
       </div>
-      <a class="physical-cart-view" href="/cart">view bag & checkout <span aria-hidden="true">→</span></a>
-    </div>
-  </aside>
-)
+    </aside>
+  )
+}
 
 type LayoutProps = PropsWithChildren<{
   site: Site
