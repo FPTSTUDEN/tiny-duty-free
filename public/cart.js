@@ -10,6 +10,8 @@
   const forms = [...document.querySelectorAll('[data-add-form]')]
   const cards = [...document.querySelectorAll('.pcard[data-product-id]')]
   const currency = cart.dataset.currency || 'USD'
+  const animationsEnabled = document.body.dataset.animations !== 'off'
+  const dragEnabled = document.body.dataset.dragAndDrop !== 'off'
   let draggedCard = null
   let ghost = null
   let addedTimer
@@ -91,9 +93,9 @@
 
   const updateCart = ({ count, totalCents, name, items }, addedId, dropPoint) => {
     const addedItem = items.find((item) => String(item.id) === String(addedId))
-    const animateDrop = dropPoint && addedItem && items.indexOf(addedItem) < 5 &&
+    const animateDrop = animationsEnabled && dropPoint && addedItem && items.indexOf(addedItem) < 5 &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    renderProducts(items, addedId, !animateDrop)
+    renderProducts(items, addedId, animationsEnabled && !animateDrop)
     cart.dataset.count = String(count)
     cart.dataset.totalCents = String(totalCents)
     cart.querySelectorAll('[data-cart-count]').forEach((node) => { node.textContent = String(count) })
@@ -236,6 +238,7 @@
   }
 
   cards.forEach((card) => {
+    if (!dragEnabled) return
     card.addEventListener('dragstart', (event) => {
       if (event.target.closest('button, input, form')) {
         event.preventDefault()

@@ -23,6 +23,7 @@
 | `GET /admin/products` | Product list |
 | `GET /admin/products/new`, `POST /admin/products` | Create |
 | `GET /admin/products/:id`, `POST /admin/products/:id` | Edit |
+| `GET /admin/settings`, `POST /admin/settings` | Store profile, catalog, checkout, and storefront-effect settings. Saved in D1. |
 
 ## Static (not handled by the Worker)
 `/styles.css`, `/cart.js`, `/favicon.svg`, `/images/*` (product art), `/ui/*` (logo, hero, category icons), `/fonts/*`.

@@ -58,11 +58,9 @@ export function isOnSale(p: { price_cents: number; compare_at_cents: number | nu
   return p.compare_at_cents !== null && p.compare_at_cents > p.price_cents
 }
 
-const NEW_DAYS = 30
-export function isNew(createdAt: string, now = Date.now()): boolean {
+export function isNew(createdAt: string, days = 30, now = Date.now()): boolean {
+  if (days <= 0) return false
   // D1 timestamps look like "2026-11-30 10:14:00" (UTC).
   const t = Date.parse(createdAt.replace(' ', 'T') + 'Z')
-  return Number.isFinite(t) && now - t < NEW_DAYS * 86_400_000
+  return Number.isFinite(t) && now - t < days * 86_400_000
 }
-
-export const LOW_STOCK_AT = 5

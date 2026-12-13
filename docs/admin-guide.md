@@ -32,6 +32,9 @@ The store has no variants yet. Sell each option as its own product, with the opt
 `tin travel mug 350 ml`, `tin travel mug 500 ml`. Give each its own stock and put them in the same category.
 Each one shows up under "pairs well with" on the others when they're the newest items in the category.
 
+## Settings
+Open **Settings** at `/admin/settings`. You can set the store profile, catalog page size and badge thresholds, checkout fields, and storefront effects (physical cart, drag-and-drop, animations, hover, arches). Settings are saved in D1 and apply to the storefront after saving.
+
 ## Categories
 There is no category screen yet. Edit `seed.sql` for a fresh database, or run:
 ```bash
@@ -43,5 +46,5 @@ Category changes show on the storefront within about a minute (cache).
 | Task | How |
 |---|---|
 | Change shipping or tax wording | `src/copy.ts`, then deploy |
-| Change store name, currency | `vars` in `wrangler.jsonc`, then deploy |
+| Change store name, currency, airport code, founding year | `vars` in `wrangler.jsonc`, or set once at `/admin/settings` — saved values override the vars |
 | Back up orders | `npx wrangler d1 export tiny-store --remote --output backup.sql` |

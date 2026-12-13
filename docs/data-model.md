@@ -31,6 +31,11 @@ D1 (SQLite). Money is stored as integer cents. Timestamps are UTC `YYYY-MM-DD HH
 `order_id`, `product_id`, plus a **copy** of `name` and `price_cents` at purchase time, and `qty` (> 0).
 Copies keep old orders correct when a product is renamed, repriced or hidden.
 
+## shop_settings
+A key/value table for settings edited at `/admin/settings`: store identity, currency, support email,
+catalog page size and badge thresholds, checkout fields, and storefront effects. Values are validated
+before saving. Environment variables provide defaults until a setting is saved.
+
 ## Rules
 - Placing an order inserts the order and items and decrements stock in one batch.
 - Cancelling returns each item's stock once. A cancelled order cannot change status again.
@@ -41,5 +46,6 @@ Copies keep old orders correct when a product is renamed, repriced or hidden.
 |---|---|
 | `0001_init.sql` | products, orders, order_items |
 | `0002_categories_and_sale.sql` | categories, `category_id`, `compare_at_cents`, `details` |
+| `0003_shop_settings.sql` | persistent admin-managed shop settings |
 
 Never edit an applied migration. Add a new numbered file.

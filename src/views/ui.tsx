@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx'
 import type { CatalogProduct } from '../types'
-import { LOW_STOCK_AT, catalogNo, imageUrl, isNew, isOnSale, money } from '../lib/format'
+import { catalogNo, imageUrl, isNew, isOnSale, money } from '../lib/format'
 
 const ARCH_PALETTES = 5
 
@@ -14,30 +14,37 @@ export const Arch: FC<{ n: number }> = ({ n }) => (
 )
 
 /** One badge per product, most important first. */
-export function badgeFor(p: CatalogProduct): { label: string; tone: string } | null {
+export function badgeFor(p: CatalogProduct, lowStockAt = 5, newDays = 30): { label: string; tone: string } | null {
   if (p.stock <= 0) return { label: 'sold out', tone: 'dark' }
   if (isOnSale(p)) return { label: 'sale', tone: 'dark' }
-  if (p.stock <= LOW_STOCK_AT) return { label: 'low stock', tone: 'teal' }
-  if (isNew(p.created_at)) return { label: 'new', tone: 'orange' }
+  if (lowStockAt > 0 && p.stock <= lowStockAt) return { label: 'low stock', tone: 'teal' }
+  if (isNew(p.created_at, newDays)) return { label: 'new', tone: 'orange' }
   return null
 }
 
-export const ProductCard: FC<{ p: CatalogProduct; currency: string }> = ({ p, currency }) => {
-  const badge = badgeFor(p)
+export const ProductCard: FC<{
+  p: CatalogProduct
+  currency: string
+  lowStockAt?: number
+  newDays?: number
+  dragAndDrop?: boolean
+  decorativeArches?: boolean
+}> = ({ p, currency, lowStockAt, newDays, dragAndDrop = true, decorativeArches = true }) => {
+  const badge = badgeFor(p, lowStockAt, newDays)
   return (
     <article
       class="pcard"
       data-product-id={String(p.id)}
       data-product-name={p.name}
       data-product-image={imageUrl(p.image)}
-      draggable={p.stock > 0 ? 'true' : undefined}
+      draggable={p.stock > 0 && dragAndDrop ? 'true' : undefined}
     >
       <a class="pcard-link" href={`/products/${p.slug}`} aria-label={`View ${p.name}`} draggable="false">
         <span class="no">{catalogNo(p.id)}</span>
         {badge && <span class={`tag tag-${badge.tone}`}>{badge.label}</span>}
-        <span class="drag-handle" aria-hidden="true">⠿</span>
+        {dragAndDrop && <span class="drag-handle" aria-hidden="true">⠿</span>}
         <div class="thumb">
-          <Arch n={p.id} />
+          {decorativeArches && <Arch n={p.id} />}
           <img src={imageUrl(p.image)} alt="" loading="lazy" width="128" height="128" draggable="false" />
         </div>
         <div class="pname">{p.name}</div>

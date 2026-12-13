@@ -91,7 +91,11 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
     {raw('<!doctype html>')}
     <html lang="en">
       <Head title={title ? `${title} · ${site.storeName}` : site.storeName} description={description} />
-      <body>
+      <body
+        data-animations={site.animations ? 'on' : 'off'}
+        data-drag-and-drop={site.dragAndDrop ? 'on' : 'off'}
+        class={`${site.hoverMotion ? '' : 'no-hover-motion'} ${site.decorativeArches ? '' : 'no-decorative-arches'}`.trim()}
+      >
         <div class="page">
           <header class="topbar">
             <a class="brand" href="/">
@@ -124,6 +128,7 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
                   <h2>help</h2>
                   <a href="/track">track an order</a>
                   <a href="/cart">your bag</a>
+                  {site.supportEmail && <a href={`mailto:${site.supportEmail}`}>contact us</a>}
                 </div>
               </div>
               <p class="footer-note">
@@ -135,7 +140,7 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
             </div>
           </footer>
         </div>
-        <PhysicalCart site={site} />
+        {site.physicalCart && <PhysicalCart site={site} />}
         <script src="/cart.js" defer />
       </body>
     </html>
@@ -143,9 +148,10 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
 )
 
 /** Back-office layout. Plain on purpose. */
-export const AdminLayout: FC<PropsWithChildren<{ title: string; storeName: string }>> = ({
+export const AdminLayout: FC<PropsWithChildren<{ title: string; storeName: string; active?: string }>> = ({
   title,
   storeName,
+  active,
   children,
 }) => (
   <>
@@ -160,8 +166,9 @@ export const AdminLayout: FC<PropsWithChildren<{ title: string; storeName: strin
               <span>{storeName} admin</span>
             </a>
             <nav aria-label="Admin">
-              <a href="/admin">Orders</a>
-              <a href="/admin/products">Products</a>
+              <a href="/admin" class={active === 'orders' ? 'on' : ''}>Orders</a>
+              <a href="/admin/products" class={active === 'products' ? 'on' : ''}>Products</a>
+              <a href="/admin/settings" class={active === 'settings' ? 'on' : ''}>Settings</a>
               <a href="/">View store</a>
             </nav>
             <form method="post" action="/admin/logout" class="inline-form">

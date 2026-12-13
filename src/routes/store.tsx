@@ -168,17 +168,19 @@ const CheckoutPage: FC<{
         <input type="email" name="email" value={values.email} required maxlength={200} autocomplete="email" />
       </label>
       <label>
-        Phone (optional)
-        <input name="phone" value={values.phone} maxlength={40} autocomplete="tel" />
+        Phone {site.phoneRequired ? '' : '(optional)'}
+        <input name="phone" value={values.phone} maxlength={40} autocomplete="tel" required={site.phoneRequired} />
       </label>
       <label>
         Delivery address
         <textarea name="address" rows={3} required maxlength={500}>{values.address}</textarea>
       </label>
-      <label>
-        Note (optional)
-        <textarea name="note" rows={2} maxlength={500}>{values.note}</textarea>
-      </label>
+      {site.orderNotesEnabled && (
+        <label>
+          Note (optional)
+          <textarea name="note" rows={2} maxlength={500}>{values.note}</textarea>
+        </label>
+      )}
       {/* Honeypot: real users never see or fill this. */}
       <label class="hp" aria-hidden="true">
         Website
@@ -200,6 +202,7 @@ store.get('/checkout', async (c) => {
 
 store.post('/checkout', async (c) => {
   const body = await c.req.parseBody()
+  const site = await loadSite(c)
 
   if (str(body.website)) return c.redirect('/') // bot
 
@@ -208,7 +211,7 @@ store.post('/checkout', async (c) => {
     email: str(body.email, 200),
     phone: str(body.phone, 40),
     address: str(body.address, 500),
-    note: str(body.note, 500),
+    note: site.orderNotesEnabled ? str(body.note, 500) : '',
   }
   const lines = await cartLines(c.env.DB, await readCart(c))
   if (lines.length === 0) return c.redirect('/cart')
@@ -217,8 +220,8 @@ store.post('/checkout', async (c) => {
   if (!values.name) errors.push('Name is required.')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.push('A valid email is required.')
   if (!values.address) errors.push('Delivery address is required.')
+  if (site.phoneRequired && !values.phone) errors.push('Phone is required.')
   if (errors.length > 0) {
-    const site = await loadSite(c)
     return c.html(<CheckoutPage site={site} lines={lines} values={values} errors={errors} />, 400)
   }
 

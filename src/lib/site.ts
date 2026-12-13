@@ -1,9 +1,9 @@
 import type { Context } from 'hono'
 import type { AppEnv, Category } from '../types'
-import { getConfig } from './format'
 import { cartLines, cartPreview, readCart, summarizeCart, type CartPreviewItem } from './cart'
+import { loadSettings, type ShopSettings } from './settings'
 
-export type Site = ReturnType<typeof getConfig> & {
+export type Site = ShopSettings & {
   categories: Category[]
   cartCount: number
   cartTotalCents: number
@@ -23,8 +23,12 @@ export async function loadCategories(db: D1Database): Promise<Category[]> {
 
 /** Everything the storefront layout needs on every page. */
 export async function loadSite(c: Context<AppEnv>): Promise<Site> {
-  const [categories, cart] = await Promise.all([loadCategories(c.env.DB), readCart(c)])
+  const [categories, cart, settings] = await Promise.all([
+    loadCategories(c.env.DB),
+    readCart(c),
+    loadSettings(c.env.DB, c.env),
+  ])
   const lines = await cartLines(c.env.DB, cart)
   const { count: cartCount, totalCents: cartTotalCents } = summarizeCart(lines)
-  return { ...getConfig(c.env), categories, cartCount, cartTotalCents, cartItems: cartPreview(lines) }
+  return { ...settings, categories, cartCount, cartTotalCents, cartItems: cartPreview(lines) }
 }

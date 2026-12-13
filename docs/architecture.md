@@ -16,14 +16,16 @@ src/
   routes/
     catalog.tsx      home, /shop, product page, robots.txt, sitemap.xml
     store.tsx        cart, checkout, order page, order tracking
-    admin.tsx        login, orders, products
+    admin.tsx        login, orders, products, settings
   views/
     layout.tsx       storefront Layout and AdminLayout
+    settings.tsx     admin settings form
     ui.tsx           Arch, ProductCard, Perks, badge rules
   lib/
     cart.ts          signed-cookie cart, resolves lines against D1
     auth.ts          admin password check and session cookie
-    site.ts          per-request layout data (categories, cart count)
+    settings.ts      D1-backed shop settings, defaults, and validation
+    site.ts          per-request layout data (categories, cart count, settings)
     format.ts        money, slugs, price parsing, badge helpers
     codes.ts         order code generator
   copy.ts            marketing copy and claims

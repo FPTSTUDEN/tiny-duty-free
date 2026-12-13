@@ -64,7 +64,14 @@ catalog.get('/', async (c) => {
       ) : (
         <div class="pgrid pgrid-3">
           {arrivals.map((p) => (
-            <ProductCard p={p} currency={site.currency} />
+            <ProductCard
+              p={p}
+              currency={site.currency}
+              lowStockAt={site.lowStockThreshold}
+              newDays={site.newProductDays}
+              dragAndDrop={site.dragAndDrop}
+              decorativeArches={site.decorativeArches}
+            />
           ))}
         </div>
       )}
@@ -73,8 +80,6 @@ catalog.get('/', async (c) => {
 })
 
 // ---- Shop listing ---------------------------------------------------------
-
-const PAGE_SIZE = 12
 
 const SORTS = {
   new: { label: 'new arrivals', sql: 'p.id DESC' },
@@ -193,14 +198,14 @@ async function renderShop(c: import('hono').Context<AppEnv>, slug: string | null
     db.prepare(`SELECT COUNT(*) AS n FROM products p WHERE ${whereSql}`).bind(...args),
     db
       .prepare(`${PRODUCT_SELECT} WHERE ${whereSql} ORDER BY ${SORTS[f.sort].sql} LIMIT ? OFFSET ?`)
-      .bind(...args, PAGE_SIZE, (f.page - 1) * PAGE_SIZE),
+      .bind(...args, site.productsPerPage, (f.page - 1) * site.productsPerPage),
     db.prepare('SELECT category_id AS id, COUNT(*) AS n FROM products WHERE active = 1 GROUP BY category_id'),
   ])
   const total = (countRes?.results?.[0] as { n: number } | undefined)?.n ?? 0
   const products = (listRes?.results ?? []) as CatalogProduct[]
   const counts = new Map(((catCounts?.results ?? []) as { id: number; n: number }[]).map((r) => [r.id, r.n]))
   const allCount = [...counts.values()].reduce((s, n) => s + n, 0)
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
+  const pages = Math.max(1, Math.ceil(total / site.productsPerPage))
 
   const base = category ? `/shop/${category.slug}` : '/shop'
   const heading = category ? category.name : 'all products'
@@ -223,7 +228,7 @@ async function renderShop(c: import('hono').Context<AppEnv>, slug: string | null
           <h1>{heading}</h1>
           <p>{allCount === 0 ? 'no items yet' : `${category ? (counts.get(category.id) ?? 0) : allCount} items`} · {blurb}</p>
         </div>
-        <Arch n={1} />
+        {site.decorativeArches && <Arch n={1} />}
       </section>
 
       <div class="toolbar">
@@ -296,7 +301,14 @@ async function renderShop(c: import('hono').Context<AppEnv>, slug: string | null
           ) : (
             <div class="pgrid">
               {products.map((p) => (
-                <ProductCard p={p} currency={site.currency} />
+                <ProductCard
+                  p={p}
+                  currency={site.currency}
+                  lowStockAt={site.lowStockThreshold}
+                  newDays={site.newProductDays}
+                  dragAndDrop={site.dragAndDrop}
+                  decorativeArches={site.decorativeArches}
+                />
               ))}
             </div>
           )}
@@ -328,7 +340,7 @@ catalog.get('/products/:slug', async (c) => {
     .all<CatalogProduct>()
 
   const sale = isOnSale(p)
-  const badge = badgeFor(p)
+  const badge = badgeFor(p, site.lowStockThreshold, site.newProductDays)
   const bullets = p.details.split('\n').map((s) => s.trim()).filter(Boolean)
   const maxQty = Math.min(p.stock, 99)
   const dollars = money(p.price_cents, site.currency)
@@ -349,7 +361,7 @@ catalog.get('/products/:slug', async (c) => {
         <div class="stage">
           <span class="no">{catalogNo(p.id)}</span>
           {badge && <span class={`tag tag-${badge.tone}`}>{badge.label}</span>}
-          <Arch n={p.id} />
+          {site.decorativeArches && <Arch n={p.id} />}
           <img src={imageUrl(p.image)} alt={p.name} width="256" height="256" />
         </div>
 
@@ -371,7 +383,7 @@ catalog.get('/products/:slug', async (c) => {
               <input type="hidden" name="id" value={String(p.id)} />
               <input type="number" name="qty" value="1" min="1" max={String(maxQty)} aria-label="Quantity" />
               <button type="submit" class="btn-orange">add to bag</button>
-              {p.stock <= 5 && <span class="muted">only {p.stock} left</span>}
+              {site.lowStockThreshold > 0 && p.stock <= site.lowStockThreshold && <span class="muted">only {p.stock} left</span>}
             </form>
           ) : (
             <p class="tag tag-dark">sold out</p>
@@ -407,7 +419,7 @@ catalog.get('/products/:slug', async (c) => {
             {pairs.map((q) => (
               <li>
                 <a href={`/products/${q.slug}`}>
-                  <span class={`pair-disc arch-${q.id % 5}`}>
+                  <span class={`pair-disc ${site.decorativeArches ? `arch-${q.id % 5}` : ''}`}>
                     <img src={imageUrl(q.image)} alt="" width="40" height="40" loading="lazy" />
                   </span>
                   <span>

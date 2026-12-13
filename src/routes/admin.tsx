@@ -13,6 +13,8 @@ import {
 } from '../lib/format'
 import { loadCategories } from '../lib/site'
 import { endAdminSession, requireAdmin, safeEqual, startAdminSession } from '../lib/auth'
+import { loadSettings, parseSettingsForm, saveSettings, settingsToFormValues } from '../lib/settings'
+import { SettingsView } from '../views/settings'
 
 export const admin = new Hono<AppEnv>()
 
@@ -49,6 +51,26 @@ admin.post('/logout', (c) => {
 })
 
 admin.use('*', requireAdmin)
+
+// ---- Settings -------------------------------------------------------------
+
+admin.get('/settings', async (c) => {
+  const settings = await loadSettings(c.env.DB, c.env)
+  return c.html(
+    <SettingsView
+      values={settingsToFormValues(settings)}
+      errors={[]}
+      saved={c.req.query('saved') === '1'}
+    />,
+  )
+})
+
+admin.post('/settings', async (c) => {
+  const { values, settings, errors } = parseSettingsForm(await c.req.parseBody())
+  if (errors.length > 0) return c.html(<SettingsView values={values} errors={errors} saved={false} />, 400)
+  await saveSettings(c.env.DB, settings)
+  return c.redirect('/admin/settings?saved=1', 303)
+})
 
 // ---- Orders -------------------------------------------------------------
 
