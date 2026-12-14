@@ -98,8 +98,7 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
         data-physical-cart={site.physicalCart ? 'on' : 'off'}
         data-drag-and-drop={site.dragAndDrop ? 'on' : 'off'}
       >
-        <script>
-          {`
+        <script>{raw(`
           (() => {
             const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
             const apply = (attr) => {
@@ -110,8 +109,7 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
             apply('hoverMotion')
             apply('decorativeArches')
           })()
-          `}
-        </script>
+        `)}</script>
         <div class="page">
           <header class="topbar">
             <a class="brand" href="/">

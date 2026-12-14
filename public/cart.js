@@ -188,7 +188,13 @@
   forms.forEach((form) => {
     form.addEventListener('submit', (event) => {
       event.preventDefault()
-      addProduct(form.elements.id.value, form.closest('.pcard'))
+      const button = form.querySelector('button[type=submit]')
+      const rect = button ? button.getBoundingClientRect() : null
+      const dropPoint = rect
+        ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+        : null
+      const idInput = form.querySelector('input[name="id"]')
+      addProduct(idInput ? idInput.value : '', form.closest('.pcard'), dropPoint)
     })
   })
 
