@@ -93,7 +93,7 @@
 
   const updateCart = ({ count, totalCents, name, items }, addedId, dropPoint) => {
     const addedItem = items.find((item) => String(item.id) === String(addedId))
-    const animateDrop = animationsEnabled && dropPoint && addedItem && items.indexOf(addedItem) < 5 &&
+    const animateDrop = animationsEnabled && dropPoint && addedItem &&
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     renderProducts(items, addedId, animationsEnabled && !animateDrop)
     cart.dataset.count = String(count)
@@ -117,7 +117,8 @@
     setMessage(`${name} added to your cart ✓`)
     if (animateDrop) {
       const slot = products.querySelector(`[data-product-id="${addedItem.id}"]`)
-      const target = slot.getBoundingClientRect()
+      if (slot) {
+        const target = slot.getBoundingClientRect()
       const flight = document.createElement('img')
       flight.className = 'cart-product-flight'
       flight.src = addedItem.image
@@ -146,6 +147,7 @@
         flight.remove()
         slot.classList.remove('is-awaiting-drop')
       })
+      }
     }
     cart.classList.add('is-added')
     clearTimeout(addedTimer)
