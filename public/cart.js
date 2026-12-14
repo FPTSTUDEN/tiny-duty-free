@@ -93,8 +93,7 @@
 
   const updateCart = ({ count, totalCents, name, items }, addedId, dropPoint) => {
     const addedItem = items.find((item) => String(item.id) === String(addedId))
-    const animateDrop = animationsEnabled && dropPoint && addedItem &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const animateDrop = animationsEnabled && dropPoint && addedItem
     renderProducts(items, addedId, animationsEnabled && !animateDrop)
     cart.dataset.count = String(count)
     cart.dataset.totalCents = String(totalCents)

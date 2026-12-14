@@ -572,10 +572,11 @@ body[data-decorative-arches="off"] .arch { display: none; }
   .shop .pgrid .pcard:nth-child(even) .drag-handle { right: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .physical-cart, .physical-cart-details { transition: none; }
-  .physical-cart-product.is-landing,
-  .physical-cart.is-drop-impact .physical-cart-toggle { animation: none; }
-  .pcard:hover { transform: none; }
+  body:not([data-animations="on"]) .physical-cart,
+  body:not([data-animations="on"]) .physical-cart-details { transition: none; }
+  body:not([data-animations="on"]) .physical-cart-product.is-landing,
+  body:not([data-animations="on"]) .physical-cart.is-drop-impact .physical-cart-toggle { animation: none; }
+  body:not([data-hover-motion="on"]) .pcard:hover { transform: none; }
 }
 
 /* ---- Small screens ------------------------------------------------------ */
