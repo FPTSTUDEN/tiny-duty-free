@@ -3,6 +3,8 @@ import { getConfig, str } from './format'
 
 export const CURRENCIES = ['USD', 'VND', 'EUR', 'GBP', 'JPY', 'AUD', 'SGD'] as const
 export const PAGE_SIZES = [6, 9, 12, 18, 24] as const
+export const MOTION_SETTINGS = ['off', 'client', 'on'] as const
+export type MotionSetting = (typeof MOTION_SETTINGS)[number]
 
 export type ShopSettings = {
   storeName: string
@@ -17,9 +19,9 @@ export type ShopSettings = {
   orderNotesEnabled: boolean
   physicalCart: boolean
   dragAndDrop: boolean
-  animations: boolean
-  hoverMotion: boolean
-  decorativeArches: boolean
+  animations: MotionSetting
+  hoverMotion: MotionSetting
+  decorativeArches: MotionSetting
 }
 
 export type SettingsFormValues = Omit<ShopSettings, 'productsPerPage' | 'lowStockThreshold' | 'newProductDays'> & {
@@ -39,9 +41,9 @@ export function defaultSettings(env: Bindings): ShopSettings {
     orderNotesEnabled: true,
     physicalCart: true,
     dragAndDrop: true,
-    animations: true,
-    hoverMotion: true,
-    decorativeArches: true,
+    animations: 'on',
+    hoverMotion: 'on',
+    decorativeArches: 'on',
   }
 }
 
@@ -105,15 +107,24 @@ export async function loadSettings(db: D1Database, env: Bindings): Promise<ShopS
       case 'orderNotesEnabled': settings.orderNotesEnabled = value === '1'; break
       case 'physicalCart': settings.physicalCart = value === '1'; break
       case 'dragAndDrop': settings.dragAndDrop = value === '1'; break
-      case 'animations': settings.animations = value === '1'; break
-      case 'hoverMotion': settings.hoverMotion = value === '1'; break
-      case 'decorativeArches': settings.decorativeArches = value === '1'; break
+      case 'animations': settings.animations = parseMotionSetting(value); break
+      case 'hoverMotion': settings.hoverMotion = parseMotionSetting(value); break
+      case 'decorativeArches': settings.decorativeArches = parseMotionSetting(value); break
     }
   }
   if (!settings.physicalCart) settings.dragAndDrop = false
 
   cache = { at: Date.now(), settings }
   return settings
+}
+
+export function parseMotionSetting(value: unknown): MotionSetting {
+  if (
+    value === 'off' ||
+    value === 'client' ||
+    value === 'on'
+  ) return value
+  return 'on'
 }
 
 export function parseSettingsForm(body: Record<string, unknown>) {
@@ -130,9 +141,9 @@ export function parseSettingsForm(body: Record<string, unknown>) {
     orderNotesEnabled: body.orderNotesEnabled === '1',
     physicalCart: body.physicalCart === '1',
     dragAndDrop: body.dragAndDrop === '1',
-    animations: body.animations === '1',
-    hoverMotion: body.hoverMotion === '1',
-    decorativeArches: body.decorativeArches === '1',
+    animations: parseMotionSetting(body.animations),
+    hoverMotion: parseMotionSetting(body.hoverMotion),
+    decorativeArches: parseMotionSetting(body.decorativeArches),
   }
   const errors: string[] = []
   const pageSize = Number(values.productsPerPage)

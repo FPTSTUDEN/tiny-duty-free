@@ -92,10 +92,26 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
     <html lang="en">
       <Head title={title ? `${title} · ${site.storeName}` : site.storeName} description={description} />
       <body
-        data-animations={site.animations ? 'on' : 'off'}
+        data-animations={site.animations}
+        data-hover-motion={site.hoverMotion}
+        data-decorative-arches={site.decorativeArches}
+        data-physical-cart={site.physicalCart ? 'on' : 'off'}
         data-drag-and-drop={site.dragAndDrop ? 'on' : 'off'}
-        class={`${site.hoverMotion ? '' : 'no-hover-motion'} ${site.decorativeArches ? '' : 'no-decorative-arches'}`.trim()}
       >
+        <script>
+          {`
+          (() => {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+            const apply = (attr) => {
+              const value = document.body.dataset[attr]
+              if (value === 'client') document.body.dataset[attr] = reduced.matches ? 'off' : 'on'
+            }
+            apply('animations')
+            apply('hoverMotion')
+            apply('decorativeArches')
+          })()
+          `}
+        </script>
         <div class="page">
           <header class="topbar">
             <a class="brand" href="/">

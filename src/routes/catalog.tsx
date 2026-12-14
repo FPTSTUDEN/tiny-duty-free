@@ -5,6 +5,7 @@ import { Layout } from '../views/layout'
 import { Arch, Perks, ProductCard, badgeFor } from '../views/ui'
 import { catalogNo, imageUrl, isOnSale, money, parsePriceToCents, str } from '../lib/format'
 import { loadSite } from '../lib/site'
+import { type MotionSetting } from '../lib/settings'
 import { COPY } from '../copy'
 
 export const catalog = new Hono<AppEnv>()
@@ -70,7 +71,7 @@ catalog.get('/', async (c) => {
               lowStockAt={site.lowStockThreshold}
               newDays={site.newProductDays}
               dragAndDrop={site.dragAndDrop}
-              decorativeArches={site.decorativeArches}
+              decorativeArches={site.decorativeArches as MotionSetting}
             />
           ))}
         </div>
@@ -228,7 +229,7 @@ async function renderShop(c: import('hono').Context<AppEnv>, slug: string | null
           <h1>{heading}</h1>
           <p>{allCount === 0 ? 'no items yet' : `${category ? (counts.get(category.id) ?? 0) : allCount} items`} · {blurb}</p>
         </div>
-        {site.decorativeArches && <Arch n={1} />}
+        {(site.decorativeArches ?? 'on') !== 'off' && <Arch n={1} />}
       </section>
 
       <div class="toolbar">
@@ -307,7 +308,7 @@ async function renderShop(c: import('hono').Context<AppEnv>, slug: string | null
                   lowStockAt={site.lowStockThreshold}
                   newDays={site.newProductDays}
                   dragAndDrop={site.dragAndDrop}
-                  decorativeArches={site.decorativeArches}
+                  decorativeArches={site.decorativeArches as MotionSetting}
                 />
               ))}
             </div>

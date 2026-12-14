@@ -1,5 +1,6 @@
 import type { FC } from 'hono/jsx'
 import type { CatalogProduct } from '../types'
+import type { MotionSetting } from '../lib/settings'
 import { catalogNo, imageUrl, isNew, isOnSale, money } from '../lib/format'
 
 const ARCH_PALETTES = 5
@@ -28,23 +29,25 @@ export const ProductCard: FC<{
   lowStockAt?: number
   newDays?: number
   dragAndDrop?: boolean
-  decorativeArches?: boolean
-}> = ({ p, currency, lowStockAt, newDays, dragAndDrop = true, decorativeArches = true }) => {
+  decorativeArches?: MotionSetting
+}> = ({ p, currency, lowStockAt, newDays, dragAndDrop = true, decorativeArches = 'on' }) => {
   const badge = badgeFor(p, lowStockAt, newDays)
+  // Arches are static decoration, so "client" means show them.
+  const showArches = decorativeArches !== 'off'
   return (
     <article
       class="pcard"
       data-product-id={String(p.id)}
       data-product-name={p.name}
       data-product-image={imageUrl(p.image)}
-      draggable={p.stock > 0 && dragAndDrop ? 'true' : undefined}
+      draggable={p.stock > 0 && dragAndDrop === true ? 'true' : undefined}
     >
       <a class="pcard-link" href={`/products/${p.slug}`} aria-label={`View ${p.name}`} draggable="false">
         <span class="no">{catalogNo(p.id)}</span>
         {badge && <span class={`tag tag-${badge.tone}`}>{badge.label}</span>}
-        {dragAndDrop && <span class="drag-handle" aria-hidden="true">⠿</span>}
+        {dragAndDrop === true && <span class="drag-handle" aria-hidden="true">⠿</span>}
         <div class="thumb">
-          {decorativeArches && <Arch n={p.id} />}
+          {showArches && <Arch n={p.id} />}
           <img src={imageUrl(p.image)} alt="" loading="lazy" width="128" height="128" draggable="false" />
         </div>
         <div class="pname">{p.name}</div>

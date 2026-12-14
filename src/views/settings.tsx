@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx'
 import { AdminLayout } from './layout'
-import { CURRENCIES, PAGE_SIZES, type SettingsFormValues } from '../lib/settings'
+import { CURRENCIES, MOTION_SETTINGS, PAGE_SIZES, type MotionSetting, type SettingsFormValues } from '../lib/settings'
 
 const Toggle: FC<{ name: string; checked: boolean; title: string; description: string }> = ({
   name,
@@ -17,6 +17,34 @@ const Toggle: FC<{ name: string; checked: boolean; title: string; description: s
       <input type="checkbox" name={name} value="1" checked={checked} />
       <span class="switch-track" aria-hidden="true"><span /></span>
     </span>
+  </label>
+)
+
+const MotionChoice: FC<{
+  name: string
+  value: MotionSetting
+  title: string
+  description: string
+}> = ({ name, value, title, description }) => (
+  <label class="setting-toggle">
+    <span class="setting-toggle-copy">
+      <strong>{title}</strong>
+      <span>{description}</span>
+    </span>
+    <div class="motion-choice">
+      {MOTION_SETTINGS.map((option) => (
+        <label key={option} class="motion-option">
+          <input
+            type="radio"
+            name={name}
+            value={option}
+            checked={value === option}
+            aria-label={`${option} — ${title}`}
+          />
+          <span class={`motion-badge motion-${option}`}>{option}</span>
+        </label>
+      ))}
+    </div>
   </label>
 )
 
@@ -152,9 +180,9 @@ export const SettingsView: FC<{ values: SettingsFormValues; errors: string[]; sa
             <div class="settings-toggle-list">
               <Toggle name="physicalCart" checked={values.physicalCart} title="Physical shopping cart" description="Show the illustrated cart at the edge of the screen. The header bag always remains available." />
               <Toggle name="dragAndDrop" checked={values.dragAndDrop} title="Drag-and-drop shopping" description="Let shoppers drag product art into the physical cart. Turning off the physical cart also disables this." />
-              <Toggle name="animations" checked={values.animations} title="Motion and animations" description="Product flights, cart landing effects, and smooth panel transitions. Reduced-motion preferences are still respected." />
-              <Toggle name="hoverMotion" checked={values.hoverMotion} title="Hover lift" description="Gently raise product cards and category tiles on hover." />
-              <Toggle name="decorativeArches" checked={values.decorativeArches} title="Decorative rainbow arches" description="Show the retro concentric arches behind product illustrations." />
+              <MotionChoice name="animations" value={values.animations} title="Motion and animations" description="Product flights, cart landing effects, and smooth panel transitions." />
+              <MotionChoice name="hoverMotion" value={values.hoverMotion} title="Hover lift" description="Gently raise product cards and category tiles on hover." />
+              <MotionChoice name="decorativeArches" value={values.decorativeArches} title="Decorative rainbow arches" description="Show the retro concentric arches behind product illustrations." />
             </div>
             <div class="settings-effect-preview" aria-hidden="true">
               <span class="settings-preview-arch"><i /><i /><i /></span>
