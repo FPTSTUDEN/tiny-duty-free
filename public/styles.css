@@ -135,11 +135,15 @@ button.secondary { background: var(--paper); color: var(--brown); padding: .4rem
 /* ---- Listing ------------------------------------------------------------ */
 .crumbs { font-size: .9rem; margin: 0 0 8px; }
 .crumbs a { color: var(--brown); }
-.banner { position: relative; background: var(--brown); color: var(--cream); border-radius: 16px; padding: 22px 28px; overflow: hidden; min-height: 92px; }
+.banner { position: relative; background: var(--brown); color: var(--cream); border-radius: 16px; padding: 22px 28px; overflow: hidden; min-height: 120px; }
 .banner::before { content: ""; position: absolute; inset: 6px; border: 2px solid var(--mustard); border-radius: 11px; pointer-events: none; }
 .banner h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
 .banner p { margin: .2rem 0 0; color: var(--mustard); font-style: italic; }
-.banner .arch { position: absolute; right: 28px; bottom: 6px; width: 170px; height: auto; }
+
+/* Banner layers: arch (bottom), banner-art (middle), text (top) */
+.banner .arch { position: absolute; right: 28px; bottom: 6px; width: 170px; height: auto; z-index: 1; opacity: 0.6; }
+.banner-art { position: absolute; right: 10px; bottom: 8px; width: 220px; height: auto; z-index: 2; opacity: 0.8; }
+.banner-text { position: relative; z-index: 3; max-width: 65%; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 14px; }
 .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .count { font: italic 400 1.7rem/1 var(--display); margin-right: 4px; }

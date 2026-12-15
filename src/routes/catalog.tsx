@@ -225,11 +225,12 @@ async function renderShop(c: import('hono').Context<AppEnv>, slug: string | null
       </nav>
 
       <section class="banner">
-        <div>
+              {(site.decorativeArches ?? 'on') !== 'off' && <Arch n={1} />}
+              <img class="banner-art" src="/ui/banner.png" alt="" width="350" height="149" />
+              <div class="banner-text">
           <h1>{heading}</h1>
           <p>{allCount === 0 ? 'no items yet' : `${category ? (counts.get(category.id) ?? 0) : allCount} items`} · {blurb}</p>
         </div>
-        {(site.decorativeArches ?? 'on') !== 'off' && <Arch n={1} />}
       </section>
 
       <div class="toolbar">
