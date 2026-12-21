@@ -47,6 +47,16 @@ export const compareProductsInput = z.object({
   message: 'Compare different products',
 })
 
+export const trackOrderInput = z.object({
+  code: z.string().trim().min(1).max(32),
+  email: z.string().trim().min(1).max(160),
+})
+
+export const addToCartInput = z.object({
+  slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+  qty: z.number().int().min(1).max(99).default(1),
+})
+
 type SearchProductRow = {
   id: number
   slug: string
@@ -298,6 +308,104 @@ export async function checkStock(
       options: soldOut
         ? ['Show similar items', 'Talk to a person']
         : ['Add to my cart', 'Talk to a person'],
+    },
+  ]
+}
+
+type OrderLookupRow = {
+  id: number
+  code: string
+  status: string
+  total_cents: number
+}
+
+type OrderItemLookupRow = {
+  name: string
+  qty: number
+  price_cents: number
+}
+
+export async function trackOrder(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'currency' | 'supportEmail'>,
+  input: z.infer<typeof trackOrderInput>,
+): Promise<MeriBlock[]> {
+  const parsed = trackOrderInput.parse(input)
+  const code = parsed.code.toUpperCase()
+  const row = await db.prepare(
+    `SELECT id, code, status, total_cents
+     FROM orders
+     WHERE code = ?1 AND lower(email) = lower(?2)`,
+  ).bind(code, parsed.email).first<OrderLookupRow>()
+
+  const steps = row ? statusToSteps(row.status) : null
+  if (!row || row.status === 'cancelled' || !steps) {
+    return [
+      {
+        type: 'message',
+        text: row?.status === 'cancelled'
+          ? `Order ${code} has been cancelled. Please contact support for help.`
+          : 'I could not find a matching order for that code and email.',
+      },
+      { type: 'handoff', email: settings.supportEmail || null },
+    ]
+  }
+
+  const itemsResult = await db.prepare(
+    `SELECT name, qty, price_cents
+     FROM order_items
+     WHERE order_id = ?1`,
+  ).bind(row.id).all<OrderItemLookupRow>()
+
+  const itemSummary = itemsResult.results
+    .map((item) => `${item.qty}x ${item.name} (${money(item.price_cents * item.qty, settings.currency)})`)
+    .join(', ')
+
+  const totalText = money(row.total_cents, settings.currency)
+  const summary = itemSummary
+    ? `Order ${row.code}: ${itemSummary}. Total: ${totalText}.`
+    : `Order ${row.code}. Total: ${totalText}.`
+
+  return [
+    { type: 'message', text: summary },
+    steps,
+  ]
+}
+
+export async function addToCart(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'currency' | 'lowStockThreshold'>,
+  input: z.infer<typeof addToCartInput>,
+): Promise<MeriBlock[]> {
+  const parsed = addToCartInput.parse(input)
+  const qty = Math.min(99, Math.max(1, parsed.qty))
+  const row = await db.prepare(
+    `SELECT id, slug, name, price_cents, compare_at_cents, image, stock
+     FROM products
+     WHERE slug = ?1 AND active = 1`,
+  ).bind(parsed.slug).first<SearchProductRow>()
+
+  if (!row || row.stock <= 0 || row.stock < qty) {
+    return [
+      {
+        type: 'message',
+        text: !row
+          ? 'I could not find that product.'
+          : row.stock <= 0
+            ? 'This item is sold out.'
+            : 'There is not enough stock for that quantity.',
+      },
+      { type: 'choices', options: ['Show similar items', 'Talk to a person'] },
+    ]
+  }
+
+  return [
+    {
+      type: 'action',
+      label: qty === 1 ? 'Add to bag?' : `Add ${qty} to bag?`,
+      tool: 'add_to_cart',
+      args: { id: row.id, slug: row.slug, qty },
+      product: mapProductCard(row, settings),
     },
   ]
 }

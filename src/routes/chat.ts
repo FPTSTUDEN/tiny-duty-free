@@ -9,6 +9,8 @@ import {
   MERI_CHAT_LIMIT,
   MERI_CHAT_MESSAGE_LIMIT,
   MERI_CHAT_WINDOW_SECONDS,
+  MERI_TRACK_LIMIT,
+  MERI_TRACK_WINDOW_SECONDS,
   searchProducts,
   searchProductsInput,
   newArrivals,
@@ -18,6 +20,10 @@ import {
   compareProductsInput,
   checkStock,
   checkStockInput,
+  trackOrder,
+  trackOrderInput,
+  addToCart,
+  addToCartInput,
   type MeriBlock,
 } from '../lib/meri'
 
@@ -122,7 +128,7 @@ meriChat.post('/api/chat', async (c) => {
 
   const workersAI = createWorkersAI({ binding: c.env.AI })
   const latestText = redacted[redacted.length - 1]?.content.toLowerCase() || ''
-  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock'> | undefined
+  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart'> | undefined
   if (/\bcompare\b/.test(latestText) || /\bside[- ]by[- ]side\b/.test(latestText)) {
     activeTools = ['search_products', 'compare_products']
   } else if (/\bstock\b/.test(latestText) || /\bin stock\b/.test(latestText) || /\bavailable\b/.test(latestText) || /\bsold out\b/.test(latestText)) {
@@ -133,6 +139,10 @@ meriChat.post('/api/chat', async (c) => {
     activeTools = ['on_sale']
   } else if (/what do you sell|categories|category|browse/.test(latestText)) {
     activeTools = ['list_categories']
+  } else if (/\b(track|order|status|lookup)\b/.test(latestText)) {
+    activeTools = ['track_order']
+  } else if (/\badd\b.*\b(cart|bag)\b/.test(latestText)) {
+    activeTools = ['search_products', 'add_to_cart']
   }
 
   const result = streamText({
@@ -229,6 +239,52 @@ meriChat.post('/api/chat', async (c) => {
             console.error('Meri stock tool failed')
             return [
               { type: 'message', text: 'I could not check that stock just now.' },
+              { type: 'handoff', email: settings.supportEmail || null },
+            ] as MeriBlock[]
+          }
+        },
+      }),
+      track_order: tool({
+        description: 'Look up an order status using both the order code and email address.',
+        inputSchema: trackOrderInput,
+        execute: async (input) => {
+          let trackAllowed = false
+          try {
+            trackAllowed = await allowRequest(c.env.DB, visitorKey, 'track', MERI_TRACK_WINDOW_SECONDS, MERI_TRACK_LIMIT)
+          } catch (error) {
+            console.error('Meri track rate limit unavailable')
+            return [
+              { type: 'message', text: 'Order lookup is temporarily unavailable.' },
+              { type: 'handoff', email: settings.supportEmail || null },
+            ] as MeriBlock[]
+          }
+          if (!trackAllowed) {
+            return [
+              { type: 'message', text: 'You have reached the order lookup limit for now. Please try again later or contact support.' },
+              { type: 'handoff', email: settings.supportEmail || null },
+            ] as MeriBlock[]
+          }
+          try {
+            return await trackOrder(c.env.DB, settings, input)
+          } catch (error) {
+            console.error('Meri track_order tool failed')
+            return [
+              { type: 'message', text: 'I could not look up that order just now.' },
+              { type: 'handoff', email: settings.supportEmail || null },
+            ] as MeriBlock[]
+          }
+        },
+      }),
+      add_to_cart: tool({
+        description: 'Prepare a confirmation action to add an active product to the visitor cart.',
+        inputSchema: addToCartInput,
+        execute: async (input) => {
+          try {
+            return await addToCart(c.env.DB, settings, input)
+          } catch (error) {
+            console.error('Meri add_to_cart tool failed')
+            return [
+              { type: 'message', text: 'I could not prepare that cart item just now.' },
               { type: 'handoff', email: settings.supportEmail || null },
             ] as MeriBlock[]
           }
