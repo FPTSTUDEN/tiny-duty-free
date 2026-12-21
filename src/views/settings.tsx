@@ -136,6 +136,16 @@ export const SettingsView: FC<{ values: SettingsFormValues; errors: string[]; sa
                   <input type="email" name="supportEmail" value={values.supportEmail} maxlength={200} placeholder="hello@example.com" autocomplete="email" />
                   <small>Adds a contact link to the footer.</small>
                 </label>
+                <label class="settings-field">
+                  <span>Shipping info</span>
+                  <textarea name="shippingInfo" rows={3} maxlength={500} placeholder="Ships within 2 business days.">{values.shippingInfo}</textarea>
+                  <small>Used by Meri for shipping questions.</small>
+                </label>
+                <label class="settings-field">
+                  <span>Returns policy</span>
+                  <textarea name="returnsPolicy" rows={3} maxlength={500} placeholder="Unused items can be returned within 14 days.">{values.returnsPolicy}</textarea>
+                  <small>Used by Meri for returns questions.</small>
+                </label>
               </div>
             </div>
           </section>

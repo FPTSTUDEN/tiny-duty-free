@@ -12,6 +12,8 @@ export type ShopSettings = {
   est: string
   currency: string
   supportEmail: string
+  shippingInfo: string
+  returnsPolicy: string
   productsPerPage: number
   lowStockThreshold: number
   newProductDays: number
@@ -34,6 +36,8 @@ export function defaultSettings(env: Bindings): ShopSettings {
   return {
     ...getConfig(env),
     supportEmail: '',
+    shippingInfo: '',
+    returnsPolicy: '',
     productsPerPage: 12,
     lowStockThreshold: 5,
     newProductDays: 30,
@@ -88,6 +92,8 @@ export async function loadSettings(db: D1Database, env: Bindings): Promise<ShopS
       case 'est': settings.est = value.slice(0, 4); break
       case 'currency': if ((CURRENCIES as readonly string[]).includes(value)) settings.currency = value; break
       case 'supportEmail': settings.supportEmail = value.slice(0, 200); break
+      case 'shippingInfo': settings.shippingInfo = value.slice(0, 500); break
+      case 'returnsPolicy': settings.returnsPolicy = value.slice(0, 500); break
       case 'productsPerPage': {
         const parsed = Number(value)
         if ((PAGE_SIZES as readonly number[]).includes(parsed)) settings.productsPerPage = parsed
@@ -134,6 +140,8 @@ export function parseSettingsForm(body: Record<string, unknown>) {
     est: str(body.est, 4),
     currency: str(body.currency, 3).toUpperCase(),
     supportEmail: str(body.supportEmail, 200),
+    shippingInfo: str(body.shippingInfo, 500),
+    returnsPolicy: str(body.returnsPolicy, 500),
     productsPerPage: str(body.productsPerPage, 2),
     lowStockThreshold: str(body.lowStockThreshold, 3),
     newProductDays: str(body.newProductDays, 3),

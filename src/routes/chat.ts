@@ -26,6 +26,7 @@ import {
   addToCartInput,
   shopInfo,
   shopInfoInput,
+  returnsAndShipping,
   type MeriBlock,
 } from '../lib/meri'
 
@@ -130,7 +131,7 @@ meriChat.post('/api/chat', async (c) => {
 
   const workersAI = createWorkersAI({ binding: c.env.AI })
   const latestText = redacted[redacted.length - 1]?.content.toLowerCase() || ''
-  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart' | 'shop_info'> | undefined
+  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart' | 'shop_info' | 'returns_and_shipping'> | undefined
   if (/\bcompare\b/.test(latestText) || /\bside[- ]by[- ]side\b/.test(latestText)) {
     activeTools = ['search_products', 'compare_products']
   } else if (/\bstock\b/.test(latestText) || /\bin stock\b/.test(latestText) || /\bavailable\b/.test(latestText) || /\bsold out\b/.test(latestText)) {
@@ -145,6 +146,8 @@ meriChat.post('/api/chat', async (c) => {
     activeTools = ['track_order']
   } else if (/\badd\b.*\b(cart|bag)\b/.test(latestText)) {
     activeTools = ['search_products', 'add_to_cart']
+  } else if (/\b(return|returns|refund|shipping|ship|delivery|policy)\b/.test(latestText)) {
+    activeTools = ['returns_and_shipping']
   } else if (/\b(support|email|contact|airport|currency|store name|established|talk to a person|human)\b/.test(latestText)) {
     activeTools = ['shop_info']
   }
@@ -304,6 +307,21 @@ meriChat.post('/api/chat', async (c) => {
             console.error('Meri shop_info tool failed')
             return [
               { type: 'message', text: 'I could not check that shop information just now.' },
+              { type: 'handoff', email: settings.supportEmail || null },
+            ] as MeriBlock[]
+          }
+        },
+      }),
+      returns_and_shipping: tool({
+        description: 'Look up the shop shipping info and returns policy.',
+        inputSchema: z.object({}),
+        execute: async () => {
+          try {
+            return await returnsAndShipping(c.env.DB, settings)
+          } catch (error) {
+            console.error('Meri returns_and_shipping tool failed')
+            return [
+              { type: 'message', text: 'I could not check our shipping and returns policy just now.' },
               { type: 'handoff', email: settings.supportEmail || null },
             ] as MeriBlock[]
           }

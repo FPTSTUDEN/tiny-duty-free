@@ -467,3 +467,32 @@ export async function shopInfo(
     { type: 'message', text: `${SHOP_INFO_LABELS[parsed.topic]}: ${value}.` },
   ]
 }
+
+export async function returnsAndShipping(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'supportEmail'>,
+): Promise<MeriBlock[]> {
+  const rows = await db.prepare(
+    `SELECT key, value
+     FROM shop_settings
+     WHERE key IN ('shippingInfo', 'returnsPolicy')`,
+  ).all<{ key: string; value: string }>()
+
+  let shippingInfo = ''
+  let returnsPolicy = ''
+  for (const row of rows.results) {
+    if (row.key === 'shippingInfo') shippingInfo = row.value.trim()
+    if (row.key === 'returnsPolicy') returnsPolicy = row.value.trim()
+  }
+
+  if (!shippingInfo || !returnsPolicy) {
+    return [
+      { type: 'message', text: 'I do not have a verified source for our shipping or returns policy right now. Please contact support for details.' },
+      { type: 'handoff', email: settings.supportEmail || null },
+    ]
+  }
+
+  return [
+    { type: 'message', text: `Shipping: ${shippingInfo}\n\nReturns: ${returnsPolicy}` },
+  ]
+}
