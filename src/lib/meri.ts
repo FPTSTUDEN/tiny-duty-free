@@ -57,6 +57,10 @@ export const addToCartInput = z.object({
   qty: z.number().int().min(1).max(99).default(1),
 })
 
+export const shopInfoInput = z.object({
+  topic: z.enum(['storeName', 'supportEmail', 'currency', 'airport', 'est']),
+})
+
 type SearchProductRow = {
   id: number
   slug: string
@@ -407,5 +411,59 @@ export async function addToCart(
       args: { id: row.id, slug: row.slug, qty },
       product: mapProductCard(row, settings),
     },
+  ]
+}
+
+const SHOP_INFO_LABELS: Record<z.infer<typeof shopInfoInput>['topic'], string> = {
+  storeName: 'Store name',
+  supportEmail: 'Support email',
+  currency: 'Currency',
+  airport: 'Airport',
+  est: 'Established',
+}
+
+export async function shopInfo(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'storeName' | 'supportEmail' | 'currency' | 'airport' | 'est'>,
+  input: z.infer<typeof shopInfoInput>,
+): Promise<MeriBlock[]> {
+  const parsed = shopInfoInput.parse(input)
+  const rows = await db.prepare(
+    `SELECT key, value
+     FROM shop_settings
+     WHERE key IN ('storeName', 'supportEmail', 'currency', 'airport', 'est')`,
+  ).all<{ key: string; value: string }>()
+
+  const merged: Record<z.infer<typeof shopInfoInput>['topic'], string> = {
+    storeName: settings.storeName,
+    supportEmail: settings.supportEmail,
+    currency: settings.currency,
+    airport: settings.airport,
+    est: settings.est,
+  }
+
+  for (const row of rows.results) {
+    if (row.key in merged && row.value) {
+      merged[row.key as keyof typeof merged] = row.value
+    }
+  }
+
+  const value = merged[parsed.topic]
+  if (!value) {
+    return [
+      { type: 'message', text: 'I do not have that shop detail available right now.' },
+      { type: 'handoff', email: merged.supportEmail || null },
+    ]
+  }
+
+  if (parsed.topic === 'supportEmail') {
+    return [
+      { type: 'message', text: `You can reach support at ${value}.` },
+      { type: 'handoff', email: value },
+    ]
+  }
+
+  return [
+    { type: 'message', text: `${SHOP_INFO_LABELS[parsed.topic]}: ${value}.` },
   ]
 }

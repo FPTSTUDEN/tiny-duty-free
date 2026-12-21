@@ -24,6 +24,8 @@ import {
   trackOrderInput,
   addToCart,
   addToCartInput,
+  shopInfo,
+  shopInfoInput,
   type MeriBlock,
 } from '../lib/meri'
 
@@ -128,7 +130,7 @@ meriChat.post('/api/chat', async (c) => {
 
   const workersAI = createWorkersAI({ binding: c.env.AI })
   const latestText = redacted[redacted.length - 1]?.content.toLowerCase() || ''
-  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart'> | undefined
+  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart' | 'shop_info'> | undefined
   if (/\bcompare\b/.test(latestText) || /\bside[- ]by[- ]side\b/.test(latestText)) {
     activeTools = ['search_products', 'compare_products']
   } else if (/\bstock\b/.test(latestText) || /\bin stock\b/.test(latestText) || /\bavailable\b/.test(latestText) || /\bsold out\b/.test(latestText)) {
@@ -143,6 +145,8 @@ meriChat.post('/api/chat', async (c) => {
     activeTools = ['track_order']
   } else if (/\badd\b.*\b(cart|bag)\b/.test(latestText)) {
     activeTools = ['search_products', 'add_to_cart']
+  } else if (/\b(support|email|contact|airport|currency|store name|established|talk to a person|human)\b/.test(latestText)) {
+    activeTools = ['shop_info']
   }
 
   const result = streamText({
@@ -285,6 +289,21 @@ meriChat.post('/api/chat', async (c) => {
             console.error('Meri add_to_cart tool failed')
             return [
               { type: 'message', text: 'I could not prepare that cart item just now.' },
+              { type: 'handoff', email: settings.supportEmail || null },
+            ] as MeriBlock[]
+          }
+        },
+      }),
+      shop_info: tool({
+        description: 'Look up approved shop information such as storeName, supportEmail, currency, airport, or est.',
+        inputSchema: shopInfoInput,
+        execute: async (input) => {
+          try {
+            return await shopInfo(c.env.DB, settings, input)
+          } catch (error) {
+            console.error('Meri shop_info tool failed')
+            return [
+              { type: 'message', text: 'I could not check that shop information just now.' },
               { type: 'handoff', email: settings.supportEmail || null },
             ] as MeriBlock[]
           }
