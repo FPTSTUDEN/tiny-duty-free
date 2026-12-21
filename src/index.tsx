@@ -8,6 +8,7 @@ import { store } from './routes/store'
 import { admin } from './routes/admin'
 import { Layout } from './views/layout'
 import { loadSite } from './lib/site'
+import { meriChat } from './routes/chat'
 
 const app = new Hono<AppEnv>()
 
@@ -18,6 +19,7 @@ app.use(csrf())
 app.route('/', catalog)
 app.route('/', store)
 app.route('/admin', admin)
+app.route('/', meriChat)
 
 app.notFound(async (c) => {
   const site = await loadSite(c)

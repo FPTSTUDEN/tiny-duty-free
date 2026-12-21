@@ -155,7 +155,42 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
           </footer>
         </div>
         {site.physicalCart && <PhysicalCart site={site} />}
+        <aside class="meri-launcher-wrap" data-meri>
+          <button class="meri-launcher" type="button" aria-label="Open Meri shop assistant" aria-controls="meri-panel" aria-expanded="false">
+            <span class="meri-launcher-tag">MERI</span>
+          </button>
+          <section id="meri-panel" class="meri-panel" role="dialog" aria-modal="true" aria-label="Meri" hidden>
+            <header class="meri-header">
+              <div>
+                <p class="meri-eyebrow">shop assistant</p>
+                <h2>Meri</h2>
+              </div>
+              <div class="meri-header-actions">
+                <button class="meri-clear" type="button">Clear chat</button>
+                <button class="meri-close" type="button" aria-label="Close Meri">x</button>
+              </div>
+            </header>
+            <div class="meri-status" aria-live="off" hidden></div>
+            <div class="meri-transcript" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
+              <div class="meri-reply" data-meri-greeting>
+                <p>Hi. How can I help?</p>
+              </div>
+            </div>
+            <div class="meri-choices" aria-label="Quick questions">
+              <button type="button" data-question="Find me a gift">Find a gift</button>
+              <button type="button" data-question="Where is my order?">Track my order</button>
+              <button type="button" data-question="What is new?">What is new</button>
+              <button type="button" data-question="Talk to a person">Talk to a person</button>
+            </div>
+            <form class="meri-form">
+              <label class="sr" for="meri-message">Message Meri</label>
+              <input id="meri-message" name="message" maxlength={1000} autocomplete="off" placeholder="Ask Meri…" />
+              <button type="submit">Send</button>
+            </form>
+          </section>
+        </aside>
         <script src="/cart.js" defer />
+        <script src="/meri.js" defer />
       </body>
     </html>
   </>
