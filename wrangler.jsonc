@@ -4,6 +4,8 @@
   "compatibility_date": "2025-11-01",
   // Files in ./public are served directly and don't invoke the Worker.
   "assets": { "directory": "./public" },
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": { "binding": "AI" },
   "vars": {
     "STORE_NAME": "duty free",
     "CURRENCY": "USD",

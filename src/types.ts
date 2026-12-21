@@ -1,5 +1,6 @@
 export type Bindings = {
   DB: D1Database
+  AI: Ai
   ADMIN_PASSWORD: string
   SESSION_SECRET: string
   STORE_NAME?: string
