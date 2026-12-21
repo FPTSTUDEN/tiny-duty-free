@@ -16,3 +16,9 @@ for real shop data.
 
 Colors and fonts are inline in each file (for example #F6C95B, #5B3A29, #F3E3B8, Fraunces, DM Mono).
 Boards are fixed-width designs (1500px, Mobile 2140px, Tags 1260px).
+
+Implementation documents:
+
+- `Meri shop assistant build spec.md`
+- `meri-board-map-and-tests.md`
+- `Meri implementation spec.md`
