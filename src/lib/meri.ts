@@ -36,6 +36,17 @@ export const searchProductsInput = z.object({
   maxPriceCents: z.number().int().min(0).max(10000000).optional(),
 })
 
+export const checkStockInput = z.object({
+  slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+})
+
+export const compareProductsInput = z.object({
+  slugA: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+  slugB: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+}).refine((input) => input.slugA !== input.slugB, {
+  message: 'Compare different products',
+})
+
 type SearchProductRow = {
   id: number
   slug: string
@@ -146,5 +157,147 @@ export async function searchProducts(
   return [
     { type: 'message', text: 'Here are the closest matches.' },
     { type: 'products', items: results.map((row) => mapProductCard(row, settings)) },
+  ]
+}
+
+export async function newArrivals(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'currency' | 'lowStockThreshold' | 'newProductDays'>,
+): Promise<MeriBlock[]> {
+  const { results } = await db.prepare(
+    `SELECT id, slug, name, price_cents, compare_at_cents, image, stock
+     FROM products
+     WHERE active = 1
+       AND created_at >= datetime('now', '-' || ?1 || ' days')
+     ORDER BY created_at DESC
+     LIMIT 4`,
+  ).bind(settings.newProductDays).all<SearchProductRow>()
+
+  if (results.length === 0) {
+    return [
+      { type: 'message', text: 'There are no new arrivals in that window.' },
+      { type: 'choices', options: ['Browse categories', 'See what is on sale', 'Talk to a person'] },
+    ]
+  }
+  return [
+    { type: 'message', text: 'Here are the newest things in the shop.' },
+    { type: 'products', items: results.map((row) => mapProductCard(row, settings)) },
+  ]
+}
+
+export async function onSale(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'currency' | 'lowStockThreshold'>,
+): Promise<MeriBlock[]> {
+  const { results } = await db.prepare(
+    `SELECT id, slug, name, price_cents, compare_at_cents, image, stock
+     FROM products
+     WHERE active = 1
+       AND compare_at_cents > price_cents
+     ORDER BY created_at DESC
+     LIMIT 4`,
+  ).all<SearchProductRow>()
+
+  if (results.length === 0) {
+    return [
+      { type: 'message', text: 'There is nothing marked on sale right now.' },
+      { type: 'choices', options: ['See what is new', 'Browse categories', 'Talk to a person'] },
+    ]
+  }
+  return [
+    { type: 'message', text: 'These products are on sale.' },
+    { type: 'products', items: results.map((row) => mapProductCard(row, settings)) },
+  ]
+}
+
+export async function listCategories(db: D1Database): Promise<MeriBlock[]> {
+  const { results } = await db.prepare(
+    `SELECT slug, name FROM categories ORDER BY sort, id`,
+  ).all<{ slug: string; name: string }>()
+
+  if (results.length === 0) {
+    return [
+      { type: 'message', text: 'The category list is not available right now.' },
+      { type: 'handoff', email: null },
+    ]
+  }
+  return [
+    { type: 'message', text: 'Choose a category.' },
+    { type: 'choices', options: results.map((row) => row.name).slice(0, 4) },
+  ]
+}
+
+type CompareProductRow = SearchProductRow & {
+  details: string
+}
+
+export async function compareProducts(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'currency' | 'lowStockThreshold'>,
+  input: z.infer<typeof compareProductsInput>,
+  supportEmail: string,
+): Promise<MeriBlock[]> {
+  const parsed = compareProductsInput.parse(input)
+  const { results } = await db.prepare(
+    `SELECT slug, name, price_cents, compare_at_cents, image, details, stock
+     FROM products
+     WHERE active = 1
+       AND slug IN (?1, ?2)`,
+  ).bind(parsed.slugA, parsed.slugB).all<CompareProductRow>()
+
+  if (results.length !== 2) {
+    return [
+      { type: 'message', text: 'I could not compare those products.' },
+      { type: 'handoff', email: supportEmail || null },
+    ]
+  }
+
+  const items = results.map((row) => {
+    const highlight = row.details
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .find(Boolean)
+      ?.slice(0, 40)
+    return {
+      ...mapProductCard(row, settings),
+      ...(highlight ? { highlight } : {}),
+    }
+  }).slice(0, 2) as [MeriCompareCard, MeriCompareCard]
+
+  return [
+    { type: 'message', text: 'Here is the side-by-side comparison.' },
+    { type: 'compare', items },
+  ]
+}
+
+export async function checkStock(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'currency' | 'lowStockThreshold'>,
+  input: z.infer<typeof checkStockInput>,
+): Promise<MeriBlock[]> {
+  const parsed = checkStockInput.parse(input)
+  const row = await db.prepare(
+    `SELECT slug, name, price_cents, compare_at_cents, image, stock
+     FROM products
+     WHERE slug = ?1 AND active = 1`,
+  ).bind(parsed.slug).first<SearchProductRow>()
+
+  if (!row) {
+    return [
+      { type: 'message', text: 'I could not find that product.' },
+      { type: 'choices', options: ['Browse categories', 'See what is new', 'Talk to a person'] },
+    ]
+  }
+
+  const soldOut = row.stock <= 0
+  return [
+    { type: 'message', text: soldOut ? 'This item is sold out.' : 'Here is the current stock status.' },
+    { type: 'products', items: [mapProductCard(row, settings)] },
+    {
+      type: 'choices',
+      options: soldOut
+        ? ['Show similar items', 'Talk to a person']
+        : ['Add to my cart', 'Talk to a person'],
+    },
   ]
 }

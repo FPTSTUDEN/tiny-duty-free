@@ -135,7 +135,8 @@
         <img src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="${escapeHtml(item.name || '')}" />
         <strong>${escapeHtml(item.name || '')}</strong>
         <span>${escapeHtml(item.price || '')}${item.wasPrice ? ` <s>${escapeHtml(item.wasPrice)}</s>` : ''}</span>
-        <small>${escapeHtml(item.stockLabel || '')}</small>`
+        <small>${escapeHtml(item.stockLabel || '')}</small>
+        ${item.highlight ? `<small>${escapeHtml(item.highlight)}</small>` : ''}`
       grid.append(card)
     })
     transcript.append(grid)
