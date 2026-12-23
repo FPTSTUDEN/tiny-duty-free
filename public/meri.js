@@ -10,10 +10,11 @@
   const choices = root.querySelector('.meri-choices')
   const form = root.querySelector('.meri-form')
   const input = root.querySelector('#meri-message')
-  const status = root.querySelector('.meri-status')
+  const live = root.querySelector('.meri-status')
+  const windowEl = root.querySelector('.meri-window')
   const avatar = root.querySelector('.meri-avatar')
+  const face = root.querySelector('.meri-face')
   const statusLabel = root.querySelector('.meri-status-label')
-  const header = root.querySelector('.meri-header')
 
   const STORAGE_KEY = 'meri-chat-v1'
   const HISTORY_MS = 7 * 24 * 60 * 60 * 1000
@@ -24,7 +25,8 @@
   let busy = false
   let lastTrigger = null
   let streamingRow = null
-  let skeletonGrid = null
+  let waitingRow = null
+  let skeletonList = null
 
   const safeStorageGet = () => {
     try {
@@ -63,46 +65,59 @@
     return node.innerHTML
   }
 
-  const setAvatarState = (state) => {
-    if (avatar) {
-      avatar.dataset.state = state
-      if (!animationsEnabled || reducedMotion.matches) {
-        avatar.style.animation = 'none'
-      }
-    }
-    if (statusLabel) {
-      const labels = {
-        hello: 'HOW CAN I HELP?',
-        thinking: 'ONE MOMENT',
-        search: 'SEARCH THE SHOP',
-        compare: 'COMPARE',
-        stock: 'STOCK',
-        cart: 'CART',
-        order: 'YOUR ORDER',
-        found: 'FOUND IT',
-        delayed: 'DELAYED',
-        lost: 'NOTHING FOUND',
-        error: 'LINE DROPPED',
-        soldout: 'SOLD OUT',
-        sale: 'ON SALE',
-        rateLimited: 'PLEASE WAIT'
-      }
-      statusLabel.textContent = labels[state] || labels.hello
-    }
+  // Window bar labels and portraits from the boards (Tags.html, Counter.html, States.html)
+  const STATE_LABELS = {
+    hello: 'HOW CAN I HELP?',
+    thinking: 'ONE MOMENT',
+    search: 'SEARCH THE SHOP',
+    arrivals: 'NEW ARRIVALS',
+    sale: 'ON SALE',
+    compare: 'COMPARE',
+    stock: 'STOCK',
+    cart: 'YOUR CART',
+    order: 'YOUR ORDER',
+    delayed: 'PLEASE WAIT',
+    lost: 'NOTHING FOUND',
+    error: 'LINE DROPPED',
+    soldout: 'SOLD OUT',
+    rateLimited: 'PLEASE WAIT'
   }
 
-  const setStatus = (text, showDots = false) => {
-    if (!status) return
-    status.hidden = !text
-    if (!text) {
-      status.textContent = ''
-      return
+  const PORTRAITS = {
+    hello: { src: '/images/meri/hello.png', kind: 'hello' },
+    sale: { src: '/images/meri/hello.png', kind: 'hello' },
+    cart: { src: '/images/meri/hello.png', kind: 'hello' },
+    search: { src: '/images/meri/listen.png', kind: 'tall' },
+    stock: { src: '/images/meri/notes.png', kind: 'tall' },
+    compare: { src: '/images/meri/shrug.png', kind: 'tall' }
+  }
+
+  const TOOL_STATES = {
+    search_products: 'search',
+    new_arrivals: 'arrivals',
+    on_sale: 'sale',
+    compare_products: 'compare',
+    check_stock: 'stock',
+    track_order: 'order',
+    add_to_cart: 'cart'
+  }
+
+  const setAvatarState = (state) => {
+    if (windowEl) {
+      const portrait = PORTRAITS[state]
+      windowEl.classList.toggle('has-face', Boolean(portrait))
+      if (portrait) {
+        windowEl.dataset.portrait = portrait.kind
+        if (face) face.src = portrait.src
+      }
     }
-    if (showDots) {
-      status.innerHTML = `${escapeHtml(text)} <span class="meri-status-dots"><span></span><span></span><span></span></span>`
-    } else {
-      status.textContent = text
-    }
+    if (avatar) avatar.dataset.state = state
+    if (statusLabel) statusLabel.textContent = STATE_LABELS[state] || STATE_LABELS.hello
+  }
+
+  // Screen-reader announcements: waiting and finished replies, never each token.
+  const announce = (text) => {
+    if (live) live.textContent = text
   }
 
   const openPanel = () => {
@@ -110,7 +125,6 @@
     panel.hidden = false
     launcher.setAttribute('aria-expanded', 'true')
     input.focus()
-    // Remove badge if present
     const badge = launcher.querySelector('.meri-launcher-badge')
     if (badge) badge.remove()
   }
@@ -146,7 +160,7 @@
   }
 
   const addReply = (text) => {
-    if (!text.trim()) return null
+    if (!text || !String(text).trim()) return null
     const row = document.createElement('div')
     row.className = 'meri-reply'
     row.textContent = text
@@ -168,72 +182,118 @@
       button.type = 'button'
       button.textContent = option
       button.dataset.question = option
-      if (option === 'write on the tag') button.classList.add('muted')
       choices.append(button)
     })
   }
 
+  // Product rows: small photo left, name + price + stock pill right (FindBuy board)
+  const priceHtml = (item) => {
+    const price = `<span class="price">${escapeHtml(item.price || '')}</span>`
+    return item.wasPrice ? `${price} <s class="was-price">${escapeHtml(item.wasPrice)}</s>` : price
+  }
+
+  const stockClassFor = (label) =>
+    label === 'In stock' ? 'in-stock' : label === 'Only a few left' ? 'low-stock' : 'sold-out'
+
   const renderProducts = (items, type = 'products') => {
     if (!Array.isArray(items) || items.length === 0) return
-    const grid = document.createElement('div')
-    grid.className = type === 'compare' ? 'meri-compare' : 'meri-products'
-    
+    const wrap = document.createElement('div')
+    wrap.className = type === 'compare' ? 'meri-compare' : 'meri-products'
+
     if (type === 'compare') {
       items.slice(0, 2).forEach((item) => {
         if (!item || typeof item.slug !== 'string') return
         const card = document.createElement('div')
-        card.className = 'meri-compare-item'
+        card.className = 'meri-compare-item' + (item.wasPrice ? ' on-sale' : '')
         card.innerHTML = `
-          <img class="meri-compare-image" src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="${escapeHtml(item.name || '')}" />
+          <img src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="${escapeHtml(item.name || '')}" />
           <strong class="meri-compare-name">${escapeHtml(item.name || '')}</strong>
-          <div class="meri-compare-price">
-            <span class="price">${escapeHtml(item.price || '')}</span>
-            ${item.wasPrice ? `<span class="was-price"><s>${escapeHtml(item.wasPrice)}</span>` : ''}
-          </div>
+          <span class="meri-compare-price">${priceHtml(item)}</span>
           ${item.highlight ? `<span class="meri-compare-highlight">${escapeHtml(item.highlight)}</span>` : ''}
         `
-        grid.append(card)
+        wrap.append(card)
       })
     } else {
       items.slice(0, 4).forEach((item) => {
         if (!item || typeof item.slug !== 'string') return
         const card = document.createElement('a')
         card.className = 'meri-product'
+          + (item.wasPrice ? ' on-sale' : '')
+          + (item.stockLabel === 'Sold out' ? ' is-sold-out' : '')
         card.href = `/products/${encodeURIComponent(item.slug)}`
-        const stockClass = item.stockLabel === 'In stock' ? 'in-stock' : item.stockLabel === 'Only a few left' ? 'low-stock' : 'sold-out'
         card.innerHTML = `
           <img src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="${escapeHtml(item.name || '')}" />
-          <strong>${escapeHtml(item.name || '')}</strong>
-          <div class="meri-product-price">
-            <span class="price">${escapeHtml(item.price || '')}</span>
-            ${item.wasPrice ? `<span class="was-price"><s>${escapeHtml(item.wasPrice)}</span>` : ''}
-          </div>
-          <span class="meri-product-stock ${stockClass}">${escapeHtml(item.stockLabel || '')}</span>
-          ${item.highlight ? `<small class="meri-product-highlight">${escapeHtml(item.highlight)}</small>` : ''}
+          <span class="meri-product-info">
+            <strong>${escapeHtml(item.name || '')}</strong>
+            <span class="meri-product-price">${priceHtml(item)}</span>
+            ${item.stockLabel ? `<span class="meri-product-stock ${stockClassFor(item.stockLabel)}">${escapeHtml(item.stockLabel)}</span>` : ''}
+          </span>
         `
-        grid.append(card)
+        wrap.append(card)
       })
     }
-    transcript.append(grid)
+    transcript.append(wrap)
     scrollToBottom()
   }
 
-  const renderSteps = (steps) => {
-    if (!Array.isArray(steps)) return
+  // Order steps: dot rows inside one paper card (Counter / Flows boards)
+  const buildStepsList = (steps) => {
     const list = document.createElement('ol')
     list.className = 'meri-steps'
     steps.forEach((step) => {
       const item = document.createElement('li')
       item.className = 'meri-step'
       item.dataset.state = step.state
-      item.innerHTML = `
-        <span class="meri-step-indicator" aria-hidden="true"></span>
-        <span>${escapeHtml(step.label)}</span>
-      `
+      const dot = document.createElement('span')
+      dot.className = 'meri-step-indicator'
+      dot.setAttribute('aria-hidden', 'true')
+      const label = document.createElement('span')
+      label.textContent = step.state === 'current' ? `${step.label} (now)` : step.label
+      item.append(dot, label)
       list.append(item)
     })
-    transcript.append(list)
+    return list
+  }
+
+  const renderSteps = (steps) => {
+    if (!Array.isArray(steps) || steps.length === 0) return
+    transcript.append(buildStepsList(steps))
     scrollToBottom()
+  }
+
+  const renderOrder = (order) => {
+    if (!order || !order.code) return
+    const card = document.createElement('div')
+    card.className = 'meri-order'
+    const head = document.createElement('div')
+    head.textContent = `Order ${order.code}`
+    card.append(head)
+    if (Array.isArray(order.steps) && order.steps.length) card.append(buildStepsList(order.steps))
+    transcript.append(card)
+    if (Array.isArray(order.items)) {
+      order.items.forEach((item) => {
+        const qty = Number(item.qty) || 1
+        const row = document.createElement('div')
+        row.className = 'meri-order-item'
+        row.innerHTML = `
+          <img src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="" />
+          <span class="meri-order-item-info">${escapeHtml(item.name)}<small>x${qty} · ${money(Number(item.price_cents) * qty, order.currency)}</small></span>
+        `
+        transcript.append(row)
+      })
+    }
+    if (order.total_cents !== undefined) {
+      const total = document.createElement('div')
+      total.className = 'meri-reply'
+      total.textContent = `Total: ${money(Number(order.total_cents), order.currency)}`
+      transcript.append(total)
+    }
+    scrollToBottom()
+  }
+
+  function money(cents, currency) {
+    const amount = cents / 100
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD' }).format(amount)
   }
 
   const renderAction = (action) => {
@@ -244,15 +304,15 @@
       <div class="meri-action-header">ADD TO YOUR CART?</div>
       <div class="meri-action-product">
         <img src="${escapeHtml(action.product.image || '/images/placeholder.svg')}" alt="${escapeHtml(action.product.name || '')}" />
-        <div class="meri-action-product-info">
-          <div class="meri-action-product-name">${escapeHtml(action.product.name)}</div>
-          <div class="meri-action-product-price">${escapeHtml(action.product.price)}${action.product.wasPrice ? ` <s>${escapeHtml(action.product.wasPrice)}` : ''}</div>
-        </div>
-        <div class="meri-action-qty">
+        <span class="meri-action-product-info">
+          ${escapeHtml(action.product.name)}
+          <small>${priceHtml(action.product)}</small>
+        </span>
+        <span class="meri-action-qty">
           <button type="button" data-qty="-" aria-label="Decrease quantity">-</button>
-          <span data-qty-value>${action.args.qty}</span>
+          <span data-qty-value>${Number(action.args.qty) || 1}</span>
           <button type="button" data-qty="+" aria-label="Increase quantity">+</button>
-        </div>
+        </span>
       </div>
       <div class="meri-action-buttons">
         <button type="button" class="meri-action-confirm">Add to cart</button>
@@ -262,7 +322,7 @@
     const qtyValue = row.querySelector('[data-qty-value]')
     const confirmBtn = row.querySelector('.meri-action-confirm')
     const cancelBtn = row.querySelector('.meri-action-cancel')
-    let currentQty = action.args.qty
+    let currentQty = Number(action.args.qty) || 1
 
     row.querySelectorAll('[data-qty]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -284,15 +344,22 @@
         const result = await response.json()
         if (!response.ok) {
           setChoices(['Show similar items', 'Talk to a person'])
-          addReply(result.error || 'This item sold out before the bag could be updated.')
+          addReply('That item just sold out, so I did not add it.')
           row.remove()
           return
         }
         row.remove()
-        addReply(`${action.product.name} added to your bag.`)
-        setChoices(['View bag', 'Keep shopping'])
-        // Update cart count in launcher badge
+        addReply('Added. Anything else for the trip?')
+        const confirmRow = document.createElement('div')
+        confirmRow.className = 'meri-order-item'
+        confirmRow.innerHTML = `
+          <img src="${escapeHtml(action.product.image || '/images/placeholder.svg')}" alt="" />
+          <span class="meri-order-item-info">${escapeHtml(action.product.name)}<small>x${currentQty} · ${escapeHtml(action.product.price)}</small></span>
+        `
+        transcript.append(confirmRow)
+        setChoices(['See my cart', 'Keep browsing'])
         updateLauncherBadge(result.count)
+        scrollToBottom()
       } catch {
         setChoices(['Try again', 'Talk to a person'])
         addReply('The bag could not be updated just now.')
@@ -328,61 +395,64 @@
   const renderHandoff = (email) => {
     const row = document.createElement('div')
     row.className = 'meri-handoff'
-    row.textContent = 'A person can help.'
     if (email) {
+      row.textContent = 'Or write to '
       const link = document.createElement('a')
       link.href = `mailto:${email}`
-      link.textContent = 'Contact support'
-      row.append(document.createTextNode(' '))
-      row.append(link)
+      link.textContent = email
+      row.append(link, document.createTextNode('.'))
+    } else {
+      row.textContent = 'A person can help.'
     }
     transcript.append(row)
     scrollToBottom()
   }
 
+  const showWaiting = () => {
+    hideWaiting()
+    waitingRow = document.createElement('div')
+    waitingRow.className = 'meri-waiting'
+    waitingRow.setAttribute('aria-hidden', 'true')
+    waitingRow.innerHTML = '<span></span><span></span><span></span>'
+    transcript.append(waitingRow)
+    scrollToBottom()
+  }
+
+  const hideWaiting = () => {
+    if (waitingRow) {
+      waitingRow.remove()
+      waitingRow = null
+    }
+  }
+
   const showSkeletonCards = () => {
-    if (skeletonGrid) return
-    skeletonGrid = document.createElement('div')
-    skeletonGrid.className = 'meri-skeleton-grid'
-    skeletonGrid.innerHTML = `
-      <div class="meri-skeleton-card">
-        <div class="meri-skeleton-image"></div>
-        <div class="meri-skeleton-title"></div>
-        <div class="meri-skeleton-price"></div>
-        <div class="meri-skeleton-stock"></div>
-      </div>
-      <div class="meri-skeleton-card">
-        <div class="meri-skeleton-image"></div>
-        <div class="meri-skeleton-title"></div>
-        <div class="meri-skeleton-price"></div>
-        <div class="meri-skeleton-stock"></div>
-      </div>
-      <div class="meri-skeleton-card">
-        <div class="meri-skeleton-image"></div>
-        <div class="meri-skeleton-title"></div>
-        <div class="meri-skeleton-price"></div>
-        <div class="meri-skeleton-stock"></div>
-      </div>
-      <div class="meri-skeleton-card">
-        <div class="meri-skeleton-image"></div>
-        <div class="meri-skeleton-title"></div>
-        <div class="meri-skeleton-price"></div>
-        <div class="meri-skeleton-stock"></div>
-      </div>
-    `
-    transcript.append(skeletonGrid)
+    if (skeletonList) return
+    skeletonList = document.createElement('div')
+    skeletonList.className = 'meri-skeleton-list'
+    skeletonList.setAttribute('aria-hidden', 'true')
+    const rowHtml = `
+      <div class="meri-skeleton-row">
+        <div class="meri-skeleton-photo"></div>
+        <div class="meri-skeleton-lines">
+          <div class="meri-skeleton-bar wide"></div>
+          <div class="meri-skeleton-bar narrow"></div>
+        </div>
+      </div>`
+    skeletonList.innerHTML = rowHtml + rowHtml
+    transcript.append(skeletonList)
     scrollToBottom()
   }
 
   const hideSkeletonCards = () => {
-    if (skeletonGrid) {
-      skeletonGrid.remove()
-      skeletonGrid = null
+    if (skeletonList) {
+      skeletonList.remove()
+      skeletonList = null
     }
   }
 
   const renderBlocks = (blocks) => {
     if (!Array.isArray(blocks)) return
+    hideWaiting()
     for (const block of blocks) {
       if (!block || typeof block !== 'object') continue
       if (block.type === 'message') addReply(block.text)
@@ -392,6 +462,7 @@
       if (block.type === 'action') renderAction(block)
       if (block.type === 'handoff') renderHandoff(block.email)
       if (block.type === 'choices') setChoices(block.options)
+      if (block.type === 'order') renderOrder(block)
     }
   }
 
@@ -402,7 +473,15 @@
       if (!payload || payload === '[DONE]') continue
       try {
         const event = JSON.parse(payload)
-        if (event.type === 'text-delta') addStreamingDelta(event.delta ?? event.text ?? '')
+        if (event.type === 'text-delta') {
+          hideWaiting()
+          hideSkeletonCards()
+          addStreamingDelta(event.delta ?? event.text ?? '')
+        }
+        if (event.type === 'tool-input-available') {
+          const state = TOOL_STATES[event.toolName]
+          if (state) setAvatarState(state)
+        }
         if (event.type === 'tool-output-available') renderBlocks(event.output)
       } catch {}
     }
@@ -417,6 +496,7 @@
       scrollToBottom()
     }
     streamingRow.textContent += delta
+    scrollToBottom()
   }
 
   const send = async (text) => {
@@ -424,13 +504,15 @@
     busy = true
     streamingRow = null
     hideSkeletonCards()
-    setStatus('One moment', true)
-    setAvatarState('thinking')
+    hideWaiting()
     setChoices([])
     addUserText(text)
+    announce('One moment.')
+    showWaiting()
+    showSkeletonCards()
+    setAvatarState('thinking')
     messages.push({ role: 'user', content: text.slice(0, 1000) })
     messages = messages.slice(-20)
-    if (streamingRow) streamingRow.classList.remove('meri-streaming')
 
     const requestMessages = messages.slice(-20)
     try {
@@ -455,7 +537,6 @@
       const reader = response.body.getReader()
       const decoder = new TextDecoder()
       let buffer = ''
-      let firstToken = true
       while (true) {
         const { done, value } = await reader.read()
         if (done) break
@@ -463,11 +544,6 @@
         const complete = buffer.split(/\r?\n\r?\n/)
         buffer = complete.pop() || ''
         for (const frame of complete) parseUIStream(frame)
-        if (firstToken && streamingRow) {
-          firstToken = false
-          setStatus('')
-          setAvatarState('found')
-        }
       }
       if (buffer) parseUIStream(buffer)
 
@@ -482,16 +558,17 @@
       }
       messages = messages.slice(-20)
       saveHistory()
-      scrollToBottom()
-      setStatus('')
+      announce(streamingText || 'Meri replied.')
       setAvatarState('hello')
     } catch (error) {
-      setStatus('')
+      hideWaiting()
       setAvatarState('error')
-      addReply('I could not answer that just now.')
+      addReply('I could not answer that just now. Please try again.')
       renderHandoff(null)
+      announce('Meri could not reply.')
     } finally {
       busy = false
+      hideWaiting()
       hideSkeletonCards()
       input.focus()
     }
@@ -504,26 +581,35 @@
   }
 
   const showClearConfirm = () => {
-    const confirmRow = document.createElement('div')
-    confirmRow.className = 'meri-reply'
-    confirmRow.innerHTML = `
-      <p>Clear this chat from this device? This cannot be undone.</p>
-      <div style="display:flex;gap:8px;margin-top:8px;">
-        <button type="button" class="meri-action-confirm" style="flex:1;min-height:44px;">Clear chat</button>
-        <button type="button" class="meri-action-cancel" style="flex:1;min-height:44px;">Keep it</button>
-      </div>
-    `
-    confirmRow.querySelector('.meri-action-confirm').addEventListener('click', () => {
+    const bubble = document.createElement('div')
+    bubble.className = 'meri-reply'
+    const text = document.createElement('p')
+    text.textContent = 'Clear this chat from this device? This cannot be undone.'
+    const buttons = document.createElement('div')
+    buttons.className = 'meri-confirm-buttons'
+    const yes = document.createElement('button')
+    yes.type = 'button'
+    yes.className = 'meri-action-confirm'
+    yes.textContent = 'Clear chat'
+    const no = document.createElement('button')
+    no.type = 'button'
+    no.className = 'meri-action-cancel'
+    no.textContent = 'Keep it'
+    buttons.append(yes, no)
+    bubble.append(text, buttons)
+
+    yes.addEventListener('click', () => {
       clearHistory()
-      confirmRow.remove()
+      bubble.remove()
       transcript.replaceChildren()
       addReply('Hi. How can I help?')
       setChoices(['Find a gift', 'Track my order', 'Returns and shipping', 'What is new', 'Talk to a person'])
+      setAvatarState('hello')
     })
-    confirmRow.querySelector('.meri-action-cancel').addEventListener('click', () => {
-      confirmRow.remove()
+    no.addEventListener('click', () => {
+      bubble.remove()
     })
-    transcript.append(confirmRow)
+    transcript.append(bubble)
     scrollToBottom()
   }
 
@@ -545,18 +631,18 @@
     const button = event.target.closest('[data-question]')
     if (!button) return
     const question = button.dataset.question
-    if (question === 'View bag') {
+    if (question === 'View bag' || question === 'See my cart') {
       window.location.href = '/cart'
       return
     }
-    if (question === 'Keep shopping') {
+    if (question === 'Keep shopping' || question === 'Keep browsing') {
       closePanel()
       return
     }
     send(question)
   })
 
-  // Mobile keyboard handling
+  // Mobile keyboard handling: the counter collapses to an avatar row
   input.addEventListener('focus', () => {
     if (window.innerWidth <= 640) {
       panel.classList.add('keyboard-open')
@@ -574,15 +660,14 @@
       if (message.role === 'user') addUserText(message.content)
       else addReply(message.content)
     })
-    // Show choices only if last message was from assistant and no blocks after
     const lastMsg = messages[messages.length - 1]
     if (lastMsg?.role === 'assistant') {
       setChoices(['Find a gift', 'Track my order', 'Returns and shipping', 'What is new', 'Talk to a person'])
     }
   } else {
-    // Initial state - show choices
     setChoices(['Find a gift', 'Track my order', 'Returns and shipping', 'What is new', 'Talk to a person'])
   }
+  setAvatarState('hello')
 
   // Initial launcher badge from cart
   const cartEl = document.querySelector('.physical-cart')

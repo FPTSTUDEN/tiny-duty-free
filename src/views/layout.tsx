@@ -158,27 +158,27 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
         {site.physicalCart && <PhysicalCart site={site} />}
         <aside class="meri-launcher-wrap" data-meri>
           <button class="meri-launcher" type="button" aria-label="Open Meri shop assistant" aria-controls="meri-panel" aria-expanded="false">
-            <span class="meri-launcher-tag">MERI</span>
+            <span class="meri-launcher-tag">pull for Meri</span>
           </button>
           <section id="meri-panel" class="meri-panel" role="dialog" aria-modal="true" aria-label="Meri" hidden>
+            <span class="meri-hole" aria-hidden="true"></span>
             <header class="meri-header">
-              <div class="meri-avatar-wrap">
-                <div class="meri-avatar" data-state="hello" aria-hidden="true">Meri</div>
-                <div class="meri-status-label">HOW CAN I HELP?</div>
-              </div>
-              <div class="meri-header-content">
-                <div class="meri-header-title">
-                  <p class="meri-eyebrow">shop assistant</p>
-                  <h2>Meri</h2>
-                </div>
-                <div class="meri-header-actions">
-                  <button class="meri-clear" type="button">Clear chat</button>
-                  <button class="meri-close" type="button" aria-label="Close Meri">x</button>
-                </div>
+              <h2 class="meri-title">bag tag</h2>
+              <div class="meri-header-actions">
+                <button class="meri-clear" type="button">Clear chat</button>
+                <button class="meri-close" type="button" aria-label="Close Meri">x</button>
               </div>
             </header>
-            <div class="meri-status" aria-live="off" hidden></div>
-            <div class="meri-transcript" aria-live="polite" aria-relevant="additions" aria-label="Conversation">
+            <div class="meri-window" data-portrait="hello" aria-hidden="true">
+              <div class="meri-avatar" data-state="hello">
+                Meri
+                <img class="meri-face" src="/images/meri/hello.png" alt="" />
+              </div>
+              <span class="meri-window-arch"></span>
+              <div class="meri-status-label">HOW CAN I HELP?</div>
+            </div>
+            <div class="meri-status" role="status" aria-live="polite"></div>
+            <div class="meri-transcript" aria-label="Conversation">
               <div class="meri-reply" data-meri-greeting>
                 <p>Hi. How can I help?</p>
               </div>
@@ -193,7 +193,7 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
             <form class="meri-form">
               <label class="sr" for="meri-message">Message Meri</label>
               <input id="meri-message" name="message" maxlength={1000} autocomplete="off" placeholder="write on the tag" />
-              <button type="submit">Send</button>
+              <button type="submit" class="meri-send" aria-label="Send">→</button>
             </form>
           </section>
         </aside>

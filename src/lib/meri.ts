@@ -30,6 +30,7 @@ export type MeriBlock =
   | { type: 'steps'; steps: Array<{ label: string; state: 'done' | 'current' | 'todo' }> }
   | { type: 'action'; label: string; tool: 'add_to_cart'; args: { id: number; slug: string; qty: number }; product: MeriProductCard }
   | { type: 'handoff'; email: string | null }
+  | { type: 'order'; code: string; items: Array<{ name: string; qty: number; price_cents: number; image: string }>; total_cents: number; currency: string; steps: Array<{ label: string; state: 'done' | 'current' | 'todo' }> }
 
 export const searchProductsInput = z.object({
   q: z.string().trim().min(1).max(100),
@@ -361,18 +362,30 @@ export async function trackOrder(
      WHERE order_id = ?1`,
   ).bind(row.id).all<OrderItemLookupRow>()
 
-  const itemSummary = itemsResult.results
-    .map((item) => `${item.qty}x ${item.name} (${money(item.price_cents * item.qty, settings.currency)})`)
-    .join(', ')
-
-  const totalText = money(row.total_cents, settings.currency)
-  const summary = itemSummary
-    ? `Order ${row.code}: ${itemSummary}. Total: ${totalText}.`
-    : `Order ${row.code}. Total: ${totalText}.`
+  // Get product images for order items
+  const itemsWithImages = []
+  for (const item of itemsResult.results) {
+    const productRow = await db.prepare(
+      `SELECT image FROM products WHERE name = ?1 AND active = 1 LIMIT 1`
+    ).bind(item.name).first<{ image: string }>()
+    itemsWithImages.push({
+      name: item.name,
+      qty: item.qty,
+      price_cents: item.price_cents,
+      image: productRow?.image || '/images/placeholder.svg'
+    })
+  }
 
   return [
-    { type: 'message', text: summary },
-    steps,
+    { type: 'message', text: `Here is the latest on order ${row.code}.` },
+    {
+      type: 'order',
+      code: row.code,
+      items: itemsWithImages,
+      total_cents: row.total_cents,
+      currency: settings.currency,
+      steps: steps.type === 'steps' ? steps.steps : []
+    }
   ]
 }
 
