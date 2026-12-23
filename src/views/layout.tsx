@@ -14,6 +14,7 @@ const Head: FC<{ title: string; description?: string; noindex?: boolean }> = ({ 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/meri.css" />
   </head>
 )
 
@@ -161,13 +162,19 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
           </button>
           <section id="meri-panel" class="meri-panel" role="dialog" aria-modal="true" aria-label="Meri" hidden>
             <header class="meri-header">
-              <div>
-                <p class="meri-eyebrow">shop assistant</p>
-                <h2>Meri</h2>
+              <div class="meri-avatar-wrap">
+                <div class="meri-avatar" data-state="hello" aria-hidden="true">Meri</div>
+                <div class="meri-status-label">HOW CAN I HELP?</div>
               </div>
-              <div class="meri-header-actions">
-                <button class="meri-clear" type="button">Clear chat</button>
-                <button class="meri-close" type="button" aria-label="Close Meri">x</button>
+              <div class="meri-header-content">
+                <div class="meri-header-title">
+                  <p class="meri-eyebrow">shop assistant</p>
+                  <h2>Meri</h2>
+                </div>
+                <div class="meri-header-actions">
+                  <button class="meri-clear" type="button">Clear chat</button>
+                  <button class="meri-close" type="button" aria-label="Close Meri">x</button>
+                </div>
               </div>
             </header>
             <div class="meri-status" aria-live="off" hidden></div>
@@ -179,12 +186,13 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
             <div class="meri-choices" aria-label="Quick questions">
               <button type="button" data-question="Find me a gift">Find a gift</button>
               <button type="button" data-question="Where is my order?">Track my order</button>
+              <button type="button" data-question="Returns and shipping">Returns and shipping</button>
               <button type="button" data-question="What is new?">What is new</button>
               <button type="button" data-question="Talk to a person">Talk to a person</button>
             </div>
             <form class="meri-form">
               <label class="sr" for="meri-message">Message Meri</label>
-              <input id="meri-message" name="message" maxlength={1000} autocomplete="off" placeholder="Ask Meri…" />
+              <input id="meri-message" name="message" maxlength={1000} autocomplete="off" placeholder="write on the tag" />
               <button type="submit">Send</button>
             </form>
           </section>

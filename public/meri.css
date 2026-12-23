@@ -1,0 +1,1205 @@
+/* ==========================================================================
+   Meri Shop Assistant Styles
+   Based on bag tag boards: Counter.html, FindBuy.html, States.html, Flows.html, Tags.html, Mobile.html
+   ========================================================================== */
+
+/* --- Color tokens (reuse existing where possible) --- */
+:root {
+  --meri-cream: var(--cream);
+  --meri-yellow: var(--yellow);
+  --meri-brown: var(--brown);
+  --meri-dark: var(--dark);
+  --meri-paper: var(--paper);
+  --meri-orange: var(--mustard);
+  --meri-green: var(--teal);
+  --meri-red: var(--danger);
+  --meri-teal: var(--teal);
+  --meri-muted: var(--muted);
+  --meri-cream-dark: #EAD49C;
+}
+
+/* --- Launcher: Bag Tag --- */
+.meri-launcher-wrap {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 80;
+}
+
+.meri-launcher {
+  position: relative;
+  width: 76px;
+  height: 118px;
+  padding: 30px 4px 4px;
+  border: 3px solid var(--meri-brown);
+  border-radius: 10px 10px 18px 18px;
+  background: var(--meri-yellow);
+  box-shadow: 6px 6px 0 var(--meri-brown);
+  color: var(--meri-dark);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-align: center;
+  transform: rotate(-4deg);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.meri-launcher:hover {
+  transform: rotate(-4deg) translateY(-2px);
+  box-shadow: 8px 8px 0 var(--meri-brown);
+}
+
+.meri-launcher:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 3px;
+}
+
+.meri-launcher::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  margin-left: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--meri-brown);
+}
+
+.meri-launcher-tag {
+  display: block;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Badge for new messages */
+.meri-launcher-badge {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--meri-red);
+  color: #FFF8E6;
+  border: 2px solid var(--meri-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* --- Panel --- */
+.meri-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 104px;
+  width: min(390px, calc(100vw - 36px));
+  max-height: min(720px, calc(100vh - 124px));
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto auto minmax(180px, 1fr) auto auto;
+  border: 3px solid var(--meri-brown);
+  border-radius: 18px;
+  background: var(--meri-cream);
+  box-shadow: 8px 8px 0 var(--meri-brown);
+  animation: meri-panel-in 0.18s ease-out;
+}
+
+.meri-panel[hidden] {
+  display: none;
+}
+
+@keyframes meri-panel-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .meri-panel:not([hidden]) {
+    animation: none;
+  }
+  .meri-launcher {
+    transition: none;
+  }
+  .meri-avatar {
+    animation: none !important;
+  }
+}
+
+/* When animations are off via settings */
+body[data-animations="off"] .meri-panel:not([hidden]),
+body[data-animations="off"] .meri-launcher,
+body[data-animations="off"] .meri-avatar {
+  animation: none;
+  transition: none;
+}
+
+/* --- Header with Bag Tag Avatar --- */
+.meri-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 14px 8px;
+  border-bottom: 3px solid var(--meri-brown);
+  background: var(--meri-yellow);
+  position: relative;
+}
+
+.meri-avatar-wrap {
+  position: relative;
+  width: 90px;
+  height: 110px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.meri-avatar {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-left: -45px;
+  width: 90px;
+  height: 110px;
+  border-radius: 45px 45px 0 0;
+  background: var(--meri-paper);
+  border: 3px solid var(--meri-brown);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 32px;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 26px;
+  color: var(--meri-brown);
+  z-index: 1;
+}
+
+/* Bag tag string */
+.meri-avatar-wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  margin-left: -1.5px;
+  width: 3px;
+  height: 20px;
+  background: var(--meri-brown);
+  z-index: 0;
+}
+
+/* Avatar states */
+.meri-avatar[data-state="hello"] {
+  background: var(--meri-paper);
+}
+
+.meri-avatar[data-state="thinking"] {
+  background: var(--meri-paper);
+}
+
+.meri-avatar[data-state="thinking"]::after {
+  content: '';
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 24px;
+  height: 14px;
+  background: var(--meri-yellow);
+  border: 2px solid var(--meri-dark);
+  border-radius: 12px 12px 0 0;
+}
+
+.meri-avatar[data-state="found"] {
+  background: var(--meri-orange);
+}
+
+.meri-avatar[data-state="delayed"] {
+  background: var(--meri-red);
+}
+
+.meri-avatar[data-state="lost"] {
+  background: var(--meri-teal);
+}
+
+.meri-avatar[data-state="asleep"] {
+  background: #D9BE92;
+}
+
+/* Status label at bottom of avatar area */
+.meri-status-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50px;
+  background: var(--meri-brown);
+  border-top: 6px solid var(--meri-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--meri-cream);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.meri-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
+.meri-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meri-eyebrow {
+  margin: 0;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--meri-dark);
+}
+
+.meri-header-title h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 26px;
+  color: var(--meri-dark);
+}
+
+.meri-header-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.meri-header-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 8px;
+  background: var(--meri-paper);
+  color: var(--meri-brown);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.meri-header-actions button:hover {
+  background: var(--meri-cream-dark);
+}
+
+.meri-header-actions button:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
+
+.meri-close {
+  border-radius: 50% !important;
+  padding: 0 !important;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* --- Status Bar (thinking/streaming) --- */
+.meri-status {
+  padding: 7px 14px;
+  border-bottom: 1.5px solid var(--meri-brown);
+  background: var(--meri-yellow);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--meri-dark);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meri-status[hidden] {
+  display: none;
+}
+
+.meri-status-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.meri-status-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--meri-yellow);
+  animation: meri-dot-pulse 1.2s ease-in-out infinite;
+}
+
+.meri-status-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.meri-status-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes meri-dot-pulse {
+  0%, 80%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meri-status-dots span {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+body[data-animations="off"] .meri-status-dots span {
+  animation: none;
+  opacity: 1;
+}
+
+/* --- Transcript --- */
+.meri-transcript {
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Skeleton cards for thinking state */
+.meri-skeleton-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.meri-skeleton-card {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 10px;
+  background: var(--meri-paper);
+  box-shadow: 3px 3px 0 var(--meri-brown);
+}
+
+.meri-skeleton-image {
+  width: 100%;
+  height: 92px;
+  background: var(--meri-cream-dark);
+  border-radius: 6px;
+  animation: meri-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.meri-skeleton-title {
+  height: 18px;
+  background: var(--meri-cream-dark);
+  border-radius: 4px;
+  width: 80%;
+  animation: meri-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.meri-skeleton-price {
+  height: 14px;
+  background: var(--meri-cream-dark);
+  border-radius: 4px;
+  width: 50%;
+  animation: meri-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.meri-skeleton-stock {
+  height: 12px;
+  background: var(--meri-cream-dark);
+  border-radius: 4px;
+  width: 60%;
+  animation: meri-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes meri-skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.meri-skeleton-image,
+.meri-skeleton-title,
+.meri-skeleton-price,
+.meri-skeleton-stock {
+  background: linear-gradient(90deg, var(--meri-cream-dark) 25%, var(--meri-cream) 50%, var(--meri-cream-dark) 75%);
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meri-skeleton-image,
+  .meri-skeleton-title,
+  .meri-skeleton-price,
+  .meri-skeleton-stock {
+    animation: none;
+    background: var(--meri-cream-dark);
+  }
+}
+
+body[data-animations="off"] .meri-skeleton-image,
+body[data-animations="off"] .meri-skeleton-title,
+body[data-animations="off"] .meri-skeleton-price,
+body[data-animations="off"] .meri-skeleton-stock {
+  animation: none;
+  background: var(--meri-cream-dark);
+}
+
+/* Messages */
+.meri-reply,
+.meri-user {
+  max-width: 88%;
+  padding: 10px 12px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--meri-brown);
+}
+
+.meri-reply {
+  align-self: flex-start;
+  background: var(--meri-paper);
+  border-radius: 14px 14px 14px 2px;
+}
+
+.meri-user {
+  align-self: flex-end;
+  background: var(--meri-yellow);
+  border-radius: 14px 14px 2px 14px;
+}
+
+/* Streaming text */
+.meri-streaming {
+  position: relative;
+}
+
+.meri-streaming::after {
+  content: '▌';
+  animation: meri-cursor-blink 1s ease-in-out infinite;
+  color: var(--meri-brown);
+  margin-left: 2px;
+}
+
+@keyframes meri-cursor-blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meri-streaming::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+body[data-animations="off"] .meri-streaming::after {
+  animation: none;
+  opacity: 1;
+}
+
+/* --- Product Cards --- */
+.meri-products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.meri-product {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 10px;
+  background: var(--meri-paper);
+  color: var(--meri-brown);
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--meri-brown);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.meri-product:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--meri-brown);
+}
+
+.meri-product:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
+
+.meri-product img {
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+  background: var(--meri-cream);
+  border-radius: 4px;
+}
+
+.meri-product strong {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 0.9rem;
+  line-height: 1.05;
+}
+
+.meri-product-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.meri-product-price .price {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--meri-brown);
+}
+
+.meri-product-price .was-price {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--meri-red);
+  text-decoration: line-through;
+}
+
+.meri-product-stock {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.meri-product-stock.in-stock {
+  background: var(--meri-green);
+  color: #FFF8E6;
+}
+
+.meri-product-stock.low-stock {
+  background: var(--meri-orange);
+  color: #FFF8E6;
+}
+
+.meri-product-stock.sold-out {
+  background: var(--meri-muted);
+  color: #FFF8E6;
+}
+
+.meri-product-highlight {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--meri-muted);
+  line-height: 1.3;
+}
+
+/* --- Compare View --- */
+.meri-compare {
+  display: flex;
+  gap: 10px;
+  background: var(--meri-paper);
+  border: 2px solid var(--meri-brown);
+  border-radius: 10px;
+  padding: 12px;
+  align-items: flex-start;
+}
+
+.meri-compare-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.meri-compare-image {
+  width: 70px;
+  height: 70px;
+  background: var(--meri-cream);
+  border: 2px solid var(--meri-brown);
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.meri-compare-name {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--meri-brown);
+}
+
+.meri-compare-price {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--meri-brown);
+}
+
+.meri-compare-was {
+  color: var(--meri-red);
+  text-decoration: line-through;
+  font-size: 11px;
+}
+
+.meri-compare-highlight {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--meri-muted);
+  background: var(--meri-cream);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--meri-cream-dark);
+}
+
+/* --- Order Steps --- */
+.meri-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.meri-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 10px;
+  background: var(--meri-paper);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--meri-brown);
+  text-align: center;
+}
+
+.meri-step[data-state="done"],
+.meri-step[data-state="current"] {
+  background: var(--meri-yellow);
+}
+
+.meri-step-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 3px solid var(--meri-brown);
+  background: var(--meri-cream);
+  flex-shrink: 0;
+}
+
+.meri-step[data-state="done"] .meri-step-indicator,
+.meri-step[data-state="current"] .meri-step-indicator {
+  background: var(--meri-green);
+  border-color: var(--meri-green);
+}
+
+.meri-step[data-state="todo"] .meri-step-indicator {
+  background: var(--meri-cream);
+  border-color: var(--meri-brown);
+}
+
+/* --- Action Block (Add to Cart Confirmation) --- */
+.meri-action {
+  padding: 12px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 10px;
+  background: var(--meri-paper);
+  display: grid;
+  gap: 10px;
+}
+
+.meri-action-header {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--meri-muted);
+  text-transform: uppercase;
+}
+
+.meri-action-product {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--meri-cream);
+  border: 2px solid var(--meri-brown);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.meri-action-product img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--meri-cream);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.meri-action-product-info {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--meri-brown);
+}
+
+.meri-action-product-name {
+  font-weight: 500;
+}
+
+.meri-action-product-price {
+  color: var(--meri-muted);
+  font-size: 12px;
+}
+
+.meri-action-qty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 16px;
+  color: var(--meri-brown);
+}
+
+.meri-action-qty button {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 6px;
+  background: var(--meri-paper);
+  color: var(--meri-brown);
+  font-family: var(--mono);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meri-action-qty button:hover {
+  background: var(--meri-cream-dark);
+}
+
+.meri-action-qty button:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
+
+.meri-action-qty span {
+  min-width: 28px;
+  text-align: center;
+}
+
+.meri-action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.meri-action-confirm {
+  flex: 1;
+  min-height: 44px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 8px;
+  background: var(--meri-brown);
+  color: var(--meri-cream);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.meri-action-confirm:hover {
+  background: var(--meri-dark);
+}
+
+.meri-action-confirm:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
+
+.meri-action-cancel {
+  flex: 1;
+  min-height: 44px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 8px;
+  background: var(--meri-paper);
+  color: var(--meri-brown);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.meri-action-cancel:hover {
+  background: var(--meri-cream-dark);
+}
+
+.meri-action-cancel:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
+
+/* --- Handoff --- */
+.meri-handoff {
+  padding: 12px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 10px;
+  background: var(--meri-paper);
+  display: grid;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--meri-brown);
+}
+
+.meri-handoff a {
+  color: var(--meri-red);
+  text-decoration: underline;
+}
+
+/* --- Choices / Quick Questions --- */
+.meri-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 8px 14px;
+}
+
+.meri-choices[hidden] {
+  display: none;
+}
+
+.meri-choices button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 8px;
+  background: var(--meri-paper);
+  color: var(--meri-brown);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.meri-choices button:hover {
+  background: var(--meri-cream-dark);
+}
+
+.meri-choices button:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
+
+.meri-choices button.muted {
+  color: var(--meri-muted);
+}
+
+/* Mobile: choices scroll horizontally */
+@media (max-width: 480px) {
+  .meri-choices {
+    grid-template-columns: none;
+    display: flex;
+    overflow-x: auto;
+    padding: 8px 14px;
+    gap: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .meri-choices::-webkit-scrollbar {
+    display: none;
+  }
+  .meri-choices button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* --- Input Form --- */
+.meri-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 10px 14px 14px;
+  border-top: 3px solid var(--meri-brown);
+}
+
+.meri-form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.meri-form input {
+  min-width: 0;
+  min-height: 44px;
+  border: 2px solid var(--meri-brown);
+  border-radius: 8px;
+  background: var(--meri-paper);
+  padding: 10px 12px;
+  color: var(--meri-brown);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.meri-form input::placeholder {
+  color: var(--meri-muted);
+}
+
+.meri-form input:focus {
+  outline: none;
+  border-color: var(--meri-dark);
+  box-shadow: 0 0 0 3px var(--meri-cream);
+}
+
+.meri-form button {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 8px;
+  padding: 6px 14px;
+  border: 2px solid var(--meri-brown);
+  background: var(--meri-brown);
+  color: var(--meri-cream);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.meri-form button:hover {
+  background: var(--meri-dark);
+}
+
+.meri-form button:focus-visible {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
+
+/* --- Mobile: Bottom Sheet --- */
+@media (max-width: 640px) {
+  .meri-launcher-wrap {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .meri-launcher {
+    width: 68px;
+    height: 100px;
+    padding: 28px 4px 4px;
+  }
+
+  .meri-panel {
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 82vh;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -6px 0 var(--meri-brown);
+    animation: meri-sheet-in 0.18s ease-out;
+  }
+
+  .meri-panel:not([hidden]) {
+    animation: meri-sheet-in 0.18s ease-out;
+  }
+
+  @keyframes meri-sheet-in {
+    from {
+      transform: translateY(24px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .meri-panel:not([hidden]) {
+      animation: none;
+    }
+  }
+
+  body[data-animations="off"] .meri-panel:not([hidden]) {
+    animation: none;
+  }
+
+  /* Safe area padding */
+  .meri-panel {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .meri-form {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0));
+  }
+
+  /* Avatar row collapses when keyboard opens */
+  .meri-panel.keyboard-open .meri-avatar-wrap {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+  }
+
+  .meri-panel.keyboard-open .meri-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    padding-top: 0;
+    font-size: 9px;
+    align-items: center;
+  }
+
+  .meri-panel.keyboard-open .meri-avatar-wrap::before {
+    display: none;
+  }
+
+  .meri-panel.keyboard-open .meri-status-label {
+    display: none;
+  }
+
+  .meri-panel.keyboard-open .meri-header-content {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .meri-header-title h2 {
+    font-size: 18px;
+  }
+
+  .meri-steps {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .meri-compare {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .meri-compare-item {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+  }
+
+  .meri-compare-image {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* --- Error/Empty States --- */
+.meri-empty-state {
+  background: var(--meri-brown);
+  color: var(--meri-cream);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.meri-error-state {
+  background: var(--meri-brown);
+  color: var(--meri-cream);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* --- Focus visible polyfill for older browsers --- */
+.meri-launcher:focus,
+.meri-header-actions button:focus,
+.meri-choices button:focus,
+.meri-form input:focus,
+.meri-form button:focus,
+.meri-product:focus,
+.meri-action-confirm:focus,
+.meri-action-cancel:focus,
+.meri-action-qty button:focus,
+.meri-close:focus {
+  outline: 3px solid var(--meri-brown);
+  outline-offset: 2px;
+}
