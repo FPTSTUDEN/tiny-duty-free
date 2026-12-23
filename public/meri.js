@@ -27,6 +27,9 @@
   let streamingRow = null
   let waitingRow = null
   let skeletonList = null
+  // Choices render only once the reply is complete; at most four blocks per reply.
+  let pendingChoices = null
+  let replyBlocks = 0
 
   const safeStorageGet = () => {
     try {
@@ -455,13 +458,20 @@
     hideWaiting()
     for (const block of blocks) {
       if (!block || typeof block !== 'object') continue
+      // Choices never render mid-reply; the last choices block wins, applied at the end.
+      if (block.type === 'choices') {
+        pendingChoices = Array.isArray(block.options) ? block.options.slice(0, 5) : null
+        continue
+      }
+      // At most four blocks in a reply.
+      if (replyBlocks >= 4) continue
+      replyBlocks += 1
       if (block.type === 'message') addReply(block.text)
       if (block.type === 'products') renderProducts(block.items)
       if (block.type === 'compare') renderProducts(block.items, 'compare')
       if (block.type === 'steps') renderSteps(block.steps)
       if (block.type === 'action') renderAction(block)
       if (block.type === 'handoff') renderHandoff(block.email)
-      if (block.type === 'choices') setChoices(block.options)
       if (block.type === 'order') renderOrder(block)
     }
   }
@@ -506,6 +516,8 @@
     hideSkeletonCards()
     hideWaiting()
     setChoices([])
+    pendingChoices = null
+    replyBlocks = 0
     addUserText(text)
     announce('One moment.')
     showWaiting()
@@ -547,6 +559,12 @@
       }
       if (buffer) parseUIStream(buffer)
 
+      // Reply complete: show the final choices, if the reply ended with any.
+      if (pendingChoices) {
+        setChoices(pendingChoices)
+        pendingChoices = null
+      }
+
       const streamingText = streamingRow ? streamingRow.textContent : ''
       if (streamingRow) streamingRow.classList.remove('meri-streaming')
 
@@ -562,6 +580,7 @@
       setAvatarState('hello')
     } catch (error) {
       hideWaiting()
+      pendingChoices = null
       setAvatarState('error')
       addReply('I could not answer that just now. Please try again.')
       renderHandoff(null)
