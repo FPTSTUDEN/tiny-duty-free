@@ -10,7 +10,8 @@
     "STORE_NAME": "duty free",
     "CURRENCY": "USD",
     "AIRPORT_CODE": "MRD",
-    "EST_YEAR": "1974"
+    "EST_YEAR": "1974",
+    "MERI_ENABLED": "true"
   },
   "d1_databases": [
     {
