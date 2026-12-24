@@ -2,6 +2,36 @@
   const root = document.querySelector('[data-meri]')
   if (!root) return
 
+  const CARD_REFUSAL = "Please don't share card numbers here. I can't use them, and checkout takes payment securely."
+  const CARD_LIKE = /\b\d(?:[\s-]*\d){12,18}\b/
+
+  function luhnCheck(digits) {
+    let sum = 0
+    let alternate = false
+    for (let i = digits.length - 1; i >= 0; i--) {
+      let n = Number(digits[i])
+      if (alternate) {
+        n *= 2
+        if (n > 9) n -= 9
+      }
+      sum += n
+      alternate = !alternate
+    }
+    return sum % 10 === 0
+  }
+
+  function findCardNumber(text) {
+    const matches = text.match(CARD_LIKE)
+    if (!matches) return null
+    for (const match of matches) {
+      const digits = match.replace(/[\s-]/g, '')
+      if (digits.length >= 13 && digits.length <= 19 && luhnCheck(digits)) {
+        return digits
+      }
+    }
+    return null
+  }
+
   const launcher = root.querySelector('.meri-launcher')
   const panel = root.querySelector('.meri-panel')
   const close = root.querySelector('.meri-close')
@@ -63,6 +93,13 @@
     return text
       .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
       .replace(/\b[A-Z]{2,6}-\d{2,8}\b/gi, '[order code]')
+      .replace(CARD_LIKE, (match) => {
+        const digits = match.replace(/[\s-]/g, '')
+        if (digits.length >= 13 && digits.length <= 19 && luhnCheck(digits)) {
+          return '[card number]'
+        }
+        return match
+      })
   }
 
   const saveHistory = (history = messages) => {
@@ -235,8 +272,20 @@
 
   // Product rows: small photo left, name + price + stock pill right (FindBuy board)
   const priceHtml = (item) => {
-    const price = `<span class="price">${escapeHtml(item.price || '')}</span>`
-    return item.wasPrice ? `${price} <s class="was-price">${escapeHtml(item.wasPrice)}</s>` : price
+    const span = document.createElement('span')
+    span.className = 'price'
+    span.textContent = item.price || ''
+    if (item.wasPrice) {
+      const frag = document.createDocumentFragment()
+      frag.append(span)
+      frag.append(document.createTextNode(' '))
+      const was = document.createElement('s')
+      was.className = 'was-price'
+      was.textContent = item.wasPrice
+      frag.append(was)
+      return frag
+    }
+    return span
   }
 
   const stockClassFor = (label) =>
@@ -252,12 +301,22 @@
         if (!item || typeof item.slug !== 'string') return
         const card = document.createElement('div')
         card.className = 'meri-compare-item' + (item.wasPrice ? ' on-sale' : '')
-        card.innerHTML = `
-          <img src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="${escapeHtml(item.name || '')}" />
-          <strong class="meri-compare-name">${escapeHtml(item.name || '')}</strong>
-          <span class="meri-compare-price">${priceHtml(item)}</span>
-          ${item.highlight ? `<span class="meri-compare-highlight">${escapeHtml(item.highlight)}</span>` : ''}
-        `
+        const img = document.createElement('img')
+        img.src = item.image || '/images/placeholder.svg'
+        img.alt = item.name || ''
+        const name = document.createElement('strong')
+        name.className = 'meri-compare-name'
+        name.textContent = item.name || ''
+        const price = document.createElement('span')
+        price.className = 'meri-compare-price'
+        price.appendChild(priceHtml(item))
+        card.append(img, name, price)
+        if (item.highlight) {
+          const highlight = document.createElement('span')
+          highlight.className = 'meri-compare-highlight'
+          highlight.textContent = item.highlight
+          card.append(highlight)
+        }
         wrap.append(card)
       })
     } else {
@@ -268,14 +327,24 @@
           + (item.wasPrice ? ' on-sale' : '')
           + (item.stockLabel === 'Sold out' ? ' is-sold-out' : '')
         card.href = `/products/${encodeURIComponent(item.slug)}`
-        card.innerHTML = `
-          <img src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="${escapeHtml(item.name || '')}" />
-          <span class="meri-product-info">
-            <strong>${escapeHtml(item.name || '')}</strong>
-            <span class="meri-product-price">${priceHtml(item)}</span>
-            ${item.stockLabel ? `<span class="meri-product-stock ${stockClassFor(item.stockLabel)}">${escapeHtml(item.stockLabel)}</span>` : ''}
-          </span>
-        `
+        const img = document.createElement('img')
+        img.src = item.image || '/images/placeholder.svg'
+        img.alt = item.name || ''
+        const info = document.createElement('span')
+        info.className = 'meri-product-info'
+        const name = document.createElement('strong')
+        name.textContent = item.name || ''
+        const price = document.createElement('span')
+        price.className = 'meri-product-price'
+        price.appendChild(priceHtml(item))
+        info.append(name, price)
+        if (item.stockLabel) {
+          const stock = document.createElement('span')
+          stock.className = `meri-product-stock ${stockClassFor(item.stockLabel)}`
+          stock.textContent = item.stockLabel
+          info.append(stock)
+        }
+        card.append(img, info)
         wrap.append(card)
       })
     }
@@ -322,10 +391,17 @@
         const qty = Number(item.qty) || 1
         const row = document.createElement('div')
         row.className = 'meri-order-item'
-        row.innerHTML = `
-          <img src="${escapeHtml(item.image || '/images/placeholder.svg')}" alt="" />
-          <span class="meri-order-item-info">${escapeHtml(item.name)}<small>x${qty} · ${money(Number(item.price_cents) * qty, order.currency)}</small></span>
-        `
+        const img = document.createElement('img')
+        img.src = item.image || '/images/placeholder.svg'
+        img.alt = ''
+        const info = document.createElement('span')
+        info.className = 'meri-order-item-info'
+        const name = document.createElement('span')
+        name.textContent = item.name
+        const small = document.createElement('small')
+        small.textContent = `x${qty} · ${money(Number(item.price_cents) * qty, order.currency)}`
+        info.append(name, small)
+        row.append(img, info)
         transcript.append(row)
       })
     }
@@ -347,26 +423,55 @@
     if (!action || !action.args || !action.product) return
     const row = document.createElement('div')
     row.className = 'meri-action'
-    row.innerHTML = `
-      <div class="meri-action-header">ADD TO YOUR CART?</div>
-      <div class="meri-action-product">
-        <img src="${escapeHtml(action.product.image || '/images/placeholder.svg')}" alt="${escapeHtml(action.product.name || '')}" />
-        <span class="meri-action-product-info">
-          ${escapeHtml(action.product.name)}
-          <small>${priceHtml(action.product)}</small>
-        </span>
-        <span class="meri-action-qty">
-          <button type="button" data-qty="-" aria-label="Decrease quantity">-</button>
-          <span data-qty-value>${Number(action.args.qty) || 1}</span>
-          <button type="button" data-qty="+" aria-label="Increase quantity">+</button>
-        </span>
-      </div>
-      <div class="meri-action-buttons">
-        <button type="button" class="meri-action-confirm">Add to cart</button>
-        <button type="button" class="meri-action-cancel">Not now</button>
-      </div>
-    `
-    const qtyValue = row.querySelector('[data-qty-value]')
+    const header = document.createElement('div')
+    header.className = 'meri-action-header'
+    header.textContent = 'ADD TO YOUR CART?'
+    row.append(header)
+
+    const productDiv = document.createElement('div')
+    productDiv.className = 'meri-action-product'
+    const img = document.createElement('img')
+    img.src = action.product.image || '/images/placeholder.svg'
+    img.alt = action.product.name || ''
+    const info = document.createElement('span')
+    info.className = 'meri-action-product-info'
+    const name = document.createElement('span')
+    name.textContent = action.product.name
+    const small = document.createElement('small')
+    small.appendChild(priceHtml(action.product))
+    info.append(name, small)
+    const qtyDiv = document.createElement('span')
+    qtyDiv.className = 'meri-action-qty'
+    const decBtn = document.createElement('button')
+    decBtn.type = 'button'
+    decBtn.dataset.qty = '-'
+    decBtn.setAttribute('aria-label', 'Decrease quantity')
+    decBtn.textContent = '-'
+    const qtyValue = document.createElement('span')
+    qtyValue.dataset.qtyValue = ''
+    qtyValue.textContent = Number(action.args.qty) || 1
+    const incBtn = document.createElement('button')
+    incBtn.type = 'button'
+    incBtn.dataset.qty = '+'
+    incBtn.setAttribute('aria-label', 'Increase quantity')
+    incBtn.textContent = '+'
+    qtyDiv.append(decBtn, qtyValue, incBtn)
+    productDiv.append(img, info, qtyDiv)
+    row.append(productDiv)
+
+    const buttonsDiv = document.createElement('div')
+    buttonsDiv.className = 'meri-action-buttons'
+    const confirmBtn = document.createElement('button')
+    confirmBtn.type = 'button'
+    confirmBtn.className = 'meri-action-confirm'
+    confirmBtn.textContent = 'Add to cart'
+    const cancelBtn = document.createElement('button')
+    cancelBtn.type = 'button'
+    cancelBtn.className = 'meri-action-cancel'
+    cancelBtn.textContent = 'Not now'
+    buttonsDiv.append(confirmBtn, cancelBtn)
+    row.append(buttonsDiv)
+
     const confirmBtn = row.querySelector('.meri-action-confirm')
     const cancelBtn = row.querySelector('.meri-action-cancel')
     let currentQty = Number(action.args.qty) || 1
@@ -399,10 +504,17 @@
         addReply('Added. Anything else for the trip?')
         const confirmRow = document.createElement('div')
         confirmRow.className = 'meri-order-item'
-        confirmRow.innerHTML = `
-          <img src="${escapeHtml(action.product.image || '/images/placeholder.svg')}" alt="" />
-          <span class="meri-order-item-info">${escapeHtml(action.product.name)}<small>x${currentQty} · ${escapeHtml(action.product.price)}</small></span>
-        `
+        const img = document.createElement('img')
+        img.src = action.product.image || '/images/placeholder.svg'
+        img.alt = ''
+        const info = document.createElement('span')
+        info.className = 'meri-order-item-info'
+        const name = document.createElement('span')
+        name.textContent = action.product.name
+        const small = document.createElement('small')
+        small.textContent = `x${currentQty} · ${action.product.price}`
+        info.append(name, small)
+        confirmRow.append(img, info)
         transcript.append(confirmRow)
         setChoices(['See my cart', 'Keep browsing'])
         updateLauncherBadge(result.count)
@@ -460,7 +572,10 @@
     waitingRow = document.createElement('div')
     waitingRow.className = 'meri-waiting'
     waitingRow.setAttribute('aria-hidden', 'true')
-    waitingRow.innerHTML = '<span></span><span></span><span></span>'
+    for (let i = 0; i < 3; i++) {
+      const span = document.createElement('span')
+      waitingRow.append(span)
+    }
     transcript.append(waitingRow)
     scrollToBottom()
   }
@@ -477,15 +592,21 @@
     skeletonList = document.createElement('div')
     skeletonList.className = 'meri-skeleton-list'
     skeletonList.setAttribute('aria-hidden', 'true')
-    const rowHtml = `
-      <div class="meri-skeleton-row">
-        <div class="meri-skeleton-photo"></div>
-        <div class="meri-skeleton-lines">
-          <div class="meri-skeleton-bar wide"></div>
-          <div class="meri-skeleton-bar narrow"></div>
-        </div>
-      </div>`
-    skeletonList.innerHTML = rowHtml + rowHtml
+    for (let i = 0; i < 2; i++) {
+      const row = document.createElement('div')
+      row.className = 'meri-skeleton-row'
+      const photo = document.createElement('div')
+      photo.className = 'meri-skeleton-photo'
+      const lines = document.createElement('div')
+      lines.className = 'meri-skeleton-lines'
+      const wide = document.createElement('div')
+      wide.className = 'meri-skeleton-bar wide'
+      const narrow = document.createElement('div')
+      narrow.className = 'meri-skeleton-bar narrow'
+      lines.append(wide, narrow)
+      row.append(photo, lines)
+      skeletonList.append(row)
+    }
     transcript.append(skeletonList)
     scrollToBottom()
   }
@@ -497,11 +618,17 @@
     }
   }
 
+  const VALID_BLOCK_TYPES = new Set([
+    'message', 'choices', 'products', 'compare', 'steps', 'action', 'handoff', 'order'
+  ])
+
   const renderBlocks = (blocks) => {
     if (!Array.isArray(blocks)) return
     hideWaiting()
     for (const block of blocks) {
       if (!block || typeof block !== 'object') continue
+      // Drop unknown block types; ignore extra fields.
+      if (!VALID_BLOCK_TYPES.has(block.type)) continue
       // Choices never render mid-reply; the last choices block wins, applied at the end.
       if (block.type === 'choices') {
         pendingChoices = Array.isArray(block.options) ? block.options : null
@@ -571,6 +698,13 @@
   const send = async (text, options = {}) => {
     const replay = options.replay === true
     if (busy || !text.trim()) return
+    // Client-side card number check: do not send or save a message containing a card number.
+    if (findCardNumber(text)) {
+      addReply(CARD_REFUSAL)
+      announce(CARD_REFUSAL)
+      setAvatarState('hello')
+      return
+    }
     const historyBeforeSelection = options.selection ? messages.slice() : null
     busy = true
     streamingRow = null
@@ -657,7 +791,8 @@
       hideWaiting()
       pendingChoices = null
       setAvatarState('error')
-      addReply(options.fallbackText || 'I could not answer that just now. Please try again.')
+      const message = error.message === CARD_REFUSAL ? CARD_REFUSAL : (options.fallbackText || 'I could not answer that just now. Please try again.')
+      addReply(message)
       renderHandoff(null)
       announce('Meri could not reply.')
     } finally {
