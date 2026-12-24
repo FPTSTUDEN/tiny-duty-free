@@ -2,3 +2,10 @@ node_modules
 .wrangler
 .dev.vars
 dist
+
+# Playwright test artifacts
+test-results/
+playwright-report/
+trace/
+test-screenshots/
+*.log

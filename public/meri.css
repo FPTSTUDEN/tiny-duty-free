@@ -1037,12 +1037,13 @@ body[data-animations="off"] .meri-waiting span { animation: none; opacity: 1; }
     bottom: 0;
     width: 100%;
     height: auto;
-    max-height: 86vh;
+    max-height: 84vh;
     border-radius: 24px 24px 0 0;
     border-bottom: 0;
     box-shadow: 0 -4px 0 var(--meri-brown);
     transform: none;
     animation: meri-sheet-in 0.18s ease-out;
+    overflow: hidden;
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
   }
 
