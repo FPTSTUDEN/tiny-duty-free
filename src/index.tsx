@@ -16,6 +16,25 @@ app.use(secureHeaders())
 // Rejects cross-origin form POSTs (checks Origin header).
 app.use(csrf())
 
+// Security headers on every response.
+app.use('*', async (c, next) => {
+  c.header('X-Content-Type-Options', 'nosniff')
+  c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
+  if (c.req.path.startsWith('/api/chat')) {
+    c.header('Cache-Control', 'no-store')
+  }
+  // Content-Security-Policy for pages that include Meri (storefront Layout).
+  // Note: the storefront layout contains one existing inline script (reduced motion
+  // handling in the <head>), so 'unsafe-inline' is required for script-src.
+  if (c.req.path !== '/admin' && !c.req.path.startsWith('/admin/')) {
+    c.header(
+      'Content-Security-Policy',
+      "script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    )
+  }
+  await next()
+})
+
 app.route('/', catalog)
 app.route('/', store)
 app.route('/admin', admin)
