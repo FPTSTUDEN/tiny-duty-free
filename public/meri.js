@@ -27,8 +27,13 @@
   let streamingRow = null
   let waitingRow = null
   let skeletonList = null
+  let toolMessageRendered = false
+  let toolReplyText = ''
+  let pendingRestore = null
   // Choices render only once the reply is complete; at most four blocks per reply.
   let pendingChoices = null
+  let pendingChoicesAreCategories = false
+  let toolNamesByCall = new Map()
   let replyBlocks = 0
 
   const safeStorageGet = () => {
@@ -39,18 +44,35 @@
         localStorage.removeItem(STORAGE_KEY)
         return []
       }
-      return saved.messages
+      const cleanMessages = saved.messages
         .filter((item) => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string')
-        .map((item) => ({ role: item.role, content: item.content.slice(0, 1000) }))
+        .map((item) => ({ role: item.role, content: redactStoredMessage(item.content.slice(0, 1000)) }))
         .slice(-20)
+      if (JSON.stringify(cleanMessages) !== JSON.stringify(saved.messages)) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: saved.savedAt, messages: cleanMessages }))
+        } catch {}
+      }
+      return cleanMessages
     } catch {
       return []
     }
   }
 
+  const redactStoredMessage = (text) => {
+    if (containsSensitiveLookup(text)) return 'Looked up an order.'
+    return text
+      .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
+      .replace(/\b[A-Z]{2,6}-\d{2,8}\b/gi, '[order code]')
+  }
+
   const saveHistory = () => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), messages: messages.slice(-20) }))
+      const safeMessages = messages.slice(-20).map((message) => ({
+        role: message.role,
+        content: redactStoredMessage(message.content),
+      }))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), messages: safeMessages }))
     } catch {}
   }
 
@@ -127,13 +149,24 @@
     lastTrigger = document.activeElement
     panel.hidden = false
     launcher.setAttribute('aria-expanded', 'true')
-    input.focus()
+    input.focus({ preventScroll: true })
+    if (window.innerWidth <= 640) panel.classList.add('keyboard-open')
     const badge = launcher.querySelector('.meri-launcher-badge')
     if (badge) badge.remove()
+    if (pendingRestore) {
+      const restore = pendingRestore
+      pendingRestore = null
+      send(restore.text, {
+        replay: true,
+        replayThrough: restore.userIndex,
+        fallbackText: restore.fallbackText,
+      })
+    }
   }
 
   const closePanel = () => {
     panel.hidden = true
+    panel.classList.remove('keyboard-open')
     launcher.setAttribute('aria-expanded', 'false')
     if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus()
     else launcher.focus()
@@ -172,7 +205,7 @@
     return row
   }
 
-  const setChoices = (options) => {
+  const setChoices = (options, categoryOptions = false) => {
     if (!choices) return
     choices.replaceChildren()
     if (!Array.isArray(options) || options.length === 0) {
@@ -185,6 +218,7 @@
       button.type = 'button'
       button.textContent = option
       button.dataset.question = option
+      if (categoryOptions) button.dataset.categoryChoice = 'true'
       choices.append(button)
     })
   }
@@ -453,7 +487,7 @@
     }
   }
 
-  const renderBlocks = (blocks) => {
+  const renderBlocks = (blocks, toolName) => {
     if (!Array.isArray(blocks)) return
     hideWaiting()
     for (const block of blocks) {
@@ -461,12 +495,26 @@
       // Choices never render mid-reply; the last choices block wins, applied at the end.
       if (block.type === 'choices') {
         pendingChoices = Array.isArray(block.options) ? block.options.slice(0, 5) : null
+        pendingChoicesAreCategories = toolName === 'list_categories'
         continue
       }
       // At most four blocks in a reply.
       if (replyBlocks >= 4) continue
       replyBlocks += 1
-      if (block.type === 'message') addReply(block.text)
+      if (block.type === 'message') {
+        const text = typeof block.text === 'string' ? block.text : ''
+        if (text) {
+          toolMessageRendered = true
+          toolReplyText += `${toolReplyText ? ' ' : ''}${text}`
+          // Tool messages are authoritative; discard a streamed paraphrase so it
+          // cannot appear next to the same message from the tool result.
+          if (streamingRow) {
+            streamingRow.remove()
+            streamingRow = null
+          }
+          addReply(text)
+        }
+      }
       if (block.type === 'products') renderProducts(block.items)
       if (block.type === 'compare') renderProducts(block.items, 'compare')
       if (block.type === 'steps') renderSteps(block.steps)
@@ -486,13 +534,17 @@
         if (event.type === 'text-delta') {
           hideWaiting()
           hideSkeletonCards()
-          addStreamingDelta(event.delta ?? event.text ?? '')
+          if (!toolMessageRendered) addStreamingDelta(event.delta ?? event.text ?? '')
         }
         if (event.type === 'tool-input-available') {
+          toolNamesByCall.set(event.toolCallId, event.toolName)
           const state = TOOL_STATES[event.toolName]
           if (state) setAvatarState(state)
         }
-        if (event.type === 'tool-output-available') renderBlocks(event.output)
+        if (event.type === 'tool-output-available') {
+          renderBlocks(event.output, toolNamesByCall.get(event.toolCallId))
+          toolNamesByCall.delete(event.toolCallId)
+        }
       } catch {}
     }
   }
@@ -509,7 +561,8 @@
     scrollToBottom()
   }
 
-  const send = async (text) => {
+  const send = async (text, options = {}) => {
+    const replay = options.replay === true
     if (busy || !text.trim()) return
     busy = true
     streamingRow = null
@@ -517,16 +570,24 @@
     hideWaiting()
     setChoices([])
     pendingChoices = null
+    pendingChoicesAreCategories = false
+    toolNamesByCall = new Map()
     replyBlocks = 0
-    addUserText(text)
+    toolMessageRendered = false
+    toolReplyText = ''
+    if (!replay) addUserText(text)
     announce('One moment.')
     showWaiting()
     showSkeletonCards()
     setAvatarState('thinking')
-    messages.push({ role: 'user', content: text.slice(0, 1000) })
-    messages = messages.slice(-20)
+    if (!replay) {
+      messages.push({ role: 'user', content: text.slice(0, 1000) })
+      messages = messages.slice(-20)
+    }
 
-    const requestMessages = messages.slice(-20)
+    const requestMessages = replay
+      ? messages.slice(0, options.replayThrough + 1).slice(-20)
+      : messages.slice(-20)
     try {
       const cartEl = document.querySelector('.physical-cart')
       const response = await fetch('/api/chat', {
@@ -561,28 +622,34 @@
 
       // Reply complete: show the final choices, if the reply ended with any.
       if (pendingChoices) {
-        setChoices(pendingChoices)
+        setChoices(pendingChoices, pendingChoicesAreCategories)
         pendingChoices = null
+        pendingChoicesAreCategories = false
       }
 
       const streamingText = streamingRow ? streamingRow.textContent : ''
       if (streamingRow) streamingRow.classList.remove('meri-streaming')
 
       const lastUser = requestMessages[requestMessages.length - 1]?.content || ''
+      if (replay) messages = requestMessages.slice()
       if (containsSensitiveLookup(lastUser)) {
+        const lastUserIndex = messages.length - 1
+        if (lastUserIndex >= 0 && messages[lastUserIndex].role === 'user') {
+          messages[lastUserIndex] = { role: 'user', content: 'Looked up an order.' }
+        }
         messages.push({ role: 'assistant', content: 'Looked up an order.' })
-      } else if (streamingText) {
-        messages.push({ role: 'assistant', content: streamingText.slice(0, 1000) })
+      } else if (streamingText || toolReplyText) {
+        messages.push({ role: 'assistant', content: (streamingText || toolReplyText).slice(0, 1000) })
       }
       messages = messages.slice(-20)
       saveHistory()
-      announce(streamingText || 'Meri replied.')
+      announce(streamingText || toolReplyText || 'Meri replied.')
       setAvatarState('hello')
     } catch (error) {
       hideWaiting()
       pendingChoices = null
       setAvatarState('error')
-      addReply('I could not answer that just now. Please try again.')
+      addReply(options.fallbackText || 'I could not answer that just now. Please try again.')
       renderHandoff(null)
       announce('Meri could not reply.')
     } finally {
@@ -674,13 +741,34 @@
   // Load history
   messages = safeStorageGet()
   if (messages.length) {
+    const lastUserIndex = messages.reduce((lastIndex, message, index) =>
+      message.role === 'user' ? index : lastIndex, -1)
+    const lastUser = messages[lastUserIndex]
+    const lastAssistant = messages[messages.length - 1]
+    const orderLookup = messages.some((message) =>
+      message.role === 'user' && /\b(order|track|tracking|lookup|status)\b/i.test(message.content))
+    const cartAction = /\b(add|put|place|buy)\b.{0,40}\b(cart|bag|basket)\b/i.test(lastUser?.content || '')
+    const canRestore = lastUserIndex >= 0
+      && lastUserIndex < messages.length - 1
+      && lastAssistant?.role === 'assistant'
+      && !orderLookup
+      && !cartAction
+      && !containsSensitiveLookup(lastUser.content)
+
     transcript.replaceChildren()
-    messages.forEach((message) => {
+    const visibleMessages = canRestore ? messages.slice(0, lastUserIndex + 1) : messages
+    visibleMessages.forEach((message) => {
       if (message.role === 'user') addUserText(message.content)
       else addReply(message.content)
     })
-    const lastMsg = messages[messages.length - 1]
-    if (lastMsg?.role === 'assistant') {
+    if (canRestore) {
+      pendingRestore = {
+        text: lastUser.content,
+        userIndex: lastUserIndex,
+        fallbackText: lastAssistant.content,
+      }
+      setChoices([])
+    } else if (lastAssistant?.role === 'assistant') {
       setChoices(['Find a gift', 'Track my order', 'Returns and shipping', 'What is new', 'Talk to a person'])
     }
   } else {

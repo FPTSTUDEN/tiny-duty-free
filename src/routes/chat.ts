@@ -134,8 +134,26 @@ meriChat.post('/api/chat', async (c) => {
 
   const workersAI = createWorkersAI({ binding: c.env.AI })
   const latestText = redacted[redacted.length - 1]?.content.toLowerCase() || ''
+  let selectedCategoryName: string | undefined
+  const categoryCandidate = redacted[redacted.length - 1]?.content.trim() || ''
+  if (categoryCandidate.length > 0 && categoryCandidate.length <= 100) {
+    try {
+      const category = await c.env.DB.prepare(
+        'SELECT name FROM categories WHERE lower(name) = lower(?) LIMIT 1',
+      ).bind(categoryCandidate).first<{ name: string }>()
+      selectedCategoryName = category?.name
+    } catch {
+      console.error('Meri category selection lookup failed')
+    }
+  }
   let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart' | 'shop_info' | 'returns_and_shipping'> | undefined
-  if (/\bcompare\b/.test(latestText) || /\bside[- ]by[- ]side\b/.test(latestText)) {
+  if (selectedCategoryName) {
+    activeTools = ['search_products']
+    redacted[redacted.length - 1] = {
+      ...redacted[redacted.length - 1],
+      content: `Show products in the ${selectedCategoryName} category.`,
+    }
+  } else if (/\bcompare\b/.test(latestText) || /\bside[- ]by[- ]side\b/.test(latestText)) {
     activeTools = ['search_products', 'compare_products']
   } else if (/\bstock\b/.test(latestText) || /\bin stock\b/.test(latestText) || /\bavailable\b/.test(latestText) || /\bsold out\b/.test(latestText)) {
     activeTools = ['check_stock']
@@ -160,7 +178,8 @@ meriChat.post('/api/chat', async (c) => {
     system: MERI_SYSTEM_PROMPT.replace('{storeName}', settings.storeName),
     messages: redacted,
     maxOutputTokens: 400,
-    stopWhen: isStepCount(4),
+    stopWhen: isStepCount(selectedCategoryName ? 1 : 4),
+    ...(selectedCategoryName ? { toolChoice: { type: 'tool' as const, toolName: 'search_products' as const } } : {}),
     activeTools,
     tools: {
       search_products: tool({
@@ -168,7 +187,10 @@ meriChat.post('/api/chat', async (c) => {
         inputSchema: searchProductsInput,
         execute: async (input) => {
           try {
-            return limitBlocks(await searchProducts(c.env.DB, settings, input))
+            return limitBlocks(await searchProducts(c.env.DB, settings, {
+              ...input,
+              ...(selectedCategoryName ? { q: selectedCategoryName } : {}),
+            }))
           } catch (error) {
             console.error('Meri search tool failed')
             const handoff: MeriBlock[] = [
