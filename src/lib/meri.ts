@@ -9,6 +9,51 @@ export const MERI_CHAT_WINDOW_SECONDS = 10 * 60
 export const MERI_TRACK_LIMIT = 5
 export const MERI_TRACK_WINDOW_SECONDS = 15 * 60
 
+/** Fixed reply when a message contains a card number. */
+export const MERI_CARD_REFUSAL = "Please don't share card numbers here. I can't use them, and checkout takes payment securely."
+
+/** A run of 13-19 digits, optionally separated by spaces or dashes. */
+const CARD_LIKE = /\b\d(?:[\s-]*\d){12,18}\b/
+
+function luhnCheck(digits: string): boolean {
+  let sum = 0
+  let alternate = false
+  for (let i = digits.length - 1; i >= 0; i--) {
+    let n = Number(digits[i])
+    if (alternate) {
+      n *= 2
+      if (n > 9) n -= 9
+    }
+    sum += n
+    alternate = !alternate
+  }
+  return sum % 10 === 0
+}
+
+/** Returns the first card-like number in text that passes the Luhn check, or null. */
+export function findCardNumber(text: string): string | null {
+  const matches = text.match(CARD_LIKE)
+  if (!matches) return null
+  for (const match of matches) {
+    const digits = match.replace(/[\s-]/g, '')
+    if (digits.length >= 13 && digits.length <= 19 && luhnCheck(digits)) {
+      return digits
+    }
+  }
+  return null
+}
+
+/** Replace every card-like number that passes Luhn with `[card number]`. */
+export function redactCardNumbers(text: string): string {
+  return text.replace(CARD_LIKE, (match) => {
+    const digits = match.replace(/[\s-]/g, '')
+    if (digits.length >= 13 && digits.length <= 19 && luhnCheck(digits)) {
+      return '[card number]'
+    }
+    return match
+  })
+}
+
 export type MeriProductCard = {
   slug: string
   name: string
