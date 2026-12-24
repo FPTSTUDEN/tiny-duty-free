@@ -115,6 +115,22 @@ test.describe('Meri chat UI', () => {
     expect((launcherBox?.x ?? 0) + (launcherBox?.width ?? 0)).toBeLessThanOrEqual((viewport?.width ?? 0) + 10)
   })
 
+  test('message composer stays visible on compact desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await page.locator('.meri-launcher').click()
+    await page.waitForTimeout(250)
+
+    const panelBox = await page.locator('.meri-panel').boundingBox()
+    const inputBox = await page.locator('#meri-message').boundingBox()
+    const sendBox = await page.locator('.meri-send').boundingBox()
+
+    expect(panelBox).not.toBeNull()
+    expect(inputBox).not.toBeNull()
+    expect(sendBox).not.toBeNull()
+    expect(inputBox!.y + inputBox!.height).toBeLessThanOrEqual(panelBox!.y + panelBox!.height)
+    expect(sendBox!.y + sendBox!.height).toBeLessThanOrEqual(panelBox!.y + panelBox!.height)
+  })
+
   test('no layout overflow on mobile', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
 
@@ -133,7 +149,7 @@ test.describe('Meri chat UI', () => {
 
 test.describe('Visual checkpoints (screenshots)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.setViewportSize({ width: 1280, height: 720 })
     await page.goto('/')
     await page.evaluate(() => localStorage.clear())
   })

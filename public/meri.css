@@ -1189,18 +1189,19 @@ body[data-animations="off"] .meri-waiting span { animation: none; opacity: 1; }
   }
 
   .meri-window.has-face {
-    height: 168px;
+    height: min(168px, 19vh);
   }
 
   .meri-transcript {
-    min-height: 100px;
+    min-height: 64px;
   }
 
   .meri-choices {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-height: none;
-    overflow: visible;
+    max-height: min(180px, 25vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .meri-choices button {
@@ -1239,6 +1240,6 @@ body[data-animations="off"] .meri-waiting span { animation: none; opacity: 1; }
   }
 
   .meri-transcript {
-    min-height: 90px;
+    min-height: 64px;
   }
 }
