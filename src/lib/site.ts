@@ -8,6 +8,7 @@ export type Site = ShopSettings & {
   cartCount: number
   cartTotalCents: number
   cartItems: CartPreviewItem[]
+  meriEnabled: boolean
 }
 
 // Categories change rarely. Cache per isolate to save a D1 read on every page.
@@ -30,5 +31,12 @@ export async function loadSite(c: Context<AppEnv>): Promise<Site> {
   ])
   const lines = await cartLines(c.env.DB, cart)
   const { count: cartCount, totalCents: cartTotalCents } = summarizeCart(lines)
-  return { ...settings, categories, cartCount, cartTotalCents, cartItems: cartPreview(lines) }
+  return {
+    ...settings,
+    categories,
+    cartCount,
+    cartTotalCents,
+    cartItems: cartPreview(lines),
+    meriEnabled: c.env.MERI_ENABLED !== 'false',
+  }
 }

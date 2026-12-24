@@ -143,6 +143,7 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
                   <h2>help</h2>
                   <a href="/track">track an order</a>
                   <a href="/cart">your bag</a>
+                  <a href="/privacy">privacy</a>
                   {site.supportEmail && <a href={`mailto:${site.supportEmail}`}>contact us</a>}
                 </div>
               </div>
@@ -156,7 +157,9 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
           </footer>
         </div>
         {site.physicalCart && <PhysicalCart site={site} />}
-        <aside class="meri-launcher-wrap" data-meri>
+        {site.meriEnabled && (
+          <>
+            <aside class="meri-launcher-wrap" data-meri>
           <button class="meri-launcher" type="button" aria-label="Open Meri shop assistant" aria-controls="meri-panel" aria-expanded="false">
             <span class="meri-launcher-tag">pull for Meri</span>
           </button>
@@ -171,6 +174,7 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
                   <button class="meri-close" type="button" aria-label="Close Meri">x</button>
                 </div>
               </header>
+              <p class="meri-disclosure">Meri is an AI assistant. Please don't share card numbers or passwords.</p>
               <div class="meri-window" data-portrait="hello" aria-hidden="true">
                 <div class="meri-avatar" data-state="hello">
                   Meri
@@ -200,8 +204,10 @@ export const Layout: FC<LayoutProps> = ({ site, title, description, active, chil
             </div>
           </section>
         </aside>
+          </>
+        )}
         <script src="/cart.js" defer />
-        <script src="/meri.js" defer />
+        {site.meriEnabled && <script src="/meri.js" defer />}
       </body>
     </html>
   </>

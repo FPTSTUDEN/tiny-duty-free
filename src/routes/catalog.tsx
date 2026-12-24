@@ -324,6 +324,40 @@ async function renderShop(c: import('hono').Context<AppEnv>, slug: string | null
 catalog.get('/shop', (c) => renderShop(c, null))
 catalog.get('/shop/:category', (c) => renderShop(c, c.req.param('category')))
 
+// ---- Privacy page ----------------------------------------------------------
+
+catalog.get('/privacy', async (c) => {
+  const site = await loadSite(c)
+  return c.html(
+    <Layout site={site} title="Privacy">
+      <h1 class="page-title">privacy</h1>
+      <p>
+        Meri is an AI assistant. When you chat with Meri, your message text is sent to an AI model
+        (provided by Cloudflare Workers AI) so Meri can help you find products, check stock, compare
+        items and track your order. Along with your message, the shop's cart count and total are sent.
+        If you ask Meri to look up an order, your order code and email are also sent.
+      </p>
+      <p>
+        What is stored on this device: your chat history is kept in your browser for seven days. Hashed IP
+        counters are stored for one day to rate-limit chat and order lookups. No chat logs are stored on
+        our servers. Order data and tool results are not stored by Meri.
+      </p>
+      <p>
+        To clear your chat history, open Meri and select "Clear chat".
+      </p>
+      <p>
+        Suppliers: Cloudflare (Workers AI and the Cloudflare network) and the model provider whose model
+        powers Meri.
+      </p>
+      <p>
+        This page is owner-edited text and is not legal advice. The shop owner reviews the wording against
+        local law. If you have questions, contact us at{' '}
+        {site.supportEmail ? <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> : 'support'}.
+      </p>
+    </Layout>,
+  )
+})
+
 // ---- Product page ---------------------------------------------------------
 
 catalog.get('/products/:slug', async (c) => {
