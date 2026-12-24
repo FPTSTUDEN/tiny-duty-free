@@ -14,6 +14,8 @@ import {
   limitBlocks,
   searchProducts,
   searchProductsInput,
+  browseCategory,
+  categorySelectionInput,
   newArrivals,
   onSale,
   listCategories,
@@ -100,7 +102,15 @@ meriChat.post('/api/chat', async (c) => {
   const candidate = body as {
     messages?: unknown
     cart?: unknown
+    selection?: unknown
   }
+  const selectionResult = candidate.selection === undefined
+    ? undefined
+    : categorySelectionInput.safeParse(candidate.selection)
+  if (selectionResult && !selectionResult.success) {
+    return c.json({ error: 'Invalid selection.' }, 400)
+  }
+  const categorySelection = selectionResult?.success ? selectionResult.data : undefined
   if (!Array.isArray(candidate.messages) || candidate.messages.length === 0 || candidate.messages.length > MERI_CHAT_MESSAGE_LIMIT) {
     return c.json({ error: 'Too many messages.' }, 400)
   }
@@ -128,31 +138,28 @@ meriChat.post('/api/chat', async (c) => {
   if (!allowed) return c.json({ error: 'Too many requests.' }, 429)
 
   const settings = await loadSettings(c.env.DB, c.env)
+  let selectedCategorySlug: string | undefined
+  if (categorySelection) {
+    try {
+      const category = await c.env.DB.prepare(
+        'SELECT slug FROM categories WHERE slug = ?1 LIMIT 1',
+      ).bind(categorySelection.args.slug).first<{ slug: string }>()
+      if (!category) return c.json({ error: 'Invalid selection.' }, 400)
+      selectedCategorySlug = category.slug
+    } catch {
+      console.error('Meri category selection lookup failed')
+      return c.json({ error: 'Chat is temporarily unavailable.' }, 503)
+    }
+  }
   const redacted = messages.map((message, index) =>
     index === messages.length - 1 ? message : { ...message, content: redactEarlierMessage(message.content) },
   )
 
   const workersAI = createWorkersAI({ binding: c.env.AI })
   const latestText = redacted[redacted.length - 1]?.content.toLowerCase() || ''
-  let selectedCategoryName: string | undefined
-  const categoryCandidate = redacted[redacted.length - 1]?.content.trim() || ''
-  if (categoryCandidate.length > 0 && categoryCandidate.length <= 100) {
-    try {
-      const category = await c.env.DB.prepare(
-        'SELECT name FROM categories WHERE lower(name) = lower(?) LIMIT 1',
-      ).bind(categoryCandidate).first<{ name: string }>()
-      selectedCategoryName = category?.name
-    } catch {
-      console.error('Meri category selection lookup failed')
-    }
-  }
-  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart' | 'shop_info' | 'returns_and_shipping'> | undefined
-  if (selectedCategoryName) {
-    activeTools = ['search_products']
-    redacted[redacted.length - 1] = {
-      ...redacted[redacted.length - 1],
-      content: `Show products in the ${selectedCategoryName} category.`,
-    }
+  let activeTools: Array<'search_products' | 'new_arrivals' | 'on_sale' | 'list_categories' | 'browse_category' | 'compare_products' | 'check_stock' | 'track_order' | 'add_to_cart' | 'shop_info' | 'returns_and_shipping'> | undefined
+  if (selectedCategorySlug) {
+    activeTools = ['browse_category']
   } else if (/\bcompare\b/.test(latestText) || /\bside[- ]by[- ]side\b/.test(latestText)) {
     activeTools = ['search_products', 'compare_products']
   } else if (/\bstock\b/.test(latestText) || /\bin stock\b/.test(latestText) || /\bavailable\b/.test(latestText) || /\bsold out\b/.test(latestText)) {
@@ -178,19 +185,31 @@ meriChat.post('/api/chat', async (c) => {
     system: MERI_SYSTEM_PROMPT.replace('{storeName}', settings.storeName),
     messages: redacted,
     maxOutputTokens: 400,
-    stopWhen: isStepCount(selectedCategoryName ? 1 : 4),
-    ...(selectedCategoryName ? { toolChoice: { type: 'tool' as const, toolName: 'search_products' as const } } : {}),
+    stopWhen: isStepCount(selectedCategorySlug ? 1 : 4),
+    ...(selectedCategorySlug ? { toolChoice: { type: 'tool' as const, toolName: 'browse_category' as const } } : {}),
     activeTools,
     tools: {
+      browse_category: tool({
+        description: 'Browse active products in the explicitly selected category.',
+        inputSchema: z.object({}),
+        execute: async () => {
+          try {
+            return limitBlocks(await browseCategory(c.env.DB, settings, selectedCategorySlug!))
+          } catch {
+            console.error('Meri category browse tool failed')
+            return [
+              { type: 'message', text: 'I could not check that category just now.' },
+              { type: 'handoff', email: settings.supportEmail || null },
+            ] as MeriBlock[]
+          }
+        },
+      }),
       search_products: tool({
         description: 'Search active products in the shop.',
         inputSchema: searchProductsInput,
         execute: async (input) => {
           try {
-            return limitBlocks(await searchProducts(c.env.DB, settings, {
-              ...input,
-              ...(selectedCategoryName ? { q: selectedCategoryName } : {}),
-            }))
+            return limitBlocks(await searchProducts(c.env.DB, settings, input))
           } catch (error) {
             console.error('Meri search tool failed')
             const handoff: MeriBlock[] = [

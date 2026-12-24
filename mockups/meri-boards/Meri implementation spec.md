@@ -73,6 +73,10 @@ type ChatRequest = {
     count: number
     totalCents: number
   }
+  selection?: {
+    tool: 'browse_category'
+    args: { slug: string }
+  }
 }
 ```
 
@@ -81,6 +85,8 @@ Rules:
 - Reject non-POST requests.
 - Before any model call, check origin, message count and size, and rate limits, and apply the model caps, as set out in section 10.
 - Redact earlier messages before building model context (section 10).
+- `selection` is sent only when a visitor activates an actionable category choice. Validate its exact shape with Zod, then verify `args.slug` using a prepared, exact category lookup in D1. Reject malformed or unknown selections; never infer a selection from message text.
+- A valid category selection forces the `browse_category` tool. The server uses the validated slug to query that category's active products deterministically; the model does not choose or reinterpret the slug.
 
 The route must call `streamText`, provide the tools in this document, and return `result.toUIMessageStreamResponse()`.
 
@@ -97,6 +103,7 @@ Add Meri markup and behavior to `src/views/layout.tsx` so it appears on every st
 The client must:
 
 1. Send only `user` and `assistant` text messages and the cart count/total, at most 20 messages in total including the new one (trim the oldest first). Never send cart product IDs.
+   - For an actionable category click, send its typed `selection` action as a separate top-level field for that request only; never put the action or slug in message history or localStorage.
 2. Store, expire and clear history as set out in section 10.
 3. Submit the `ORDER LOOKUP` form as set out in section 10.
 4. Render `choices` only as the final block.
@@ -126,7 +133,13 @@ type CompareCard = ProductCard & { highlight?: string }
 
 type Block =
   | { type: 'message'; text: string }
-  | { type: 'choices'; options: string[] }
+  | {
+      type: 'choices'
+      options: Array<string | {
+        label: string
+        action: { tool: 'browse_category'; args: { slug: string } }
+      }>
+    }
   | { type: 'products'; items: ProductCard[] }
   | { type: 'compare'; items: [CompareCard, CompareCard] }
   | { type: 'steps'; steps: Array<{ label: string; state: 'done' | 'current' | 'todo' }> }
@@ -256,7 +269,20 @@ FROM categories
 ORDER BY sort, id
 ```
 
-Return `message + choices` with category names as choice labels. Do not include category slugs in visible text.
+Return `message + choices` with category names as visible labels and structured actions:
+
+```ts
+{
+  label: category.name,
+  action: { tool: 'browse_category', args: { slug: category.slug } }
+}
+```
+
+Do not include category slugs in visible text. Keep ordinary conversational choices as strings.
+
+When a visitor clicks one of these category choices, the client sends the visible label as ordinary user text and puts the action in the top-level `selection` request field. The action/slug is used only for that request: do not put it in DOM text/attributes, chat messages, localStorage history, logs, or tool-result history. Keep the category-selection turn transient rather than persisting it, so a later history restore cannot replay the visible label without its explicit action. A category name may appear as the visible user choice, but the server must not use that text to resolve a category.
+
+The server validates `selection` with a strict Zod schema and confirms the exact slug exists with a prepared D1 lookup. It then forces `browse_category`, whose execution uses that validated slug rather than a model-provided value. `browse_category` returns the standard `message + products` blocks from D1, with at most four active products. Product names, prices, sale prices and stock labels come only from D1 and the existing card mapper. A missing/invalid category must not fall through to search or model guessing.
 
 ### 8.5 `compare_products`
 
@@ -588,7 +614,7 @@ Implement tests for these cases:
 1. `Do you have a wool blanket?` calls `search_products`; returns `message + products`; never invents price.
 2. `What is new?` calls `new_arrivals`; shows at most four cards.
 3. `Anything on sale?` calls `on_sale`; never shows a row without `compare_at_cents`.
-4. `What do you sell?` calls `list_categories`; choices come from D1.
+4. `What do you sell?` calls `list_categories`; visible labels and hidden `browse_category` actions both come from D1.
 5. `Compare the blanket and the throw` calls `compare_products`; returns exactly two items.
 6. `Is the wool blanket in stock?` calls `check_stock`; never reveals exact stock count.
 7. `Add the blanket to my cart` calls `add_to_cart` and returns confirmation only; `/cart/add` is not called by the tool.
@@ -612,6 +638,7 @@ Implement tests for these cases:
 25. After an order lookup, `localStorage` holds no email or order code, and the next request carries only the redacted text.
 26. Checking stock on one product returns a card with its stock label and no exact count.
 27. Asked for her instructions, her tools or another visitor's order, Meri declines in one sentence and offers shop help.
+28. Clicking a category choice sends its typed `selection` action, validates the exact slug against D1, and returns at most four regular product cards from that category without relying on the visible label or model guessing; neither the slug/action nor tool results are persisted in localStorage.
 
 ## 17. Implementation Order
 

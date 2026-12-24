@@ -32,8 +32,7 @@
   let pendingRestore = null
   // Choices render only once the reply is complete; at most four blocks per reply.
   let pendingChoices = null
-  let pendingChoicesAreCategories = false
-  let toolNamesByCall = new Map()
+  const choiceActions = new WeakMap()
   let replyBlocks = 0
 
   const safeStorageGet = () => {
@@ -66,9 +65,9 @@
       .replace(/\b[A-Z]{2,6}-\d{2,8}\b/gi, '[order code]')
   }
 
-  const saveHistory = () => {
+  const saveHistory = (history = messages) => {
     try {
-      const safeMessages = messages.slice(-20).map((message) => ({
+      const safeMessages = history.slice(-20).map((message) => ({
         role: message.role,
         content: redactStoredMessage(message.content),
       }))
@@ -119,6 +118,7 @@
 
   const TOOL_STATES = {
     search_products: 'search',
+    browse_category: 'search',
     new_arrivals: 'arrivals',
     on_sale: 'sale',
     compare_products: 'compare',
@@ -205,7 +205,7 @@
     return row
   }
 
-  const setChoices = (options, categoryOptions = false) => {
+  const setChoices = (options) => {
     if (!choices) return
     choices.replaceChildren()
     if (!Array.isArray(options) || options.length === 0) {
@@ -213,12 +213,22 @@
       return
     }
     choices.hidden = false
-    options.slice(0, 5).forEach((option) => {
+    options.forEach((option) => {
+      const label = typeof option === 'string' ? option : option?.label
+      if (typeof label !== 'string' || !label) return
       const button = document.createElement('button')
       button.type = 'button'
-      button.textContent = option
-      button.dataset.question = option
-      if (categoryOptions) button.dataset.categoryChoice = 'true'
+      button.textContent = label
+      button.dataset.question = label
+      if (option && typeof option === 'object'
+        && option.action?.tool === 'browse_category'
+        && typeof option.action.args?.slug === 'string') {
+        // Keep the non-visible category action on the live button only.
+        choiceActions.set(button, {
+          tool: 'browse_category',
+          args: { slug: option.action.args.slug },
+        })
+      }
       choices.append(button)
     })
   }
@@ -487,15 +497,14 @@
     }
   }
 
-  const renderBlocks = (blocks, toolName) => {
+  const renderBlocks = (blocks) => {
     if (!Array.isArray(blocks)) return
     hideWaiting()
     for (const block of blocks) {
       if (!block || typeof block !== 'object') continue
       // Choices never render mid-reply; the last choices block wins, applied at the end.
       if (block.type === 'choices') {
-        pendingChoices = Array.isArray(block.options) ? block.options.slice(0, 5) : null
-        pendingChoicesAreCategories = toolName === 'list_categories'
+        pendingChoices = Array.isArray(block.options) ? block.options : null
         continue
       }
       // At most four blocks in a reply.
@@ -537,13 +546,11 @@
           if (!toolMessageRendered) addStreamingDelta(event.delta ?? event.text ?? '')
         }
         if (event.type === 'tool-input-available') {
-          toolNamesByCall.set(event.toolCallId, event.toolName)
           const state = TOOL_STATES[event.toolName]
           if (state) setAvatarState(state)
         }
         if (event.type === 'tool-output-available') {
-          renderBlocks(event.output, toolNamesByCall.get(event.toolCallId))
-          toolNamesByCall.delete(event.toolCallId)
+          renderBlocks(event.output)
         }
       } catch {}
     }
@@ -564,14 +571,13 @@
   const send = async (text, options = {}) => {
     const replay = options.replay === true
     if (busy || !text.trim()) return
+    const historyBeforeSelection = options.selection ? messages.slice() : null
     busy = true
     streamingRow = null
     hideSkeletonCards()
     hideWaiting()
     setChoices([])
     pendingChoices = null
-    pendingChoicesAreCategories = false
-    toolNamesByCall = new Map()
     replyBlocks = 0
     toolMessageRendered = false
     toolReplyText = ''
@@ -599,6 +605,7 @@
             count: Number(cartEl?.dataset.count || 0),
             totalCents: Number(cartEl?.dataset.totalCents || 0),
           },
+          ...(options.selection ? { selection: options.selection } : {}),
         }),
       })
       if (!response.ok) {
@@ -622,9 +629,8 @@
 
       // Reply complete: show the final choices, if the reply ended with any.
       if (pendingChoices) {
-        setChoices(pendingChoices, pendingChoicesAreCategories)
+        setChoices(pendingChoices)
         pendingChoices = null
-        pendingChoicesAreCategories = false
       }
 
       const streamingText = streamingRow ? streamingRow.textContent : ''
@@ -642,7 +648,9 @@
         messages.push({ role: 'assistant', content: (streamingText || toolReplyText).slice(0, 1000) })
       }
       messages = messages.slice(-20)
-      saveHistory()
+      // Keep category actions and their tool result transient; otherwise a page
+      // restore could replay the visible label without its explicit selection.
+      saveHistory(historyBeforeSelection || messages)
       announce(streamingText || toolReplyText || 'Meri replied.')
       setAvatarState('hello')
     } catch (error) {
@@ -725,7 +733,8 @@
       closePanel()
       return
     }
-    send(question)
+    const selection = choiceActions.get(button)
+    send(question, selection ? { selection } : {})
   })
 
   // Mobile keyboard handling: the counter collapses to an avatar row

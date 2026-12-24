@@ -22,9 +22,13 @@ export type MeriCompareCard = MeriProductCard & {
   highlight?: string
 }
 
+export type MeriChoice =
+  | string
+  | { label: string; action: { tool: 'browse_category'; args: { slug: string } } }
+
 export type MeriBlock =
   | { type: 'message'; text: string }
-  | { type: 'choices'; options: string[] }
+  | { type: 'choices'; options: MeriChoice[] }
   | { type: 'products'; items: MeriProductCard[] }
   | { type: 'compare'; items: [MeriCompareCard, MeriCompareCard] }
   | { type: 'steps'; steps: Array<{ label: string; state: 'done' | 'current' | 'todo' }> }
@@ -36,6 +40,13 @@ export const searchProductsInput = z.object({
   q: z.string().trim().min(1).max(100),
   maxPriceCents: z.number().int().min(0).max(10000000).optional(),
 })
+
+export const categorySelectionInput = z.object({
+  tool: z.literal('browse_category'),
+  args: z.object({
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
+  }).strict(),
+}).strict()
 
 export const checkStockInput = z.object({
   slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(80),
@@ -238,7 +249,50 @@ export async function listCategories(db: D1Database): Promise<MeriBlock[]> {
   }
   return [
     { type: 'message', text: 'Choose a category.' },
-    { type: 'choices', options: results.map((row) => row.name).slice(0, 4) },
+    {
+      type: 'choices',
+      options: results.map((row) => ({
+        label: row.name,
+        action: { tool: 'browse_category' as const, args: { slug: row.slug } },
+      })),
+    },
+  ]
+}
+
+export async function browseCategory(
+  db: D1Database,
+  settings: Pick<ShopSettings, 'currency' | 'lowStockThreshold'>,
+  slug: string,
+): Promise<MeriBlock[]> {
+  const parsed = categorySelectionInput.parse({
+    tool: 'browse_category',
+    args: { slug },
+  })
+  const category = await db.prepare(
+    'SELECT id, name FROM categories WHERE slug = ?1 LIMIT 1',
+  ).bind(parsed.args.slug).first<{ id: number; name: string }>()
+
+  if (!category) {
+    return [
+      { type: 'message', text: 'I could not find that category.' },
+      { type: 'choices', options: ['Browse categories', 'Talk to a person'] },
+    ]
+  }
+
+  const { results } = await db.prepare(
+    `SELECT id, slug, name, price_cents, compare_at_cents, image, stock
+     FROM products
+     WHERE active = 1 AND category_id = ?1
+     ORDER BY (stock > 0) DESC, created_at DESC
+     LIMIT 4`,
+  ).bind(category.id).all<SearchProductRow>()
+
+  return [
+    {
+      type: 'message',
+      text: results.length ? `Here are products in ${category.name}.` : `There are no active products in ${category.name} right now.`,
+    },
+    { type: 'products', items: results.map((row) => mapProductCard(row, settings)) },
   ]
 }
 
