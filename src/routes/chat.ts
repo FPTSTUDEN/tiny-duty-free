@@ -11,6 +11,9 @@ import {
   MERI_CHAT_WINDOW_SECONDS,
   MERI_TRACK_LIMIT,
   MERI_TRACK_WINDOW_SECONDS,
+  MERI_CARD_REFUSAL,
+  findCardNumber,
+  redactCardNumbers,
   limitBlocks,
   searchProducts,
   searchProductsInput,
@@ -53,7 +56,9 @@ Rules:
 - Never promise refunds, discounts, delivery dates, or policies you have no source for.
 - Ask for the order code and email together before tracking an order. Never repeat the email back.
 - Never add to the cart until the visitor confirms in the panel.
-- If a visitor keeps asking for something you have refused, stop engaging and offer the support email.`
+- If a visitor keeps asking for something you have refused, stop engaging and offer the support email.
+- Never ask for payment details or passwords.
+- Payment happens at checkout, never in chat.`
 
 async function sha256(value: string): Promise<string> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
@@ -76,7 +81,7 @@ async function allowRequest(db: D1Database, key: string, bucket: 'chat' | 'track
 }
 
 function redactEarlierMessage(message: string): string {
-  return message
+  return redactCardNumbers(message)
     .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]')
     .replace(/\b[A-Z]{2,6}-\d{2,8}\b/g, '[order code]')
 }
@@ -89,6 +94,11 @@ meriChat.post('/api/chat', async (c) => {
   }
   if (c.req.header('Sec-Fetch-Site') && c.req.header('Sec-Fetch-Site') !== 'same-origin') {
     return c.json({ error: 'Request rejected.' }, 403)
+  }
+
+  // Kill switch: MERI_ENABLED set to "false" turns Meri off entirely.
+  if (c.env.MERI_ENABLED === 'false') {
+    return c.json({ error: 'unavailable' }, 503)
   }
 
   let body: unknown
@@ -124,6 +134,13 @@ meriChat.post('/api/chat', async (c) => {
     }
     if (item.content.length > MERI_CHAT_CHAR_LIMIT) return c.json({ error: 'Message is too long.' }, 400)
     messages.push({ role: item.role, content: item.content })
+  }
+
+  // If the last message contains a card number, refuse without calling the model.
+  // Do not log or store it.
+  const lastMessage = messages[messages.length - 1]
+  if (lastMessage && findCardNumber(lastMessage.content)) {
+    return c.json({ error: MERI_CARD_REFUSAL }, 400)
   }
 
   const ip = c.req.header('CF-Connecting-IP') || c.req.header('X-Forwarded-For')?.split(',')[0]?.trim() || 'unknown'

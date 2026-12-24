@@ -7,6 +7,7 @@ export type Bindings = {
   CURRENCY?: string
   AIRPORT_CODE?: string
   EST_YEAR?: string
+  MERI_ENABLED?: string
 }
 
 export type AppEnv = { Bindings: Bindings }
