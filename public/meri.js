@@ -472,8 +472,6 @@
     buttonsDiv.append(confirmBtn, cancelBtn)
     row.append(buttonsDiv)
 
-    const confirmBtn = row.querySelector('.meri-action-confirm')
-    const cancelBtn = row.querySelector('.meri-action-cancel')
     let currentQty = Number(action.args.qty) || 1
 
     row.querySelectorAll('[data-qty]').forEach((btn) => {
