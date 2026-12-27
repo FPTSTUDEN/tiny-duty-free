@@ -22,6 +22,7 @@ A guide, not a requirement:
 PROMPTS AND BOARDS
   vercel_personal_project_chocolate.txt   boards 01, 04
   vercel_personal_project_it_works.txt    board 04 (alternate take)
+  vercel_personal_project_building.txt    board 04 (alternate take)
   workers_energy_drink.txt                boards 02, 05
   supabase_bento.txt                      boards 03, 06
   supabase_bento_frog_bouncer.txt         board 06 (alternate take)
