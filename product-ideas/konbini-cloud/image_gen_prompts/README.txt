@@ -53,6 +53,10 @@ PROMPTS AND BOARDS
   lambda_lamb_skewer.txt                  board 15b
   dynamodb_key_tin.txt                    board 16b
   sns_party_popper.txt                    board 17b
+  cloudfront_corn_soup.txt                board 18
+  cognito_face_pass_mask.txt              board 19
+  step_functions_candy_kit.txt            board 20
+  sqs_tissue_box.txt                      board 21
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
 No prompt needed: boards 15, 16, 17 (drawn in SVG)
 

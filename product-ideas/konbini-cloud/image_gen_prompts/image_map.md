@@ -38,6 +38,7 @@ As of 2026-12-27:
 - **Board 08c (robot ramune):** the prompt is written but not generated. The user preferred an idea with a person in it, which became 08d.
 - **Boards 07, 08, 08b, 09 and 10 to 14:** no final art chosen.
 - **Boards 15b, 16b and 17b (AWS):** final art is in. Boards 15 to 17 are drawn in SVG and need no art.
+- **Boards 18 to 21 (AWS CloudFront, Cognito, Step Functions, SQS):** the prompts are written but not generated.
 - **Product mockups:** the energy drink can and hand warmer packet are done, in `mockups/`. Next easiest: the boxes (chocolate, bento, ramune).
 
 ## Making images easy to cut out
