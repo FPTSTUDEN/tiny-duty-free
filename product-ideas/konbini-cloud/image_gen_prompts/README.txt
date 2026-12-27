@@ -14,9 +14,17 @@ LESSONS FROM PAST ROUNDS
 - For personal projects, show something she made. Desks, laptops, photos and notebooks came out looking like a journal.
 - Ask for a plain flat background in a color missing from the subject: green for most, blue for green subjects, magenta for mint or yellow ones. Magenta spills into skin and pale hair, so avoid it when you can.
 - Keep effects out of the image. Draw steam, streaks, badges and speech bubbles on the board as SVG or HTML layers.
-- Do not rely on the image for exact logic. One object turning into another came out as two objects, and a guard stood in the wrong place. Use arrows, numbers and labels on the board.
+- Do not rely on the generated image for exact logic. One object turning into another came out as two objects, and a guard stood in the wrong place. Draw the logic on the board as a small SVG scene, with labels only as captions.
 - Check every image for extra hands, garbled lettering and color spill before picking.
 - Check service claims against official docs. Neon has no documented branch merge, Netlify Deploy Previews need a Git repo, and only GitHub's ubuntu-slim runner is a container.
+
+DESIGNING THE BOARD
+- Show how the service works in a drawing, not only in text. Test: cover the words. Can you still guess what it does?
+- Add playful extras nobody asked for: a side character, a tiny comic strip, a running joke, a nod to another board. The button-passing cat on 04 and the sleeping grill on 15b are good examples.
+- Each extra should explain the service or add to the character's story. If it does neither, leave it out.
+- Match the expression to the character. The keeper on 16b is helpful, so he does not smirk.
+- Keep it readable at preview size, and keep service claims accurate.
+- The "keep it out of the image" rules are only for generated art. The board can have as much as it needs.
 
 PROMPT TEMPLATE
 A guide, not a requirement:
@@ -42,7 +50,11 @@ PROMPTS AND BOARDS
   github_actions_hand_warmer.txt          board 08d
   neon_scale_to_zero_soda_ice.txt         boards 09, 09b
   neon_twin_soda_ice.txt                  boards 09, 09b (alternate take)
+  lambda_lamb_skewer.txt                  board 15b
+  dynamodb_key_tin.txt                    board 16b
+  sns_party_popper.txt                    board 17b
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
+No prompt needed: boards 15, 16, 17 (drawn in SVG)
 
 ALTERNATE ART STYLES
 Each prompt already has an ART STYLE. To try a different look, replace that paragraph with the one below. Do not use both at once.

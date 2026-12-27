@@ -2,7 +2,7 @@
 
 Imaginary Japanese convenience store products inspired by cloud services with free tiers, designed as packaging.
 
-Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlify, GitHub Actions, Neon, Gemini API and Groq.
+Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlify, GitHub Actions, Neon, Gemini API, Groq and AWS (Lambda, DynamoDB, SNS).
 
 ## What's here
 
@@ -16,4 +16,8 @@ Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlif
 - `mockups/`: product mockups made from the boards
 - `previews/`: PNG snapshots; they do not update when you edit
 
-A `b` in a board's name means a second take on the same service. It can be a new layout (`07b`, `08b`, `09b`) or a different product (`10` is chocolate, `10b` is a bento). GitHub Actions has two more: `08c` (ramune candy) and `08d` (disposable hand warmer).
+A `b` in a board's name means a second take on the same service. It can be a new layout (`07b`, `08b`, `09b`, or `15b` to `17b`, which make room for a character) or a different product (`10` is chocolate, `10b` is a bento). GitHub Actions has two more: `08c` (ramune candy) and `08d` (disposable hand warmer).
+
+Boards `15` to `17b` are AWS Always Free services. They look like payment cards on a dark pegboard, with the free quota as the card number, because they need a card: AWS's Free plan ends within 6 months, and staying means a Paid plan that bills past the free limits. The shared look is in `boards/card-required.css`.
+
+Before designing or changing a board, read "Designing the board" in [`image_gen_prompts/README.txt`](image_gen_prompts/README.txt): show how the service works in a drawing, not only in text.
