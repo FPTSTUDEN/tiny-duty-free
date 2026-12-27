@@ -1,0 +1,192 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AnimeBento.dc.html": {
+      "h": 640,
+      "title": "6 Anime bento",
+      "w": 880,
+      "x": 1320,
+      "y": 1040
+    },
+    "AnimeChoco.dc.html": {
+      "h": 880,
+      "title": "4 Anime chocolate",
+      "w": 640,
+      "x": 0,
+      "y": 1040
+    },
+    "AnimeDrink.dc.html": {
+      "h": 920,
+      "title": "5 Anime drink",
+      "w": 520,
+      "x": 720,
+      "y": 1040
+    },
+    "Bento.dc.html": {
+      "h": 640,
+      "title": "3 Bento",
+      "w": 880,
+      "x": 1320,
+      "y": 0
+    },
+    "Drink.dc.html": {
+      "h": 920,
+      "title": "2 Energy drink",
+      "w": 520,
+      "x": 720,
+      "y": 0
+    },
+    "Ice.dc.html": {
+      "h": 920,
+      "title": "9 Sleepy soda ice",
+      "w": 440,
+      "x": 1680,
+      "y": 2080
+    },
+    "IceAlt.dc.html": {
+      "h": 920,
+      "title": "9b Soda ice",
+      "w": 440,
+      "x": 1680,
+      "y": 3120
+    },
+    "Main.dc.html": {
+      "h": 880,
+      "title": "1 Chocolate",
+      "w": 640,
+      "x": 0,
+      "y": 0
+    },
+    "Onigiri.dc.html": {
+      "h": 800,
+      "title": "7 Drop onigiri",
+      "w": 640,
+      "x": 0,
+      "y": 2080
+    },
+    "OnigiriAlt.dc.html": {
+      "h": 800,
+      "title": "7b Drop onigiri",
+      "w": 640,
+      "x": 0,
+      "y": 3120
+    },
+    "Ramen.dc.html": {
+      "h": 640,
+      "title": "8 Build ramen",
+      "w": 880,
+      "x": 720,
+      "y": 2080
+    },
+    "RamenAlt.dc.html": {
+      "h": 640,
+      "title": "8b Build ramen",
+      "w": 880,
+      "x": 720,
+      "y": 3120
+    },
+    "D1Choco.dc.html": {
+      "x": 0,
+      "y": 4160,
+      "w": 640,
+      "h": 880,
+      "title": "10 D1 table chocolate"
+    },
+    "RlsBento.dc.html": {"x": 2300, "y": 4160, "w": 640, "h": 880, "title": "10b D1 bento"},
+    "R2Oden.dc.html": {
+      "x": 720,
+      "y": 4160,
+      "w": 880,
+      "h": 640,
+      "title": "11 R2 oden"
+    },
+    "QueueDango.dc.html": {
+      "x": 1680,
+      "y": 4160,
+      "w": 520,
+      "h": 920,
+      "title": "12 Queues dango"
+    },
+    "GeminiParfait.dc.html": {
+      "x": 0,
+      "y": 5200,
+      "w": 520,
+      "h": 920,
+      "title": "13 Gemini parfait"
+    },
+    "GroqSushi.dc.html": {
+      "x": 720,
+      "y": 5200,
+      "w": 880,
+      "h": 640,
+      "title": "14 Groq sushi"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-25T00:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "note-lrhziv",
+    "note-a9gmvx",
+    "note-xavekm",
+    "note-1619kb"
+  ],
+  "notes": {
+    "note-1619kb": {
+      "size": 16,
+      "text": "Original anime character, cozy slice-of-life style: an adult convenience store clerk in her 20s with a short black bob and emerald hair clip, green apron, hugging a closed bento box protectively, raising one palm to say \"not yours\", playful suspicious look, small glowing padlock charm, bright konbini shelves softly blurred, fresh green and white palette, clean linework, soft cel shading, waist-up, vertical 3:4, no text, no logos",
+      "w": 240,
+      "x": 2299,
+      "y": 1099
+    },
+    "note-a9gmvx": {
+      "size": 16,
+      "text": "Original anime character, dreamy pastel style: an adult woman in her 20s with long mint hair, curled up dozing inside a frosty ice cave, holding a plain twin-stick soda ice bar, one eye just opening, snow sparkles, deep teal and neon mint palette, delicate linework, soft shading, vertical 4:5, no text, no logos",
+      "w": 240,
+      "x": 2268,
+      "y": 2635
+    },
+    "note-lrhziv": {
+      "size": 16,
+      "text": "Original anime character, late-night slice-of-life style: an adult programmer in his late 20s with shaggy dark hair and a grey hoodie, blowing on cup noodles in a plain unbranded cup, steam fogging his glasses, green monitor glow and a kitchen timer beside him, dark charcoal and green palette, soft cel shading, waist-up, vertical 3:4, no text, no logos",
+      "w": 240,
+      "x": 2354,
+      "y": 2173
+    },
+    "note-xavekm": {
+      "size": 16,
+      "text": "Original anime character, bright comedy style: an adult delivery worker in her 20s with a high teal ponytail and coral headband, mid-leap, cheerfully dropping a giant plain triangular onigiri onto a glowing landing pad, motion lines, sunny rooftop, teal, white and red palette, clean linework, cel shading, square 1:1, no text, no logos",
+      "w": 240,
+      "x": 2326,
+      "y": 1877
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Drink.dc.html",
+    "Bento.dc.html",
+    "AnimeChoco.dc.html",
+    "AnimeDrink.dc.html",
+    "AnimeBento.dc.html",
+    "Onigiri.dc.html",
+    "Ramen.dc.html",
+    "Ice.dc.html",
+    "OnigiriAlt.dc.html",
+    "RamenAlt.dc.html",
+    "IceAlt.dc.html",
+    "D1Choco.dc.html",
+    "R2Oden.dc.html",
+    "QueueDango.dc.html",
+    "GeminiParfait.dc.html",
+    "GroqSushi.dc.html",
+    "RlsBento.dc.html"
+  ],
+  "pages": [],
+  "title": "Cloud konbini packaging"
+}
