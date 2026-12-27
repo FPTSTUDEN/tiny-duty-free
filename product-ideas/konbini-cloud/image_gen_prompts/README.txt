@@ -30,6 +30,7 @@ The best boards are not a picture with explanations around it. The product itsel
 2. Let the product do the explaining. Turn a physical part of the food or its package into the diagram. On 08b the noodles are the pipeline. On 04 the chocolate squares are the commit graph. On 09b the branch line grows into the ice pop's frame. If the diagram could move to another product unchanged, it is not finished.
 
 3. Commit to one big move. Something should stop a person walking past the shelf: a giant 0ms, a title hung like a shop curtain, a whole board shaped like an ice pop. Pick the layout for this idea. Do not start from the last board and swap the words.
+   - A character in a portrait frame beside a panel is the overused layout. For the boldest ideas, let the cut-out character stand on the package itself and tangle with the product, like the runner on 05, or shape the frame as the product, like the ice pop on 09b. Mix in framed boards too; if every board breaks out, none of them stands out.
 
 4. Write like the product believes it. Copy stays inside the world and is still true of the service: "rewind before it melts" for restore, "build turned red? Have another cup", "nobody asked. I made it anyway." Flavors, warnings, instructions and serving sizes are all places for a joke.
 
