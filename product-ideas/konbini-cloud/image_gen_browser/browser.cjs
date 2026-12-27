@@ -60,7 +60,7 @@ async function connect() {
   return { browser, context, page };
 }
 
-module.exports = { connect };
+module.exports = { connect, playwright };
 
 if (require.main === module) {
   const run = process.argv[2] === 'status'

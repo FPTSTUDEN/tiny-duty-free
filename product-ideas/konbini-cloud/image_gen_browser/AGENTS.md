@@ -9,6 +9,14 @@ Run from this folder. Needs Playwright installed globally (`npm i -g playwright`
 - `node browser.cjs`: open the window, or report that it is already open
 - `node browser.cjs status`: list open tabs, or print `Not open.`
 
+Helper scripts:
+
+- `node generate.cjs <prompt.txt> <ratio>`: fill in the form and check every setting. This is a dry run. Add `--go` to generate once, after the user has approved the cost.
+- `node cutout.cjs <image> <output.png>`: remove a flat background.
+- `node render-board.cjs <board name>`: update a board's preview after editing it.
+- `node mockup-can.cjs <board name> <output.png>`: wrap a tall board around a 250ml can.
+- `page.cjs`: talks to one tab directly. `generate.cjs` uses it.
+
 ## Attaching
 
 ```js
@@ -43,6 +51,23 @@ const { connect } = require('./browser.cjs'); // use the full path from another 
 4. Fill in the form, read the values back from the page, and get approval (rule 2).
 5. Generate once and wait. If the result is unclear, check the task list before retrying, so credits aren't spent twice.
 6. Show the results to the user. Download only the ones they pick, to `../assets/`, named after the product. Don't overwrite existing files.
+
+## PixAI page notes
+
+Seen in December 2026. The page may have changed, so check before relying on these.
+
+- **Usual settings:** Tsubaki 3.5 Flash, 4 images, XL, Low Priority, with the LoRAs "whimsical style" (0.5) and "knx ART STYLE 007" (0.7). That cost 2,200 credits. High Priority adds 1,000. Low Priority estimates were 16 to 20 minutes.
+- **Copy settings:** "Reuse parameters" under a finished set loads its prompt, LoRAs and settings without generating. In a new tab, click the set's sidebar thumbnail first.
+- **Prompt box:** it is a `contenteditable` that also holds the LoRA chips. Select and replace only the prompt text, or the LoRAs are lost.
+- **Generate button:** its text is `Generate` plus the price, though only the price is visible. It is briefly disabled after a setting changes.
+- **Hidden window:** when the window is minimized or covered, the page stops updating and clicks seem to be ignored. `page.cjs` turns on focus emulation to avoid this.
+- **Promo pop-up:** it can cover the settings. Its X button is labeled "Collapse".
+- **Before clicking Generate, confirm all of these:** prompt, LoRAs, model, image count, ratio, size, speed and price. Click once, then confirm the balance dropped by that price.
+- **The user may be using the same tab.** If the form holds something you didn't enter, leave it alone and open your own tab.
+
+### If attaching hangs
+
+`connect()` timed out several times, at least once while the PC was at 100% CPU. Check the load first, and never stop processes you didn't start. Talking to one tab directly through `page.cjs` was more reliable. Before retrying a generation, check the balance and queue, because a queued job keeps running even if the tab freezes.
 
 ## Login profile
 
