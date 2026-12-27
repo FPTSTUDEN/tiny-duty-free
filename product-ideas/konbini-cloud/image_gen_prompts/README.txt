@@ -25,6 +25,8 @@ PROMPTS AND BOARDS
   supabase_bento.txt                      boards 03, 06
   netlify_drop_onigiri.txt                boards 07, 07b
   github_actions_ramen.txt                boards 08, 08b
+  github_actions_robot.txt                board 08c
+  github_actions_hand_warmer.txt          board 08d
   neon_scale_to_zero_soda_ice.txt         boards 09, 09b
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
 

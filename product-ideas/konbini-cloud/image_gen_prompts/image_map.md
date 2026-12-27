@@ -1,0 +1,27 @@
+# PixAI image map
+
+Which board each PixAI set belongs to, so later sessions only need to check new images. IDs are the first 8 characters of the set's first thumbnail. Last checked 2026-12-27, newest first.
+
+| Set | Content | Board | Status |
+|---|---|---|---|
+| `b56bbc10` | Runner on flat green | 05 Workers | **Image 4 used** as `assets/runner-v2.png` |
+| `916e5b12` | Creator, laptop, photos and cameras | 04 Vercel | Candidate |
+| `ce1d9ec7` | Building a small robot | 08c / 08d GitHub Actions | Alternate direction: the robot is an ephemeral Linux container |
+| `1947bca1` | Blue-violet hair, glowing ice pop | 09 / 09b Neon | Candidate |
+| `42d18aeb` | Creator at laptop, pink room | 04 Vercel | Candidate |
+| `2d21c091` | Creator at desk, beige | 04 Vercel | Candidate |
+| `5325bb23` | Creator with handmade items | 04 Vercel | Candidate |
+| `300e742d` | Mint girl with computer folder | 07 / 07b Netlify | Strongest Netlify candidate |
+| `7b4bc974` | Runner on orange shapes | 05 Workers | Replaced: hard to cut out |
+| `d9411c0f` | Mint girl, green background | 07 / 07b Netlify | Folder is unclear |
+| `89d46425` | Runner on orange shapes | 05 Workers | Replaced |
+| `3d081945` | Pink hoodie creator at laptop | 04 Vercel | Candidate |
+| `44daf18b` | Pink hoodie creator at laptop | 04 Vercel | Candidate |
+| `ae83be59` | Green girl with papers | 07 / 07b Netlify | Folder is unclear |
+| `0e581dac`, `ae087a60`, `cd0d5658` | Heart chocolate, "SHIP IT?" | 04 Vercel | Not used: board 04 is the creator, not the confession |
+
+## Making images easy to cut out
+
+Used for `b56bbc10` (Tsubaki 3.5 Flash, 3:4, XL, 4 images). Leave effects out of the image and draw them as SVG layers on the board instead. Pick a background color that isn't in the outfit.
+
+> Full body in frame from hair to boots, both hands and both feet visible, with empty space on every side. Solo cut-out character on a plain, solid, flat bright green background, one uniform color from edge to edge. Nothing else in the image: no shapes, streaks, particles, scenery, ground or cast shadow. No green on the character. Clean closed dark outline around the whole figure, crisp edges, no motion blur, no glow.
