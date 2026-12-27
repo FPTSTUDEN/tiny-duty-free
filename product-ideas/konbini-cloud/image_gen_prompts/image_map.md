@@ -4,6 +4,8 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `da69eef8` | Hand warmer robot held to cheek | 08d GitHub Actions | **Image 2 used** as `assets/hand-warmer.png` |
+| `a8dae140` | Creator showing homemade console | 04 Vercel | Candidate; image 4 is the favorite so far |
 | `b56bbc10` | Runner on flat green | 05 Workers | **Image 4 used** as `assets/runner-v2.png` |
 | `916e5b12` | Creator, laptop, photos and cameras | 04 Vercel | Candidate |
 | `ce1d9ec7` | Building a small robot | 08c / 08d GitHub Actions | Alternate direction: the robot is an ephemeral Linux container |
