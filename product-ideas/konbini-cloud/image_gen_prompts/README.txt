@@ -20,11 +20,11 @@ LESSONS FROM PAST ROUNDS
 
 DESIGNING THE BOARD
 - Show how the service works in a drawing, not only in text. Test: cover the words. Can you still guess what it does?
-- Add playful extras nobody asked for: a side character, a tiny comic strip, a running joke, a nod to another board. The button-passing cat on 04 and the sleeping grill on 15b are good examples.
+- On new boards, or ones the user asks to rework, add playful extras: a side character, a tiny comic strip, a running joke, a nod to another board. The sleeping grill on 15b is a good example.
 - Each extra should explain the service or add to the character's story. If it does neither, leave it out.
-- Match the expression to the character. The keeper on 16b is helpful, so he does not smirk.
+- Match the expression to the character.
 - Keep it readable at preview size, and keep service claims accurate.
-- The "keep it out of the image" rules are only for generated art. The board can have as much as it needs.
+- The "keep it out of the image" rules are only for generated art. The board can have as much as it needs, while it stays readable.
 
 PROMPT TEMPLATE
 A guide, not a requirement:
@@ -46,6 +46,7 @@ PROMPTS AND BOARDS
   netlify_drop_onigiri.txt                boards 07, 07b
   netlify_drop_onigiri_transform.txt      boards 07, 07b (alternate take)
   github_actions_ramen.txt                boards 08, 08b
+  github_actions_ramen_taste_test.txt     boards 08, 08b (alternate take)
   github_actions_robot.txt                board 08c
   github_actions_hand_warmer.txt          board 08d
   neon_scale_to_zero_soda_ice.txt         boards 09, 09b
