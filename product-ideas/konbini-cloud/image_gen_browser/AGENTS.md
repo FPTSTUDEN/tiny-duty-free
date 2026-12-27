@@ -15,6 +15,7 @@ Helper scripts:
 - `node cutout.cjs <image> <output.png>`: remove a flat background. Add `--shadow` if the image has shadows on the background.
 - `node render-board.cjs <board name>`: update a board's preview after editing it.
 - `node mockup-can.cjs <board name> <output.png>`: wrap a tall board around a 250ml can.
+- `node mockup-packet.cjs <board name> <output.png>`: print a board on a flat sachet. Works best on boards with a sunburst, like 08d; others are untested.
 - `page.cjs`: talks to one tab directly. `generate.cjs` uses it.
 
 ## Attaching
@@ -68,6 +69,30 @@ Seen in December 2026. The page may have changed, so check before relying on the
 ### If attaching hangs
 
 `connect()` timed out several times, at least once while the PC was at 100% CPU. Check the load first, and never stop processes you didn't start. Talking to one tab directly through `page.cjs` was more reliable. Before retrying a generation, check the balance and queue, because a queued job keeps running even if the tab freezes.
+
+## Using subagents
+
+Only start one when the user asks. It is worth it when the task is large or repetitive, can be fully described up front, and is easy to check.
+
+| Task | Who |
+|---|---|
+| Checking service claims in official docs | Smaller model or a web-fetch agent |
+| Box and packet mockups, boards copied from an approved example | Sonnet |
+| One-command jobs: cut-outs, previews | Do it directly |
+| Ideas, prompts, picking images, Japanese copy | Main conversation |
+| PixAI, or anything that spends credits | Main conversation only |
+
+A subagent has not seen the conversation, so its brief needs:
+
+1. The project path, an existing script to follow and a finished image to match.
+2. The exact files to create, and an instruction to change nothing else.
+3. What must stay true, such as sharp text and no stretching or cropping.
+4. Limits: no git changes, no port 9333, no `browser.cjs`, `generate.cjs` or `page.cjs`, and no stopping other processes.
+5. An instruction to view its own output, fix visible problems and report remaining flaws.
+
+Then look at the image and read the script yourself before showing the user. Example: `mockup-packet.cjs` was made this way by Sonnet, using `mockup-can.cjs` as the pattern.
+
+If several agents work in this repo, commit only your own files by path. Leave files another agent changed until the user says it is finished.
 
 ## Login profile
 
