@@ -1,0 +1,14 @@
+SUPABASE ROW-LEVEL BENTO — THE SLEEPY DATABASE
+Aspect ratio: 3:4 portrait
+
+A cute Japanese anime food-commercial illustration featuring a beautifully arranged Japanese bento lunch and an adorable sleepy green frog mascot. The bento has four clearly separated compartments containing different colorful foods: salmon, tamagoyaki, karaage fried chicken and rice.
+
+A tiny sleepy frog is curled up on the rice, using a piece of tamagoyaki as a pillow. A few other tiny frog characters occupy separate compartments, each enjoying their own food. Their placement should make the individual compartments feel distinct, like each character has access only to their own little section. Add a tiny seven-day calendar charm or a small ZZZ motif as a subtle visual hint that the database has gone to sleep.
+
+The bento and its compartments should remain the main visual subject. The mascots add personality but should not obscure the food or the compartment layout. Fresh mint-green, cream, rice-white and soft green palette, with small warm food-color accents.
+
+ART STYLE: Polished contemporary Japanese anime food illustration, kawaii but not overly childish, clean delicate linework, soft cel shading, appetizing food details, gentle highlights, charming mascot design, premium Japanese convenience-store product-advertisement finish.
+
+Three-quarter elevated view, balanced portrait composition, isolated with no environmental background. Keep the food compartments and sleepy frog readable at small print size.
+
+Do not include a restaurant scene, bento packaging, labels, text, logos, UI panels, database diagrams, scenery or watermark.
