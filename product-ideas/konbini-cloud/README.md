@@ -13,6 +13,7 @@ Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlif
 - `image_gen_prompts/`: image-generation prompts for the character art ([how they work](image_gen_prompts/README.txt))
 - `image_gen_browser/`: browser for generating the art on PixAI ([agent instructions](image_gen_browser/AGENTS.md))
 - `source/`: original canvas files (`.dc.html` + `canvas.json`)
+- `mockups/`: product mockups made from the boards
 - `previews/`: PNG snapshots; they do not update when you edit
 
 A `b` in a board's name means a second take on the same service. It can be a new layout (`07b`, `08b`, `09b`) or a different product (`10` is chocolate, `10b` is a bento). GitHub Actions has two more: `08c` (ramune candy) and `08d` (disposable hand warmer).

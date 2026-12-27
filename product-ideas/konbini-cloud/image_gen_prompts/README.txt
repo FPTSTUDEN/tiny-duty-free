@@ -9,6 +9,15 @@ DESIGN PHILOSOPHY
 - Prefer specific, recognizable props. Abstract effects (energy trails, digital fragments, speed lines) are welcome when they express the idea, such as instant startup.
 - Preserve the requested aspect ratio and readability at small printed sizes.
 
+LESSONS FROM PAST ROUNDS
+- Show what the service does, not just a mood. "Cute person holding product" felt unrelated until the board tied it to running tests.
+- For personal projects, show something she made. Desks, laptops, photos and notebooks came out looking like a journal.
+- Ask for a plain flat background in a color missing from the subject: green for most, blue for green subjects, magenta for mint or yellow ones. Magenta spills into skin and pale hair, so avoid it when you can.
+- Keep effects out of the image. Draw steam, streaks, badges and speech bubbles on the board as SVG or HTML layers.
+- Do not rely on the image for exact logic. One object turning into another came out as two objects, and a guard stood in the wrong place. Use arrows, numbers and labels on the board.
+- Check every image for extra hands, garbled lettering and color spill before picking.
+- Check service claims against official docs. Neon has no documented branch merge, Netlify Deploy Previews need a Git repo, and only GitHub's ubuntu-slim runner is a container.
+
 PROMPT TEMPLATE
 A guide, not a requirement:
   TITLE — CHARACTER OR CONCEPT
@@ -32,6 +41,7 @@ PROMPTS AND BOARDS
   github_actions_robot.txt                board 08c
   github_actions_hand_warmer.txt          board 08d
   neon_scale_to_zero_soda_ice.txt         boards 09, 09b
+  neon_twin_soda_ice.txt                  boards 09, 09b (alternate take)
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
 
 ALTERNATE ART STYLES
