@@ -4,6 +4,7 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `c4785655` | Twin soda ice, sleeping and waking elephant | 09b Neon | **Image 2 used** as `assets/twin-soda-ice.png` |
 | `424dd979` | Creator building the console | 04 Vercel | **Image 4 used** as `assets/console-builder.png` |
 | `599d4d73` | Folder and onigiri, on magenta | 07b Netlify | **Image 2 used** as `assets/folder-onigiri.png` |
 | `64a53212` | Frog bouncer, on blue | 06 Supabase | **Image 2 used** as `assets/frog-bouncer.png` |
@@ -30,11 +31,10 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 As of 2026-12-27:
 
-- **Done:** boards 04, 05, 06, 07b and 08d have final art.
-- **Boards 09 / 09b (Neon):** `neon_twin_soda_ice.txt` was queued on 2026-12-27.
+- **Done:** boards 04, 05, 06, 07b, 08d and 09b have final art.
 - **Board 08c (robot ramune):** the prompt is written but not generated. The user preferred an idea with a person in it, which became 08d.
-- **Boards 07, 08, 08b and 10 to 14:** no final art chosen.
-- **Product mockups:** the energy drink can is done (`mockups/energy-drink-can.png`). Next easiest: hand warmer packet and boxes.
+- **Boards 07, 08, 08b, 09 and 10 to 14:** no final art chosen.
+- **Product mockups:** the energy drink can and hand warmer packet are done, in `mockups/`. Next easiest: the boxes (chocolate, bento, ramune).
 
 ## Making images easy to cut out
 
