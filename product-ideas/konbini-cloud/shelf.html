@@ -55,6 +55,7 @@ const PRODUCTS = {
   ice: { board: '09b-soda-ice', shape: 'pack', h: 236, c: '#0c4a75', jp: 'ぐっすりソーダアイス', en: 'Scale-to-Zero Soda Ice', by: 'Neon', line: 'Snap off a copy. The elephant naps until you call.', facts: ['Branching copies your database, data included', 'Sleeps after 5 idle minutes, wakes in under a second'] },
   choco: { board: '04-anime-chocolate', mock: 'chocolate-box', shape: 'box', h: 216, c: '#8a2456', jp: '個人開発チョコ', en: 'Personal Project Chocolate', by: 'Vercel', line: 'Nobody asked. I made it anyway.', facts: ['Hobby plan for personal, non-commercial projects', 'Push, get a preview, ship it'] },
   warmer: { board: '08d-runner-warmer', shape: 'pack', h: 226, c: '#f04e1a', mock: 'hand-warmer-packet', jp: '使い捨てランナーカイロ', en: 'Single-Use Runner Warmer', by: 'GitHub Actions', line: 'Heated by running your tests.', facts: ['ubuntu-slim gives each job a fresh container', 'Lasts up to 15 minutes, then it is thrown away'] },
+  ramen: { board: '08b-build-ramen', shape: 'pack', h: 178, c: '#c8161d', jp: '三分ビルド麺', en: '3-Minute Build Ramen', by: 'GitHub Actions', line: 'Tasted before it is served, tested before it ships.', facts: ['Steps run in order, and by default a failed step stops the job', 'Can start by itself, such as on every push'] },
   bento: { board: '06-anime-bento', mock: 'bento-box', shape: 'box', h: 176, c: '#3ecf8e', jp: '行レベル弁当', en: 'Row-level Bento', by: 'Supabase', line: 'The frog checks whose lunch it is.', facts: ['Row Level Security shows people only the rows they may see', 'The database enforces it, not just your app'] },
   onigiri: { board: '07b-drop-onigiri', shape: 'pack', h: 204, c: '#2ec4b6', jp: 'ドロップおにぎり', en: 'Netlify Drop Onigiri', by: 'Netlify', line: 'Drop in a folder, get a live site.', facts: ['Also inside: previews, rollback, forms and functions', 'Free HTTPS on every site'] },
 };
@@ -62,7 +63,7 @@ const PRODUCTS = {
 const extra = (...a) => a;
 const ROWS = [
   ['can', extra('02-energy-drink', 'can', 212, '', 'Workers'), 'ice', extra('02-energy-drink', 'can', 212, '', 'Workers')],
-  ['choco', extra('01-chocolate', 'box', 190, '#222', 'Vercel'), 'warmer'],
+  ['choco', 'ramen', 'warmer'],
   ['bento', extra('03-bento', 'box', 168, '#0d3b2a', 'Supabase'), 'onigiri'],
 ];
 const $ = (s) => document.querySelector(s), shelf = $('.shelf'), spot = $('.spot');
