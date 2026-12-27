@@ -20,4 +20,4 @@ A `b` in a board's name means a second take on the same service. It can be a new
 
 Boards `15` to `21` are AWS Always Free services. They look like payment cards on a dark pegboard, with the free quota as the card number, because they need a card: AWS's Free plan ends within 6 months, and staying means a Paid plan that bills past the free limits. The shared look is in `boards/card-required.css`.
 
-Before designing or changing a board, read "Designing the board" in [`image_gen_prompts/README.txt`](image_gen_prompts/README.txt): show how the service works in a drawing, not only in text.
+Before designing or changing a board, read "Designing the board" in [`image_gen_prompts/README.txt`](image_gen_prompts/README.txt): the product itself should behave like the service, not sit next to a diagram of it.

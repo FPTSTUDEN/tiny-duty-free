@@ -19,12 +19,29 @@ LESSONS FROM PAST ROUNDS
 - Check service claims against official docs. Neon has no documented branch merge, Netlify Deploy Previews need a Git repo, and only GitHub's ubuntu-slim runner is a container.
 
 DESIGNING THE BOARD
-- Show how the service works in a drawing, not only in text. Test: cover the words. Can you still guess what it does?
-- On new boards, or ones the user asks to rework, add playful extras: a side character, a tiny comic strip, a running joke, a nod to another board. The sleeping grill on 15b is a good example.
-- Each extra should explain the service or add to the character's story. If it does neither, leave it out.
-- Match the expression to the character.
-- Keep it readable at preview size, and keep service claims accurate.
-- The "keep it out of the image" rules are only for generated art. The board can have as much as it needs, while it stays readable.
+The best boards are not a picture with explanations around it. The product itself behaves like the service. Work in this order.
+
+1. Find the collision. Pair one true thing about the service with one small human moment everybody knows. Skip the first obvious pun and try at least three ideas.
+   - 05 Workers: starts almost instantly + being groggy in the morning = an energy drink where you are already running.
+   - 04 Vercel: a free hobby plan + being proud of something nobody asked for = chocolate to go with a midnight project.
+   - 08b GitHub Actions: tests before deploy + a cook who tastes before serving = ramen that is ready when the build is.
+   - 09b Neon: databases that sleep and branch + an ice pop you snap in two = one half naps, the other wakes up.
+
+2. Let the product do the explaining. Turn a physical part of the food or its package into the diagram. On 08b the noodles are the pipeline. On 04 the chocolate squares are the commit graph. On 09b the branch line grows into the ice pop's frame. If the diagram could move to another product unchanged, it is not finished.
+
+3. Commit to one big move. Something should stop a person walking past the shelf: a giant 0ms, a title hung like a shop curtain, a whole board shaped like an ice pop. Pick the layout for this idea. Do not start from the last board and swap the words.
+
+4. Write like the product believes it. Copy stays inside the world and is still true of the service: "rewind before it melts" for restore, "build turned red? Have another cup", "nobody asked. I made it anyway." Flavors, warnings, instructions and serving sizes are all places for a joke.
+
+5. Hide something for the second look: a side character with its own problem, a running joke, a nod to another board. It should add to the story, like the sleeping grill on 15b.
+
+Before calling it done:
+- Cover the words. Can you still guess what the service does?
+- Swap in a rival service. If the board still works, the idea is too general.
+- Would someone who knows nothing about cloud want to buy it?
+- Is it readable at preview size, with every claim checked and the character's expression right for the joke?
+
+These are ways to find an idea, not a checklist to fill. Break one when the board is better for it, but keep the claims true. Do not rework finished boards unless the user asks. The "keep it out of the image" rules are only for generated art; the board can have as much as it needs, while it stays readable.
 
 PROMPT TEMPLATE
 A guide, not a requirement:
