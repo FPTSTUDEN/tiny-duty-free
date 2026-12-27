@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konbini Cloud shelf</title>
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#dfe9ec;color:#17272f;font:500 16px/1.5 'Zen Kaku Gothic New',sans-serif}
+h1,h2{font-family:'Dela Gothic One',sans-serif;font-weight:400;margin:0;line-height:1.2}
+header{background:linear-gradient(#ff8a2a 0 33%,#fff 33% 45%,#00a37a 45% 78%,#fff 78% 88%,#d92d4a 88%) 0 100%/100% 20px no-repeat #fff;padding:14px 28px 34px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+h1{font-size:28px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;max-width:1360px;margin:auto;padding:28px}
+.shelf{background:linear-gradient(#fbfeff,#e9f3f6);border:14px solid #b9c7cd;border-bottom-width:30px;border-radius:10px;box-shadow:inset 0 26px 50px #fff,0 16px 30px #17272f33}
+.row{display:flex;justify-content:space-evenly;align-items:flex-end;gap:14px;padding:24px 14px 0;background:linear-gradient(#0000 calc(100% - 46px),#17272f22 calc(100% - 46px),#cfdade calc(100% - 40px),#f7fafb calc(100% - 34px))}
+.item{--h:200px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0;border:0;background:none;color:inherit;font:inherit;flex:0 1 auto;min-width:0;transition:opacity .25s,filter .25s}
+button.item{cursor:pointer}
+.tag{height:30px;margin-bottom:4px;background:#fff;border:2px solid #17272f;border-radius:4px;padding:0 8px;font-weight:900;font-size:13px;line-height:26px;white-space:nowrap}
+button .tag{background:#ffd93d}
+/* product shapes */
+.p{position:relative;display:block;height:var(--h);transition:transform .3s;filter:drop-shadow(0 7px 5px #17272f55)}
+.p img{display:block;height:100%;width:auto}
+.p::after{content:"";position:absolute;inset:0;pointer-events:none}
+.can{padding:12px 0 7px;background:linear-gradient(90deg,#7e868d,#fff 24%,#a9b1b8 50%,#eef1f3 76%,#6f777e);border-radius:16px 16px 10px 10px/14px 14px 7px 7px}
+.can::after{background:linear-gradient(90deg,#0009,#fff5 20%,#0000 34% 66%,#fff2 80%,#0009);border-radius:inherit}
+.box::before{content:"";position:absolute;left:100%;top:0;width:15px;height:100%;background:linear-gradient(90deg,#0003,#0006),var(--c);transform:skewY(-32deg);transform-origin:0 0}
+.box::after{background:linear-gradient(115deg,#fff4,#0000 32%)}
+.pack{padding:11px 0;background:repeating-linear-gradient(90deg,#0002 0 2px,#0000 2px 5px),var(--c);clip-path:polygon(0 4px,2% 0,98% 0,100% 4px,99% 50%,100% calc(100% - 4px),98% 100%,2% 100%,0 calc(100% - 4px),1% 50%)}
+.pack::after{background:linear-gradient(100deg,#0003,#fff4 14%,#0000 32% 78%,#fff3 90%,#0003)}
+button.item:hover .p{transform:translateY(-6px)}
+.picked .item{opacity:.6;filter:saturate(.6)}
+.picked .item[aria-pressed=true]{opacity:1;filter:none}
+[aria-pressed=true] .p,button.item[aria-pressed=true]:hover .p{transform:translateY(-10px) scale(1.07)}
+[aria-pressed=true] .tag{background:#d92d4a;color:#fff}
+:focus-visible{outline:4px solid #0067c5;outline-offset:4px;border-radius:6px}
+/* spotlight */
+.spot{position:sticky;top:20px;align-self:start;background:#fff;border-top:12px solid var(--c,#00a37a);border-radius:10px;padding:20px;box-shadow:0 16px 30px #17272f22}
+.spot img{display:block;width:100%;height:370px;object-fit:contain;border-radius:8px;background:#eef4f6}
+.spot h2{font-size:25px;margin-top:16px}
+.spot p{margin:6px 0 0}
+.spot b{font-weight:900}
+.spot ul{margin:12px 0 0;padding-left:20px}
+.links{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.links a,.links button{font:900 15px 'Zen Kaku Gothic New',sans-serif;border:2px solid #17272f;border-radius:99px;padding:9px 16px;background:#17272f;color:#fff;text-decoration:none;cursor:pointer}
+.links button{background:#fff;color:#17272f}
+@media(max-width:1000px){main{grid-template-columns:minmax(0,1fr);padding:14px}.spot{position:static;order:-1}.spot img{height:300px}}
+@media(max-width:640px){.row{gap:8px;padding:18px 6px 0}.item{--k:.56}.tag{font-size:11px;padding:0 4px}.extra{display:none}.shelf{border-width:8px;border-bottom-width:20px}header{padding:12px 16px 32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><h1>コンビニクラウド</h1><span>Konbini Cloud: pick a product with a yellow tag</span></header>
+<main><section class="shelf" aria-label="Product shelf"></section><aside class="spot" aria-live="polite"></aside></main>
+<script>
+// Highlightable products. To add one: give it an entry here, then put its id in ROWS.
+const PRODUCTS = {
+  can: { board: '05-anime-drink', shape: 'can', h: 236, c: '#ff8a2a', mock: 'energy-drink-can', jp: '0ms エナジードリンク', en: 'Cold-Start Energy Drink', by: 'Cloudflare Workers', line: 'Boots before you do.', facts: ['Runs your code close to visitors', 'Made for near-instant starts'] },
+  ice: { board: '09b-soda-ice', shape: 'pack', h: 236, c: '#0c4a75', jp: 'ぐっすりソーダアイス', en: 'Scale-to-Zero Soda Ice', by: 'Neon', line: 'Snap off a copy. The elephant naps until you call.', facts: ['Branching copies your database, data included', 'Sleeps after 5 idle minutes, wakes in under a second'] },
+  choco: { board: '04-anime-chocolate', shape: 'box', h: 216, c: '#8a2456', jp: '個人開発チョコ', en: 'Personal Project Chocolate', by: 'Vercel', line: 'Nobody asked. I made it anyway.', facts: ['Hobby plan for personal, non-commercial projects', 'Push, get a preview, ship it'] },
+  warmer: { board: '08d-runner-warmer', shape: 'pack', h: 226, c: '#f04e1a', mock: 'hand-warmer-packet', jp: '使い捨てランナーカイロ', en: 'Single-Use Runner Warmer', by: 'GitHub Actions', line: 'Heated by running your tests.', facts: ['ubuntu-slim gives each job a fresh container', 'Lasts up to 15 minutes, then it is thrown away'] },
+  bento: { board: '06-anime-bento', shape: 'box', h: 176, c: '#3ecf8e', jp: '行レベル弁当', en: 'Row-level Bento', by: 'Supabase', line: 'The frog checks whose lunch it is.', facts: ['Row Level Security shows people only the rows they may see', 'The database enforces it, not just your app'] },
+  onigiri: { board: '07b-drop-onigiri', shape: 'pack', h: 204, c: '#2ec4b6', jp: 'ドロップおにぎり', en: 'Netlify Drop Onigiri', by: 'Netlify', line: 'Drop in a folder, get a live site.', facts: ['Also inside: previews, rollback, forms and functions', 'Free HTTPS on every site'] },
+};
+// Older designs that fill the shelf: [board, shape, height, colour, label]
+const extra = (...a) => a;
+const ROWS = [
+  ['can', extra('02-energy-drink', 'can', 212, '', 'Workers'), 'ice', extra('02-energy-drink', 'can', 212, '', 'Workers')],
+  ['choco', extra('01-chocolate', 'box', 190, '#222', 'Vercel'), 'warmer'],
+  ['bento', extra('03-bento', 'box', 168, '#0d3b2a', 'Supabase'), 'onigiri'],
+];
+const $ = (s) => document.querySelector(s), shelf = $('.shelf'), spot = $('.spot');
+const art = (board, shape, h, c) => `<span class="p ${shape}" style="--h:calc(${h}px*var(--k,1));--c:${c || '#888'}"><img src="previews/${board}.png" alt=""></span>`;
+
+shelf.innerHTML = ROWS.map((row) => `<div class="row">${row.map((x) => {
+  if (Array.isArray(x)) return `<div class="item extra" aria-hidden="true">${art(...x)}<span class="tag">${x[4]}</span></div>`;
+  const p = PRODUCTS[x];
+  return `<button class="item" data-id="${x}" aria-pressed="false" aria-label="${p.en}, ${p.by}">${art(p.board, p.shape, p.h, p.c)}<span class="tag">${p.by}</span></button>`;
+}).join('')}</div>`).join('');
+
+function pick(id) {
+  const p = PRODUCTS[id];
+  shelf.classList.toggle('picked', !!p);
+  shelf.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === id));
+  spot.style.setProperty('--c', p ? p.c : '#00a37a');
+  spot.innerHTML = p ? `<img src="${p.mock ? `mockups/${p.mock}` : `previews/${p.board}`}.png" alt="${p.en}">
+    <h2>${p.jp}</h2><p><b>${p.en}</b><br>${p.by}</p><p>${p.line}</p><ul>${p.facts.map((f) => `<li>${f}</li>`).join('')}</ul>
+    <div class="links"><a href="boards/${p.board}.html">See the packaging</a><button type="button" data-clear>Put it back</button></div>`
+    : '<h2>いらっしゃいませ！</h2><p><b>Welcome in.</b></p><p>Choose any product with a yellow tag to take a closer look.</p>';
+  history.replaceState(null, '', p ? `#${id}` : location.pathname + location.search);
+}
+const putBack = () => { const b = shelf.querySelector('[aria-pressed=true]'); pick(); b?.focus(); };
+shelf.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pick(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.id); if (matchMedia('(max-width:1000px)').matches) spot.scrollIntoView({ block: 'start' }); });
+spot.addEventListener('click', (e) => { if (e.target.closest('[data-clear]')) putBack(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && shelf.classList.contains('picked')) putBack(); });
+addEventListener('hashchange', () => pick(location.hash.slice(1)));
+pick(location.hash.slice(1));
+</script>
+</html>
