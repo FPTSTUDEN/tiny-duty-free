@@ -1,11 +1,12 @@
 // Remove a flat background and save a transparent PNG.
 //   node cutout.cjs input.png ../assets/output.png
+//   node cutout.cjs input.png ../assets/output.png --shadow   also remove shadows cast on the background
 // Works outward from the image edges, so similar colors inside the subject are kept.
 const fs = require('node:fs');
 const { playwright } = require('./browser.cjs');
-const [input, output] = process.argv.slice(2);
+const [input, output, flag] = process.argv.slice(2);
 
-const cut = async (src) => {
+const cut = async ([src, shadow]) => {
   const img = new Image(); img.src = src; await img.decode();
   const W = img.naturalWidth, H = img.naturalHeight, N = W * H;
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -18,6 +19,13 @@ const cut = async (src) => {
   });
   const dist = new Float32Array(N), out = new Uint8Array(N), todo = [];
   for (let o = 0; o < N; o++) dist[o] = Math.hypot(q[o * 4] - bg[0], q[o * 4 + 1] - bg[1], q[o * 4 + 2] - bg[2]);
+  if (shadow) { // same hue as the background, any brightness
+    const top = Math.max(...bg);
+    for (let o = 0; o < N; o++) {
+      const p = o * 4, m = Math.max(q[p], q[p + 1], q[p + 2]);
+      if (m > 40 && Math.hypot(q[p] / m - bg[0] / top, q[p + 1] / m - bg[1] / top, q[p + 2] / m - bg[2] / top) < 0.24) dist[o] = 0;
+    }
+  }
   const push = (o) => { if (!out[o] && dist[o] < 60) { out[o] = 1; todo.push(o); } };
   for (let x = 0; x < W; x++) { push(x); push(N - W + x); }
   for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
@@ -58,7 +66,7 @@ const cut = async (src) => {
   const type = buf[0] === 0x89 ? 'png' : buf[0] === 0xff ? 'jpeg' : 'webp';
   const browser = await playwright().chromium.launch();
   const page = await browser.newPage();
-  const r = await page.evaluate(cut, `data:image/${type};base64,${buf.toString('base64')}`);
+  const r = await page.evaluate(cut, [`data:image/${type};base64,${buf.toString('base64')}`, flag === '--shadow']);
   fs.writeFileSync(output, Buffer.from(r.png.split(',')[1], 'base64'));
   await browser.close();
   console.log(`${output}: ${r.W}x${r.H}, removed background rgb(${r.bg}). Check edges, skin and hair by eye.`);

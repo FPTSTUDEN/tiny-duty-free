@@ -4,7 +4,7 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
-| `424dd979` | Creator building the console | 04 Vercel | Candidate: image 4 |
+| `424dd979` | Creator building the console | 04 Vercel | **Image 4 used** as `assets/console-builder.png` |
 | `599d4d73` | Folder and onigiri, on magenta | 07b Netlify | **Image 2 used** as `assets/folder-onigiri.png` |
 | `64a53212` | Frog bouncer, on blue | 06 Supabase | **Image 2 used** as `assets/frog-bouncer.png` |
 | `44a80ad2` | Creator jumping, "It works!" | 04 Vercel | Candidate: image 2 |
@@ -30,10 +30,10 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 As of 2026-12-27:
 
-- **Board 04 (Vercel):** choose between `a8dae140` image 4 (showing the console), `44a80ad2` image 2 ("It works!") and `424dd979` image 4 (building it).
+- **Done:** boards 04, 05, 06, 07b and 08d have final art.
 - **Boards 09 / 09b (Neon):** `neon_twin_soda_ice.txt` was queued on 2026-12-27.
 - **Board 08c (robot ramune):** the prompt is written but not generated. The user preferred an idea with a person in it, which became 08d.
-- **Boards 07, 08 and 08b:** no final art chosen.
+- **Boards 07, 08, 08b and 10 to 14:** no final art chosen.
 - **Product mockups:** the energy drink can is done (`mockups/energy-drink-can.png`). Next easiest: hand warmer packet and boxes.
 
 ## Making images easy to cut out

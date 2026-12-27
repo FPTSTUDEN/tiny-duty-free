@@ -12,7 +12,7 @@ Run from this folder. Needs Playwright installed globally (`npm i -g playwright`
 Helper scripts:
 
 - `node generate.cjs <prompt.txt> <ratio>`: fill in the form and check every setting. This is a dry run. Add `--go` to generate once, after the user has approved the cost.
-- `node cutout.cjs <image> <output.png>`: remove a flat background.
+- `node cutout.cjs <image> <output.png>`: remove a flat background. Add `--shadow` if the image has shadows on the background.
 - `node render-board.cjs <board name>`: update a board's preview after editing it.
 - `node mockup-can.cjs <board name> <output.png>`: wrap a tall board around a 250ml can.
 - `page.cjs`: talks to one tab directly. `generate.cjs` uses it.
