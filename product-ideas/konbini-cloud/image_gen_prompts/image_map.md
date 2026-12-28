@@ -4,6 +4,9 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `d7bd651c` | Office worker lounging and eating a square of chocolate | 30 Turnstile | **Image 3 used** as `assets/no-pick-lounger.png` |
+| `8f5b970e` | School nurse holding out a giant plaster | 29 Sentry | **Image 3 used** as `assets/found-it-nurse.png` |
+| `dce41d8a` | Mail carrier at the end of a throw, holding crackers | 28 Resend | **Image 2 used** as `assets/senbei-mail-carrier.png` |
 | `b613f021` | Walker with headphones turning around | 27 Firebase | **Image 4 used** as `assets/tapped-shoulder.png` (mirrored; the board covers a stray hand on her back) |
 | `5e2d29e9` | Sleepy waiter in a nightcap | 26 Render | **Image 2 used** as `assets/one-minute-waiter.png` (cropped at the right edge; the cup hides a fake watermark at the waist) |
 | `2895c011` | Clerk hugging a stack of mixed containers | 25 Cloud Run | **Image 4 used** as `assets/heat-it-up-clerk.png` |
