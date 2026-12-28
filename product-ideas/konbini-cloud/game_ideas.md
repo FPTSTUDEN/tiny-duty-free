@@ -48,3 +48,4 @@ Leftovers Kitchen shows that a service has many uses, but still matches them to 
 - Dishes change each other on the tray. SQS brings Echo, and any database that **Refuses duplicates** cancels it. D1 answers one query at a time, and a queue in front fixes that.
 - Keywords are plain-text rules, not made-up stats. They move four small meters (Rush, Trust, Speed, Ease; 0 to 3 pips), and every change shows its reason. The pips are the game's own scale.
 - Each customer wants different things, so the best tray for one is wrong for another. Several trays can work, and the result shows what yours gave up. This absorbs idea 5.
+- Three modes. **First day** shows each cause happening. **Apprentice** says only how each dish works ("One clerk, one question at a time") and asks questions, so players work out the effect. **Full shift** has the keywords and meters.

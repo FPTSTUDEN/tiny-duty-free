@@ -322,6 +322,45 @@ dialog.card::backdrop{background:#2b1322a6}
  .stills{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-auto-rows:auto;gap:10px;padding:10px}.stills li{grid-template:minmax(0,1fr) auto/auto}.stills .fs{border-right:0;border-bottom:3px solid var(--ink)}.stills p{font-size:18px;padding:10px 14px;min-height:66px}
  .rt h2{font-size:25px}
 }
+/* the apprentice shift */
+.ap{grid-template:auto auto minmax(min-content,1fr) auto/minmax(0,1fr);height:auto;min-height:calc(100svh - 50px)}
+.wl{display:grid;gap:5px}
+.wish{display:grid;grid-template-columns:22px minmax(0,1fr) 24px;gap:8px;align-items:center;text-align:left;min-height:44px;background:var(--paper);border:3px solid var(--ink);border-radius:9px;padding:3px 8px 4px;font-size:15.5px;line-height:1.25}
+.wish:hover{background:#ffeccb}.wish.yes{background:#d5efd4;border-color:var(--leaf)}.wish.no{background:#ffd9d0;border-color:var(--shu)}
+.wish small{display:block;font-weight:500;font-size:14px;color:#7a1e40}.wish small[hidden]{display:none}
+.wq{width:24px;height:24px;border-radius:50%;background:var(--plum);color:#fff;font:400 14px/24px var(--d);text-align:center}
+.wish[aria-expanded=true] .wq{background:var(--ink)}
+.menu{display:grid;grid-auto-rows:minmax(min-content,1fr);gap:5px;background:#9a5a2e;border:4px solid var(--ink);border-radius:10px;padding:5px;box-shadow:inset 0 5px 0 #7b431f,4px 5px 0 var(--shade)}
+.mi{position:relative;display:grid;grid-template:auto auto/64px minmax(0,1fr);align-content:center;gap:2px 10px;text-align:left;background:var(--paper);border:3px solid var(--ink);border-radius:9px;padding:4px 6px;min-height:72px}
+.mi>svg:not(.tick){grid-row:1/3;width:64px;height:52px;align-self:center;overflow:visible}
+.mn{display:flex;align-items:center;gap:7px;align-self:end}.mn em{font-weight:900;font-size:12.5px;color:var(--plum);white-space:nowrap}
+.mf{font-size:13.5px;line-height:1.24;align-self:start}.mf span{display:block}
+.mi kbd{display:none}
+.mi .tick{display:none;position:absolute;right:5px;top:5px;width:23px;height:23px;background:var(--leaf);border:2.5px solid var(--ink);border-radius:50%;padding:2px}
+.mi:hover{box-shadow:0 0 0 3px #ffe9a8}.mi[aria-pressed=true]{background:#c9e7c9}.mi[aria-pressed=true] .tick{display:block}
+.ago{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding-bottom:5px;position:sticky;bottom:0;z-index:5}
+.ago p{font-weight:900;font-size:14px;line-height:1.25;background:var(--paper);border:3px solid var(--ink);border-radius:8px;padding:5px 9px 6px}.ago .btn{min-width:130px}
+.rp .sc{width:100%;height:100%;overflow:hidden}
+.th{background:#ffe9a8;border:3px solid var(--ink);border-radius:9px;padding:7px 12px 9px;font-weight:900;font-size:16px;line-height:1.35}.th b{display:block;font:400 13px/1.5 var(--d);color:var(--plum)}
+.aw{display:flex;align-items:center;gap:14px}.aw>svg{width:70px;flex:none}
+.recs.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.duo.tri .btn{min-height:50px}
+@media(min-width:600px){.duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));min-width:430px}.duo.tri .btn{min-height:66px;padding-inline:8px}}
+@media(max-width:599px){.recs.six{grid-template-columns:repeat(3,minmax(0,1fr))}.howto .duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.duo.tri .btn{padding-inline:2px}.duo.tri .btn b{font-size:15px}.duo.tri .btn small{font-size:12.5px}}
+@media(max-height:779px) and (max-width:899px){.mi{min-height:66px;padding-block:2px}.ap .fh{min-height:76px}.ap{gap:5px}}
+@media(min-width:900px) and (min-height:600px){
+ .ap{height:auto;min-height:calc(100svh - 32px);grid-template:auto minmax(0,1fr) auto/clamp(230px,22vw,350px) minmax(0,1fr)}
+ .ap .fh{grid-area:1/1/4/2}
+ .wl{grid-area:1/2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+ .wish{border-width:4px;padding:8px 12px 10px;font-size:clamp(16px,1.35vw,21px);min-height:92px;align-content:center}.wish small{font-size:clamp(14px,1.1vw,17px);margin-top:3px}
+ .menu{grid-area:2/2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-auto-rows:auto;grid-template-rows:minmax(0,1fr);gap:10px;padding:14px 10px 10px;border-width:5px}
+ .mi{grid-template:minmax(60px,1fr) auto minmax(150px,auto)/minmax(0,1fr);justify-items:center;text-align:center;padding:26px 10px 12px;gap:8px;border-width:4px}
+ .mi>svg:not(.tick){grid-row:auto;width:min(100%,190px);height:100%;min-height:0}
+ .mn{flex-direction:column;gap:3px}.mn .name{font-size:clamp(15px,1.25vw,19px)}.mn em{font-size:clamp(14px,1.1vw,17px)}
+ .mf{font-size:clamp(14.5px,1.15vw,18px);line-height:1.3}.mf span+span{border-top:2px dotted #c79d6d;margin-top:6px;padding-top:6px}
+ .mi kbd{display:block;position:absolute;left:9px;top:5px;font:900 14px/1.2 var(--z);color:#6d3b18}.mi .tick{width:30px;height:30px}
+ .ago{grid-area:3/2}.ago p{font-size:18px;padding:12px 16px 14px}.ago .btn{min-height:66px;min-width:200px}.ago .btn b{font-size:22px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <body>
@@ -570,15 +609,15 @@ const glaze = (s) => `--g:${GLAZE[s][0]};--r:${GLAZE[s][1]}`;
 /* ---- screens ---- */
 function showStart() {
   state = 'start'; hints.hidden = true;
-  const g = ['d1', 'workers', 'sqs', 'queues', 'dynamo'];
+  const g = ['d1', 'workers', 'sqs', 'queues', 'dynamo'], main = seeded || apDone ? 2 : finished ? 1 : 0;
   screen.innerHTML = `<section class="front"><div class="lacquer poster"><h1 aria-label="食べ合わせ / Good Pairing"><span class="plates" lang="ja" aria-hidden="true">${[...'食べ合わせ'].map((c, i) => `<i style="${glaze(g[i])}">${c}</i>`).join('')}</span><span class="en" aria-hidden="true">Good Pairing</span></h1>
     <div class="loop"></div></div>
-    <div class="howto"><div><p>Some dishes fix each other's problems. Find the trays that work.</p>${best === null ? '' : `<p class="best">Best so far: ${best}/${MAX}</p>`}<button type="button" class="small" data-do="how">How it works</button></div><div class="duo">${finished || seeded ? button('start', '通常営業', 'Full shift') + button('first', '初日', 'First day', 1) : button('first', '初日', 'First day') + button('start', '通常営業', 'Full shift', 1)}</div></div></section>`;
+    <div class="howto"><div><p>Some dishes fix each other's problems. Find the trays that work.</p>${best === null ? '' : `<p class="best">Best so far: ${best}/${MAX}</p>`}<button type="button" class="small" data-do="how">How it works</button></div><div class="duo tri">${button('first', '初日', 'First day', main !== 0)}${button('second', '見習い', 'Apprentice', main !== 1)}${button('start', '通常営業', 'Full shift', main !== 2)}</div></div></section>`;
+  $$('.duo .btn')[main].focus({ preventScroll: true });
   loopIn($('.loop'), 'rush', ['workers', 'queues', 'd1'], '-10 24 450 240');
-  $('.duo .btn').focus({ preventScroll: true });
 }
 function openShop() {
-  if (state !== 'start' && state !== 'end' && state !== 'fend') return;
+  if (state !== 'start' && state !== 'end' && state !== 'fend' && state !== 'apend') return;
   if (state === 'end') seed = seeded ? (seed + 1) >>> 0 : Math.floor(Math.random() * 1e6);
   shift = drawShift(seed); turn = 0; done = [];
   showOrder();
@@ -1167,14 +1206,14 @@ function showRule(id, fresh) {
   book1.showModal(); $('[data-do=gotit]').focus();
   announce(`Rule ${i}. ${rule} Good: ${good} Bad: ${bad} In real life: ${real}.`);
 }
-book1.addEventListener('close', () => { const go = newRule; newRule = ''; $$('*', book1).length && (book1.innerHTML = ''); if (go) { day++; showCustomer(); } });
+book1.addEventListener('close', () => { const go = newRule; newRule = ''; $$('*', book1).length && (book1.innerHTML = ''); if (go) { day++; showCustomer(); } else afterCard(); });
 function endFirst() {
   state = 'fend'; running++; finished = true;
   try { localStorage.setItem(FSTORE, '1'); } catch {}
   screen.innerHTML = `<section class="front fend" tabindex="-1" aria-label="End of the first day"><div class="lacquer poster"><h1><span lang="ja">初日、おつかれさま！</span><small>You worked out four rules.</small></h1><div class="fall">${Object.entries(RULES).map(([k, r], i) => `<button type="button" class="big1" data-rule="${k}">${ICONS[k]}<span><small>Rule ${i + 1}</small>${r[0]}</span></button>`).join('')}</div></div>
-    <div class="acts">${button('start', '通常営業', 'Full shift')}${button('first', 'もう一回', 'First day again', 1)}${button('how', 'しくみ', 'How it works', 1)}</div></section>`;
+    <div class="acts">${button('second', '見習い', 'Apprentice')}${button('start', '通常営業', 'Full shift', 1)}${button('first', 'もう一回', 'First day again', 1)}${button('how', 'しくみ', 'How it works', 1)}</div></section>`;
   scrollTo(0, 0); $('.fend').focus({ preventScroll: true });
-  announce('The first day is over. You worked out four rules. The full shift is next.');
+  announce('The first day is over. You worked out four rules. The apprentice shift is next.');
 }
 function how() {
   newRule = '';
@@ -1182,8 +1221,122 @@ function how() {
   book1.showModal(); $('[data-do=gotit]').focus();
 }
 
+/* ---- the apprentice shift: dishes say how they work, the player works out what follows ---- */
+const FACTS = {
+  workers: ['Cook', 'Many cooks, always awake.', 'Tiny jobs only: 10 ms each on Free.'],
+  lambda: ['Cook', "Cooks go home when it's quiet.", 'One job can take 30 minutes.'],
+  queues: ['Line', 'Keeps orders in a line.', 'Hands it out until it hears “done”.'],
+  sqs: ['Line', 'Keeps orders in a line.', 'Hands it out until it hears “done”.'],
+  d1: ['Notebook', 'One clerk, one question at a time.', 'Answers questions nobody planned.'],
+  dynamo: ['Notebook', 'Many clerks at once.', 'Best at finding things by number.'],
+  neon: ['Notebook', 'Answers questions nobody planned.', 'Naps when quiet. Wakes when called.'],
+  supabase: ['Cook + notebook', 'On Free, closes after a quiet week until you reopen it.'],
+  sns: ['Megaphone', 'Say it once. Everyone who signed up hears it.'],
+  steps: ['Recipe', 'Can try a step again.', 'If one fails, it can run your undo.'],
+};
+const NOTEBOOKS = ['d1', 'dynamo', 'neon', 'supabase'];
+const any = (t, ...k) => k.find((s) => t.includes(s)), bookOf = (t, ...first) => any(t, ...first, ...NOTEBOOKS);
+/* wish: [what they want, a question to think about, (tray) => [worked, scene, dishes in it, what happened]] */
+const no = (kind, dishes, words) => [0, kind, dishes, words], yes = (kind, dishes, words) => [1, kind, dishes, words];
+const JOBS2 = {
+  bakery: ['I bake cakes. People order at my counter.', ['workers', 'queues', 'd1', 'dynamo', 'neon'], [
+    ['A yes or no while they wait', 'If you stand in a line, when do you get your answer?', (t) => t.includes('queues') ? no('slow', ['queues'], 'The order went into the line. The customer left without an answer.') : yes('walk', [any(t, 'workers')], 'Workers answered on the spot.')],
+    ['“How many strawberry cakes in May?”', 'Nobody planned for this question. Which notebook can still answer?', (t) => any(t, 'd1', 'neon') ? yes('walk', [any(t, 'd1', 'neon')], `${plain(any(t, 'd1', 'neon'))} counted May, though nobody had planned it.`) : t.includes('dynamo') ? no('slow', ['dynamo'], 'DynamoDB finds cake 12 at once. Counting all of May is hard.') : no('walk', ['workers'], 'Nobody wrote the orders down.')],
+  ]],
+  alumni: ['Our class page. We look twice a year, then forget it.', ['workers', 'lambda', 'd1', 'neon', 'supabase'], [
+    ['Still open after six quiet months', 'Who closes when nobody comes? Who can open again alone?', (t) => t.includes('supabase') ? no('walk', ['supabase'], 'Supabase had closed. Someone has to reopen it first.') : bookOf(t) ? yes('walk', [bookOf(t)], `${plain(bookOf(t))} still had the page.`) : no('walk', t.slice(0, 1), 'Nobody kept the page.')],
+    ['The first click opens right away', 'Who would have to wake up, or come back to work?', (t) => t.includes('neon') ? no('slow', ['neon'], 'Neon woke up by itself, but the first visitor had to wait.') : t.includes('lambda') ? no('slow', ['lambda'], 'The cooks had gone home. The first visitor had to wait.') : yes('walk', ['workers'], 'Nobody was asleep, so nobody had to wait.')],
+  ]],
+  band: ['Tickets for our show go on sale at noon.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
+    ['Every fan buys at the same moment', 'The clerk is busy with order 1. Where does order 2 go?', (t) => t.includes('queues') ? yes('line', ['queues'], 'The orders waited in line. None were turned away.') : t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB has many clerks, so nobody blocked the others.') : t.includes('d1') ? no('crush', ['d1'], 'The one clerk took order 1. The others piled up.') : yes('line', ['workers'], 'Many cooks served many fans.')],
+    ['One seat, one fan', 'Two fans want seat 5. How would anyone know it is gone?', (t) => any(t, 'd1', 'dynamo') ? yes('refuse', [any(t, 'dynamo', 'd1')], 'Seat 5 was in the notebook, so the second try was refused.') : no('double', ['workers'], 'Nobody wrote seat 5 down. It was sold twice.')],
+  ]],
+  zine: ['Turn my 300 photos into one printed book.', ['workers', 'lambda', 'sqs', 'dynamo', 'steps'], [
+    ['It takes 20 minutes to make', 'Whose cooks can stay on one job that long?', (t) => t.includes('lambda') ? yes('walk', ['lambda'], 'Lambda stayed on the job until the last photo.') : no('slow', ['workers'], 'Workers only do tiny jobs. This one never finished.')],
+    ['If the printer jams, try again', 'Who would notice that the job was never done?', (t) => any(t, 'steps', 'sqs') ? yes('walk', [any(t, 'steps', 'sqs')], `The printer jammed. ${plain(any(t, 'steps', 'sqs'))} tried the job again.`) : no('walk', ['lambda'], 'The printer jammed. Nobody asked for another try.')],
+    ['Just one book, please', 'If a job is handed out twice, how would you spot it?', (t) => !t.includes('sqs') ? yes('walk', ['steps'], 'One job, one book.') : t.includes('dynamo') ? yes('refuse', ['dynamo'], 'SQS handed it out twice. DynamoDB knew that number already.') : no('double', ['sqs'], 'The “done” got lost, so SQS handed it out again. Two books!')],
+  ]],
+  trip: ['Book me a bus, then a hotel.', ['workers', 'queues', 'd1', 'dynamo', 'steps'], [
+    ['No hotel? Then cancel the bus', 'The bus is booked, then the hotel says no. Who goes back?', (t) => t.includes('steps') ? yes('walk', ['steps'], 'The hotel was full. Step Functions went back and cancelled the bus.') : no('walk', ['workers'], 'The hotel was full. The bus stayed booked.')],
+    ['Show me my trip next week', 'The cook forgets, and the recipe ends. Where does the trip stay?', (t) => any(t, 'd1', 'dynamo') ? yes('walk', [any(t, 'd1', 'dynamo')], `The trip was in ${plain(any(t, 'd1', 'dynamo'))} all along.`) : no('walk', ['workers'], 'A week later, nobody could find the trip.')],
+  ]],
+  festival: ['The festival parade map, for the whole town.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
+    ['Everyone looks at once, nobody waits', 'One clerk, a line, or many clerks. Which means no waiting?', (t) => t.includes('dynamo') ? yes('line', ['dynamo'], 'Many clerks showed the map to many people at once.') : !t.includes('d1') ? no('walk', ['workers'], 'Nobody kept the map.') : t.includes('queues') ? no('slow', ['queues', 'd1'], 'They waited in line, and the parade went by.') : no('crush', ['d1'], 'The one clerk showed it to one person. The others piled up.')],
+    ['The parade moved! Tell everyone', 'Do people have to come and ask, or can you call out?', (t) => t.includes('sns') ? yes('line', ['sns'], 'SNS said it once, and everyone who signed up heard.') : no('walk', ['workers'], 'The map changed, but nobody was looking.')],
+  ]],
+};
+const APS = Object.keys(JOBS2), COOKS = ['workers', 'lambda', 'supabase'], ASTORE = 'konbini-pairing-second';
+const LAZY = ['Somebody has to do the work', 'Which dish on the menu is a cook?', no('walk', [], 'Orders came in, but there was no cook.')];
+function judge2(id, t) { // stops at the first wish that fails, the way a day would
+  if (!any(t, ...COOKS)) return { ok: false, at: -1, out: [LAZY[2]] };
+  const out = [];
+  for (const [, , f] of JOBS2[id][2]) { out.push(f(t)); if (!out.at(-1)[0]) return { ok: false, at: out.length - 1, out }; }
+  return { ok: true, at: -2, out };
+}
+const traysOf = (id) => { const m = JOBS2[id][1], all = []; for (let b = 1; b < 1 << m.length; b++) all.push(m.filter((_, i) => b >> i & 1)); return all.filter((t) => t.length <= 4); };
+const spare = (id, t) => t.filter((s) => judge2(id, t.filter((x) => x !== s)).ok);
+let ap = 0, menu = [], tries = 0, marks = [], stamps = [], apDone = false;
+try { apDone = localStorage.getItem(ASTORE) === '1'; } catch {}
+function openAp() { ap = 0; stamps = []; showAp(); }
+function showAp() {
+  const id = APS[ap], [line, dishes, wishes] = JOBS2[id];
+  state = 'ap'; hints.hidden = true; menu = []; tries = 0; marks = []; running++;
+  screen.innerHTML = `<section class="fd ap" aria-label="Apprentice shift, customer ${ap + 1} of ${APS.length}">
+    <div class="fh" tabindex="-1"><div class="who">${personOf(SAY[id][0])}</div><div class="fsay"><p class="fn"><span lang="ja">見習い</span> Apprentice <b>${ap + 1}/${APS.length}</b></p><p class="fq">“${line}”</p></div><button type="button" class="btn alt quit" data-do="home" aria-label="Leave the apprentice shift"><b aria-hidden="true">✕</b></button></div>
+    <div class="wl" role="group" aria-label="What they want. Press one for a question to think about.">${wishes.map(([w, q], i) => `<button type="button" class="wish" data-wish="${i}" aria-expanded="false"><i class="wm">${TODO}</i><span><b>${w}</b><small hidden>${q}</small></span><i class="wq" aria-hidden="true">?</i></button>`).join('')}</div>
+    <div class="menu" role="group" aria-label="Menu">${dishes.map((s, i) => { const [role, ...facts] = FACTS[s]; return `<button type="button" class="mi" data-mi="${s}" aria-pressed="false"><kbd aria-hidden="true">${i + 1}</kbd>${food(s)}<span class="mn">${nameTag(s)}<em>${role}</em></span><span class="mf">${facts.map((f) => `<span>${f}</span>`).join('')}</span><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5l5 5L17 5"/></svg></button>`; }).join('')}</div>
+    <div class="ago"><p>Pick the dishes that make it work.</p>${button('serve2', '配膳', 'Serve')}</div></section>`;
+  scrollTo(0, 0); $('.fh').focus({ preventScroll: true });
+  announce(`Customer ${ap + 1} of ${APS.length}. ${line} They want: ${wishes.map((w) => w[0]).join('. ')}.`);
+}
+function setMarks() { $$('.wish').forEach((w, i) => { const m = marks[i]; w.classList.toggle('yes', m === 1); w.classList.toggle('no', m === 0); $('.wm', w).innerHTML = m === 1 ? YES : m === 0 ? NO : TODO; $('b', w).setAttribute('aria-label', `${JOBS2[APS[ap]][2][i][0]}${m === 1 ? ', worked' : m === 0 ? ', went wrong' : ''}`); }); }
+function pick2(s) {
+  if (state !== 'ap') return;
+  const off = menu.includes(s), say = $('.ago p');
+  if (!off && menu.length === 4) { say.textContent = 'The tray holds four. Take one off first.'; return announce(say.textContent); }
+  menu = JOBS2[APS[ap]][1].filter((x) => x === s ? !off : menu.includes(x)); marks = []; setMarks();
+  const b = $(`[data-mi=${s}]`); b.setAttribute('aria-pressed', !off);
+  say.textContent = menu.length ? `On the tray: ${list(menu.map(plain))}.` : 'Pick the dishes that make it work.';
+  announce(`${plain(s)} is ${off ? 'off' : 'on'} the tray.`);
+}
+function think(i) {
+  $$('.wish').forEach((w, n) => { const open = n === i && w.getAttribute('aria-expanded') === 'false'; w.setAttribute('aria-expanded', open); $('small', w).hidden = !open; if (open) announce(`Think: ${JOBS2[APS[ap]][2][n][1]}`); });
+}
+function serveAp() {
+  if (state !== 'ap') return;
+  if (!menu.length) { const p = $('.ago p'); p.textContent = 'The tray is empty. Pick a dish first.'; return announce(p.textContent); }
+  const id = APS[ap], r = judge2(id, menu), wishes = JOBS2[id][2];
+  tries++; marks = r.at === -1 ? [] : r.out.map((o) => o[0]); setMarks();
+  const last = r.out.at(-1), [, kind, dishes, words] = last, pic = `<div class="rp" style="--sky:#bfe3ee">${scene({ kind, ok: last[0], dishes: dishes.filter(Boolean), time: TIMES[1] })}</div>`;
+  if (!r.ok) {
+    const [w, q] = r.at < 0 ? LAZY : wishes[r.at];
+    book1.innerHTML = `${pic}<div class="rt"><h2 id="rh"><small>${w}</small>${words}</h2><p class="th"><b lang="ja">考えよう</b>${q}</p><button type="button" class="btn" data-do="gotit"><b lang="ja">もう一回</b><small>Change the tray</small></button></div>`;
+    announce(`${words} Think: ${q}`);
+  } else {
+    const extra = spare(id, menu), lean = !extra.length, same = (t) => t.join() === menu.join();
+    const other = traysOf(id).filter((t) => judge2(id, t).ok && !spare(id, t).length && !same(t) && !t.every((s) => menu.includes(s)))[0];
+    const left = lean ? '' : extra.length === 1 ? `${plain(extra[0])} had nothing to do. Without it, this is a 花丸.` : `You could do without ${extra.slice(0, -1).map(plain).join(', ')} or ${plain(extra.at(-1))}. A tray with nothing to spare gets a 花丸.`;
+    state = 'apwon'; stamps.push({ id, tries, lean });
+    book1.innerHTML = `${pic}<div class="rt"><div class="aw">${SEAL[lean ? 'perfect' : 'good']}<h2 id="rh"><small lang="ja">${lean ? '花丸！' : 'よくできました'}</small>${lean ? 'Nothing missing, nothing to spare.' : 'It works.'}</h2></div><ul>${r.out.map((o) => `<li>${YES}<span>${o[3]}</span></li>`).join('')}</ul>${left ? `<p class="th">${left}</p>` : ''}${other ? `<p class="real">Also works: ${other.map(plain).join(' + ')}</p>` : ''}<button type="button" class="btn" data-do="gotit">${ap + 1 < APS.length ? '<b lang="ja">次のお客さん</b><small>Next customer</small>' : '<b lang="ja">店じまい</b><small>Finish</small>'}</button></div>`;
+    announce(`It works. ${r.out.map((o) => o[3]).join(' ')} ${left}`);
+  }
+  book1.showModal(); book1.scrollTop = 0; $('[data-do=gotit]').focus({ preventScroll: true });
+}
+function afterCard() {
+  if (state === 'ap') { $('[data-do=serve2]').focus({ preventScroll: true }); return; }
+  if (state !== 'apwon') return;
+  if (++ap < APS.length) return showAp();
+  state = 'apend'; apDone = true;
+  try { localStorage.setItem(ASTORE, '1'); } catch {}
+  const flowers = stamps.filter((s) => s.lean).length;
+  screen.innerHTML = `<section class="front apend end" tabindex="-1" aria-label="End of the apprentice shift"><div class="lacquer poster"><div class="tot"><p class="num">${flowers}<small>/${APS.length}</small></p><h2><span lang="ja">花丸</span><small>trays with nothing to spare</small></h2></div><ul class="recs six">${stamps.map((s) => `<li><div class="who">${personOf(SAY[s.id][0])}</div><span aria-hidden="true">${s.lean ? '💮' : '⭕'}</span><small>${TITLES[s.id]}<br>${s.tries === 1 ? '1 try' : `${s.tries} tries`}</small></li>`).join('')}</ul></div>
+    <div class="acts">${button('start', '通常営業', 'Full shift')}${button('second', 'もう一回', 'Apprentice again', 1)}${button('how', 'しくみ', 'How it works', 1)}</div></section>`;
+  scrollTo(0, 0); $('.apend').focus({ preventScroll: true });
+  announce(`The apprentice shift is over. ${flowers} of ${APS.length} trays had nothing to spare. The full shift is next.`);
+}
+
 /* ---- input ---- */
-const actions = { start: openShop, serve, result: showResult, next, copy, shut, first: openFirst, go1: serveFirst, hint: () => caption(HINTS[scene1.why]), home: () => { running++; showStart(); }, how, gotit: () => book1.close() };
+const actions = { start: openShop, serve, result: showResult, next, copy, shut, first: openFirst, go1: serveFirst, hint: () => caption(HINTS[scene1.why]), home: () => { running++; showStart(); }, how, gotit: () => book1.close(), second: openAp, serve2: serveAp };
 let lastAct = 0;
 function putBack(s) { shut(false); toggle(s); $(`[data-dish=${s}]`).focus({ preventScroll: true }); }
 document.addEventListener('click', (e) => {
@@ -1192,6 +1345,8 @@ document.addEventListener('click', (e) => {
   if ($('.info.open') && !e.target.closest('.info')) { shut(!b); if (!wide()) return; }
   if (!b || b.disabled) return;
   if (b.dataset.fd) flip(b.dataset.fd);
+  else if (b.dataset.mi) pick2(b.dataset.mi);
+  else if (b.dataset.wish) think(+b.dataset.wish);
   else if (b.dataset.rule) showRule(b.dataset.rule);
   else if (b.dataset.dish) toggle(b.dataset.dish);
   else if (b.dataset.on) openInfo(b.dataset.on);
@@ -1205,7 +1360,7 @@ addEventListener('keydown', (e) => {
   if (e.repeat && !e.key.startsWith('Arrow') && e.key !== 'Tab') return e.preventDefault();
   const here = document.activeElement;
   if (e.key === 'Enter' && !here.closest('button')) {
-    const b = $({ start: '.duo .btn', fend: '[data-do=start]', first: '[data-do=go1]', fshow: '[data-do=go1]', fwon: '[data-do=go1]', day: '[data-do=result]', result: '[data-do=next]', end: '[data-do=start]' }[state] ?? 'none');
+    const b = $({ start: '.duo .btn:not(.alt)', fend: '[data-do=second]', ap: '[data-do=serve2]', apend: '[data-do=start]', first: '[data-do=go1]', fshow: '[data-do=go1]', fwon: '[data-do=go1]', day: '[data-do=result]', result: '[data-do=next]', end: '[data-do=start]' }[state] ?? 'none');
     if (b) { e.preventDefault(); b.click(); }
     return;
   }
@@ -1215,6 +1370,13 @@ addEventListener('keydown', (e) => {
     if (/^[1-5]$/.test(e.key) && all[e.key - 1]) { all[e.key - 1].focus({ preventScroll: true }); flip(all[e.key - 1].dataset.fd); }
     else if (e.key.toLowerCase() === 's') { $('[data-do=go1]').focus({ preventScroll: true }); serveFirst(); }
     else if (d && all.length) { e.preventDefault(); all[i < 0 ? 0 : (i + d + all.length) % all.length].focus({ preventScroll: true }); }
+    return;
+  }
+  if (state === 'ap') {
+    const all = $$('.mi'), i = all.indexOf(here), d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (/^[1-5]$/.test(e.key) && all[e.key - 1]) { all[e.key - 1].focus({ preventScroll: true }); pick2(all[e.key - 1].dataset.mi); }
+    else if (e.key.toLowerCase() === 's') { e.preventDefault(); serveAp(); }
+    else if (d) { e.preventDefault(); all[i < 0 ? 0 : (i + d + all.length) % all.length].focus({ preventScroll: true }); }
     return;
   }
   if (state !== 'pick') return;
@@ -1234,7 +1396,7 @@ addEventListener('keydown', (e) => {
 });
 const relink = () => { if (state === 'pick' && $('.links')) drawLinks(cancels(onTray(), O[now()])); };
 addEventListener('resize', relink); document.fonts?.ready.then(relink);
-if (location.hash === '#first') openFirst(); else showStart();
+if (location.hash === '#first') openFirst(); else if (location.hash === '#second') openAp(); else showStart();
 </script>
 </body>
 </html>
