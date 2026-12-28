@@ -76,8 +76,10 @@ PROMPTS AND BOARDS
   cognito_face_pass_mask.txt              board 19
   step_functions_candy_kit.txt            board 20
   sqs_tissue_box.txt                      board 21
+  sqs_leave_it_gummy.txt                  board 21c
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
-No prompt needed: boards 15, 16, 17 (drawn in SVG)
+No prompt needed: boards 15, 15d, 16, 17 (drawn in SVG)
+Prompt not written yet: board 21b
 
 ALTERNATE ART STYLES
 Each prompt already has an ART STYLE. To try a different look, replace that paragraph with the one below. Do not use both at once.
