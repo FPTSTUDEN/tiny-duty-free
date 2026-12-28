@@ -19,6 +19,7 @@ Helper scripts:
 - `node mockup-can.cjs <board name> <output.png>`: wrap a tall board around a 250ml can.
 - `node mockup-packet.cjs <board name> <output.png>`: print a board on a flat sachet. Works best on boards with a sunburst, like 08d; others are untested.
 - `node mockup-box.cjs <board name> <output.png>`: print a board on the front of a standing box. Handles tall and wide boards.
+- `node render-social.cjs <product|all> [4x5|1x1|9x16|all]`: save posts from `social.html` to `../social/`.
 - `page.cjs`: talks to one tab directly. `generate.cjs` uses it.
 
 ## Attaching

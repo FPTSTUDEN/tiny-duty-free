@@ -7,6 +7,10 @@ Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlif
 ## What's here
 
 - `index.html`: preview of all boards
+- `shelf.html`: store shelf; pick a product for a closer look
+- `flyer.html`: store ad; choose 1 to 3 products as the big deals, then print or share the link
+- `social.html`: receipt posts for social media, one per product, in 4:5, 1:1 and 9:16, with captions and alt text
+- `social/`: finished post PNGs
 - `boards/`: editable HTML, one per board (edit text or colors, then reload)
 - `assets/`: artwork
 - `fonts/`: local copies of the fonts the boards use

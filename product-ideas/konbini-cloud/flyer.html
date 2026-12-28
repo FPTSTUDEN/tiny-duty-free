@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konbini Cloud weekly flyer</title>
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1a1412;--red:#e3121b;--yel:#ffe100;--paper:#fdfaf0;--d:'Dela Gothic One',sans-serif;--z:'Zen Kaku Gothic New',sans-serif}
+body{margin:0;color:var(--ink);font:500 15px/1.35 var(--z);background:#8fb5a6 linear-gradient(#0000 calc(100% - 2px),#ffffff40 0) 0 0/100% 64px;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:inherit}
+ul{list-style:none}
+b{font-weight:900}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid #0067c5;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+/* the chooser: outside the paper, never printed */
+.bar{background:#fff;border-bottom:4px solid var(--ink);padding:10px 16px}
+.bar>div{max-width:1180px;margin:auto}
+.top{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.top strong{font:400 16px/1.2 var(--d);margin-right:auto}
+.top button{border:2px solid var(--ink);background:var(--yel);font-weight:900;font-size:13px;padding:5px 12px}
+.top button+button{background:#fff}
+.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.picks button{position:relative;text-align:left;border:2px solid var(--ink);background:#fff;padding:4px 34px 4px 8px;font-size:11.5px;line-height:1.3;min-width:0}
+.picks b{display:block;font-size:13px}
+.picks button:hover,.top button:hover{background:#fff3a0}
+.picks [aria-pressed=true]{background:var(--red);color:#fff}
+.picks i{position:absolute;right:6px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--yel);color:var(--ink);font:400 14px/24px var(--d);text-align:center}
+.picks i:empty{background:none;border:2px dashed #aaa}
+.picks .band{display:flex;margin:4px -34px -4px -8px;padding:3px 8px}
+.say{min-height:18px;font-size:12px;margin-top:5px!important}
+/* card-required products: magnetic stripe and yellow badge */
+.band{background:linear-gradient(#2a2a2e,#0c0c0e 18%,#17171a 85%,#000);color:#fff}
+.band b{display:inline-block;flex:none;font:400 11px/1 var(--d);background:#ffd76a;color:#17171a;padding:3px 6px;border-radius:3px}
+/* paper. --u is 1/1000 of the paper's width, so the sheet scales like a print */
+.paper{position:relative;container-type:inline-size;width:min(1000px,100% - 40px);margin:34px auto 50px;background:var(--paper);box-shadow:0 2px 0 #0003,6px 10px 0 #0002}
+.pin{position:absolute;z-index:9;top:-11px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#2b7de0 16% 55%,#134d96);box-shadow:3px 6px 0 #0003}
+.sheet{--u:calc(100cqw/1000);position:relative;height:calc(1406*var(--u));overflow:hidden;font-size:calc(15*var(--u));line-height:1.3;
+background:linear-gradient(90deg,#0000 49.9%,#0000000d 50%,#0000 50.6%),radial-gradient(#00000009 1px,#0000 1.4px) 0 0/7px 7px,var(--paper)}
+.sheet>*,.deal>*{position:absolute}
+/* thick outline: a copy of the text behind the fill, so lines never cut into each other */
+.out{color:#fff;isolation:isolate}
+.out span{position:relative;white-space:pre}
+.out span::before{content:attr(data-t);position:absolute;z-index:-1;left:0;top:0;color:var(--ink);--r:calc(var(--sw,10)*.5*var(--u));text-shadow:calc(var(--r)*1) calc(var(--r)*0) 0 var(--ink),calc(var(--r)*0.95) calc(var(--r)*0.31) 0 var(--ink),calc(var(--r)*0.81) calc(var(--r)*0.59) 0 var(--ink),calc(var(--r)*0.59) calc(var(--r)*0.81) 0 var(--ink),calc(var(--r)*0.31) calc(var(--r)*0.95) 0 var(--ink),calc(var(--r)*0) calc(var(--r)*1) 0 var(--ink),calc(var(--r)*-0.31) calc(var(--r)*0.95) 0 var(--ink),calc(var(--r)*-0.59) calc(var(--r)*0.81) 0 var(--ink),calc(var(--r)*-0.81) calc(var(--r)*0.59) 0 var(--ink),calc(var(--r)*-0.95) calc(var(--r)*0.31) 0 var(--ink),calc(var(--r)*-1) calc(var(--r)*0) 0 var(--ink),calc(var(--r)*-0.95) calc(var(--r)*-0.31) 0 var(--ink),calc(var(--r)*-0.81) calc(var(--r)*-0.59) 0 var(--ink),calc(var(--r)*-0.59) calc(var(--r)*-0.81) 0 var(--ink),calc(var(--r)*-0.31) calc(var(--r)*-0.95) 0 var(--ink),calc(var(--r)*0) calc(var(--r)*-1) 0 var(--ink),calc(var(--r)*0.31) calc(var(--r)*-0.95) 0 var(--ink),calc(var(--r)*0.59) calc(var(--r)*-0.81) 0 var(--ink),calc(var(--r)*0.81) calc(var(--r)*-0.59) 0 var(--ink),calc(var(--r)*0.95) calc(var(--r)*-0.31) 0 var(--ink)}
+/* masthead */
+.mast{left:0;right:0;top:0;height:calc(262*var(--u));background:repeating-conic-gradient(from 0deg at 72% 78%,#e3121b 0 6deg,#f3301f 6deg 12deg)}
+.kicker{z-index:3;left:0;right:0;top:0;background:var(--yel);font-weight:900;font-size:calc(16*var(--u));line-height:calc(28*var(--u));padding:0 calc(50*var(--u))}
+.title{z-index:3;left:calc(18*var(--u));top:calc(36*var(--u));font:400 calc(102*var(--u))/.98 var(--d);--sw:16}
+.title span{display:block}
+.title{color:var(--yel)}
+.fest{z-index:3;left:calc(342*var(--u));top:calc(40*var(--u));font:400 calc(35*var(--u))/1.05 var(--d);--sw:8}
+.fest span{display:block}
+.burst{display:grid;place-content:center;text-align:center;isolation:isolate}
+.burst::before,.burst::after{content:"";position:absolute;z-index:-1;inset:0;background:var(--ink);clip-path:var(--star)}
+.burst::after{inset:calc(5*var(--u));background:var(--bc,var(--yel))}
+.all{z-index:3;left:calc(352*var(--u));top:calc(114*var(--u));width:calc(176*var(--u));height:calc(132*var(--u));font-weight:900;font-size:calc(14*var(--u));line-height:1.05;rotate:-6deg}
+.all b{display:block;font:400 calc(28*var(--u))/1 var(--d);color:var(--red)}
+.all small{font-size:calc(16*var(--u))}
+.sheet[data-lead=can] .all{left:calc(812*var(--u));top:calc(34*var(--u));rotate:7deg}
+/* deals */
+.feat{left:calc(14*var(--u));top:calc(246*var(--u));width:calc(972*var(--u));height:calc(790*var(--u))}
+.feat>.deal{position:absolute}
+.deal:focus-visible{outline-offset:-6px;box-shadow:none}
+.bg{inset:0;z-index:1;border:calc(5*var(--u)) solid var(--ink);background:repeating-conic-gradient(from 0deg at var(--rx,72%) 40%,var(--c) 0 7deg,color-mix(in srgb,var(--c),#fff 24%) 7deg 14deg)}
+.clip{inset:0;z-index:2;pointer-events:none;clip-path:inset(-60cqw -60cqw calc(5*var(--u)) -60cqw)}
+.art{position:absolute;height:calc(var(--H)*var(--s,1)*var(--u));width:auto;right:calc((var(--R,0) + var(--H)*var(--x,0))*var(--u));bottom:calc((var(--B,0) + var(--H)*var(--y,0))*var(--u));--o:calc(var(--ow,3)*var(--u));filter:drop-shadow(var(--o) 0 #fff) drop-shadow(calc(-1*var(--o)) 0 #fff) drop-shadow(0 var(--o) #fff) drop-shadow(0 calc(-1*var(--o)) #fff)}
+.copy{z-index:4}
+.by{display:inline-block;background:var(--ink);color:#fff;font-weight:900;padding:calc(2*var(--u)) calc(10*var(--u));font-size:calc(17*var(--u))}
+.copy h2{font:400 calc(var(--fs)*var(--u))/1.06 var(--d);white-space:nowrap;margin:calc(6*var(--u)) 0}
+.copy h2 span{display:block}
+.info{background:#fff;border:calc(3*var(--u)) solid var(--ink);padding:calc(7*var(--u)) calc(11*var(--u))}
+.en{font:400 calc(21*var(--u))/1.15 var(--d);color:var(--red)}
+.line{font-weight:900;font-size:calc(17*var(--u))}
+.info ul{margin-top:calc(4*var(--u))}
+.info li{padding-left:1em;text-indent:-1em}
+.info li::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.5em;background:var(--red);border-radius:50%;vertical-align:.12em}
+.pack{z-index:4;display:grid;place-items:center;rotate:var(--rot,-5deg);transition:rotate .2s}
+.pack:hover{rotate:0deg}
+.pack img{display:block;max-width:calc(var(--W)*var(--u));max-height:calc(var(--T)*var(--u));border:calc(4*var(--u)) solid #fff;outline:calc(2.5*var(--u)) solid var(--ink)}
+.price{z-index:5;--bc:var(--red);color:#fff;width:calc(var(--P)*var(--u));height:calc(var(--P)*var(--u));rotate:-10deg;line-height:1;font-weight:900;font-size:calc(14*var(--u));white-space:nowrap}
+.price b{font:400 calc(var(--P)*.33*var(--u))/1 var(--d);color:var(--yel)}
+.price small{font-size:inherit}
+.stripe{z-index:4;display:flex;align-items:center;gap:calc(12*var(--u));font-weight:900;font-size:calc(15*var(--u));line-height:1.15;padding:0 calc(14*var(--u));height:calc(46*var(--u));border:solid var(--ink);border-width:0 calc(5*var(--u))}
+.stripe b{font-size:calc(20*var(--u));padding:calc(6*var(--u)) calc(9*var(--u));border-radius:calc(5*var(--u))}
+.mk{z-index:5;border:calc(2.5*var(--u)) solid var(--ink);background:var(--yel);font-weight:900;font-size:calc(14*var(--u));line-height:1.15;padding:calc(4*var(--u)) calc(8*var(--u))}
+.mk:hover{background:#fff}
+/* one: a single giant deal */
+.c1 .deal{inset:0}
+.c1 .stripe{left:0;top:calc(5*var(--u));width:calc(440*var(--u))}
+.c1 .copy{left:calc(22*var(--u));top:calc(20*var(--u));width:calc(var(--cw,380)*var(--u));--fs:min(var(--cap,95),var(--cw,380)/var(--em))}
+.c1 .card .copy{top:calc(62*var(--u))}
+.c1 .copy h2{--sw:15}
+.c1 .by{font-size:calc(22*var(--u))}
+.c1 .en{font-size:calc(29*var(--u))}.c1 .line{font-size:calc(22*var(--u))}.c1 .info ul{font-size:calc(19*var(--u))}
+.c1 .pack{left:calc(24*var(--u));bottom:calc(20*var(--u));width:calc(220*var(--u));height:calc(275*var(--u));--W:220;--T:270}
+.c1 .price{left:calc(235*var(--u));bottom:calc(20*var(--u));--P:185;font-size:calc(19*var(--u))}
+.c1 .art{--H:900;--R:-6}
+/* two: a diagonal clash */
+.c2 .deal{inset:0;pointer-events:none}
+.c2 .deal>*:not(.clip,.bg){pointer-events:auto}
+.c2 .bg{border:0;background:var(--ink)}
+.c2 .bg::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at var(--rx,72%) var(--ry,28%),var(--c) 0 7deg,color-mix(in srgb,var(--c),#fff 24%) 7deg 14deg)}
+.c2 .s0 .bg{clip-path:polygon(0 0,100% 0,100% 66%,0 52%)}
+.c2 .s0 .bg::before{clip-path:polygon(.5% .6%,99.5% .6%,99.5% 65.2%,.5% 51.3%)}
+.c2 .s1 .bg{clip-path:polygon(0 53.4%,100% 67.4%,100% 100%,0 100%)}
+.c2 .s1 .bg::before{clip-path:polygon(.5% 54.2%,99.5% 68.1%,99.5% 99.4%,.5% 99.4%)}
+.c2 .s1{--rx:18%;--ry:75%}
+.c2 .s0 .clip{clip-path:polygon(-20% -60%,120% -60%,120% 68%,-20% 48.5%)}
+.c2 .s0 .art{--H:640;--B:262;--R:-4}
+.c2 .s1 .art{--H:445;--ow:2.5;right:auto;left:calc((14 + var(--H)*var(--lx,0))*var(--u))}
+.c2 .s0 .stripe{left:0;top:calc(5*var(--u));width:calc(500*var(--u))}
+.c2 .s0 .copy{left:calc(20*var(--u));top:calc(14*var(--u));width:calc(490*var(--u));--fs:min(76,370/var(--em))}
+.c2 .s0.card .copy{top:calc(56*var(--u));--fs:min(calc(300/var(--em)),84)}
+.c2 .copy h2{--sw:13}
+.c2 .s0 .info{width:calc(365*var(--u))}
+.c2 .s0 .pack{left:calc(400*var(--u));top:calc(205*var(--u));width:calc(150*var(--u));height:calc(215*var(--u));--W:160;--T:210;--rot:5deg}
+.c2 .s0 .price{left:calc(402*var(--u));top:calc(20*var(--u));--P:128}
+.c2 .s0.card .price{top:calc(54*var(--u))}
+.c2 .s1 .copy{left:calc(392*var(--u));top:calc(477*var(--u));width:calc(330*var(--u));--fs:min(64,550/var(--tot))}
+.c2 .s1 .by{rotate:6.5deg;transform-origin:0 0}
+.c2 .s1 h2{rotate:6.5deg;transform-origin:0 50%;margin:0 0 calc(26*var(--u))}
+.c2 .s1 h2 span{display:inline-block}
+.c2 .s1 .pack{right:calc(20*var(--u));bottom:calc(16*var(--u));width:calc(120*var(--u));height:calc(150*var(--u));--W:128;--T:150}
+.c2 .s1 .info{width:calc(318*var(--u))}
+.c2 .s1 .price{right:calc(142*var(--u));bottom:calc(9*var(--u));--P:106}
+.c2 .s1 .stripe{left:calc(392*var(--u));width:calc(318*var(--u));bottom:calc(6*var(--u));font-size:calc(14*var(--u))}
+.c2 .s1 .mk{right:calc(138*var(--u));top:calc(632*var(--u))}
+/* three: a wide lead over two smaller deals */
+.c3 .s0{left:0;top:0;width:100%;height:calc(432*var(--u))}
+.c3 .s0 .stripe{left:0;top:calc(5*var(--u));width:calc(600*var(--u))}
+.c3 .s0 .copy{left:calc(20*var(--u));top:calc(14*var(--u));width:calc(480*var(--u));--fs:min(94,438/var(--em))}
+.c3 .s0.card .copy{top:calc(58*var(--u));--fs:min(72,438/var(--em))}
+.c3 .copy h2{--sw:14}
+.c3 .s0 .info{width:calc(330*var(--u))}
+.c3 .s0 .pack{left:calc(385*var(--u));top:calc(204*var(--u));width:calc(180*var(--u));height:calc(182*var(--u));--W:180;--T:176;--rot:5deg}
+.c3 .s0 .price{left:calc(476*var(--u));top:calc(66*var(--u));--P:130}
+.c3 .s0 .art{--H:560;--R:-4}
+.c3 .s1,.c3 .s2{top:calc(440*var(--u));width:calc(482*var(--u));height:calc(350*var(--u))}
+.c3 .s2{left:calc(490*var(--u))}
+.c3 .s1{left:0}
+.c3 .s1 .bg,.c3 .s2 .bg{background:var(--yel)}
+.c3 .s2 .bg{background-color:#fff}
+.c3 .s1 .clip,.c3 .s2 .clip{inset:calc(5*var(--u)) calc(5*var(--u)) auto auto;width:calc(206*var(--u));height:calc(196*var(--u));clip-path:inset(-60cqw -60cqw 0 -60cqw);background:var(--c);border:solid var(--ink);border-width:0 0 calc(4*var(--u)) calc(4*var(--u))}
+.c3 .s1 .art,.c3 .s2 .art{--H:268;--ow:2.2;--R:4}
+.c3 .s1 .copy,.c3 .s2 .copy{left:calc(14*var(--u));top:calc(13*var(--u));width:calc(250*var(--u));--fs:min(49,248/var(--em))}
+.c3 .s1 h2,.c3 .s2 h2{--sw:9;color:#fff}
+.c3 .s1 .by,.c3 .s2 .by{font-size:calc(15*var(--u))}
+.c3 .s1 .en,.c3 .s2 .en{font-size:calc(17*var(--u))}
+.c3 .s1 .line,.c3 .s2 .line{font-size:calc(15*var(--u))}
+.c3 .s1 .info,.c3 .s2 .info{border:0;background:none;padding:0;font-size:calc(14.2*var(--u))}
+.c3 .s1 .pack,.c3 .s2 .pack{right:calc(10*var(--u));bottom:calc(12*var(--u));width:calc(104*var(--u));height:calc(126*var(--u));--W:104;--T:126}
+.c3 .s1 .price,.c3 .s2 .price{right:calc(112*var(--u));bottom:calc(30*var(--u));--P:94}
+.c3 .s1 .mk,.c3 .s2 .mk{left:calc(14*var(--u));bottom:calc(12*var(--u))}
+.c3 .s1 .stripe,.c3 .s2 .stripe{left:0;top:calc(5*var(--u));width:calc(278*var(--u));height:calc(42*var(--u));font-size:calc(14*var(--u));gap:calc(8*var(--u));padding:0 calc(8*var(--u))}
+.c3 .s1.card .copy,.c3 .s2.card .copy{top:calc(53*var(--u));--fs:min(48,258/var(--em))}
+/* also in store */
+.also{left:calc(14*var(--u));top:calc(1044*var(--u));width:calc(972*var(--u))}
+.also h2{background:var(--red);color:#fff;font:400 calc(19*var(--u))/calc(28*var(--u)) var(--d);padding:0 calc(12*var(--u))}
+.tiles{display:grid;grid-template-columns:repeat(var(--n),1fr);border:calc(3*var(--u)) solid var(--ink);border-width:0 calc(3*var(--u)) calc(3*var(--u))}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;border:0;border-left:calc(2*var(--u)) dashed var(--ink);background:#fff;padding:calc(8*var(--u)) calc(2*var(--u)) calc(6*var(--u));height:calc(161*var(--u));text-align:center;font-size:calc(14*var(--u));line-height:1.15;min-width:0}
+.tile:first-child{border-left:0}
+.tile:nth-child(even){background:#fff7b8}
+button.tile:hover{background:var(--yel)}
+.tile:focus-visible{z-index:2}
+.tile img{display:block;margin:0 auto calc(5*var(--u));height:calc(80*var(--u));max-width:92%;object-fit:contain}
+.tile b{display:block}
+.tile b span{display:block;white-space:nowrap}
+.tile .band{position:absolute;left:0;right:0;top:calc(60*var(--u));padding:calc(3*var(--u)) 0;line-height:1}
+.tile .band b{display:inline-block;font-size:calc(14.5*var(--u));padding:calc(3*var(--u)) calc(7*var(--u))}
+.tile.card img{height:calc(50*var(--u));margin-bottom:calc(35*var(--u))}
+.filler{display:none}
+/* coupons */
+.coupons{left:calc(14*var(--u));top:calc(1246*var(--u));width:calc(972*var(--u));display:grid;grid-template-columns:repeat(3,1fr);border:calc(3*var(--u)) dashed var(--ink)}
+.coupon{position:relative;height:calc(108*var(--u));padding:calc(10*var(--u)) calc(12*var(--u)) 0 calc(88*var(--u));background:var(--b);border-left:calc(3*var(--u)) dashed var(--ink)}
+.coupon:first-child{border-left:0}
+.coupon h3{font:400 calc(23*var(--u))/1.1 var(--d)}
+.coupon h3 small{display:block;font-size:calc(15*var(--u))}
+.coupon p{margin-top:calc(4*var(--u))}
+.coupon>i{position:absolute;left:calc(12*var(--u));top:calc(20*var(--u));width:calc(66*var(--u));height:calc(66*var(--u));border:calc(4*var(--u)) double var(--red);border-radius:50%;color:var(--red);font:400 calc(34*var(--u))/calc(56*var(--u)) var(--d);text-align:center;rotate:-12deg}
+.snip{z-index:3;left:calc(26*var(--u));top:calc(1235*var(--u));width:calc(34*var(--u));height:calc(24*var(--u))}
+.foot{left:calc(16*var(--u));right:calc(16*var(--u));top:calc(1364*var(--u));font-size:calc(14*var(--u));line-height:1.25;text-align:center;text-wrap:balance}
+.foot span{display:inline-block}
+/* where each cut-out sits: s size, x / y / lx offsets as a share of the slot height */
+.a-can{--s:.94}.c1 .a-can{--s:.82;--y:.13}.c1 .a-choco{--s:.82;--y:.14}.c1 .a-tin{--s:.9;--x:-.055;--y:.1}.c1 .a-bento{--s:.98}.c2 .s0 .a-bento{--s:.92}.c2 .s0 .a-onigiri{--s:.72}
+.c1 [data-id=onigiri],.c1 [data-id=popper]{--cw:335}.c1 [data-id=lamb]{--cw:360}.c1 [data-id=bento]{--cap:78}
+.c2 .s0[data-id=onigiri] .pack{--W:130;left:calc(385*var(--u))}.c3 .s0[data-id=onigiri] .pack{--W:140;left:calc(358*var(--u))}.c3 .s0[data-id=onigiri] .price{left:calc(408*var(--u))}
+[data-id=bento]>.clip{clip-path:inset(-60cqw calc(5*var(--u)) calc(5*var(--u)) -60cqw)}[data-id=bento]{--R:5}.a-choco{--s:.86;--x:-.07}.a-ramen{--s:.9;--y:.01}.a-onigiri{--s:.78}.a-tin{--s:1.06;--x:-.02}
+/* phone: the same flyer refolded. --u becomes 1/390 of the width */
+@media screen and (max-width:830px){.paper{width:min(560px,100% - 12px);margin-top:22px}.pin{left:3px!important}.pin+.pin{left:auto!important;right:3px!important}.picks{grid-template-columns:repeat(2,1fr)}.picks b{font-size:12px}.bar{padding:10px 8px}.top strong{width:100%}}
+@container (max-width:785px){
+.sheet{--u:calc(100cqw/390);height:auto;font-size:calc(13*var(--u));padding-bottom:calc(14*var(--u))}
+.feat,.also,.coupons,.foot{position:relative;left:auto;right:auto;top:auto;width:auto;margin:0 calc(8*var(--u))}
+.feat{height:auto;padding-top:calc(232*var(--u))}
+.mast{height:calc(260*var(--u))}
+.kicker{font-size:max(11px,calc(12*var(--u)));line-height:calc(22*var(--u));padding:0 calc(6*var(--u));white-space:nowrap;text-align:center;letter-spacing:-.04em}
+.title{left:calc(10*var(--u));top:calc(30*var(--u));font-size:calc(61*var(--u));--sw:11;white-space:nowrap}.title span{display:inline-block}
+.fest{left:calc(12*var(--u));top:calc(95*var(--u));font-size:calc(23*var(--u));--sw:6;white-space:nowrap}.fest span{display:inline-block}
+.all,.sheet[data-lead=can] .all{left:calc(6*var(--u));top:calc(126*var(--u));width:calc(140*var(--u));height:calc(110*var(--u));font-size:max(11px,calc(12*var(--u)));rotate:-6deg}
+.all b{font-size:calc(24*var(--u))}.all small{font-size:calc(13*var(--u))}
+.sheet .feat>.deal{position:relative;inset:auto;left:auto;top:auto;width:auto;height:auto;display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:calc(8*var(--u)) calc(10*var(--u));padding:calc((var(--zone) + 12)*var(--u)) calc(12*var(--u)) calc(16*var(--u))}
+.sheet .deal>*:not(.bg,.clip){position:relative;inset:auto!important}
+.sheet .deal .clip{inset:0 calc(4*var(--u)) auto;width:auto;height:calc(var(--zone)*var(--u));clip-path:inset(-60cqw -60cqw 0 -60cqw);border:solid var(--ink);border-width:0 0 calc(4*var(--u))}
+.sheet.c3 .s1 .clip,.sheet.c3 .s2 .clip{top:calc(4*var(--u))}
+.sheet .deal .art{--B:0;--ow:2.2;left:auto;right:calc((var(--R,0) + var(--H)*var(--x,0))*var(--u))}
+.bg{border-width:calc(4*var(--u));--rx:60%}
+.sheet .deal .stripe{width:calc(100% + 24*var(--u));margin:calc(-12*var(--u)) calc(-12*var(--u)) 0;height:auto;padding:calc(7*var(--u)) calc(12*var(--u));font-size:calc(13*var(--u));border-width:0 calc(4*var(--u))}
+.stripe b{font-size:calc(17*var(--u))}
+.sheet .deal .copy{width:100%;--sw:11}
+.sheet .deal .copy h2{rotate:none;margin:calc(6*var(--u)) 0 calc(8*var(--u));--sw:11}
+.sheet .deal .copy h2 span{display:block}
+.sheet .deal .by{font-size:calc(15*var(--u));rotate:none}
+.sheet .deal .info{width:auto;font-size:calc(14.5*var(--u))}
+.sheet .deal .en{font-size:calc(20*var(--u))}.sheet .deal .line{font-size:calc(16*var(--u))}
+.sheet .deal .pack{width:calc(200*var(--u));height:auto;min-height:calc(150*var(--u));--W:190;--T:190}
+.sheet .deal .price{--P:138;font-size:calc(15*var(--u))}
+.sheet .deal .mk{font-size:calc(13*var(--u))}
+.c1 .deal,.c3 .s0,.c2 .deal{--zone:250}
+.c1 .deal{--zone:310}
+.sheet .deal .copy{--fs:min(74,350/var(--em))}
+.c1 .art{--H:410;--R:-4}.c3 .s0 .art,.c2 .s0 .art{--H:345;--R:0}
+/* the diagonal survives as a slanted seam */
+.c2 .s0{--zone:240;margin-bottom:calc(-38*var(--u))}
+.sheet.c2 .feat>.s0{padding-bottom:calc(62*var(--u))}
+.c2 .s0 .bg{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 44*var(--u)))}
+.c2 .s0 .bg::before{clip-path:polygon(1% 4px,99% 4px,99% calc(100% - 5*var(--u)),1% calc(100% - 48*var(--u)))}
+.c2 .s1 .bg{clip-path:polygon(0 0,100% calc(44*var(--u)),100% 100%,0 100%)}
+.c2 .s1 .bg::before{clip-path:polygon(1% 5px,99% calc(48*var(--u)),99% calc(100% - 4px),1% calc(100% - 4px))}
+.c2 .s1{--zone:260}
+.sheet.c2 .deal.s1 .art{--H:300;right:auto;left:calc((6 + var(--H)*var(--lx,0))*var(--u))}
+/* two small deals stay side by side */
+.c3 .feat{display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--u))}
+.c3 .s0{grid-column:1/-1}
+.sheet.c3 .s1,.sheet.c3 .s2{--zone:150;align-content:flex-start;column-gap:calc(6*var(--u))}
+.sheet.c3 .feat>.s1,.sheet.c3 .feat>.s2{padding-inline:calc(9*var(--u));min-width:0}
+.sheet.c3 .s1 .art,.sheet.c3 .s2 .art{--H:182;--R:8;--ow:1.8}
+.sheet.c3 .s1 .copy,.sheet.c3 .s2 .copy{--fs:min(38,164/var(--em))}
+.sheet.c3 .s1 h2,.sheet.c3 .s2 h2{--sw:7}
+.sheet.c3 .s1 .info,.sheet.c3 .s2 .info{font-size:max(11px,calc(12.5*var(--u)));line-height:1.25}
+.sheet.c3 .s1 .by,.sheet.c3 .s2 .by{font-size:calc(13*var(--u))}
+.sheet.c3 .s1 .en,.sheet.c3 .s2 .en{font-size:calc(16*var(--u))}
+.sheet.c3 .s1 .line,.sheet.c3 .s2 .line{font-size:calc(13*var(--u))}
+.sheet.c3 .s1 .pack,.sheet.c3 .s2 .pack{width:calc(82*var(--u));min-height:0;--W:80;--T:108}
+.sheet.c3 .s1 .price,.sheet.c3 .s2 .price{--P:78;font-size:max(11px,calc(11.5*var(--u)));margin-left:calc(-8*var(--u))}
+.sheet.c3 .s1 .stripe,.sheet.c3 .s2 .stripe{display:block;font-size:max(11px,calc(12*var(--u)));width:calc(100% + 18*var(--u));margin-inline:calc(-9*var(--u))}
+.sheet.c3 .s1 .stripe b,.sheet.c3 .s2 .stripe b{margin-bottom:calc(5*var(--u))}
+.sheet.c3 .s1 .stripe span,.sheet.c3 .s2 .stripe span{display:block}
+.also{margin-top:calc(12*var(--u))}
+.also h2{font-size:calc(17*var(--u))}
+.tiles{grid-template-columns:repeat(var(--m),1fr)}
+.tile{font-size:max(11px,calc(12*var(--u)));height:calc(158*var(--u));border-top:calc(2*var(--u)) dashed var(--ink);margin-top:calc(-2*var(--u))}
+.tile .band b{font-size:calc(13*var(--u))}
+.filler{display:flex;background:var(--red)!important;color:#fff;padding-top:calc(40*var(--u))}
+.filler b{font:400 calc(17*var(--u))/1.2 var(--d);margin-bottom:calc(6*var(--u))}
+.coupons{display:block;margin-top:calc(28*var(--u))}
+.coupon{height:auto;min-height:calc(88*var(--u));padding-bottom:calc(10*var(--u));border-left:0;border-top:calc(3*var(--u)) dashed var(--ink)}
+.coupon:first-child{border-top:0}
+.coupon>i{top:calc(12*var(--u))}
+.snip{position:relative;display:block;left:calc(22*var(--u));top:calc(13*var(--u));margin-top:calc(-24*var(--u));margin-bottom:0;float:left}
+.foot{margin-top:calc(12*var(--u));font-size:max(11px,calc(12*var(--u)))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@page{size:A4 portrait;margin:0}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+html,body{background:none;height:auto}
+.bar,.pin,.mk{display:none!important}
+.paper{width:210mm;margin:0;box-shadow:none;break-inside:avoid;overflow:hidden}
+}
+</style>
+<div class="bar"><div>
+  <div class="top" role="group" aria-label="Flyer actions"><strong id="choose">目玉商品をえらぶ / Choose up to 3 deals</strong><button type="button" id="any">おまかせ / Surprise me</button><button type="button" id="print">Print</button></div>
+  <div class="picks" role="group" aria-labelledby="choose"></div>
+  <p class="say" aria-live="polite"></p>
+</div></div>
+<main class="paper"><span class="pin" style="left:18px"></span><span class="pin" style="right:18px"></span>
+<div class="sheet">
+  <div class="mast"></div>
+  <p class="kicker">コンビニクラウド 今週のチラシ / Konbini Cloud weekly flyer</p>
+  <h1 class="title out" aria-label="無料枠まつり"><span data-t="無料枠">無料枠</span><span data-t="まつり">まつり</span></h1>
+  <p class="fest out"><span data-t="Free Tier">Free Tier </span><span data-t="Festival">Festival</span></p>
+  <p class="all burst"><b><small>ぜんぶ</small><br>¥0 から</b>everything<br>starts at ¥0</p>
+  <section class="feat" aria-label="目玉商品 / Featured deals"></section>
+  <section class="also" aria-labelledby="also"><h2 id="also">そのほかの品 / Also in store</h2><div class="tiles"></div></section>
+  <svg class="snip" viewBox="0 0 34 24" aria-hidden="true"><g fill="none" stroke="#1a1412" stroke-width="3"><circle cx="7" cy="6" r="4.5" fill="#fdfaf0"/><circle cx="7" cy="18" r="4.5" fill="#fdfaf0"/><path d="M11 8L32 19M11 16L32 5" stroke-linecap="round"/></g></svg>
+  <section class="coupons" aria-label="クーポン / Coupons">
+    <div class="coupon" style="--b:#d9efff"><i aria-hidden="true">眠</i><h3>ねむる券 <small>Nap coupon</small></h3><p>Neon databases sleep after 5 idle minutes</p></div>
+    <div class="coupon" style="--b:#ffe0e0"><i aria-hidden="true">再</i><h3>やりなおし券 <small>Retry coupon</small></h3><p>A failed step stops the build. Fix it and push again</p></div>
+    <div class="coupon" style="--b:#e2f7d3"><i aria-hidden="true">味</i><h3>ひとくち券 <small>Tasting coupon</small></h3><p>Preview every push before it ships (Vercel)</p></div>
+  </section>
+  <p class="foot"><span>架空のお店です。本物のサービスの無料枠は各公式サイトで確認してください。/</span> <span>An imaginary shop. Check each service's official site for current free limits.</span></p>
+</div></main>
+<script>
+// Same entries as PRODUCTS in shelf.html, plus the flyer's own fields: art (cut-out), alt, br (name split into headline lines).
+// card: true marks a service that needs a payment card.
+const PRODUCTS = {
+  can: { board: '05-anime-drink', c: '#ff8a2a', mock: 'energy-drink-can', jp: '0ms エナジードリンク', en: 'Cold-Start Energy Drink', by: 'Cloudflare Workers', line: 'Boots before you do.', facts: ['Runs your code close to visitors', 'Made for near-instant starts'],
+    art: 'runner-v2', alt: 'A runner in an orange racing jacket sprinting at full speed', br: ['0ms エナジー', 'ドリンク'], em: 7 },
+  ice: { board: '09b-soda-ice', c: '#0c4a75', jp: 'ぐっすりソーダアイス', en: 'Scale-to-Zero Soda Ice', by: 'Neon', line: 'Snap off a copy. The elephant naps until you call.', facts: ['Branching copies your database, data included', 'Sleeps after 5 idle minutes, wakes in under a second'],
+    art: 'twin-soda-ice', alt: 'A sleepy person holding two soda ice pops, one with a napping elephant inside and one with the elephant awake', br: ['ぐっすり', 'ソーダアイス'], em: 6 },
+  choco: { board: '04-anime-chocolate', c: '#8a2456', mock: 'chocolate-box', jp: '個人開発チョコ', en: 'Personal Project Chocolate', by: 'Vercel', line: 'Nobody asked. I made it anyway.', facts: ['Hobby plan for personal, non-commercial projects', 'Push, get a preview, ship it'],
+    art: 'console-builder', alt: 'A maker sitting on the floor building a handheld game console, helped by a small cardboard robot', br: ['個人開発', 'チョコ'], em: 4 },
+  warmer: { board: '08d-runner-warmer', c: '#f04e1a', mock: 'hand-warmer-packet', jp: '使い捨てランナーカイロ', en: 'Single-Use Runner Warmer', by: 'GitHub Actions', line: 'Heated by running your tests.', facts: ['ubuntu-slim gives each job a fresh container', 'Lasts up to 15 minutes, then it is thrown away'],
+    art: 'hand-warmer', alt: 'A person in a thick scarf happily pressing a hand warmer to their cheek', br: ['使い捨て', 'ランナーカイロ'], em: 7 },
+  ramen: { board: '08b-build-ramen', c: '#c8161d', jp: '三分ビルド麺', en: '3-Minute Build Ramen', by: 'GitHub Actions', line: 'Tasted before it is served, tested before it ships.', facts: ['Steps run in order, and by default a failed step stops the job', 'Can start by itself, such as on every push'],
+    art: 'ramen-taste-test', alt: 'A cook tasting noodles from a bowl of ramen with a timer at hand', br: ['三分', 'ビルド麺'], em: 4 },
+  bento: { board: '06-anime-bento', c: '#3ecf8e', mock: 'bento-box', jp: '行レベル弁当', en: 'Row-level Bento', by: 'Supabase', line: 'The frog checks whose lunch it is.', facts: ['Row Level Security shows people only the rows they may see', 'The database enforces it, not just your app'],
+    art: 'frog-bouncer', alt: 'A person holding a bento box guarded by small green frogs', br: ['行レベル', '弁当'], em: 4 },
+  onigiri: { board: '07b-drop-onigiri', c: '#2ec4b6', jp: 'ドロップおにぎり', en: 'Netlify Drop Onigiri', by: 'Netlify', line: 'Drop in a folder, get a live site.', facts: ['Also inside: previews, rollback, forms and functions', 'Free HTTPS on every site'],
+    art: 'folder-onigiri', alt: 'A cheerful person holding up a yellow folder and a rice ball', br: ['ドロップ', 'おにぎり'], em: 4 },
+  lamb: { board: '15b-lambda-skewer', card: true, c: '#ff9d2e', jp: 'ラムだ！串', en: 'Lamb-da Skewer', by: 'AWS Lambda', line: 'Asleep until you call.', facts: ['1 million requests a month free', 'Nothing runs, and nothing is billed, while it is idle'],
+    art: 'lamb-skewer-cook', alt: 'A half-awake cook with curly horns, holding a big lamb skewer and a call bell', br: ['ラムだ！串'], em: 5 },
+  tin: { board: '16b-dynamodb-key-tin', card: true, c: '#2f55d4', jp: 'ダイナモ缶', en: 'Dynamo Tin', by: 'Amazon DynamoDB', line: 'Did you bring your key?', facts: ['Looks items up by key, and items need not match', '25 GB of storage free'],
+    art: 'key-keeper', alt: 'A key keeper in a blue suit sitting on a giant tin with a huge key over one shoulder', br: ['ダイナモ缶'], em: 5 },
+  popper: { board: '17b-sns-party-popper', card: true, c: '#d6246e', jp: '一斉クラッカー', en: 'Fan-Out Popper', by: 'Amazon SNS', line: 'Why tell everyone one at a time?', facts: ['Publish once and every subscriber gets it', '1 million publishes a month free'],
+    art: 'party-popper', alt: 'A laughing person in a party hat about to fire a giant party popper', br: ['一斉', 'クラッカー'], em: 5 },
+};
+const IDS = Object.keys(PRODUCTS), START = ['can', 'ice', 'lamb'];
+const $ = (s) => document.querySelector(s), sheet = $('.sheet'), feat = $('.feat'), tiles = $('.tiles'), picks = $('.picks'), say = $('.say');
+let chosen = []; // display order, lead first
+let age = [];    // the same ids, oldest choice first
+
+// starburst outline shared by every price burst
+const star = (n, inner) => `polygon(${Array.from({ length: n * 2 }, (_, i) => { const r = i % 2 ? inner : 50, a = Math.PI * i / n; return `${(50 + r * Math.sin(a)).toFixed(1)}% ${(50 - r * Math.cos(a)).toFixed(1)}%`; }).join()})`;
+sheet.style.setProperty('--star', star(18, 41));
+$('.all').style.setProperty('--star', star(22, 45));
+
+const badge = '<b lang="ja">要カード</b>';
+const split = (p) => p.br.map((l) => `<span data-t="${l}">${l}</span>`).join('');
+picks.innerHTML = IDS.map((id) => { const p = PRODUCTS[id]; return `<button type="button" data-id="${id}" aria-pressed="false"><b>${p.jp}</b>${p.by}<i></i>${p.card ? `<span class="band">${badge}</span>` : ''}</button>`; }).join('');
+
+const deal = (id, i) => {
+  const p = PRODUCTS[id];
+  return `<article class="deal s${i}${p.card ? ' card' : ''}" data-id="${id}" tabindex="-1" aria-label="${p.jp} / ${p.en}" style="--c:${p.c};--em:${p.em};--tot:${p.jp.length - (id === 'can' ? 1.4 : 0)}">
+    <div class="bg"></div><div class="clip"><img class="art a-${id}" src="assets/${p.art}.png" alt="${p.alt}"></div>
+    ${p.card ? `<div class="stripe band">${badge}<span>After 6 months: Paid plan, card on file.</span></div>` : ''}
+    <div class="copy"><p class="by">${p.by}</p><h2 class="out" aria-label="${p.jp}">${split(p)}</h2>
+      <div class="info"><p class="en">${p.en}</p><p class="line">${p.line}</p><ul>${p.facts.map((f) => `<li>${f}</li>`).join('')}</ul></div></div>
+    <a class="pack" href="boards/${p.board}.html" title="See the packaging"><img src="${p.mock ? `mockups/${p.mock}` : `previews/${p.board}`}.png" alt="See the packaging: ${p.en}"></a>
+    <p class="price burst"><b>¥0</b><span>無料枠</span><small>free tier</small></p>
+    ${i ? `<button type="button" class="mk" data-lead="${id}" aria-label="目玉にする / Make it the lead: ${p.en}">目玉にする<br>Make it the lead</button>` : ''}
+  </article>`;
+};
+const tile = (id) => {
+  const p = PRODUCTS[id];
+  return `<button type="button" class="tile${p.card ? ' card' : ''}" data-id="${id}" title="Feature this"><img src="previews/${p.board}.png" alt="">${p.card ? `<span class="band">${badge}</span>` : ''}<b>${split(p)}</b>${p.by}</button>`;
+};
+
+function render(ids, message = '') {
+  chosen = ids;
+  age = [...age.filter((id) => ids.includes(id)), ...ids.filter((id) => !age.includes(id))];
+  const rest = IDS.filter((id) => !ids.includes(id));
+  sheet.className = `sheet c${ids.length}`;
+  sheet.dataset.lead = ids[0];
+  feat.innerHTML = ids.map(deal).join('');
+  tiles.style.setProperty('--n', rest.length);
+  tiles.style.setProperty('--m', rest.length === 9 ? 3 : 4);
+  tiles.innerHTML = rest.map(tile).join('') + (rest.length === 7 ? '<div class="tile filler" aria-hidden="true"><b>毎度<br>あり！</b>Thank you!</div>' : '');
+  picks.querySelectorAll('button').forEach((b) => { const n = ids.indexOf(b.dataset.id) + 1; b.setAttribute('aria-pressed', !!n); b.querySelector('i').textContent = n || ''; });
+  say.textContent = message;
+  history.replaceState(null, '', `#${ids}`);
+}
+const name = (id) => PRODUCTS[id].en;
+const show = (id) => { const d = feat.querySelector(`[data-id=${id}]`); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'nearest' }); };
+
+function add(id) {
+  if (chosen.length < 3) return render([...chosen, id], `${name(id)} is now a featured deal.`);
+  const out = age.find((x) => x !== chosen[0]);
+  render([...chosen.filter((x) => x !== out), id], `${name(id)} replaces ${name(out)}.`);
+}
+function toggle(id) {
+  if (!chosen.includes(id)) return add(id);
+  if (chosen.length === 1) { say.textContent = ''; setTimeout(() => { say.textContent = 'ひとつは残してね。The flyer needs at least one deal.'; }, 50); return; }
+  render(chosen.filter((x) => x !== id), `${name(id)} went back on the shelf.`);
+}
+function fromHash() {
+  const ids = [...new Set(location.hash.slice(1).split(','))].filter((id) => IDS.includes(id)).slice(0, 3);
+  age = [];
+  render(ids.length ? ids : START);
+}
+picks.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) toggle(b.dataset.id); });
+tiles.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { add(b.dataset.id); show(b.dataset.id); } });
+feat.addEventListener('click', (e) => { const id = e.target.closest('[data-lead]')?.dataset.lead; if (id) { render([id, ...chosen.filter((x) => x !== id)], `${name(id)} is now the lead deal.`); show(id); } });
+$('#any').addEventListener('click', () => {
+  let ids;
+  do { ids = IDS.map((id) => [Math.random(), id]).sort((a, b) => a[0] - b[0]).slice(0, 3).map((x) => x[1]); } while (ids.join() === chosen.join());
+  age = [];
+  render(ids, `Today's picks: ${ids.map(name).join(', ')}.`);
+});
+$('#print').addEventListener('click', () => window.print());
+addEventListener('hashchange', fromHash);
+fromHash();
+</script>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konbini Cloud receipt posts</title>
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#dfe9ec;color:#17272f;font:500 16px/1.5 'Zen Kaku Gothic New',sans-serif}
+h1,h2,legend{font-family:'Dela Gothic One',sans-serif;font-weight:400;margin:0;line-height:1.2}
+header{background:linear-gradient(#ff8a2a 0 33%,#fff 33% 45%,#00a37a 45% 78%,#fff 78% 88%,#d92d4a 88%) 0 100%/100% 20px no-repeat #fff;padding:14px 28px 34px;display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+h1{font-size:28px}
+main{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:28px;max-width:1400px;margin:auto;padding:24px 28px;align-items:start}
+fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
+legend,h2{font-size:18px;padding:0;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.fmts{grid-template-columns:repeat(3,1fr)}
+.opts button{display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 10px;border:2px solid #17272f;border-radius:6px;background:#fff;color:inherit;font:inherit;line-height:1.2;text-align:left;cursor:pointer}
+.opts button::before{content:"";flex:none;width:14px;height:32px;border-radius:3px;background:var(--c)}
+.opts small{display:block;font-size:13px}
+.opts b{font-weight:900}
+.fmts button{justify-content:center;flex-direction:column;gap:5px;padding:8px 4px}
+.fmts button::before{width:calc(24px*var(--r));height:24px;border-radius:2px;background:#0000;border:2px solid currentColor}
+.opts button:hover{background:#fff3c4}
+.opts [aria-pressed=true],.opts [aria-pressed=true]:hover{background:#17272f;color:#fff}
+:focus-visible{outline:4px solid #0067c5;outline-offset:3px;border-radius:6px}
+.fit{position:relative;margin:auto;overflow:hidden}
+.cmd,.box textarea{width:100%;border:2px solid #17272f;border-radius:6px;background:#fff;color:inherit;padding:10px;font:500 15px/1.5 'Zen Kaku Gothic New',sans-serif;resize:vertical;display:block}
+.exp{max-width:620px;margin:18px auto 0}
+.exp p{margin:0 0 6px}
+.row{display:flex;gap:8px;align-items:stretch}
+.cmd{font-family:Consolas,monospace;font-size:14px;min-width:0}
+.copy{flex:none;font:900 15px 'Zen Kaku Gothic New',sans-serif;border:2px solid #17272f;border-radius:99px;padding:8px 18px;background:#17272f;color:#fff;cursor:pointer}
+.box{margin-bottom:22px}.box textarea{height:250px;margin-bottom:8px}.box+.box textarea{height:210px}
+.say{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;max-width:calc(100vw - 32px);width:max-content;margin:0;padding:10px 20px;border-radius:99px;background:#ffd93d;color:#17272f;border:2px solid #17272f;font-weight:900}.say:empty{border:0;padding:0}
+@media(max-width:1150px){main{grid-template-columns:250px minmax(0,1fr)}.texts{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
+@media(max-width:760px){header{padding:12px 16px 32px}main{grid-template-columns:minmax(0,1fr);padding:16px;gap:20px}.pick .opts:not(.fmts){grid-template-columns:1fr 1fr}.opts button{padding:5px 8px}.texts{grid-template-columns:minmax(0,1fr)}.row{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* export: nothing but the post, at 1:1 */
+.export header,.export .pick,.export .exp,.export .texts{display:none}
+.export{background:none;min-height:0}.export main{display:block;padding:0;margin:0;max-width:none}.export .fit{margin:0}
+
+/* the post */
+.post{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--bg);color:#17171a;line-height:1.25;font-size:24px;-webkit-text-size-adjust:none}
+.post>*,.post svg{position:absolute}
+.post svg{overflow:visible;left:0;top:0}
+.post p,.post ul{margin:0;padding:0;list-style:none}
+.post .d,.post .hd b,.post .nm,.post .t{font-family:'Dela Gothic One',sans-serif;font-weight:400;line-height:1.1}
+.man{height:auto;filter:drop-shadow(2px 0px 0 var(--ol)) drop-shadow(-2px 0px 0 var(--ol)) drop-shadow(0px 2px 0 var(--ol)) drop-shadow(0px -2px 0 var(--ol)) drop-shadow(2px 0px 0 var(--ol)) drop-shadow(-2px 0px 0 var(--ol)) drop-shadow(0px 2px 0 var(--ol)) drop-shadow(0px -2px 0 var(--ol))}
+.paper{transform-origin:50% 50%}
+.g{position:absolute}
+.dash{border-top:4px dashed #17171a}
+.hd{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 14px;padding-bottom:8px;margin-bottom:12px;border-bottom:4px dashed #17171a}
+.hd b{font-size:42px;white-space:nowrap}.hd span{font-weight:900;white-space:nowrap}
+.nm{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;font-size:40px}
+.nm span{word-break:keep-all;min-width:0}.nm i{font-style:normal;white-space:nowrap;font-size:32px}
+.it p{font-weight:900;font-size:26px}.it p+p{font-weight:500;font-size:24px}
+.fx li{padding-left:24px;position:relative;font-weight:500;font-size:25px;margin-top:8px}
+.fx li::before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:11px;background:#17171a}
+.sub{display:flex;justify-content:space-between;font-weight:900;font-size:30px;margin-top:10px;padding-top:6px;border-top:4px dashed #17171a}
+.a.wide{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+.a.wide .hd,.a.wide .sub{grid-column:1/-1}.a.wide .hd b{font-size:50px}.a.wide .fx li:first-child{margin-top:0}
+.a.one{grid-template-columns:1.1fr 1fr}
+.a.stack .hd{display:block}.a.stack .nm{flex-wrap:wrap;gap:4px 16px}.a.stack .nm i{margin-left:auto}.a.wide .nm span{white-space:nowrap}.a.wide wbr{display:none}.a.one .hd b{font-size:44px}
+.t{display:flex;line-height:1}
+.t .yen{line-height:.78;transform:translateY(-.05em);white-space:nowrap;letter-spacing:-.03em}
+.t em{font:900 34px/1.15 'Zen Kaku Gothic New',sans-serif;display:block}
+.t em span{font-size:28px}
+.t.wide{align-items:center;justify-content:space-between}
+.t.wide .lb{font-size:118px}.t.wide em{margin-top:12px}
+.t.col{flex-direction:column;gap:16px}
+.t.col .lb{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:84px;white-space:nowrap}
+.t.col em{text-align:right;font-size:32px}.t.col em span{display:block;font-size:27px}
+.b .say1{font-weight:900;font-size:31px;line-height:1.2;text-wrap:balance}
+.b svg{position:static;display:block;width:100%;height:64px;margin:10px 0 6px}
+.b .say1 span{display:inline-block}
+.b .disc{font-size:20px;font-weight:500;line-height:1.25}
+.b .disc span{white-space:nowrap}
+.b.wide{display:grid;grid-template-columns:1.25fr 1fr;gap:4px 34px;align-items:center;border-top:4px dashed #17171a;padding-top:10px}
+.b.wide svg{margin:0;height:62px}.b.wide .disc{grid-column:1/-1}
+.b.col .say1{font-size:38px}.b.big .say1{font-size:50px;line-height:1.12}.b.lite .say1{font-size:31px}
+.b.col{border-top:4px dashed #17171a;padding-top:12px}
+.band{left:-60px;right:-60px;height:116px;background:linear-gradient(#3a3a40 0 5%,#0c0c0e 5% 94%,#000 94%);color:#fff}
+.band div{position:absolute;top:0;height:100%;display:flex;align-items:center;gap:18px;font-weight:900;font-size:27px;line-height:1.25;white-space:nowrap}
+.band b{font:400 42px/1 'Dela Gothic One',sans-serif;background:#ffd76a;color:#17171a;border-radius:10px;padding:15px 16px}
+</style>
+<body>
+<header><h1>コンビニクラウド</h1><span>Konbini Cloud: every receipt comes to ¥0. Pick one to post.</span></header>
+<main>
+<div class="pick">
+<fieldset><legend>Size</legend><div class="opts fmts" data-kind="fmt"></div></fieldset>
+<fieldset><legend>Product</legend><div class="opts" data-kind="id"></div></fieldset>
+</div>
+<section aria-label="Post preview"><div class="fit"></div>
+<div class="exp"><p><label for="cmd">Save this post as a PNG by running this in the project folder:</label></p><div class="row"><input class="cmd" id="cmd" readonly><button type="button" class="copy" data-copy="cmd" aria-label="Copy command">Copy</button></div></div></section>
+<aside class="texts">
+<div class="box"><h2><label for="cap">Caption</label></h2><textarea id="cap" readonly></textarea><button type="button" class="copy" data-copy="cap" aria-label="Copy caption">Copy</button></div>
+<div class="box"><h2><label for="alt">Alt text</label></h2><textarea id="alt" readonly></textarea><button type="button" class="copy" data-copy="alt" aria-label="Copy alt text">Copy</button></div>
+<p class="say" role="status" aria-live="polite"></p>
+</aside>
+</main>
+<script>
+const FORMATS = { '4x5': [1080, 1350], '1x1': [1080, 1080], '9x16': [1080, 1920] };
+// Text matches PRODUCTS in shelf.html. "|" in brk marks where a long name may wrap. scene goes into the alt text.
+const PRODUCTS = {
+  can: { board: '05-anime-drink', art: 'runner-v2', c: '#ff8a2a', jp: '0ms エナジードリンク', brk: '0ms |エナジー|ドリンク', en: 'Cold-Start Energy Drink', by: 'Cloudflare Workers', line: 'Boots before you do.', facts: ['Runs your code close to visitors', 'Made for near-instant starts'], scene: 'A shouting runner in an orange and navy racing jacket sprints straight through the paper, leaving a torn hole.' },
+  ice: { board: '09b-soda-ice', art: 'twin-soda-ice', c: '#0c4a75', jp: 'ぐっすりソーダアイス', brk: 'ぐっすり|ソーダアイス', en: 'Scale-to-Zero Soda Ice', by: 'Neon', line: 'Snap off a copy. The elephant naps until you call.', facts: ['Branching copies your database, data included', 'Sleeps after 5 idle minutes, wakes in under a second'], scene: 'A drowsy person with blue hair pins the paper under two fists, each holding a soda ice pop with an elephant inside: one asleep, one awake.' },
+  choco: { board: '04-anime-chocolate', art: 'console-builder', c: '#8a2456', jp: '個人開発チョコ', brk: '個人開発|チョコ', en: 'Personal Project Chocolate', by: 'Vercel', line: 'Nobody asked. I made it anyway.', facts: ['Hobby plan for personal, non-commercial projects', 'Push, get a preview, ship it'], scene: 'The paper sweeps down into a floor, where someone in pink sits building a handheld game console beside a cardboard cat robot.' },
+  warmer: { board: '08d-runner-warmer', art: 'hand-warmer', c: '#f04e1a', jp: '使い捨てランナーカイロ', brk: '使い捨て|ランナーカイロ', en: 'Single-Use Runner Warmer', by: 'GitHub Actions', line: 'Heated by running your tests.', facts: ['ubuntu-slim gives each job a fresh container', 'Lasts up to 15 minutes, then it is thrown away'], scene: 'Someone in a thick scarf is tucked in behind the paper like a blanket, pressing a small penguin server to one cheek.' },
+  ramen: { board: '08b-build-ramen', art: 'ramen-taste-test', c: '#c8161d', jp: '三分ビルド麺', brk: '三分|ビルド麺', en: '3-Minute Build Ramen', by: 'GitHub Actions', line: 'Tasted before it is served, tested before it ships.', facts: ['Steps run in order, and by default a failed step stops the job', 'Can start by itself, such as on every push'], scene: 'A cook in a red apron winks and tastes the noodles in front of the paper, one hand on a red kitchen timer.' },
+  bento: { board: '06-anime-bento', art: 'frog-bouncer', c: '#3ecf8e', jp: '行レベル弁当', brk: '行レベル|弁当', en: 'Row-level Bento', by: 'Supabase', line: 'The frog checks whose lunch it is.', facts: ['Row Level Security shows people only the rows they may see', 'The database enforces it, not just your app'], scene: 'A nervous person with chopsticks leans in beside the paper with a huge bento box, guarded by small green frogs.' },
+  onigiri: { board: '07b-drop-onigiri', art: 'folder-onigiri', c: '#2ec4b6', jp: 'ドロップおにぎり', brk: 'ドロップ|おにぎり', en: 'Netlify Drop Onigiri', by: 'Netlify', line: 'Drop in a folder, get a live site.', facts: ['Also inside: previews, rollback, forms and functions', 'Free HTTPS on every site'], scene: 'The paper hangs from the top edge. Below it, a laughing person with mint hair holds a yellow folder with a rice ball dropping out of it.' },
+  lamb: { board: '15b-lambda-skewer', art: 'lamb-skewer-cook', card: true, c: '#ff9d2e', jp: 'ラムだ！串', brk: 'ラムだ！串', en: 'Lamb-da Skewer', by: 'AWS Lambda', line: 'Asleep until you call.', facts: ['1 million requests a month free', 'Nothing runs, and nothing is billed, while it is idle'], scene: 'A half-awake cook with curly lamb wool and horns leans across the paper, holding up a grilled skewer and a small gold bell.' },
+  tin: { board: '16b-dynamodb-key-tin', art: 'key-keeper', card: true, c: '#2f55d4', jp: 'ダイナモ缶', brk: 'ダイナモ缶', en: 'Dynamo Tin', by: 'Amazon DynamoDB', line: 'Did you bring your key?', facts: ['Looks items up by key, and items need not match', '25 GB of storage free'], scene: 'A key keeper in a blue uniform sits on a giant tin with an enormous key over one shoulder. The paper hangs from the ring of the key.' },
+  popper: { board: '17b-sns-party-popper', art: 'party-popper', card: true, c: '#d6246e', jp: '一斉クラッカー', brk: '一斉|クラッカー', en: 'Fan-Out Popper', by: 'Amazon SNS', line: 'Why tell everyone one at a time?', facts: ['Publish once and every subscriber gets it', '1 million publishes a month free'], scene: 'A laughing person in a party hat pulls the string of a giant striped party popper, and the paper streams out of it.' },
+};
+
+// ---- drawing helpers. Everything is flat: no blur, no gradients that are not hard steps.
+const $ = (s) => document.querySelector(s), r1 = (n) => Math.round(n * 10) / 10;
+const svg = (body, z = '') => `<svg width="1" height="1" aria-hidden="true" ${z}>${body}</svg>`;
+const disc = (x, y, r, f) => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${f}"/>`;
+const rays = (x, y, n, f, turn = 0) => Array.from({ length: n }, (_, i) => { const q = (k) => { const a = (turn + (i + k) / n) * 2 * Math.PI; return `${r1(x + 2600 * Math.cos(a))} ${r1(y + 2600 * Math.sin(a))}`; }; return `<path d="M${r1(x)} ${r1(y)}L${q(0)}L${q(0.5)}Z" fill="${f}"/>`; }).join('');
+const teeth = (x0, x1, y, d) => { const n = Math.max(2, Math.round(Math.abs(x1 - x0) / 34)), s = (x1 - x0) / n; let p = ''; for (let i = 0; i < n; i++) p += `L${r1(x0 + s * (i + 0.5))} ${y + d}L${r1(x0 + s * (i + 1))} ${y}`; return p; };
+// The receipt itself: both long edges bow the same way, so it looks curled and keeps its width.
+function sheet(w, h, top, shade, bend) {
+  if (top === 'floor') { // hangs, then sweeps forward into a floor
+    const d = `M0 0${teeth(0, w, 0, -20)}L${w} 0L0 0C-9 ${bend * 0.4} 6 ${bend * 0.8} 0 ${bend}C-6 ${bend + 130} -120 ${h - 160} -260 ${h}H${w + 260}C${w + 120} ${h - 160} ${w + 6} ${bend + 130} ${w} ${bend}C${w + 6} ${bend * 0.8} ${w - 9} ${bend * 0.4} ${w} 0Z`;
+    return svg(`<path d="${d}" transform="translate(18 14)" fill="${shade}"/><path d="${d}" fill="#fdfdfa"/><path d="M0 ${bend}Q${w / 2} ${bend + 40} ${w} ${bend}C${w + 4} ${bend + 60} ${w + 20} ${bend + 120} ${w + 44} ${bend + 170}Q${w / 2} ${bend + 230} -44 ${bend + 170}C-20 ${bend + 120} -4 ${bend + 60} 0 ${bend}Z" fill="#dde4e7"/>`);
+  }
+  const side = `C-9 ${h * 0.3} 11 ${h * 0.68} 0 ${h}`, back = `C${w + 11} ${h * 0.68} ${w - 9} ${h * 0.3} ${w} 0`;
+  const d = `M0 0${side}${teeth(0, w, h, 20)}${back}${top === 'zig' ? teeth(w, 0, 0, -20) : ''}Z`;
+  const low = `M1 ${h - 46}Q${w * 0.4} ${h - 14} ${w} ${h - 74}L${w} ${h}${teeth(w, 0, h, 20)}Z`;
+  return svg(`<path d="${d}" transform="translate(18 20)" fill="${shade}"/><path d="${d}" fill="#fdfdfa"/><path d="${low}" fill="#e6ebed"/>`);
+}
+// A strip of paper: the curve pts swept along d. Its two sides get different tones, so it reads as a curl.
+function ribbon(pts, [dx, dy], shade) {
+  const c = [], P = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))];
+  for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < 20; k++) { const t = k / 20, f = (j) => { const [a, b, e, g] = [P(i - 1)[j], P(i)[j], P(i + 1)[j], P(i + 2)[j]]; return 0.5 * (2 * b + (e - a) * t + (2 * a - 5 * b + 4 * e - g) * t * t + (3 * b - a - 3 * e + g) * t * t * t); }; c.push([f(0), f(1)]); }
+  c.push(pts.at(-1));
+  const runs = [];
+  for (let i = 1; i < c.length; i++) { const side = (c[i][0] - c[i - 1][0]) * dy - (c[i][1] - c[i - 1][1]) * dx > 0; if (!runs.length || runs.at(-1).side !== side) runs.push({ side, p: [c[i - 1]] }); runs.at(-1).p.push(c[i]); }
+  return runs.map(({ side, p }) => { const d = `M${p.map((q) => q.map(r1).join(' ')).join('L')}L${[...p].reverse().map((q) => `${r1(q[0] + dx)} ${r1(q[1] + dy)}`).join('L')}Z`; return `<path d="${d}" fill="${side ? '#fdfdfa' : '#c3cdd2'}" stroke="${shade}" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>`; }).join('');
+}
+const barcode = (id) => { let x = 0, s = '', n = 7; for (const ch of id.repeat(12).slice(0, 34)) { n = (n * 31 + ch.charCodeAt()) % 9973; const w = 2 + n % 5; s += `<path d="M${x} 0h${w}v60h-${w}z"/>`; x += w + 2 + (n >> 3) % 4; } return `<svg viewBox="0 0 ${x - 2} 60" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`; };
+
+// ---- one look per product. A(px, py) turns a point on the art (in percent) into a point on the post.
+const ICE_FISTS = ['34.2 62,38.3 62,39.5 66.2,41.2 66.4,41.2 70.6,42.9 71.8,42.6 73.4,43.4 74.6,44.6 76.1,44.2 77,40.3 79.7,37.9 79.8,34.2 78.2,31 76,29.3 71.4,29.6 69.8,31.3 67.6,35.6 67.6', '61.7 62,66 62,65.9 66.7,66.7 66.7,72.3 68.8,72.7 70.4,73.8 73.6,73.1 75.6,72.4 77.2,70.9 78.1,68.3 80.2,66.7 80.3,64.4 79.4,62.5 78.3,61.8 76.8,60.3 75.8,60.6 74.5,59 72.6,59 71,60.6 69.8,61.5 68.5'];
+const LOOKS = {
+  can: { bg: '#ff8a2a', ol: '#fff4dc', dark: '#c4560a', back: (A, W, H) => `<g fill="#17164a">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<path d="M-50 ${H * (0.05 + i * 0.16)}L${W + 50} ${H * (0.05 + i * 0.16) - 190}v${26 + i * 12}L-50 ${H * (0.05 + i * 0.16) + 50 + i * 12}Z"/>`).join('')}</g>`, hole: true },
+  ice: { bg: '#0c4a75', ol: '#fff', dark: '#052a45', back: (A) => disc(...A(50, 40), 470, '#ff5f93'), grip: ICE_FISTS },
+  choco: { bg: '#8a2456', ol: '#fff', dark: '#5c1238', back: (A, W, H) => Array.from({ length: 9 }, (_, i) => `<path d="M${i * 240 - 700} ${H + 20}L${i * 240 - 100} -20h120L${i * 240 - 580} ${H + 20}Z" fill="#ffd257"/>`).join('') },
+  warmer: { bg: '#f04e1a', ol: '#fff', dark: '#a82c05', back: (A) => [860, 700, 540, 380].map((r, i) => disc(...A(28, 47), r, i % 2 ? '#f04e1a' : '#ffc02e')).join('') },
+  ramen: { bg: '#c8161d', ol: '#fff', dark: '#7d060b', back: (A) => rays(...A(45, 72), 14, '#ffc93c') },
+  bento: { bg: '#3ecf8e', ol: '#fff', dark: '#138355', back: (A, W, H) => Array.from({ length: 12 }, (_, i) => `<rect x="0" y="${i * 180 + 60}" width="${W}" height="90" fill="#0d4a33"/>`).join('') },
+  onigiri: { bg: '#2ec4b6', ol: '#fff', dark: '#0d7a70', back: (A, W, H) => `<path d="M${W * 0.2} -20H${W * 0.8}V${H * 0.62}H${W * 1.08}L${W * 0.5} ${H + 40}L${W * -0.08} ${H * 0.62}H${W * 0.2}Z" fill="#ffe14d"/>` },
+  lamb: { bg: '#ff9d2e', ol: '#fff', dark: '#b85d00', back: (A) => [1000, 830, 660, 490, 320].map((r, i) => disc(...A(66, 66), r, i % 2 ? '#ff9d2e' : '#c93a12')).join('') },
+  tin: { bg: '#2f55d4', ol: '#fff', dark: '#142b85', back: (A) => { const [x, y] = A(44, 30); return `${disc(x, y, 390, '#ffd23f')}<path d="M${x - 130} ${y + 200}H${x + 130}L${x + 330} ${y + 1500}H${x - 330}Z" fill="#ffd23f"/>`; } },
+  popper: { bg: '#d6246e', ol: '#fff', dark: '#870e3f', back: (A) => rays(...A(80, 32), 13, '#ffd23f', 0.02) },
+};
+
+/* Where things sit, for every product and format. Not one template scaled: each post is placed by hand.
+   p paper [x, y, w, h, turn, top edge, where it bends]   m art [x, y, w]   band [y, turn, label x]
+   a/t/b text groups on the paper [x, y, w, style, biggest ¥0]: a = shop, item, facts, subtotal; t = total; b = message, barcode, disclaimer. y 0 = straight after the group above. */
+const LAYOUT = {
+  can: {
+    '4x5': { p: [50, 50, 980, 1250, -3, 'zig'], m: [16, 26, 612], a: [610, 34, 330, 'stack'], t: [46, 840, 888, 'wide'], b: [46, 0, 888, 'wide'] },
+    '1x1': { p: [40, 34, 1000, 1010, -3, 'zig'], m: [26, 8, 466], a: [540, 26, 420, 'stack'], t: [44, 606, 912, 'wide', 330], b: [44, 0, 912, 'wide'] },
+    '9x16': { p: [50, 170, 980, 1440, -4, 'zig'], m: [0, 150, 630], a: [610, 130, 330, 'stack'], t: [46, 930, 888, 'wide'], b: [46, 0, 888, 'wide'] },
+  },
+  ice: {
+    '4x5': { p: [40, 585, 1000, 800, 0, 'zig'], m: [200, -65, 680], a: [40, 72, 920, 'wide'], t: [40, 0, 920, 'wide', 300], b: [40, 0, 920, 'wide'] },
+    '1x1': { p: [30, 410, 1020, 700, 0, 'zig'], m: [290, -45, 520], a: [40, 58, 940, 'wide'], t: [40, 0, 940, 'wide', 245], b: [40, 0, 940, 'wide'], gap: 6 },
+    '9x16': { p: [40, 758, 1000, 1200, 0, 'zig'], m: [150, 58, 780], a: [40, 140, 920, 'wide'], t: [40, 0, 920, 'wide', 330], b: [40, 0, 920, 'wide'] },
+  },
+  choco: {
+    '4x5': { p: [60, 24, 960, 1376, 0, 'floor', 826], m: [330, 590, 770], a: [40, 16, 880, 'wide'], t: [40, 0, 880, 'wide'], b: [40, 0, 440, 'col'] },
+    '1x1': { p: [40, 24, 1000, 1106, 0, 'floor', 776], m: [470, 500, 590], a: [36, 10, 928, 'wide'], t: [36, 0, 928, 'wide', 320], b: [36, 0, 440, 'col'] },
+    '9x16': { p: [60, 190, 960, 1770, 0, 'floor', 910], m: [220, 850, 820], a: [40, 70, 880, 'wide'], t: [40, 0, 880, 'wide'], b: [40, 0, 440, 'col'] },
+  },
+  warmer: {
+    '4x5': { p: [40, 585, 1100, 860, -4, 'zig'], m: [70, -55, 700], a: [60, 34, 880, 'wide'], t: [60, 0, 880, 'wide', 300], b: [60, 0, 880, 'wide'], tape: [[0, [[600, 260], [690, 100], [810, 30], [930, 110], [870, 270], [780, 380], [820, 500], [870, 660]], [150, 50]]] },
+    '1x1': { p: [520, -40, 520, 1070, 3, ''], m: [-115, 160, 720], a: [40, 78, 440, 'stack'], t: [40, 0, 440, 'col'], b: [40, 0, 440, 'col'] },
+    '9x16': { p: [30, 815, 1130, 1200, -4, 'zig'], m: [20, 30, 930], a: [60, 44, 890, 'wide'], t: [60, 0, 890, 'wide', 330], b: [60, 0, 890, 'wide'], tape: [[0, [[640, 340], [740, 130], [840, 60], [935, 160], [910, 400], [850, 560], [890, 700], [900, 900]], [150, 50]]] },
+  },
+  ramen: {
+    '4x5': { p: [50, 40, 980, 1260, 2, 'zig'], m: [430, 560, 640], a: [44, 30, 892, 'wide'], t: [44, 0, 570, 'col'], b: [44, 0, 360, 'col big'] },
+    '1x1': { p: [40, 30, 1000, 1000, 2, 'zig'], m: [510, 390, 560], a: [40, 24, 920, 'wide'], t: [40, 0, 500, 'col'], b: [40, 0, 420, 'col'] },
+    '9x16': { p: [50, 200, 980, 1440, 2, 'zig'], m: [400, 830, 680], a: [44, 70, 892, 'wide'], t: [44, 0, 892, 'wide', 320], b: [44, 0, 340, 'col'] },
+  },
+  bento: {
+    '4x5': { p: [-6, -30, 536, 1350, 0, ''], m: [514, 455, 680], a: [44, 60, 440, 'stack'], t: [44, 0, 440, 'col'], b: [44, 0, 440, 'col big'], gap: 46, tape: [[0, [[420, 60], [640, 90], [820, 200], [980, 190], [1000, 330], [880, 420], [1000, 560], [1160, 600]], [0, 150]]] },
+    '1x1': { p: [-6, -30, 526, 1080, 0, ''], m: [506, 235, 670], a: [44, 50, 430, 'stack'], t: [44, 0, 430, 'col'], b: [44, 0, 430, 'col'] },
+    '9x16': { p: [-6, -30, 536, 2000, 0, ''], m: [513, 640, 730], a: [44, 290, 440, 'stack'], t: [44, 0, 440, 'col'], b: [44, 0, 440, 'col big'], gap: 46, tape: [[0, [[420, 240], [640, 270], [820, 380], [980, 370], [1000, 510], [880, 600], [1000, 740], [1160, 780]], [0, 150]], [1, [[-60, 1570], [260, 1620], [560, 1580], [860, 1600], [1140, 1550]], [0, 200]]] },
+  },
+  onigiri: {
+    '4x5': { p: [50, -30, 980, 830, -2, ''], m: [340, 590, 760], a: [40, 70, 900, 'wide'], t: [40, 0, 900, 'wide', 350], b: [40, 0, 500, 'col lite'] },
+    '1x1': { p: [40, -30, 1000, 800, -2, ''], m: [500, 500, 590], a: [40, 60, 920, 'wide'], t: [40, 0, 920, 'wide', 300], b: [40, 0, 400, 'col lite'], gap: 10 },
+    '9x16': { p: [50, -30, 980, 1080, -2, ''], m: [190, 870, 900], a: [40, 310, 900, 'wide'], t: [40, 0, 900, 'wide', 370], b: [40, 0, 500, 'col lite'], tape: [[1, [[-60, 1700], [200, 1760], [460, 1700], [760, 1740], [1140, 1680]], [0, 170]]] },
+  },
+  lamb: {
+    '4x5': { p: [575, -40, 480, 1300, -2, ''], m: [-85, 390, 730], a: [72, 290, 376, 'stack'], t: [72, 0, 376, 'col'], b: [72, 0, 376, 'col'], gap: 24, band: [110, -4, 100] },
+    '1x1': { p: [560, -40, 490, 1080, -2, ''], m: [-80, 200, 670], a: [60, 190, 400, 'stack'], t: [60, 0, 400, 'col'], b: [60, 0, 400, 'col'], band: [30, -4, 100], gap: 10 },
+    '9x16': { p: [570, -40, 480, 2100, -2, ''], m: [-88, 620, 750], a: [76, 480, 370, 'stack'], t: [76, 0, 370, 'col'], b: [76, 0, 370, 'col big'], gap: 26, band: [290, -4, 100], tape: [[1, [[-60, 1560], [160, 1600], [400, 1560], [760, 1610], [1140, 1560]], [0, 180]]] },
+  },
+  tin: {
+    '4x5': { p: [590, 50, 470, 1260, 0, 'zig'], m: [-100, 180, 800], a: [52, 20, 380, 'stack'], t: [52, 0, 380, 'col'], b: [52, 0, 380, 'col'], gap: 24, band: [1140, 0, 625], ring: 1 },
+    '1x1': { p: [560, 20, 490, 1080, 0, 'zig'], m: [-90, 20, 730], a: [54, 6, 396, 'stack'], t: [54, 0, 396, 'col'], b: [54, 0, 396, 'col'], band: [940, 0, 625], gap: 6, ring: 1 },
+    '9x16': { p: [590, 200, 470, 1500, 0, 'zig'], m: [-100, 440, 800], a: [52, 70, 380, 'stack'], t: [52, 0, 380, 'col'], b: [52, 0, 380, 'col'], gap: 30, band: [1420, 0, 625], ring: 1 },
+  },
+  popper: {
+    '4x5': { p: [40, 568, 1000, 860, 0, 'zig'], m: [60, -10, 620], a: [40, 24, 920, 'wide'], t: [40, 0, 920, 'wide', 315], b: [40, 0, 920, 'wide'], band: [1228, 0, 100], tape: [[0, [[570, 250], [680, 90], [820, 40], [930, 130], [850, 280], [720, 370], [760, 480], [850, 560], [850, 660]], [150, 50]]] },
+    '1x1': { p: [30, 385, 1020, 760, 0, 'zig'], m: [110, -10, 440], a: [40, 20, 940, 'wide'], t: [40, 0, 940, 'wide', 250], b: [40, 0, 940, 'wide'], band: [964, 0, 100], gap: 4, tape: [[0, [[475, 190], [590, 60], [740, 20], [850, 110], [780, 220], [690, 290], [800, 370], [820, 450]], [140, 40]]] },
+    '9x16': { p: [40, 746, 1000, 1300, 0, 'zig'], m: [20, 30, 770], a: [40, 24, 920, 'wide'], t: [40, 0, 920, 'wide', 340], b: [40, 0, 920, 'wide'], band: [1430, 0, 100], tape: [[0, [[640, 340], [760, 150], [880, 100], [950, 220], [880, 390], [780, 500], [800, 620], [870, 720], [870, 830]], [150, 50]]] },
+  },
+};
+const FULL_BODY = { can: 1, choco: 1, ramen: 1, tin: 1, onigiri: 1, lamb: 1 }; // drawn in front of the paper; the rest stand behind it
+
+function draw(id, fmt) {
+  const p = PRODUCTS[id], k = LOOKS[id], L = LAYOUT[id][fmt], [W, H] = FORMATS[fmt], [mx, my, mw] = L.m, [px, py, pw, ph, turn, top, bend] = L.p;
+  const box = (g, cls) => `class="g ${cls} ${g[3]}" style="left:${g[0]}px;top:${g[1]}px;width:${g[2]}px" data-y="${g[1]}"`;
+  const facts = fmt === '1x1' ? p.facts.slice(0, 1) : p.facts;
+  const man = (extra = '') => `<img class="man" src="assets/${p.art}.png" alt="" style="position:absolute;left:0;top:0;width:${mw}px${extra}">`;
+  const grip = (k.grip || []).map((g) => `<div class="front" style="left:${mx}px;top:${my}px;width:${mw}px;aspect-ratio:var(--ar);clip-path:polygon(${g.split(',').map((q) => q.split(' ').map((n) => `${n}%`).join(' ')).join(',')})">${man(';filter:none')}</div>`).join('');
+  const body = `<div class="${FULL_BODY[id] ? 'front' : 'behind'}" style="left:${mx}px;top:${my}px;width:${mw}px">${man()}</div>`;
+  const paper = `<div class="paper" style="left:${px}px;top:${py}px;width:${pw}px;height:${ph}px;transform:rotate(${turn}deg)">${sheet(pw, ph, top, k.dark, bend)}${k.hole ? hole(L, k) : ''}
+    <div ${box(L.a, `a ${facts.length < 2 ? 'one' : ''}`)}><div class="hd"><b>コンビニクラウド</b><span>Konbini Cloud</span></div><div class="it"><div class="nm"><span>${p.brk.replaceAll('|', '<wbr>')}</span><i>×1&ensp;¥0</i></div><p>${p.en}</p><p>${p.by}</p></div><ul class="fx">${facts.map((f) => `<li>${f}</li>`).join('')}</ul><div class="sub"><span>小計</span><span>¥0</span></div></div>
+    <div ${box(L.t, 't')}><div class="lb">合計<em>無料枠 <span>/ free tier</span></em></div><div class="yen">¥0</div></div>
+    <div ${box(L.b, 'b')}><p class="say1">${p.line.split(/(?<=\.) /).map((q) => `<span>${q}</span>`).join(' ')}</p>${barcode(id)}<p class="disc"><span>架空の商品です</span> / <span>Imaginary product,</span> <span>fan-made</span></p></div></div>`;
+  const band = p.card ? `<div class="band" style="top:${L.band[0]}px;transform:rotate(${L.band[1]}deg)"><div style="left:${L.band[2]}px"><b>要カード</b><span>After 6 months:<br>Paid plan, card on file.</span></div></div>` : '';
+  return { W, H, k, html: { mx, my, mw, paper, body, grip, band, id } };
+}
+// The paper folded round the ring of the key, so it hangs from it.
+const loop = (A, k) => { const [x, y] = A(85.4, 35), [x2] = A(89.9, 35); return svg(`<path d="M${r1(x2)} ${r1(y - 25)}H${r1(x + 8)}Q${r1(x - 4)} ${r1(y)} ${r1(x + 8)} ${r1(y + 25)}H${r1(x2)}" fill="#fdfdfa" stroke="${k.dark}" stroke-width="3"/><path d="M${r1(x + 9)} ${r1(y - 23)}Q${r1(x - 2)} ${r1(y)} ${r1(x + 9)} ${r1(y + 23)}H${r1(x + 20)}Q${r1(x + 10)} ${r1(y)} ${r1(x + 20)} ${r1(y - 23)}Z" fill="#c3cdd2"/>`); };
+// The runner's exit wound: a jagged hole with torn flaps folded back towards us.
+function hole(L, k) {
+  const cx = L.m[0] - L.p[0] + L.m[2] * 0.5, cy = L.m[1] - L.p[1] + L.m[2] * 0.62, rx = L.m[2] * 0.47, ry = L.m[2] * 0.6, q = (a, r) => `${r1(cx + rx * r * Math.cos(a))} ${r1(cy + ry * r * Math.sin(a))}`;
+  const n = 11, pts = [], flaps = [];
+  for (let i = 0; i < n; i++) { const a = (i / n) * 2 * Math.PI, s = Math.PI / n; pts.push(q(a, 0.98), q(a + s, 0.76)); flaps.push(`<path d="M${q(a - s, 0.76)}L${q(a, 0.98)}L${q(a + s * 0.5, 1.1)}Z" fill="${i % 2 ? '#c3cdd2' : '#dbe2e5'}"/>`); }
+  return svg(`<path d="M${pts.join('L')}Z" fill="#17164a"/>${flaps.join('')}`);
+}
+
+const params = new URLSearchParams(location.search), exporting = params.get('export') === '1';
+document.documentElement.classList.toggle('export', exporting); document.body.classList.toggle('export', exporting);
+const fit = $('.fit');
+let state = {}, turnNo = 0;
+const read = () => { const [id, f] = location.hash.slice(1).split('/'); return { id: Object.hasOwn(PRODUCTS, id) ? id : 'can', fmt: Object.hasOwn(FORMATS, f) ? f : '4x5' }; };
+
+// Loose paper: tape [layer, curve, sweep], where layer 0 runs behind the character and 1 in front.
+const tapes = (id, fmt, layer) => { const t = (LAYOUT[id][fmt].tape || []).filter((x) => x[0] === layer); return t.length ? svg(t.map(([z, pts, d]) => ribbon(pts, d, LOOKS[id].dark) + (z ? ribbon(pts.map((q) => [q[0], q[1] + d[1] * 0.78]), [0, d[1] * 0.2], '#e6ebed').replaceAll('#fdfdfa', '#e6ebed') : '')).join('')) : ''; };
+
+async function show(next) {
+  state = { ...state, ...next };
+  const { id, fmt } = state, p = PRODUCTS[id], me = ++turnNo, { W, H, k, html: h } = draw(id, fmt);
+  delete document.documentElement.dataset.ready;
+  history.replaceState(null, '', `${location.search}#${id}/${fmt}`);
+  document.querySelectorAll('.opts button').forEach((b) => b.setAttribute('aria-pressed', b.value === id || b.value === fmt));
+  const img = new Image(); img.src = `assets/${p.art}.png`;
+  await img.decode().catch(() => {});
+  if (me !== turnNo) return;
+  const ar = img.naturalWidth / img.naturalHeight || 0.755, A = (x, y) => [h.mx + (h.mw * x) / 100, h.my + (h.mw / ar) * (y / 100)];
+  fit.innerHTML = `<article class="post" lang="ja" aria-label="${p.en} receipt post" style="width:${W}px;height:${H}px;--bg:${k.bg};--ol:${k.ol};--ar:${ar}">${svg(k.back(A, W, H))}${tapes(id, fmt, 0)}${FULL_BODY[id] ? h.paper + (id === 'tin' ? h.band : '') + h.body : h.body + h.paper}${h.grip}${LAYOUT[id][fmt].ring ? loop(A, k) : ''}${tapes(id, fmt, 1)}${id === 'tin' ? '' : h.band}</article>`;
+  size();
+  $('#cap').value = `${p.jp}\n${p.en}: ${p.line}\n${p.facts.join('. ')}.\n\n${p.card ? 'Needs a payment card after 6 months.\n' : ''}Imaginary product, fan-made. Not affiliated with ${p.by}.\n#コンビニクラウド #KonbiniCloud`;
+  $('#alt').value = `A giant convenience store receipt from Konbini Cloud for one ${p.en} (${p.jp}), inspired by ${p.by}. The total is ¥0, free tier. ${p.scene} The cashier's message reads: "${p.line}"${p.card ? ' A black card stripe with a yellow badge says a payment card is required: "After 6 months: Paid plan, card on file."' : ''} The product is imaginary and fan-made.`;
+  $('#cmd').value = `node image_gen_browser/render-social.cjs ${id} ${fmt}`;
+  $('.say').textContent = '';
+  await document.fonts.ready;
+  if (me !== turnNo) return;
+  settle();
+  await document.fonts.ready;
+  if (me === turnNo) { settle(); document.documentElement.dataset.ready = `${id}/${fmt}`; }
+}
+// Make ¥0 as big as its space, keep one-line text on one line, then stack the groups that have no fixed place.
+function settle() {
+  const post = $('.post'), t = post.querySelector('.t'), yen = t.querySelector('.yen'), lb = t.querySelector('.lb');
+  yen.style.fontSize = '100px';
+  const room = t.clientWidth - (t.classList.contains('wide') ? lb.offsetWidth + 24 : 0), L = LAYOUT[state.id][state.fmt];
+  yen.style.width = 'max-content';
+  yen.style.fontSize = `${Math.floor(Math.min((room / yen.offsetWidth) * 100, L.t[4] || 999))}px`;
+  post.querySelectorAll('.hd b, .nm span').forEach((el) => { const row = el.parentElement; el.style.fontSize = ''; let s = parseFloat(getComputedStyle(el).fontSize); while ((row.scrollWidth > row.clientWidth || el.scrollWidth > el.clientWidth + 1) && s > 26) el.style.fontSize = `${--s}px`; });
+  let y = 0;
+  post.querySelectorAll('.g').forEach((g) => { if (+g.dataset.y) y = +g.dataset.y; g.style.top = `${y}px`; y += g.offsetHeight + (L.gap ?? 14); });
+}
+function size() {
+  const [W, H] = FORMATS[state.fmt], room = fit.parentElement.clientWidth;
+  const s = exporting ? 1 : Math.min(1, room / W, Math.max(420, innerHeight - 190) / H);
+  Object.assign(fit.style, { width: `${W * s}px`, height: `${H * s}px` });
+  if (fit.firstChild) fit.firstChild.style.transform = s === 1 ? '' : `scale(${s})`;
+}
+
+$('[data-kind=fmt]').innerHTML = Object.entries(FORMATS).map(([f, [w, h]]) => `<button type="button" value="${f}" style="--r:${w / h}" aria-pressed="false"><b>${f.replace('x', ':')}</b></button>`).join('');
+$('[data-kind=id]').innerHTML = Object.entries(PRODUCTS).map(([id, p]) => `<button type="button" value="${id}" style="--c:${p.c}" aria-pressed="false"><span><b>${p.en}</b><small>${p.by}</small></span></button>`).join('');
+document.querySelectorAll('.opts').forEach((o) => o.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show({ [o.dataset.kind]: b.value }); }));
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const box = document.getElementById(b.dataset.copy), what = { cap: 'Caption', alt: 'Alt text', cmd: 'Command' }[box.id];
+  let ok = false;
+  try { await navigator.clipboard.writeText(box.value); ok = true; } catch { box.focus(); box.select(); try { ok = document.execCommand('copy'); } catch { /* the text stays selected */ } }
+  $('.say').textContent = ok ? `${what} copied.` : `${what} selected. Press Ctrl+C or ⌘C to copy it.`;
+});
+addEventListener('hashchange', () => show(read()));
+addEventListener('resize', size);
+show(read());
+</script>
+</html>
