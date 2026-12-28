@@ -306,7 +306,8 @@ dialog.card::backdrop{background:#2b1322a6}
  .howto .duo{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}.duo .btn{padding-inline:6px}.fall{grid-template-columns:minmax(0,1fr);gap:8px}.big1{grid-template-columns:48px 1fr;font-size:15px;padding:6px 10px}.fend .poster{padding:18px 12px 16px;gap:12px}.fend .acts .btn{padding-inline:14px}
  .poster .loop{height:min(24vh,190px)}
 }
-@media(max-width:599px) and (max-height:780px){.poster .loop{height:120px}.front{gap:10px;padding-block:8px}.poster{gap:12px;padding:18px 14px 14px}}
+@media(max-width:599px) and (max-height:880px){.poster .loop{height:150px}}
+@media(max-width:599px) and (max-height:780px){.poster .loop{height:100px}.front{gap:10px;padding-block:8px}.poster{gap:12px;padding:18px 14px 14px}}
 @media(max-height:699px){.fq{font-size:15.5px}.fdish{height:76px}.fcap{min-height:50px}.fcap p{font-size:15px}.fd{gap:5px;min-height:480px}.fh{min-height:76px}}
 @media(max-height:480px){.fd{height:auto;grid-template-rows:auto 300px auto auto}}
 @media(min-width:900px) and (min-height:600px){
@@ -343,7 +344,7 @@ dialog.card::backdrop{background:#2b1322a6}
 .rp .sc{width:100%;height:100%;overflow:hidden}
 .th{background:#ffe9a8;border:3px solid var(--ink);border-radius:9px;padding:7px 12px 9px;font-weight:900;font-size:16px;line-height:1.35}.th b{display:block;font:400 13px/1.5 var(--d);color:var(--plum)}
 .aw{display:flex;align-items:center;gap:14px}.aw>svg{width:70px;flex:none}
-.recs.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.recs.six{grid-template-columns:repeat(5,minmax(0,1fr))}
 .duo.tri .btn{min-height:50px}
 @media(min-width:600px){.duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));min-width:430px}.duo.tri .btn{min-height:66px;padding-inline:8px}}
 @media(max-width:599px){.recs.six{grid-template-columns:repeat(3,minmax(0,1fr))}.howto .duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.duo.tri .btn{padding-inline:2px}.duo.tri .btn b{font-size:15px}.duo.tri .btn small{font-size:12.5px}}
@@ -379,6 +380,22 @@ dialog.card::backdrop{background:#2b1322a6}
  .mi kbd{display:block;position:absolute;left:9px;top:5px;font:900 14px/1.2 var(--z);color:#6d3b18}.mi .tick{width:30px;height:30px}
  .ago{grid-area:4/2}.ago p{font-size:18px;padding:12px 16px 14px}.ago .btn{min-height:66px;min-width:200px}.ago .btn b{font-size:22px}
 }
+.duo.tri .btn:nth-child(n+4){grid-row:2}
+.mkn{color:#fff;font-weight:900;font-size:18px}.mkn b{font:400 26px/1 var(--d);color:#ffd23d;margin-right:4px}
+.mk{display:grid;gap:9px;padding:8px;width:100%;max-width:1180px;margin:0 auto;align-content:start}
+.mkh{position:relative;display:grid;gap:3px;background:var(--paper);border:4px solid var(--ink);border-radius:10px;box-shadow:4px 5px 0 var(--shade);padding:9px 60px 11px 14px}.mkh h1{font:400 22px/1.2 var(--d);color:var(--plum);display:flex;flex-wrap:wrap;gap:3px 11px;align-items:baseline}.mkh h1 small{font:900 16px/1.2 var(--z);color:var(--ink)}.mkh p{font-weight:900;font-size:14.5px;line-height:1.35}
+.mks{display:grid;grid-auto-flow:column;grid-auto-columns:88px;gap:8px;overflow-x:auto;padding:4px 4px 8px;margin:-2px -4px -6px;position:relative}
+.mkh .quit{position:absolute;right:5px;top:5px;min-width:44px;min-height:44px}
+.mkc{background:var(--paper);border:3px solid var(--ink);border-radius:9px;overflow:hidden;display:grid;grid-template-rows:56px auto;padding:0;min-width:0}.mkc .who{display:block;position:relative;overflow:hidden;background:#f9cdb9;border-bottom:3px solid var(--ink);height:56px}.mkc .who svg{position:absolute;inset:3px 0 0;width:100%;height:calc(100% - 3px)}.mkc small{font-weight:900;font-size:12.5px;line-height:1.2;padding:4px 2px 5px;text-align:center}
+.mkc:hover{box-shadow:0 0 0 3px #ffe9a8}.mkc[aria-pressed=true]{background:#c9e7c9;box-shadow:0 0 0 3px var(--leaf)}
+.mkw{background:var(--paper);border:4px solid var(--ink);border-radius:10px;padding:9px 10px 11px;display:grid;gap:8px}
+.chips{display:grid;gap:6px}.chip{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:center;text-align:left;min-height:44px;background:#fff;border:3px solid var(--ink);border-radius:9px;padding:4px 9px 5px;font-weight:900;font-size:14.5px;line-height:1.25}.chip .wm svg{width:20px;display:block}
+.chip:hover{background:#ffeccb}.chip[aria-pressed=true]{background:#c9e7c9}.chip[aria-disabled=true]{background:#e6dccb;border-style:dashed;color:#5b4650}
+.mkt{background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 18px),repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 18px),var(--lac);border:4px solid var(--ink);border-radius:10px;box-shadow:inset 0 0 0 3px var(--rim),4px 5px 0 var(--shade);padding:12px 14px 13px;display:grid;gap:9px;align-content:start;color:#fff}
+.mkr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-weight:900;font-size:14px;line-height:1.3;align-items:end}.mkr b{font:400 21px/1 var(--d)}.mkr i{grid-area:2/1/3/3;height:13px;border:2.5px solid var(--ink);border-radius:7px;background:linear-gradient(#ffd23d,#ffd23d) 0/calc(var(--w)*100%) 100% no-repeat #ffffff2e}.mkr.zero b{color:#ffb3a1}
+.mk .ago p.bad{background:#ffd9d0;border-color:var(--shu)}.mk .btn:disabled{opacity:1;background:#d9cdbb;color:#5b4650;cursor:default}
+@media(min-width:600px){.mks{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;margin:0;padding:0}.mkc{grid-template-rows:72px auto}.mkc .who{height:72px}.mkc small{font-size:14px}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px) and (min-height:600px){.mk{padding:16px 24px 12px;gap:12px 18px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.mkh,.mks,.mk .ago{grid-column:1/-1}.mks{grid-template-columns:repeat(12,minmax(0,1fr))}.mkc small{font-size:12.5px}.mkw{padding:12px 16px 16px}.chip{font-size:16px;min-height:50px}.mkh h1{font-size:28px}.mkh p{font-size:16px}.mkw .fq{font-size:21px}.mkr{font-size:16px}.mkr b{font-size:27px}.mkr i{height:16px}.mk .ago{grid-row:auto;grid-area:auto/1/auto/-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <body>
@@ -397,6 +414,7 @@ const FOOD = {
   workers: { name: 'Workers', full: 'Cloudflare Workers', c: '#ff7a1a', art: `<g transform="translate(80 60) rotate(64)"><path fill="#cfd6dd" d="M-22 -66H22L27 -54H-27zM-22 66H22L27 54H-27z"/><path fill="#ff7a1a" d="M-26 -58H26Q33 -53 33 -44V44Q33 53 26 58H-26Q-33 53 -33 44V-44Q-33 -53 -26 -58z"/><path fill="#1c1b52" d="M-33 -20L33 -40V20L-33 40z"/>${flat('<path fill="#ffb066" d="M-25 -48h9v23l-9 3zM-25 43l9-3v9h-9z"/><path fill="#d95608" d="M22 25l9-3v24l-9 6z"/>')}<path fill="#ffd93d" stroke-width="3" transform="rotate(-64) scale(1.1)" d="M7 -24L-15 4H-2L-7 24L15 -6H2z"/></g>` },
   queues: { name: 'Queues', full: 'Cloudflare Queues', c: '#ff9dbd', art: `<g transform="rotate(-13 80 60)"><path stroke-width="11" d="M4 60H156"/><path stroke="#dca55c" stroke-width="4.5" d="M4 60H156"/>${[[34, '#ff9dbd', '#e8759b', '#ffd3e1'], [79, '#fffaf0', '#e6d9bf', '#fff'], [124, '#a5d86b', '#7bb545', '#d6f2ae']].reverse().map(([x, a, b, h]) => `<circle cx="${x}" cy="60" r="26" fill="${a}"/>${flat(`<path fill="${b}" d="M${x + 14} 41A24 24 0 0 1 ${x - 17} 77A28 28 0 0 0 ${x + 14} 41z"/><ellipse cx="${x - 9}" cy="47" rx="8" ry="5" fill="${h}" transform="rotate(-30 ${x - 9} 47)"/>`)}`).join('')}</g>` },
   d1: { name: 'D1', full: 'Cloudflare D1', c: '#7a3d22', art: `<g transform="rotate(-6 80 60)"><path fill="#5a2917" d="M18 10H142V84Q134 82 132 91Q122 88 120 98Q110 97 110 110H18z"/>${flat([0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => r === 3 && c === 2 ? '' : `<path fill="${r ? r === 2 ? '#ffe7bd' : '#8a4a2b' : '#ff9433'}" d="M${[23, 53, 107][c]} ${15 + r * 24}h${[25, 49, 30][c]}v19h${-[25, 49, 30][c]}z"/><path fill="${r ? r === 2 ? '#fff6e2' : '#b06b43' : '#ffc07d'}" d="M${[23, 53, 107][c]} ${15 + r * 24}h${[25, 49, 30][c]}l-5 5h${-[25, 49, 30][c] + 10}v14l-5 0z"/>`).join('')).join(''))}</g>` },
+  r2: { name: 'R2', full: 'Cloudflare R2', c: '#f2b23c', art: `<path fill="#245a9c" d="M22 46H8Q2 60 8 74H22zM138 46H152Q158 60 152 74H138z"/><ellipse cx="80" cy="60" rx="65" ry="53" fill="#3a7ccb"/><ellipse cx="80" cy="60" rx="54" ry="42" fill="#f4b63f"/>${flat('<path fill="#d98d1e" d="M28 50A54 42 0 0 1 132 50A58 44 0 0 0 28 50z"/>')}<circle cx="55" cy="51" r="19" fill="#fff3d2"/><circle cx="55" cy="51" r="11" stroke="#e0bd7e" stroke-width="3"/><path fill="#8b8794" d="M75 47L112 29L110 60z"/><path stroke="#5f5b69" stroke-width="3" d="M88 47l10 5M96 41l10 6"/><ellipse cx="108" cy="73" rx="17" ry="14" fill="#fff"/><circle cx="109" cy="73" r="7.5" fill="#ff9a1f"/><path fill="#c9753a" d="M47 80L76 68Q86 72 83 82L55 94Q43 92 47 80z"/><ellipse cx="51" cy="87" rx="6" ry="7.5" fill="#fff0d0"/>` },
   neon: { name: 'Neon', full: 'Neon', c: '#7fe4f3', art: [[-9, 53, '<path d="M-12 -2q4 5 8 0M4 -2q4 5 8 0M-4 10h8"/>'], [10, 107, '<path stroke-width="6" d="M-8 -3v1M8 -3v1"/><path fill="#fff" d="M-7 7h14q-2 10 -7 10t-7 -10z"/>']].map(([r, x, face]) => `<g transform="translate(${x} 52) rotate(${r})"><path fill="#f0c98b" d="M-6 34H6V62Q0 67 -6 62z"/><path fill="#56d3ec" d="M-23 -22Q-23 -46 0 -46Q23 -46 23 -22V32Q23 39 16 39H-16Q-23 39 -23 32z"/>${flat('<path fill="#c5f7ff" d="M-17 -21Q-17 -39 -2 -40Q-10 -33 -10 -20V20H-17z"/><path fill="#25a9cc" d="M20 -8V31Q20 36 15 36H-6Q14 32 20 -8z"/><circle cx="8" cy="-27" r="4" fill="#fff"/><circle cx="0" cy="-17" r="2.5" fill="#fff"/>')}<g stroke-width="3.6">${face}</g></g>`).join('') },
   supabase: { name: 'Supabase', full: 'Supabase', c: '#35c67d', art: `<circle cx="36" cy="54" r="21" fill="#ffd34a"/><path stroke="#c98a12" stroke-width="3.5" d="M36 55q-6-2-4-8t11-3t2 16t-19-2"/><path fill="#b9642a" d="M106 40q8-12 20-7t16 12t0 18t-12 16h-24z"/>${flat('<path fill="#e0944f" d="M113 44q6-8 14-3l-4 7z"/>')}<path fill="#fff" d="M10 62l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7L139 112Q80 122 21 112z"/><path stroke="#f0a7b4" stroke-width="4" d="M29 76l6 30M131 76l-6 30M46 78l3 31M114 78l-3 31"/><path fill="#35c67d" d="M52 34Q46 27 50 17Q56 7 66 11Q71 13 73 18H87Q89 13 94 11Q104 7 110 17Q114 27 108 34Q116 44 110 55Q122 72 113 92Q80 101 47 92Q38 72 50 55Q44 44 52 34z"/>${flat('<path fill="#c9f5d4" d="M56 88Q54 66 80 64Q106 66 104 88Q80 95 56 88z"/><circle cx="61" cy="22" r="8" fill="#fff"/><circle cx="99" cy="22" r="8" fill="#fff"/>')}<path stroke-width="7" d="M62 23v1M98 23v1"/><path d="M50 14l18 5M110 14l-18 5M66 48q14 -7 28 0"/><path fill="#22a463" d="M44 66Q60 82 91 73Q99 72 98 79Q92 88 70 88Q50 88 42 78zM116 66Q100 82 82 76Q74 74 71 79Q78 90 94 89Q112 87 118 78z"/>` },
   lambda: { name: 'Lambda', full: 'AWS Lambda', card: 1, c: '#a04a1f', art: `<g transform="rotate(15 80 60)"><path stroke-width="11" d="M2 60H158"/><path stroke="#e2b069" stroke-width="4.5" d="M2 60H158"/>${[52, 100].map((x) => `<path fill="#7ccb4f" d="M${x - 6} 38Q${x} 34 ${x + 6} 38V82Q${x} 86 ${x - 6} 82z"/>`).join('')}${meat(28, 59)}${meat(76, 61)}${meat(124, 59)}</g>` },
@@ -630,12 +648,13 @@ function showStart() {
   const g = ['d1', 'workers', 'sqs', 'queues', 'dynamo'], main = seeded || apDone ? 2 : finished ? 1 : 0;
   screen.innerHTML = `<section class="front"><div class="lacquer poster"><h1 aria-label="食べ合わせ / Good Pairing"><span class="plates" lang="ja" aria-hidden="true">${[...'食べ合わせ'].map((c, i) => `<i style="${glaze(g[i])}">${c}</i>`).join('')}</span><span class="en" aria-hidden="true">Good Pairing</span></h1>
     <div class="loop"></div></div>
-    <div class="howto"><div><p>Every dish is a cloud service. Combine them so the app works.</p>${best === null ? '' : `<p class="best">Best so far: ${best}/${MAX}</p>`}<button type="button" class="small" data-do="how">How it works</button></div><div class="duo tri">${button('first', '初日', 'First day', main !== 0)}${button('second', '見習い', 'Apprentice', main !== 1)}${button('start', '通常営業', 'Full shift', main !== 2)}</div></div></section>`;
+    <div class="howto"><div><p>Every dish is a cloud service. Combine them so the app works.</p>${best === null ? '' : `<p class="best">Best so far: ${best}/${MAX}</p>`}<button type="button" class="small" data-do="how">How it works</button></div><div class="duo tri">${button('first', '初日', 'First day', main !== 0)}${button('second', '見習い', 'Apprentice', main !== 1)}${button('start', '通常営業', 'Full shift', main !== 2)}${button('omakase', 'おまかせ', 'Endless orders', 1)}${button('okonomi', 'お好み', 'Make an order', 1)}</div></div></section>`;
   $$('.duo .btn')[main].focus({ preventScroll: true });
   loopIn($('.loop'), 'rush', ['workers', 'queues', 'd1'], '-10 24 450 240');
 }
 function openShop() {
   if (state !== 'start' && state !== 'end' && state !== 'fend' && state !== 'apend') return;
+  mk = null;
   if (state === 'end') seed = seeded ? (seed + 1) >>> 0 : Math.floor(Math.random() * 1e6);
   shift = drawShift(seed); turn = 0; done = [];
   showOrder();
@@ -1240,6 +1259,21 @@ function how() {
 }
 
 /* ---- the apprentice shift: dishes say how they work, the player works out what follows ---- */
+/* only on the apprentice menus: the full shift takes its shelf from the rules */
+Object.assign(FOOD, {
+  cloudfront: { name: 'CloudFront', full: 'Amazon CloudFront', card: 1, c: '#6b3fb5', art: `<g transform="rotate(7 80 60)"><path fill="#ffc928" d="M44 17V101Q44 115 80 115T116 101V17z"/>${flat('<path fill="#6a35b8" d="M46 40Q80 53 114 40V88Q80 101 46 88z"/>')}<path stroke-width="3.5" d="M44 39Q80 53 116 39M44 88Q80 102 116 88"/><path fill="#ffdf5c" d="M80 53Q94 60 90 77Q87 90 80 91Q73 90 70 77Q66 60 80 53z"/><path stroke="#c98a12" stroke-width="3" d="M80 57V88M72 68H89M71 78H89"/><path fill="#4fb36a" d="M80 92Q63 90 65 73Q77 79 80 92Q83 79 95 73Q97 90 80 92z"/><ellipse cx="80" cy="17" rx="36" ry="12" fill="#e2e6ec"/><path stroke-width="3.5" d="M73 16h13q7 0 7 3"/></g>` },
+  sched: { name: 'Scheduler', full: 'Amazon EventBridge Scheduler', card: 1, c: '#1f9a6b', art: `<path stroke="#6b5a55" stroke-width="5" d="M2 108H158"/><path fill="#fffdf6" d="M4 24H92Q124 27 151 74Q159 91 141 95H4z"/>${flat('<path fill="#1f9a6b" d="M6 78H152Q155 92 141 93H6z"/>')}<path stroke-width="3.5" d="M4 77H152"/><path fill="#3a4a63" d="M99 38Q117 45 130 65H99z"/><rect x="13" y="35" width="34" height="33" rx="6" fill="#ffe6b0"/><rect x="55" y="35" width="34" height="33" rx="6" fill="#ffe6b0"/><path fill="#fff" stroke-width="3" d="M30 40L42 62H18z"/><path fill="#2b1322" stroke="none" d="M25 54H35V63H25z"/><path fill="#ff6a4d" stroke-width="3" d="M62 56Q62 41 72 41T82 56L80 63L76 58L72 63L68 58L64 63z"/><path stroke-width="8" d="M28 100v1M66 100v1M112 100v1"/>` },
+  run: { name: 'Cloud Run', full: 'Google Cloud Run', card: 1, c: '#3f63e0', art: `<path stroke-width="8" d="M28 107v3M132 107v3"/><rect x="6" y="14" width="148" height="92" rx="12" fill="#fffdf6"/><rect x="17" y="26" width="92" height="68" rx="8" fill="#ffc533"/><path fill="#c8743a" d="M35 78V57Q35 45 47 45H79Q91 45 91 57V78z"/><path stroke-width="3.5" d="M35 61H91"/><rect x="57" y="55" width="12" height="13" rx="2" fill="#ffe27a" stroke-width="3"/><path d="M27 84H99"/><rect x="117" y="25" width="28" height="15" rx="3" fill="#3f63e0"/><circle cx="131" cy="56" r="9" fill="#fff"/><path stroke-width="3" d="M131 56l4-5"/><rect x="118" y="78" width="26" height="14" rx="4" fill="#ff5b45"/>` },
+  render: { name: 'Render', full: 'Render', c: '#7a4fd6', art: `<path fill="#e9e2f7" d="M44 26Q22 8 34 -4Q58 -2 92 22z"/><path fill="#fffdf6" d="M34 34L48 108Q49 116 80 116T112 108L126 34z"/>${flat('<path fill="#ff5f57" d="M38 48Q80 62 122 48L117 74Q80 87 43 74z"/>')}<path stroke-width="3.5" d="M37 48Q80 62 123 48M42 74Q80 87 118 74"/><ellipse cx="80" cy="32" rx="47" ry="13" fill="#7a4fd6"/>${flat('<ellipse cx="80" cy="35" rx="37" ry="8" fill="#f6c667"/>')}<path stroke-width="4" d="M68 94h11l-11 13h11M90 88h7l-7 8h7"/>` },
+});
+Object.assign(PEOPLE, {
+  'milk-not-looking': { size: [1042, 1592], box: [0, 0, 1042, 1592], tuck: 0.12 },
+  'tapped-shoulder': { size: [877, 1507], box: [1, 0, 877, 1507], tuck: 0.42 },
+  'frog-bouncer': { size: [1232, 1632], box: [0, 113, 1232, 1632], tuck: 0.03 },
+  'buzzer-champion': { size: [1179, 1587], box: [0, 0, 1179, 1586], tuck: 0.4 },
+});
+const NEW = { photos: 'milk-not-looking', news: 'tapped-shoulder', plants: 'frog-bouncer', video: 'buzzer-champion' }, whoIs = (id) => personOf(NEW[id] ?? SAY[id][0]);
+Object.assign(TITLES, { photos: 'Photo club', news: 'School news', plants: 'Plant shop', video: 'Video club' });
 const FACTS = {
   workers: ['Compute', 'Runs your code. No cold start.', '10 ms of CPU per request on Free.'],
   lambda: ['Compute', 'Cold start after a quiet spell.', 'One run can take 30 minutes.'],
@@ -1251,42 +1285,66 @@ const FACTS = {
   supabase: ['Compute + database', 'On Free, a quiet week pauses it until you restore it.'],
   sns: ['Notifications', 'Publish once, and every subscriber gets it.'],
   steps: ['Workflow', 'Runs steps in order. Can retry one.', 'Can run an undo step on failure.'],
+  run: ['Compute', 'Runs containers. Can add more.', 'Cold start after a quiet spell.'],
+  render: ['Compute', 'Runs containers. Only one on Free.', 'Free: sleeps when idle, 1 min to wake.'],
+  cloudfront: ['Cache', 'Keeps copies of pages near users.', 'A copy can be out of date.'],
+  r2: ['File storage', 'Stores big files. 10 GB on Free.', 'Finds a file by its name only.'],
+  sched: ['Timer', 'Starts work at a set time.', 'May deliver the same job twice.'],
 };
 const NOTEBOOKS = ['d1', 'dynamo', 'neon', 'supabase'];
 const any = (t, ...k) => k.find((s) => t.includes(s)), bookOf = (t, ...first) => any(t, ...first, ...NOTEBOOKS);
 /* wish: [what they want, a question to think about, (tray) => [worked, scene, dishes in it, what happened]] */
-const no = (kind, dishes, words) => [0, kind, dishes, words], yes = (kind, dishes, words) => [1, kind, dishes, words];
+const COOKS = ['workers', 'lambda', 'run', 'render', 'supabase'], cook = (t) => any(t, ...COOKS); // the first one takes the requests
+const no = (kind, dishes, words, gap) => [0, kind, dishes, words, gap], yes = (kind, dishes, words) => [1, kind, dishes, words];
 const JOBS2 = {
-  bakery: ['My bakery takes cake orders online.', ['workers', 'queues', 'd1', 'dynamo', 'neon'], [
-    ['Buyers see “order confirmed” right away', 'If the order waits in a queue, when does the buyer get an answer?', (t) => t.includes('queues') ? no('slow', ['queues'], 'The order went into the queue. The buyer left before the answer came.') : yes('walk', [any(t, 'workers')], 'Workers answered in the same request.')],
-    ['“How many strawberry cakes in May?”', 'Nobody planned for this question. Which database can still answer it?', (t) => any(t, 'd1', 'neon') ? yes('walk', [any(t, 'd1', 'neon')], `One SQL query to ${plain(any(t, 'd1', 'neon'))} counted May.`) : t.includes('dynamo') ? no('slow', ['dynamo'], 'DynamoDB finds order 12 at once. Counting all of May is hard.') : no('walk', ['workers'], 'The orders were never stored.')],
+  bakery: ['My bakery takes cake orders online.', ['workers', 'run', 'queues', 'dynamo', 'neon'], [
+    ['Buyers see “order confirmed” right away', 'If the order waits in a queue, when does the buyer get an answer?', (t) => t.includes('queues') ? no('slow', ['queues'], 'The order went into the queue. The buyer left before the answer came.') : yes('walk', [cook(t)], `${plain(cook(t))} answered in the same request.`)],
+    ['“How many strawberry cakes in May?”', 'Nobody planned for this question. Which database can still answer it?', (t) => t.includes('neon') ? yes('walk', ['neon'], 'One SQL query to Neon counted May.') : t.includes('dynamo') ? no('slow', ['dynamo'], 'DynamoDB finds order 12 at once. Counting all of May is hard.') : no('walk', [cook(t)], 'The orders were never stored.')],
   ]],
   alumni: ['Our class website. We visit twice a year.', ['workers', 'lambda', 'd1', 'neon', 'supabase'], [
     ['Still online after six quiet months', 'What stops when there is no traffic? Can it start again by itself?', (t) => t.includes('supabase') ? no('walk', ['supabase'], 'Supabase had paused the project. Someone has to restore it first.') : bookOf(t) ? yes('walk', [bookOf(t)], `${plain(bookOf(t))} still had the data.`) : no('walk', t.slice(0, 1), 'The data was never stored, so the page was empty.')],
     ['The first visit loads fast', 'Which services have to start up before they can answer?', (t) => t.includes('neon') ? no('slow', ['neon'], 'Neon was asleep. It woke by itself, but the first visit was slow.') : t.includes('lambda') ? no('slow', ['lambda'], 'Lambda had a cold start, so the first visit was slow.') : yes('walk', ['workers'], 'Nothing had to start up, so the page loaded fast.')],
   ]],
-  band: ['Our ticket site opens at noon.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
-    ['Handles every fan at the same moment', 'The database is busy with order 1. Where does order 2 go?', (t) => t.includes('queues') ? yes('line', ['queues'], 'The orders waited in the queue. None were lost.') : t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB handled many orders at once.') : t.includes('d1') ? no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.') : yes('line', ['workers'], 'Workers ran many requests at once.')],
-    ['Never sells a seat twice', 'Two fans want seat 5. How would your code know it is sold?', (t) => any(t, 'd1', 'dynamo') ? yes('refuse', [any(t, 'dynamo', 'd1')], `Seat 5 was already in ${plain(any(t, 'dynamo', 'd1'))}, so the second sale was rejected.`) : no('double', ['workers'], 'The first sale was never stored. Seat 5 sold twice.')],
+  band: ['Our ticket site opens at noon.', ['workers', 'run', 'queues', 'd1', 'dynamo'], [
+    ['Handles every fan at the same moment', 'The database is busy with order 1. Where does order 2 go?', (t) => t.includes('queues') ? yes('line', ['queues'], 'The orders waited in the queue. None were lost.') : t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB handled many orders at once.') : t.includes('d1') ? no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.') : yes('line', [cook(t)], `${plain(cook(t))} ran many requests at once.`)],
+    ['Never sells a seat twice', 'Two fans want seat 5. How would your code know it is sold?', (t) => any(t, 'd1', 'dynamo') ? yes('refuse', [any(t, 'dynamo', 'd1')], `Seat 5 was already in ${plain(any(t, 'dynamo', 'd1'))}, so the second sale was rejected.`) : no('double', [cook(t)], 'The first sale was never stored. Seat 5 sold twice.')],
   ]],
   zine: ['Turn my 300 photos into one PDF.', ['workers', 'lambda', 'sqs', 'dynamo', 'steps'], [
     ['The job runs for 20 minutes', 'Which compute service lets one job run that long?', (t) => t.includes('lambda') ? yes('walk', ['lambda'], 'Lambda ran until the last photo was done.') : no('slow', ['workers'], 'Workers hit its CPU limit. The job never finished.')],
     ['If it crashes, it tries again', 'What would notice that the job never finished?', (t) => any(t, 'steps', 'sqs') ? yes('walk', [any(t, 'steps', 'sqs')], `The job crashed. ${plain(any(t, 'steps', 'sqs'))} retried it.`) : no('walk', ['lambda'], 'The job crashed, and nothing retried it.')],
     ['It makes only one PDF', 'If a message is delivered twice, how would your code spot it?', (t) => !t.includes('sqs') ? yes('walk', ['steps'], 'One job, one PDF.') : t.includes('dynamo') ? yes('refuse', ['dynamo'], 'SQS sent it twice. DynamoDB already had that job ID.') : no('double', ['sqs'], 'The confirmation got lost, so SQS sent the job again. Two PDFs!')],
   ]],
-  trip: ['My app books a bus, then a hotel.', ['workers', 'queues', 'd1', 'dynamo', 'steps'], [
-    ['If the hotel fails, cancel the bus', 'The bus is booked, then the hotel step fails. What undoes the bus?', (t) => t.includes('steps') ? yes('walk', ['steps'], 'The hotel step failed. Step Functions ran the undo step for the bus.') : no('walk', ['workers'], 'The hotel step failed. The bus stayed booked.')],
-    ['Show my trip again next week', 'Compute forgets, and the workflow ends. Where is the trip stored?', (t) => any(t, 'd1', 'dynamo') ? yes('walk', [any(t, 'd1', 'dynamo')], `The trip was stored in ${plain(any(t, 'd1', 'dynamo'))}.`) : no('walk', ['workers'], 'The trip was never stored, so the page was empty.')],
+  trip: ['My app books a bus, then a hotel.', ['workers', 'lambda', 'd1', 'dynamo', 'steps'], [
+    ['If the hotel fails, cancel the bus', 'The bus is booked, then the hotel step fails. What undoes the bus?', (t) => t.includes('steps') ? yes('walk', ['steps'], 'The hotel step failed. Step Functions ran the undo step for the bus.') : no('walk', [cook(t)], 'The hotel step failed. The bus stayed booked.')],
+    ['Show my trip again next week', 'Compute forgets, and the workflow ends. Where is the trip stored?', (t) => any(t, 'd1', 'dynamo') ? yes('walk', [any(t, 'd1', 'dynamo')], `The trip was stored in ${plain(any(t, 'd1', 'dynamo'))}.`) : no('walk', [cook(t)], 'The trip was never stored, so the page was empty.')],
   ]],
-  festival: ['A live map for the town festival.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
-    ['Whole town loads it, no waiting', 'Which database can answer many requests at the same time?', (t) => t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB answered many requests at once.') : !t.includes('d1') ? no('walk', ['workers'], 'The map data was never stored.') : t.includes('queues') ? no('slow', ['queues', 'd1'], 'The requests waited in the queue, and the parade went by.') : no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.')],
-    ['The parade moved! Notify everyone', 'Will people keep reloading, or can your app send a message?', (t) => t.includes('sns') ? yes('line', ['sns'], 'One message to SNS, and every subscriber got it.') : no('walk', ['workers'], 'The map changed, but nobody was notified.')],
+  festival: ['A live map for the town festival.', ['workers', 'run', 'd1', 'dynamo', 'sns'], [
+    ['Whole town loads it, no waiting', 'Which database can answer many requests at the same time?', (t) => t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB answered many requests at once.') : !t.includes('d1') ? no('walk', [cook(t)], 'The map data was never stored.') : no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.')],
+    ['The parade moved! Notify everyone', 'Will people keep reloading, or can your app send a message?', (t) => t.includes('sns') ? yes('line', ['sns'], 'One message to SNS, and every subscriber got it.') : no('walk', [cook(t)], 'The map changed, but nobody was notified.')],
+  ]],
+  photos: ['Our photo club shares 2,000 photos.', ['workers', 'render', 'r2', 'd1', 'neon'], [
+    ['Keeps every full-size photo', 'Rows of text are small, but photos are big. Where do big files go?', (t) => t.includes('r2') ? yes('walk', ['r2'], 'R2 stored all 2,000 photos as files.') : t.includes('neon') ? no('crush', ['neon'], 'The photos filled up the 1 GB that Neon gives on Free.') : t.includes('d1') ? no('crush', ['d1'], 'One D1 row holds 2 MB at most. Big photos did not fit.') : cook(t) === 'render' ? no('walk', ['render'], 'Render went to sleep, and the files on its disk were lost.', 'out') : no('walk', ['workers'], 'The photos were never stored.', 'out')],
+    ['Finds every photo of Aki', 'R2 looks up a file by its name. Where would you note who is in it?', (t) => any(t, 'd1', 'neon') ? yes('walk', [any(t, 'd1', 'neon')], `${plain(any(t, 'd1', 'neon'))} listed the names of Aki’s photos.`) : no('walk', ['r2'], 'R2 only knew the file names, not who is in each photo.', 'out')],
+  ]],
+  news: ['We post the school news at 8:00.', ['workers', 'run', 'render', 'd1', 'cloudfront'], [
+    ['The whole school opens it at once', 'Everyone wants the same page. Must the database answer each time?', (t) => !t.includes('d1') ? no('walk', [cook(t)], 'Today’s news was never stored.', 'out') : t.includes('cloudfront') ? yes('line', ['cloudfront'], 'CloudFront handed out copies, so D1 had little to do.') : no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.')],
+    ['It opens at 8:00, not at 8:01', 'Nobody visits at night. What is still asleep at 8:00?', (t) => cook(t) === 'render' ? no('slow', ['render'], 'Render had slept all night. It took about a minute to wake.') : cook(t) === 'run' ? yes('walk', ['run'], 'Cloud Run had a cold start, usually just seconds.') : yes('walk', ['workers'], 'Workers had nothing to start up.')],
+  ]],
+  plants: ['Our plant shop sends watering reminders.', ['lambda', 'run', 'dynamo', 'sns', 'sched'], [
+    ['Starts by itself every Sunday', 'Nobody opens a page on Sunday. What starts the work?', (t) => t.includes('sched') ? yes('walk', ['sched'], 'Scheduler started the work on Sunday.') : no('walk', [], cook(t) ? 'Sunday came, but nothing started the code.' : 'Sunday came, but nothing started.', 'start')],
+    ['Reaches every customer', 'The customers are not on your site. What can send them a message?', (t) => t.includes('sns') ? yes('line', ['sns'], 'One message to SNS, and every subscriber got it.') : cook(t) ? no('walk', [cook(t)], 'The code ran, but nobody was notified.', 'out') : no('walk', ['sched'], 'Scheduler ran, but nothing sent a message.', 'code')],
+    ['Never sends a reminder twice', 'If the same job arrives twice, how would your code know?', (t) => !cook(t) ? no('double', ['sns'], 'The job arrived twice, and no code was there to check.', 'code') : t.includes('dynamo') ? yes('refuse', ['dynamo'], 'The job arrived twice. DynamoDB already had this Sunday.') : no('double', [cook(t)], 'The job arrived twice, so two reminders went out.', 'out')],
+  ]],
+  video: ['Our club trims videos with its own program.', ['workers', 'run', 'render', 'queues', 'r2'], [
+    ['Runs our own video program', 'Trimming is heavy work. Which compute can run a whole container?', (t) => any(t, 'run', 'render') ? yes('walk', [any(t, 'run', 'render')], `${plain(any(t, 'run', 'render'))} ran the program in a container.`) : no('slow', ['workers'], 'Workers hit its 10 ms CPU limit. Nothing was trimmed.')],
+    ['Ten members can send videos at once', 'If there is only one server, where do the other nine videos wait?', (t) => t.includes('run') ? yes('line', ['run'], 'Cloud Run started more containers.') : t.includes('queues') ? yes('line', ['queues'], 'The other videos waited in the queue for Render.') : no('crush', ['render'], 'Render has one server on Free. It got overloaded.')],
+    ['Trimmed videos are kept for weeks', 'Containers stop, and their files go with them. What keeps files?', (t) => t.includes('r2') ? yes('walk', ['r2'], 'R2 kept the trimmed videos.') : no('walk', [any(t, 'run', 'render')], `${plain(any(t, 'run', 'render'))} stopped, and the files inside it were lost.`, 'out')],
   ]],
 };
-const APS = Object.keys(JOBS2), COOKS = ['workers', 'lambda', 'supabase'], ASTORE = 'konbini-pairing-second';
+const APS = Object.keys(JOBS2), ASTORE = 'konbini-pairing-second';
 const LAZY = ['Something has to run your code', 'Which service on the menu is compute?', no('walk', [], 'Requests came in, but no code was running.')];
 function judge2(id, t) { // stops at the first wish that fails, the way a day would
-  if (!any(t, ...COOKS)) return { ok: false, at: -1, out: [LAZY[2]] };
+  if (!cook(t) && !JOB[id]?.clock) return { ok: false, at: -1, out: [LAZY[2]] };
   const out = [];
   for (const [, , f] of JOBS2[id][2]) { out.push(f(t)); if (!out.at(-1)[0]) return { ok: false, at: out.length - 1, out }; }
   return { ok: true, at: -2, out };
@@ -1294,58 +1352,72 @@ function judge2(id, t) { // stops at the first wish that fails, the way a day wo
 const traysOf = (id) => { const m = JOBS2[id][1], all = []; for (let b = 1; b < 1 << m.length; b++) all.push(m.filter((_, i) => b >> i & 1)); return all.filter((t) => t.length <= 4); };
 const spare = (id, t) => t.filter((s) => judge2(id, t.filter((x) => x !== s)).ok);
 /* ---- the flow board: draws how a request travels through the tray. An arrow is a claim, so wire() only draws links the real services have ---- */
-const SHAPE = { workers: 'box', lambda: 'box', supabase: 'box', queues: 'pipe', sqs: 'pipe', d1: 'can', dynamo: 'can', neon: 'can', sns: 'fan', steps: 'hex' };
-function wire(id, t, gap) { // gap: 'code' | 'out' | 'loop', the empty place to show after a miss
+/* what the drawing needs to know about a customer: a clock starts it, two backends share the visits, which compute does the heavy job, what the loop does */
+const JOB = { plants: { clock: 1 }, zine: { runs: ['lambda'] }, video: { runs: ['run', 'render'] }, alumni: { twin: 1 }, trip: { loop: 'undo' } };
+const SHAPE = { workers: 'box', lambda: 'box', supabase: 'box', queues: 'pipe', sqs: 'pipe', d1: 'can', dynamo: 'can', neon: 'can', sns: 'fan', steps: 'hex', run: 'box', render: 'box', cloudfront: 'copy', r2: 'tub', sched: 'clock' };
+function wire(id, t, gap) { // gap: 'code' | 'out' | 'loop' | 'start', the empty place to show after a miss
   const E = [], hole = { k: 'gap' }, N = (s, k = s) => ({ s, k }), link = (a, b, later, loop) => E.push({ a, b, later: !!later, loop });
-  const a = any(t, ...COOKS), q = any(t, 'queues', 'sqs');
-  if (!a) return { cols: [[{ k: 'u' }], ...(gap ? [[hole]] : []), ...(t.length > 3 ? [t.slice(0, 2), t.slice(2)] : t.map((s) => [s])).map((c) => c.map((s) => ({ ...N(s), idle: 1 })))], E: gap ? [{ a: 'u', b: 'gap' }] : [] };
-  const job = id === 'zine' && t.includes('lambda') ? 'lambda' : a, twin = id === 'alumni' && t.includes('workers') && t.includes('lambda');
-  const cols = [[{ k: 'u' }], [N(a, 'a')]], idleQ = id === 'festival' && q && t.includes('dynamo'); // the map is read straight from DynamoDB
-  let from = ['a'], later = 0;
-  link('u', 'a');
-  if (twin) { cols[1].push(N('lambda', 'a2')); link('u', 'a2'); from.push('a2'); }
-  if (idleQ) cols[1].push({ ...N(q), idle: 1 });
-  else if (q) {
+  const a = cook(t), q = any(t, 'queues', 'sqs'), clock = JOB[id]?.clock, idle = (s) => ({ ...N(s), idle: 1 });
+  if (clock && !a) { // Scheduler can publish to SNS without any code
+    const on = t.includes('sched'), sns = t.includes('sns'), mid = gap === 'code', rest = t.filter((s) => s !== 'sched' && !(on && s === 'sns'));
+    if (on && mid) link('sched', 'gap', 1);
+    if (on && sns) link(mid ? 'gap' : 'sched', 'sns', 1);
+    return { cols: [on ? [N('sched')] : gap ? [hole] : [], on && mid ? [hole] : [], on && sns ? [N('sns'), ...rest.map(idle)] : [], ...(on && sns ? [] : rest.map((s) => [idle(s)]))].filter((c) => c.length), E };
+  }
+  if (!a) return { cols: [[{ k: 'u' }], ...(gap ? [[hole]] : []), ...(t.length > 3 ? [t.slice(0, 2), t.slice(2)] : t.map((s) => [s])).map((c) => c.map(idle))], E: gap ? [{ a: 'u', b: 'gap' }] : [] };
+  const job = any(t, ...(JOB[id]?.runs ?? [])) ?? a, twin = JOB[id]?.twin && t.includes('workers') && t.includes('lambda');
+  const first = clock ? (t.includes('sched') ? N('sched') : gap === 'start' ? hole : null) : { k: 'u' }, cols = first ? [[first]] : [];
+  let door = first?.k;
+  if (t.includes('cloudfront')) { cols.push([N('cloudfront')]); link(door, 'cloudfront'); door = 'cloudfront'; }
+  const at = [N(a, 'a')];
+  cols.push(at);
+  let from = ['a'], later = clock ? 1 : 0;
+  if (door) link(door, 'a', later);
+  if (twin) { at.push(N('lambda', 'a2')); link('u', 'a2'); from.push('a2'); }
+  if (q) {
     cols.push([N(q)]); link('a', q); later = 1; from = [q];
     if (!t.includes('steps') || q === 'queues') { cols.push([N(job, 'b')]); link(q, 'b', 1); from = ['b']; } // SQS can start Step Functions itself; Queues needs a consumer
   }
-  if (t.includes('steps')) { cols.push([N('steps'), N(job, 'c')]); link(from[0], 'steps', later); link('steps', 'c', 1, id === 'trip' ? 'undo' : 'retry'); from = ['c']; later = 1; }
+  if (t.includes('steps')) { cols.push([N('steps'), N(job, 'c')]); link(from[0], 'steps', later); link('steps', 'c', 1, JOB[id]?.loop ?? 'retry'); from = ['c']; later = 1; }
   else if (job !== a && !q) { cols.push([N(job, 'c')]); link('a', 'c', 1); from = ['c']; later = 1; }
-  const outs = t.filter((s) => s !== a && (NOTEBOOKS.includes(s) || s === 'sns')).map((s) => N(s));
+  if (!twin) at.push(...t.filter((s) => s !== a && s !== job && s !== 'supabase' && COOKS.includes(s)).map(idle)); // a second backend with nothing to do
+  const outs = t.filter((s) => s !== a && (NOTEBOOKS.includes(s) || s === 'sns' || s === 'r2')).map((s) => N(s));
   if (gap === 'loop') { cols.find((c) => c.some((n) => n.k === from[0])).unshift(hole); link('gap', from[0], 1, '?'); }
   if (gap === 'out') outs.push(hole);
   if (outs.length) { cols.push(outs); outs.forEach((o) => from.forEach((f) => link(f, o.k, later))); }
   return { cols, E };
 }
 function notesOf(id, t) { // links that need an extra piece the board has no room to draw
-  const { cols, E } = wire(id, t), by = Object.fromEntries(cols.flat().map((n) => [n.k, n.s])), out = new Set();
+  const { cols, E } = wire(id, t), by = Object.fromEntries(cols.flat().map((n) => [n.k, n.s])), out = new Map();
   for (const { a, b } of E) {
-    const [x, y] = [by[a], by[b]];
-    if (y === 'd1' && x !== 'workers') out.add(`${plain(x)} reaches D1 through a small Worker.`);
-    if (x === 'sqs' && y === 'steps') out.add('EventBridge Pipes links SQS to Step Functions.');
-    if (x === 'sqs' && y === 'workers') out.add('Workers has to check SQS on a timer.');
-    if (x === 'steps' && y === 'workers') out.add('Step Functions calls Workers by its URL.');
+    const [x, y] = [by[a], by[b]], c = y && plain(y);
+    if (x === 'queues' && y !== 'workers') out.set(`${c} must be awake to pull from Queues.`, `${c} awake to pull`);
+    if (x === 'sched' && y !== 'lambda' && COOKS.includes(y)) out.set(`Scheduler reaches ${c} through EventBridge.`, 'EventBridge');
+    if (y === 'd1' && x !== 'workers') out.set(`${plain(x)} reaches D1 through a small Worker.`, 'a Worker for D1');
+    if (x === 'sqs' && y === 'steps') out.set('EventBridge Pipes links SQS to Step Functions.', 'EventBridge Pipes');
+    if (x === 'sqs' && y === 'workers') out.set('Workers has to check SQS on a timer.', 'a timer for SQS');
+    if (x === 'steps' && y !== 'lambda') out.set(`Step Functions calls ${c} by its URL.`, `a URL for ${c}`);
   }
-  return out.size > 1 ? 'SQS needs EventBridge Pipes here, and Workers is called by URL.' : [...out].join('');
+  return out.size > 1 ? `Also needs ${list([...out.values()])}.` : [...out.keys()].join('');
 }
 const nodeName = (n) => n.k === 'u' ? 'Users' : n.k === 'gap' ? 'something missing' : plain(n.s);
 function readFlow(id, t) { // the same picture in words
-  const { cols, E } = wire(id, t), by = Object.fromEntries(cols.flat().map((n) => [n.k, n])), idle = cols.flat().filter((n) => n.idle).map(nodeName);
+  const { cols, E } = wire(id, t), by = Object.fromEntries(cols.flat().map((n) => [n.k, n])), idle = cols.flat().filter((n) => n.idle || (n.s && !E.some((e) => e.a === n.k || e.b === n.k))).map(nodeName);
   return [...E.map((e) => `${nodeName(by[e.a])} to ${nodeName(by[e.b])}${e.later ? ', later' : ''}`), ...(idle.length ? [`${list(idle)} not connected`] : [])].join('; ') + '.';
 }
 function drawFlow(box, id, t, res) { // res: [ok, kind, dishes, gap]
   const W = box.clientWidth, H = box.clientHeight;
   if (!W || !H) return;
   const [ok, kind, dishes = [], gap] = res ?? [], { cols, E } = wire(id, t, gap), n = cols.length, rows = Math.max(...cols.map((c) => c.length)), loops = E.some((e) => e.loop);
-  const roomy = H > 150 && W > 480, fs = roomy ? 15 : 12, side = rows === 3, uw = roomy ? 44 : 32, end = side ? fs * 6.6 : cols.at(-1).some((x) => x.s === 'sns') ? fs * 1.9 : 4;
-  const pitch = Math.min(roomy ? 190 : 104, (W - 12 - uw - end) / Math.max(n - .5, 1)), nw = Math.min(roomy ? 112 : 58, pitch - (roomy ? 34 : 17));
-  const cell = (H - 8) / rows, nh = Math.min(roomy ? 78 : 42, nw * .8, side ? cell - (cols.slice(0, -1).some((c) => c.length > 1) ? fs + 10 : 8) : loops ? (H - 2 * fs - (roomy ? 68 : 42)) / 2 : rows === 2 ? (H - 2 * fs - 34) / 2 : H - fs - 26);
-  const used = uw / 2 + pitch * (n - 1) + nw / 2 + end, x0 = (W - used) / 2 + uw / 2, P = {};
+  const roomy = H > 150 && W > 480, fs = roomy ? 15 : 12, tall = rows === 3, side = tall && cols.at(-1).length === 3, uw = roomy ? 44 : 32, lead = cols[0][0].k === 'u' ? uw : roomy ? 112 : 58, end = side ? fs * 6.6 : cols.at(-1).some((x) => x.s === 'sns') ? fs * 1.9 : 4;
+  const pitch = Math.min(roomy ? 190 : 104, (W - 12 - lead - end) / Math.max(n - .5, 1)), nw = Math.min(roomy ? 112 : 58, pitch - (roomy ? 34 : 17));
+  const cell = (H - 8) / rows, nh = Math.min(roomy ? 78 : 42, nw * .8, tall ? cell - (cols.slice(0, side ? -1 : n).some((c) => c.length > 1) ? fs + 10 : 8) : loops ? (H - 2 * fs - (roomy ? 68 : 42)) / 2 : rows === 2 ? (H - 2 * fs - 34) / 2 : H - fs - 26);
+  const used = lead / 2 + pitch * (n - 1) + nw / 2 + end, x0 = (W - used) / 2 + lead / 2, P = {};
   cols.forEach((c, i) => c.forEach((x, j) => {
     const looped = c.length === 2 && E.some((e) => e.loop && (e.a === x.k || e.b === x.k)), gapY = looped ? nh / 2 + (roomy ? 17 : 9) : 0;
-    P[x.k] = { ...x, x: x0 + i * pitch, y: looped ? H / 2 + (j ? gapY : -gapY) : side ? 4 + cell * (j + .5 + (rows - c.length) / 2) : H / 2 + (c.length === 2 ? (j ? 1 : -1) * (nh / 2 + fs / 2 + 5) - fs / 2 : -fs / 2), up: looped && !j };
+    P[x.k] = { ...x, x: x0 + i * pitch, y: looped ? H / 2 + (j ? gapY : -gapY) : tall ? 4 + cell * (j + .5 + (rows - c.length) / 2) - (side && i === n - 1 ? 0 : fs / 2 + 1) : H / 2 + (c.length === 2 ? (j ? 1 : -1) * (nh / 2 + fs / 2 + 5) - fs / 2 : -fs / 2), up: looped && !j };
   }));
-  const f = (v) => v.toFixed(1), half = (p) => p.k === 'u' ? uw / 2 : nw / 2;
+  const f = (v) => v.toFixed(1), half = (p) => p.k === 'u' ? uw / 2 : SHAPE[p.s] === 'clock' ? Math.min(nw, nh) / 2 : nw / 2;
   const seg = (e) => { const a = P[e.a], b = P[e.b], x1 = a.x + half(a), x2 = b.x - half(b) - 7, m = (x1 + x2) / 2; return `M${f(x1)} ${f(a.y)}C${f(m)} ${f(a.y)} ${f(m)} ${f(b.y)} ${f(x2)} ${f(b.y)}`; };
   const tip = (x, y, r) => `<path class="tip" transform="translate(${f(x)} ${f(y)}) rotate(${r})" d="M2 0L-8 -5.5V5.5z"/>`;
   const lines = E.map((e) => {
@@ -1359,6 +1431,9 @@ function drawFlow(box, id, t, res) { // res: [ok, kind, dishes, gap]
     pipe: `<path d="M${-w + ry} ${-h}H${w - ry}A${ry} ${h} 0 0 1 ${w - ry} ${h}H${-w + ry}A${ry} ${h} 0 0 1 ${-w + ry} ${-h}z"/><path fill="none" d="M${w - ry} ${-h}A${ry} ${h} 0 0 0 ${w - ry} ${h}"/>`,
     can: `<path d="M${-w} ${-h + ry}A${w} ${ry} 0 0 1 ${w} ${-h + ry}V${h - ry}A${w} ${ry} 0 0 1 ${-w} ${h - ry}z"/><path fill="none" d="M${-w} ${-h + ry}A${w} ${ry} 0 0 0 ${w} ${-h + ry}"/>`,
     fan: `<path d="M${-w} ${-h}H${w * .62}L${w} 0L${w * .62} ${h}H${-w}z"/>`,
+    copy: `<rect x="${-w + 7}" y="${-h}" width="${nw - 7}" height="${nh - 7}" rx="6"/><rect x="${-w + 3.5}" y="${-h + 3.5}" width="${nw - 7}" height="${nh - 7}" rx="6"/><rect x="${-w}" y="${-h + 7}" width="${nw - 7}" height="${nh - 7}" rx="6"/>`,
+    tub: `<path d="M${-w + 2} ${-h + 5}L${-w + nw * .12} ${h}H${w - nw * .12}L${w - 2} ${-h + 5}z"/><rect x="${-w}" y="${-h}" width="${nw}" height="${Math.min(9, nh * .2)}" rx="3"/>`,
+    clock: `<circle r="${Math.min(w, h)}"/><path fill="none" d="${[0, 90, 180, 270].map((d) => { const q = Math.min(w, h), c = Math.cos(d * Math.PI / 180), z = Math.sin(d * Math.PI / 180); return `M${f(c * q)} ${f(z * q)}L${f(c * q * .82)} ${f(z * q * .82)}`; }).join('')}"/>`,
     hex: `<path d="M${-w + 9} ${-h}H${w - 9}L${w} 0L${w - 9} ${h}H${-w + 9}L${-w} 0z"/>`,
   };
   const nodes = Object.values(P).map((p) => {
@@ -1366,15 +1441,15 @@ function drawFlow(box, id, t, res) { // res: [ok, kind, dishes, gap]
     const label = (s) => side && cols.at(-1).some((x) => x.k === p.k) ? `<text class="nl" x="${f(w + 7)}" y="${fs * .36}" font-size="${fs}" text-anchor="start">${s}</text>` : `<text class="nl" y="${f(p.up ? -h - 11 : (p.k === 'u' ? uw * .62 : h + (loops && p.k === 'c' ? 6 : 0)) + fs + 1)}" font-size="${fs}">${s}</text>`;
     if (p.k === 'u') return `<g ${at}><g class="nd" transform="scale(${uw / 44})"><path fill="#e8674f" d="M-19 26V14Q-19 0 0 0T19 14V26z"/><circle cy="-11" r="14" fill="#ffe3c9"/><path fill="#2b1322" stroke="none" d="M-14 -12Q-13 -27 0 -27T14 -12Q6 -19 -14 -12z"/></g>${label('Users')}</g>`;
     if (p.k === 'gap') return `<g ${at}><rect class="hole" x="${-w}" y="${-h}" width="${nw}" height="${nh}" rx="8"/><text class="q" y="${f(nh * .22)}" font-size="${f(nh * .62)}">?</text></g>`;
-    const top = SHAPE[p.s] === 'can' ? ry : 0, aw = nw - (SHAPE[p.s] === 'box' ? 10 : 20), ah = nh - 8 - top, fx = side ? w + 7 + fs * 2.6 : w + 3;
+    const top = SHAPE[p.s] === 'can' ? ry : SHAPE[p.s] === 'tub' ? 9 : SHAPE[p.s] === 'copy' ? 6 : 0, kind = SHAPE[p.s], aw = kind === 'clock' ? Math.min(nw, nh) * .66 : nw - (kind === 'box' ? 10 : kind === 'tub' ? nw * .3 : 20), ah = kind === 'tub' ? nh * .62 : nh - 8 - top, fx = side ? w + 7 + fs * 2.6 : w + 3;
     const fan = p.s === 'sns' ? `<g class="ln">${[-1, 0, 1].map((d) => `<path class="late" d="M${f(fx)} 0L${f(fx + fs)} ${f(d * h * .7)}"/><circle class="sub" cx="${f(fx + fs + 2)}" cy="${f(d * h * .7)}" r="3.5"/>`).join('')}</g>` : '';
     return `<g ${at} class="${p.idle ? 'idle' : ''}" data-node="${p.k}">${fan}<g class="nd">${out[SHAPE[p.s]]}</g><svg x="${f(-aw / 2)}" y="${f(-ah / 2 + top * .7)}" width="${f(aw)}" height="${f(ah)}" viewBox="0 0 160 120" overflow="visible"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">${FOOD[p.s].art}</g></svg>${label(p.s === 'steps' && !p.up && pitch < 90 ? `Step<tspan x="0" dy="${fs}">Functions</tspan>` : plain(p.s))}</g>`;
   }).join('');
   let dots = '', badge = '';
   if (res) {
-    const keyOf = (s) => Object.values(P).filter((p) => p.s === s && !p.idle).at(-1)?.k, hit = gap ? ['gap'] : [...new Set(dishes.map(keyOf).filter(Boolean))];
-    badge = hit.map((k) => { const p = P[k], r = roomy ? 13 : 9; return `<g class="bd" transform="translate(${f(p.x + w - 2)} ${f(p.y - h)}) scale(${r / 13})">${kind === 'slow' ? '<circle r="13" fill="#fff"/><path d="M0 -7V0H5"/>' : `<circle r="13" fill="${ok ? '#1f7a45' : '#c4230f'}"/><path stroke="#fff" stroke-width="3.6" d="${ok ? 'M-6 0l4 5 8-9' : 'M-5 -5L5 5M5 -5L-5 5'}"/>`}</g>`; }).join('');
-    let k = gap === 'loop' ? E.find((e) => e.a === 'gap').b : hit.at(-1), way = [];
+    const keyOf = (s) => (Object.values(P).filter((p) => p.s === s && !p.idle).at(-1) ?? Object.values(P).find((p) => p.s === s))?.k, hit = gap ? ['gap'] : [...new Set(dishes.map(keyOf).filter(Boolean))];
+    badge = hit.map((k) => { const p = P[k], r = roomy ? 13 : 9; return `<g class="bd" transform="translate(${f(p.x + half(p) - 2)} ${f(p.y - h)}) scale(${r / 13})">${kind === 'slow' ? '<circle r="13" fill="#fff"/><path d="M0 -7V0H5"/>' : `<circle r="13" fill="${ok ? '#1f7a45' : '#c4230f'}"/><path stroke="#fff" stroke-width="3.6" d="${ok ? 'M-6 0l4 5 8-9' : 'M-5 -5L5 5M5 -5L-5 5'}"/>`}</g>`; }).join('');
+    let k = gap === 'loop' ? E.find((e) => e.a === 'gap').b : gap === 'start' ? '' : hit.at(-1), way = [];
     for (let e; k && k !== 'u' && (e = E.find((x) => x.b === k && x.a !== 'gap')); k = e.a) way.unshift(e);
     const path = way.map((e, i) => e.loop ? `L${f(P[e.a].x)} ${f(P[e.a].y)}L${f(P[e.b].x)} ${f(P[e.b].y)}` : i ? seg(e).replace('M', 'L') : seg(e)).join('');
     const c = { walk: 1, slow: 1, line: 5, crush: 5, refuse: 2, double: 2 }[kind];
@@ -1383,9 +1458,9 @@ function drawFlow(box, id, t, res) { // res: [ok, kind, dishes, gap]
   box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${lines}${dots}${nodes}${badge}</svg>`;
 }
 let seen = null; // the last result, kept on the board until the tray changes
-const gapOf = (id, r) => { const [ok, kind, dishes] = r.out.at(-1); return ok || r.at === -2 ? '' : r.at < 0 ? 'code' : !['walk', 'double'].includes(kind) || dishes.includes('supabase') ? '' : (id === 'trip' && r.at === 0) || (id === 'zine' && r.at === 1) ? 'loop' : 'out'; };
+const gapOf = (id, r) => { const [ok, kind, dishes] = r.out.at(-1); return ok || r.at === -2 ? '' : typeof r.out.at(-1)[4] === 'string' ? r.out.at(-1)[4] : r.at < 0 ? 'code' : !['walk', 'double'].includes(kind) || dishes.includes('supabase') ? '' : (id === 'trip' && r.at === 0) || (id === 'zine' && r.at === 1) ? 'loop' : 'out'; };
 function showBoard() {
-  const b = $('.board'), id = APS[ap];
+  const b = $('.board'), id = cur();
   if (!b) return;
   b.classList.toggle('none', !menu.length);
   b.setAttribute('aria-label', menu.length ? `Flow: ${readFlow(id, menu)}` : 'Flow: empty.');
@@ -1394,38 +1469,38 @@ function showBoard() {
 
 let ap = 0, menu = [], tries = 0, marks = [], stamps = [], apDone = false;
 try { apDone = localStorage.getItem(ASTORE) === '1'; } catch {}
-function openAp() { ap = 0; stamps = []; showAp(); }
+function openAp() { mk = null; ap = 0; stamps = []; showAp(); }
 function showAp() {
-  const id = APS[ap], [line, dishes, wishes] = JOBS2[id];
+  const id = cur(), [line, dishes, wishes] = JOBS2[id];
   state = 'ap'; hints.hidden = true; menu = []; tries = 0; marks = []; seen = null; running++;
-  screen.innerHTML = `<section class="fd ap" aria-label="Apprentice shift, customer ${ap + 1} of ${APS.length}">
-    <div class="fh" tabindex="-1"><div class="who">${personOf(SAY[id][0])}</div><div class="fsay"><p class="fn"><span lang="ja">見習い</span> Apprentice <b>${ap + 1}/${APS.length}</b></p><p class="fq">“${line}”</p></div><button type="button" class="btn alt quit" data-do="home" aria-label="Leave the apprentice shift"><b aria-hidden="true">✕</b></button></div>
+  screen.innerHTML = `<section class="fd ap" aria-label="${mk ? `Order ${mk.n ?? ''}` : `Apprentice shift, customer ${ap + 1} of ${APS.length}`}">
+    <div class="fh" tabindex="-1"><div class="who">${whoIs(id)}</div><div class="fsay"><p class="fn">${mk ? mk.kind === 'omakase' ? `<span lang="ja">おまかせ</span> Order <b>${mk.n}</b>` : '<span lang="ja">お好み</span> Your order' : `<span lang="ja">見習い</span> Apprentice <b>${ap + 1}/${APS.length}</b>`}</p><p class="fq">“${line}”</p></div><button type="button" class="btn alt quit" data-do="leave" aria-label="${!mk ? 'Leave the apprentice shift' : mk.kind === 'omakase' ? 'Finish the shift' : 'Back to your order'}"><b aria-hidden="true">✕</b></button></div>
     <div class="wl" role="group" aria-label="What they want. Press one for a question to think about.">${wishes.map(([w, q], i) => `<button type="button" class="wish" data-wish="${i}" aria-expanded="false"><i class="wm">${TODO}</i><span><b>${w}</b><small hidden>${q}</small></span><i class="wq" aria-hidden="true">?</i></button>`).join('')}</div>
     <div class="menu" role="group" aria-label="Menu">${dishes.map((s, i) => { const [role, ...facts] = FACTS[s]; return `<button type="button" class="mi" data-mi="${s}" aria-pressed="false"><kbd aria-hidden="true">${i + 1}</kbd>${food(s)}<span class="mn">${nameTag(s)}<em>${role}</em></span><span class="mf">${facts.map((f) => `<span>${f}</span>`).join('')}</span><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5l5 5L17 5"/></svg></button>`; }).join('')}</div>
     <div class="board none" role="img"><div class="key" aria-hidden="true"><span><i></i>Users wait</span><span><i class="lk"></i>Later</span></div><div class="bf"></div></div>
     <div class="ago"><p>Pick the services that make it work.</p>${button('serve2', '配膳', 'Serve')}</div></section>`;
   showBoard();
   scrollTo(0, 0); $('.fh').focus({ preventScroll: true });
-  announce(`Customer ${ap + 1} of ${APS.length}. ${line} They want: ${wishes.map((w) => w[0]).join('. ')}.`);
+  announce(`${mk ? '' : `Customer ${ap + 1} of ${APS.length}. `}${line} They want: ${wishes.map((w) => w[0]).join('. ')}.`);
 }
-function setMarks() { $$('.wish').forEach((w, i) => { const m = marks[i]; w.classList.toggle('yes', m === 1); w.classList.toggle('no', m === 0); $('.wm', w).innerHTML = m === 1 ? YES : m === 0 ? NO : TODO; $('b', w).setAttribute('aria-label', `${JOBS2[APS[ap]][2][i][0]}${m === 1 ? ', worked' : m === 0 ? ', went wrong' : ''}`); }); }
+function setMarks() { $$('.wish').forEach((w, i) => { const m = marks[i]; w.classList.toggle('yes', m === 1); w.classList.toggle('no', m === 0); $('.wm', w).innerHTML = m === 1 ? YES : m === 0 ? NO : TODO; $('b', w).setAttribute('aria-label', `${JOBS2[cur()][2][i][0]}${m === 1 ? ', worked' : m === 0 ? ', went wrong' : ''}`); }); }
 function pick2(s) {
   if (state !== 'ap') return;
   const off = menu.includes(s), say = $('.ago p');
   if (!off && menu.length === 4) { say.textContent = 'The tray holds four. Take one off first.'; return announce(say.textContent); }
-  menu = JOBS2[APS[ap]][1].filter((x) => x === s ? !off : menu.includes(x)); marks = []; seen = null; setMarks(); showBoard();
+  menu = JOBS2[cur()][1].filter((x) => x === s ? !off : menu.includes(x)); marks = []; seen = null; setMarks(); showBoard();
   const b = $(`[data-mi=${s}]`); b.setAttribute('aria-pressed', !off);
-  const note = menu.length ? notesOf(APS[ap], menu) : '';
+  const note = menu.length ? notesOf(cur(), menu) : '';
   say.textContent = note || (menu.length ? `On the tray: ${list(menu.map(plain))}.` : 'Pick the services that make it work.');
-  announce(`${plain(s)} is ${off ? 'off' : 'on'} the tray.${menu.length ? ` ${readFlow(APS[ap], menu)} ${note}` : ''}`);
+  announce(`${plain(s)} is ${off ? 'off' : 'on'} the tray.${menu.length ? ` ${readFlow(cur(), menu)} ${note}` : ''}`);
 }
 function think(i) {
-  $$('.wish').forEach((w, n) => { const open = n === i && w.getAttribute('aria-expanded') === 'false'; w.setAttribute('aria-expanded', open); $('small', w).hidden = !open; if (open) announce(`Think: ${JOBS2[APS[ap]][2][n][1]}`); });
+  $$('.wish').forEach((w, n) => { const open = n === i && w.getAttribute('aria-expanded') === 'false'; w.setAttribute('aria-expanded', open); $('small', w).hidden = !open; if (open) announce(`Think: ${JOBS2[cur()][2][n][1]}`); });
 }
 function serveAp() {
   if (state !== 'ap') return;
   if (!menu.length) { const p = $('.ago p'); p.textContent = 'The tray is empty. Pick a dish first.'; return announce(p.textContent); }
-  const id = APS[ap], r = judge2(id, menu), wishes = JOBS2[id][2];
+  const id = cur(), r = judge2(id, menu), wishes = JOBS2[id][2];
   tries++; marks = r.at === -1 ? [] : r.out.map((o) => o[0]); setMarks();
   const last = r.out.at(-1), [, kind, dishes, words] = last, pic = '<div class="rp flow"><div class="bf" style="height:100%"></div></div>';
   seen = r.ok ? [1, kind, [...new Set(r.out.flatMap((o) => o[2]))].filter(Boolean)] : [0, kind, dishes.filter(Boolean), gapOf(id, r)];
@@ -1438,8 +1513,8 @@ function serveAp() {
     const extra = spare(id, menu), lean = !extra.length, same = (t) => t.join() === menu.join();
     const other = traysOf(id).filter((t) => judge2(id, t).ok && !spare(id, t).length && !same(t) && !t.every((s) => menu.includes(s)))[0];
     const left = lean ? '' : extra.length === 1 ? `${plain(extra[0])} wasn't needed. Without it, this is a 花丸.` : `You could do without ${extra.slice(0, -1).map(plain).join(', ')} or ${plain(extra.at(-1))}. A tray with nothing to spare gets a 花丸.`;
-    state = 'apwon'; stamps.push({ id, tries, lean });
-    book1.innerHTML = `${pic}<div class="rt"><div class="aw">${SEAL[lean ? 'perfect' : 'good']}<h2 id="rh"><small lang="ja">${lean ? '花丸！' : 'よくできました'}</small>${lean ? 'Nothing missing, nothing to spare.' : 'It works.'}</h2></div><ul>${r.out.map((o) => `<li>${YES}<span>${o[3]}</span></li>`).join('')}</ul>${left ? `<p class="th">${left}</p>` : ''}${other ? `<p class="real">Also works: ${other.map(plain).join(' + ')}</p>` : ''}<button type="button" class="btn" data-do="gotit">${ap + 1 < APS.length ? '<b lang="ja">次のお客さん</b><small>Next customer</small>' : '<b lang="ja">店じまい</b><small>Finish</small>'}</button></div>`;
+    state = 'apwon'; stamps.push({ id, tries, lean }); if (mk?.kind === 'omakase' && lean) mk.flowers++;
+    book1.innerHTML = `${pic}<div class="rt"><div class="aw">${SEAL[lean ? 'perfect' : 'good']}<h2 id="rh"><small lang="ja">${lean ? '花丸！' : 'よくできました'}</small>${lean ? 'Nothing missing, nothing to spare.' : 'It works.'}</h2></div><ul>${r.out.map((o) => `<li>${YES}<span>${o[3]}</span></li>`).join('')}</ul>${left ? `<p class="th">${left}</p>` : ''}${other ? `<p class="real">Also works: ${other.map(plain).join(' + ')}</p>` : ''}<button type="button" class="btn" data-do="gotit">${mk?.kind === 'okonomi' ? '<b lang="ja">もう一品</b><small>Make another</small>' : mk || ap + 1 < APS.length ? '<b lang="ja">次のお客さん</b><small>Next customer</small>' : '<b lang="ja">店じまい</b><small>Finish</small>'}</button></div>`;
     announce(`It works. ${r.out.map((o) => o[3]).join(' ')} ${left}`);
   }
   book1.showModal(); book1.scrollTop = 0; drawFlow($('.bf', book1), id, menu, seen); $('[data-do=gotit]').focus({ preventScroll: true });
@@ -1447,18 +1522,231 @@ function serveAp() {
 function afterCard() {
   if (state === 'ap') { $('[data-do=serve2]').focus({ preventScroll: true }); return; }
   if (state !== 'apwon') return;
+  if (mk) return mk.kind === 'okonomi' ? showBuild() : nextOmakase();
   if (++ap < APS.length) return showAp();
   state = 'apend'; apDone = true;
   try { localStorage.setItem(ASTORE, '1'); } catch {}
   const flowers = stamps.filter((s) => s.lean).length;
-  screen.innerHTML = `<section class="front apend end" tabindex="-1" aria-label="End of the apprentice shift"><div class="lacquer poster"><div class="tot"><p class="num">${flowers}<small>/${APS.length}</small></p><h2><span lang="ja">花丸</span><small>trays with nothing to spare</small></h2></div><ul class="recs six">${stamps.map((s) => `<li><div class="who">${personOf(SAY[s.id][0])}</div><span aria-hidden="true">${s.lean ? '💮' : '⭕'}</span><small>${TITLES[s.id]}<br>${s.tries === 1 ? '1 try' : `${s.tries} tries`}</small></li>`).join('')}</ul></div>
-    <div class="acts">${button('start', '通常営業', 'Full shift')}${button('second', 'もう一回', 'Apprentice again', 1)}${button('how', 'しくみ', 'How it works', 1)}</div></section>`;
+  screen.innerHTML = `<section class="front apend end" tabindex="-1" aria-label="End of the apprentice shift"><div class="lacquer poster"><div class="tot"><p class="num">${flowers}<small>/${APS.length}</small></p><h2><span lang="ja">花丸</span><small>trays with nothing to spare</small></h2></div><ul class="recs six ten">${stamps.map((s) => `<li><div class="who">${whoIs(s.id)}</div><span aria-hidden="true">${s.lean ? '💮' : '⭕'}</span><small>${TITLES[s.id]}<br>${s.tries === 1 ? '1 try' : `${s.tries} tries`}</small></li>`).join('')}</ul></div>
+    <div class="acts">${button('start', '通常営業', 'Full shift')}${button('omakase', 'おまかせ', 'Endless orders', 1)}${button('second', 'もう一回', 'Apprentice again', 1)}${button('how', 'しくみ', 'How it works', 1)}</div></section>`;
   scrollTo(0, 0); $('.apend').focus({ preventScroll: true });
   announce(`The apprentice shift is over. ${flowers} of ${APS.length} trays had nothing to spare. The full shift is next.`);
 }
 
+/* ---- the order maker: an order is a story plus wishes, and every wish is one rule that reads the whole tray ----
+   A rule returns [worked, scene, dishes, what happened, empty place on the board], the same shape the Apprentice shift uses. */
+const MAKER = ((name, no, yes) => {
+  const BOOKS = ['d1', 'dynamo', 'neon', 'supabase'], SQL = ['d1', 'neon', 'supabase'], CODE = ['workers', 'lambda', 'run', 'render', 'supabase'], LINES = ['queues', 'sqs'], CARD = ['lambda', 'sqs', 'dynamo', 'sns', 'steps', 'run', 'cloudfront', 'sched'];
+  const OUTS = ['d1', 'dynamo', 'neon', 'r2', 'sns'];
+  const ALLDISH = ['workers', 'lambda', 'queues', 'sqs', 'd1', 'dynamo', 'neon', 'supabase', 'sns', 'steps', 'run', 'render', 'cloudfront', 'r2', 'sched'];
+  const has = (t, k) => k.find((s) => t.includes(s)), cook = (t) => has(t, CODE);
+  /* q: the question to think about. do: the rule. unsure: services left off the menu, because the honest answer is "it depends" */
+  const W = {
+    store: { q: 'Compute forgets when it finishes. Where is this kept?', do: (t) => { const b = has(t, BOOKS); return !cook(t) ? no('walk', [], 'No code was there to save anything.', 'code') : b ? yes('walk', [b], `It was stored in ${name(b)}.`) : no('walk', [cook(t)], 'It was never stored, so there was nothing to show.', 'out'); } },
+    report: { q: 'Nobody planned for this question. Which database can still answer it?', do: (t) => { const b = has(t, SQL); return !cook(t) ? no('walk', [], 'No code was there to save anything.', 'code') : b ? yes('walk', [b], `One SQL query to ${name(b)} gave the answer.`) : t.includes('dynamo') ? no('slow', ['dynamo'], 'DynamoDB finds one item by ID at once. Adding them all up is hard.', '') : no('walk', [cook(t)], 'Nothing was stored, so there was nothing to count.', 'out'); } },
+    notify: { q: 'Will people keep reloading, or can your app send a message?', unsure: ['supabase'], do: (t) => t.includes('sns') ? yes('line', ['sns'], 'One message to SNS, and every subscriber got it.') : cook(t) ? no('walk', [cook(t)], 'Nobody was notified.', 'out') : no('walk', ['sched'], 'Scheduler ran, but nothing sent a message.', 'code') },
+    undo: { q: 'The first step worked and the second failed. What undoes the first?', unsure: ['supabase', 'render'], do: (t) => t.includes('steps') ? yes('walk', ['steps'], 'The second step failed. Step Functions ran the undo step.') : no('walk', [cook(t)], 'The second step failed. The first one was never undone.', 'loop') },
+    long: { q: 'Which compute service lets one job run that long?', unsure: ['supabase', 'run', 'render'], do: (t) => t.includes('lambda') ? yes('walk', ['lambda'], 'Lambda ran until the job was done.') : no('slow', [cook(t)], `${name(cook(t))} hit its CPU limit. The job never finished.`, '') },
+    retry: { q: 'What would notice that the work never finished?', unsure: ['supabase', 'render'], do: (t) => { const r = has(t, ['steps', ...LINES]); return r ? yes('walk', [r], `The work failed once. ${name(r)} retried it.`) : no('walk', [cook(t)], 'It failed, and nothing retried it.', 'loop'); } },
+    dedupe: { q: 'If a message is delivered twice, how would your code spot it?', unsure: ['supabase', 'render'], do: (t) => { const l = has(t, LINES), b = has(t, ['dynamo', ...BOOKS]); return !l ? yes('walk', [has(t, ['steps']) ?? cook(t)], 'It ran once. No queue was there to send it again.') : b ? yes('refuse', [b], `${name(l)} sent it twice. ${name(b)} already had that ID.`) : no('double', [l], `The confirmation got lost, so ${name(l)} sent it again. It ran twice!`, 'out'); } },
+    unique: { q: 'Two people want the same one. How would your code know it is taken?', do: (t) => { const b = has(t, ['dynamo', ...BOOKS]); return b ? yes('refuse', [b], `It was already in ${name(b)}, so the second one was rejected.`) : no('double', [cook(t)], 'The first one was never stored, so it went out twice.', 'out'); } },
+    reply: { q: 'If the work waits for later, when does the user get an answer?', unsure: ['render'], do: (t) => { const l = has(t, [...LINES, 'steps']); return l ? no('slow', [l], `${name(l)} finishes the work later. The user left before the answer came.`, '') : yes('walk', [cook(t)], `${name(cook(t))} answered in the same request.`); } },
+    spike: { q: 'The database is busy with request 1. Where does request 2 go?', unsure: ['neon', 'supabase', 'render'], do: (t) => { const l = has(t, LINES); return l ? yes('line', [l], 'The requests waited in the queue. None were lost.') : t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB handled many requests at once.') : t.includes('d1') ? no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.', '') : yes('line', [cook(t)], `${name(cook(t))} ran many requests at once.`); } },
+    load: { q: 'Everyone wants the same page. What can answer many requests at once?', unsure: ['neon', 'supabase'], do: (t) => !has(t, ['d1', 'dynamo']) ? no('walk', [cook(t)], 'The page had no data, because it was never stored.', 'out') : t.includes('cloudfront') ? yes('line', ['cloudfront'], 'CloudFront handed out copies, so the database had little to do.') : cook(t) === 'render' ? no('crush', ['render'], 'Render has one server on Free. It got overloaded.', '') : t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB answered many requests at once.') : has(t, LINES) ? no('slow', [has(t, LINES), 'd1'], 'The requests waited in the queue, and so did the visitors.', '') : no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.', '') },
+    idle: { q: 'What stops when there is no traffic? Can it start again by itself?', do: (t) => { const b = has(t, BOOKS); return t.includes('supabase') ? no('walk', ['supabase'], 'Supabase had paused the project. Someone has to restore it first.', '') : b ? yes('walk', [b], `${name(b)} still had the data.`) : no('walk', [cook(t)], 'The data was never stored, so the page was empty.', 'out'); } },
+    quick: { q: 'Which services have to start up before they can answer?', unsure: ['supabase'], do: (t) => t.includes('neon') ? no('slow', ['neon'], 'Neon was asleep. It woke by itself, but the first visit was slow.', '') : t.includes('lambda') ? no('slow', ['lambda'], 'Lambda had a cold start, so the first visit was slow.', '') : cook(t) === 'run' ? no('slow', ['run'], 'Cloud Run had a cold start, so the first visit was slow.', '') : cook(t) === 'render' ? no('slow', ['render'], 'Render was asleep. It took about a minute to wake.', '') : yes('walk', [cook(t)], 'Nothing had to start up, so the page loaded fast.') },
+    nocard: { q: 'Which dishes carry the black 要カード badge?', unsure: ['r2'], do: (t) => { const c = t.filter((s) => CARD.includes(s)); return c.length ? no('walk', [c[0]], `${name(c[0])} needs an account with a payment card.`, '') : yes('walk', [cook(t)], 'No payment card needed.'); } },
+    files: { q: 'Rows of text are small, but these are big. Where do big files go?', unsure: ['supabase', 'dynamo'], do: (t) => t.includes('r2') ? yes('walk', ['r2'], 'R2 stored them as files.') : t.includes('neon') ? no('crush', ['neon'], 'The files filled up the 1 GB that Neon gives on Free.', '') : t.includes('d1') ? no('crush', ['d1'], 'One D1 row holds 2 MB at most. Big files did not fit.', '') : no('walk', [cook(t)], has([cook(t)], ['run', 'render']) ? `${name(cook(t))} stopped, and the files inside it were lost.` : 'The files were never stored.', 'out') },
+    find: { q: 'File storage looks up a file by its name. Where would you note what is in it?', unsure: ['supabase'], do: (t) => { const b = has(t, BOOKS); return b ? yes('walk', [b], `${name(b)} listed which files match.`) : no('walk', [t.includes('r2') ? 'r2' : cook(t)], t.includes('r2') ? 'R2 only knew the file names, not what is in them.' : 'Nothing noted what is in each file.', 'out'); } },
+    ontime: { q: 'Nobody visited all night. What is still asleep?', unsure: ['supabase'], do: (t) => cook(t) === 'render' ? no('slow', ['render'], 'Render had slept all night. It took about a minute to wake.', '') : has([cook(t)], ['run', 'lambda']) ? yes('walk', [cook(t)], `${name(cook(t))} had a cold start, usually just seconds.`) : yes('walk', [cook(t)], 'Workers had nothing to start up.') },
+    timer: { q: 'Nobody opens a page then. What starts the work?', unsure: ['supabase', 'render'], do: (t) => t.includes('sched') ? yes('walk', ['sched'], 'Scheduler started the work on time.') : no('walk', [], 'The time came, but nothing started the work.', 'start') },
+    once: { q: 'If the same job arrives twice, how would your code know?', do: (t) => { const b = has(t, ['dynamo', ...BOOKS]); return !cook(t) ? no('double', [t.includes('sns') ? 'sns' : 'sched'], 'The job arrived twice, and no code was there to check.', 'code') : b ? yes('refuse', [b], `The job arrived twice. ${name(b)} already had that ID.`) : no('double', [cook(t)], 'The job arrived twice, so it ran twice.', 'out'); } },
+    own: { q: 'This is heavy work. Which compute can run a whole container?', unsure: ['lambda', 'supabase'], do: (t) => { const c = has(t, ['run', 'render']); return c ? yes('walk', [c], `${name(c)} ran the program in a container.`) : no('slow', ['workers'], 'Workers hit its 10 ms CPU limit. The program never finished.', ''); } },
+    parallel: { q: 'If there is only one server, where do the other jobs wait?', do: (t) => t.includes('run') ? yes('line', ['run'], 'Cloud Run started more containers.') : t.includes('queues') ? yes('line', ['queues'], 'The other jobs waited in the queue for Render.') : no('crush', ['render'], 'Render has one server on Free. It got overloaded.', '') },
+  };
+  /* services that only make sense for some wishes; the board can't draw them honestly in other orders */
+  const ONLY = { cloudfront: ['load'], r2: ['files', 'find'], sched: ['timer'] };
+  const ALWAYS = { plants: 'timer', video: 'own' }; // the story is about this wish
+  const NEEDS = { once: 'timer', parallel: 'own' };
+  /* wishes that describe different kinds of traffic, so they can't share an order */
+  const GROUPS = [['idle', 'quick'], ['load', 'ontime'], ['spike', 'reply', 'unique', 'retry', 'dedupe', 'undo', 'long', 'own', 'parallel'], ['timer', 'once']], groupOf = (w) => GROUPS.findIndex((g) => g.includes(w));
+  const PAIRS = [['long', 'reply', 'Nobody waits on a page for 20 minutes.'], ['store', 'idle', ''], ['store', 'report', ''], ['store', 'load', ''], ['store', 'unique', ''], ['store', 'once', ''], ['store', 'find', ''], ['report', 'find', ''], ['long', 'own', ''], ['files', 'nocard', 'R2 has free storage, but we could not confirm that it never asks for a card.']]; // '' = one already covers the other
+  function clash(a, b) {
+    const p = PAIRS.find((x) => x.includes(a) && x.includes(b)), g = [groupOf(a), groupOf(b)];
+    if (p) return p[2] || 'One of these already covers the other.';
+    return g[0] >= 0 && g[1] >= 0 && g[0] !== g[1] ? (g.includes(3) ? 'One starts by itself, the other starts with a visitor.' : g.includes(0) ? 'One is a quiet page, the other is a busy app.' : 'One is about reading a page, the other about sending work in.') : '';
+  }
+  const S = {
+    bakery: ['ramen-taste-test', 'Cake shop', 'My bakery takes cake orders online.', { reply: 'Buyers see “order confirmed” right away', report: '“How many strawberry cakes in May?”', store: 'Show each buyer their past orders', spike: 'Survives the Christmas cake rush', retry: 'If the kitchen printer jams, it tries again', dedupe: 'The kitchen never gets one order twice', notify: 'Tell every fan when a new cake is out', timer: 'Sends the new menu every Monday', once: 'Never sends the menu twice', nocard: 'No payment card to run it' }],
+    band: ['party-popper', 'Ticket site', 'Our band sells its own tickets.', { spike: 'Handles every fan at the same moment', unique: 'Never sells a seat twice', reply: 'Fans know at once if they got a seat', report: '“Which city bought the most?”', notify: 'Tell every fan about the next show', retry: 'If sending a ticket fails, it tries again', dedupe: 'Nobody is sent the same ticket twice', nocard: 'No payment card to run it' }],
+    zine: ['folder-onigiri', 'Photo book', 'We turn photos into a PDF book.', { long: 'One book takes 20 minutes to make', retry: 'If it crashes, it tries again', dedupe: 'It makes only one PDF', notify: 'Tell the whole club when it’s ready', store: 'Show which books are finished', report: '“How many pages did we make this year?”', files: 'Keeps every full-size photo', find: 'Finds every photo of the beach' }],
+    trip: ['runner-v2', 'Travel app', 'My app books a bus, then a hotel.', { undo: 'If the hotel fails, cancel the bus', store: 'Show my trip again next week', retry: 'If the bus site is down, it tries again', dedupe: 'A resend never books it twice', unique: 'Never gives one room to two people', report: '“How much did I spend in June?”', notify: 'Tell the whole group when it’s booked' }],
+    festival: ['twin-soda-ice', 'Festival map', 'A live map for the town festival.', { load: 'Whole town loads it, no waiting', notify: 'The parade moved! Notify everyone', report: '“Which food stall is open the longest?”', nocard: 'No payment card to run it' }],
+    alumni: ['hand-warmer', 'Class site', 'Our class website. We visit twice a year.', { idle: 'Still online after six quiet months', quick: 'The first visit loads fast', report: '“Who moved to Osaka?”', notify: 'Tell everyone the party date', nocard: 'No payment card to run it' }],
+    club: ['console-builder', 'Club sign-up', 'A sign-up sheet for our game club.', { store: 'Keep the list for next week', unique: 'One player per console', reply: 'Players see “you’re in” right away', report: '“How many signed up each month?”', spike: 'The whole school signs up at lunch', notify: 'Tell everyone when a game is cancelled', timer: 'Reminds players every Friday', once: 'Never sends a reminder twice', nocard: 'No payment card to run it' }],
+    points: ['key-keeper', 'Points card', 'My shop gives points for each visit.', { reply: 'Shoppers see their new points right away', store: 'Remember the points until next time', dedupe: 'A resend never adds points twice', retry: 'If adding points fails, it tries again', spike: 'Half-price day: everyone comes at once', report: '“Who are my top ten shoppers?”', nocard: 'No payment card to run it' }],
+    photos: ['milk-not-looking', 'Photo club', 'Our photo club shares 2,000 photos.', { files: 'Keeps every full-size photo', find: 'Finds every photo of Aki', load: 'The whole school looks after sports day', quick: 'The first visit loads fast', report: '“How many photos did each member take?”', notify: 'Tell everyone when new photos are up' }],
+    news: ['tapped-shoulder', 'School news', 'We post the school news at 8:00.', { load: 'The whole school opens it at once', ontime: 'It opens at 8:00, not at 8:01', report: '“What did we write about most?”', notify: 'Tell every parent when school is closed', files: 'Keeps every photo and poster', nocard: 'No payment card to run it' }],
+    plants: ['frog-bouncer', 'Plant shop', 'Our plant shop sends watering reminders.', { timer: 'Starts by itself every Sunday', notify: 'Reaches every customer', once: 'Never sends a reminder twice', report: '“Which plant sells best?”', store: 'Remembers what it sent last week' }],
+    video: ['buzzer-champion', 'Video club', 'Our club trims videos with its own program.', { own: 'Runs our own video program', parallel: 'Ten members can send videos at once', files: 'Trimmed videos are still there next week', find: 'Finds every video of the school trip', notify: 'Tell the club when a video is ready' }],
+  };
+  const bits = (m) => { const out = []; for (let b = 1; b < 1 << m.length; b++) { const t = m.filter((_, i) => b >> i & 1); if (t.length <= 4) out.push(t); } return out; };
+  const NOCODE = no('walk', [], 'Requests came in, but no code was running.', 'code');
+  function judge(t, wishes) {
+    if (!cook(t) && !wishes.includes('timer')) return { ok: false, at: -1, out: [NOCODE] };
+    const out = [];
+    for (const w of wishes) { out.push(W[w].do(t)); if (!out.at(-1)[0]) return { ok: false, at: out.length - 1, out }; }
+    return { ok: true, at: -2, out };
+  }
+  const runs = (t, ws) => !!cook(t) || ws.includes('timer'), works = (t, ws) => runs(t, ws) && ws.every((w) => W[w].do(t)[0]), sub = (a, b) => a.length < b.length && a.every((x) => b.includes(x));
+  const leanest = (l) => l.filter((t) => !l.some((u) => sub(u, t)));
+  const READS = (ws) => ws.some((w) => groupOf(w) === 0);
+  const stock = (ws) => ALLDISH.filter((s) => !ws.some((w) => W[w].unsure?.includes(s)) && !((READS(ws) || ws.includes('timer')) && (LINES.includes(s) || s === 'steps')) && !(ONLY[s] && !ws.some((w) => ONLY[s].includes(w)))); // a quiet page has no work to queue
+  const survivors = (ws) => { const all = bits(stock(ws)); return { all: all.length, ok: all.filter((t) => works(t, ws)) }; };
+  /* a menu is a puzzle when two different trays work, and every wish turns away a tray that passes all the others */
+  const menusOf = (() => { const seen = new Map(); return (ws) => {
+    const key = [...ws].sort().join(); if (seen.has(key)) return seen.get(key);
+    const st = stock(ws), five = [], out = [];
+    const rec = (i, m) => { if (m.length === 5) return five.push(m); for (let j = i; j < st.length; j++) rec(j + 1, [...m, st[j]]); };
+    rec(0, []);
+    const pass = Object.fromEntries(ws.map((w) => [w, new Set()])); const id = (t) => t.join();
+    for (const t of bits(st)) if (runs(t, ws)) for (const w of ws) if (W[w].do(t)[0]) pass[w].add(id(t));
+    for (const m of five) {
+      if (m.includes('queues') && !ws.includes('own') && has(m, ['lambda', 'run', 'render']) || m.includes('sqs') && (!m.includes('lambda') || has(m, ['run', 'render']))) continue; // each queue stays with the compute that reads it
+      if (m.includes('supabase') && has(m, [...LINES, 'steps', 'sched', 'run', 'render'])) continue;
+      if (m.filter((s) => CODE.includes(s)).length > (ws.includes('own') ? 3 : 2) || m.filter((s) => OUTS.includes(s)).length > 3) continue; // more than three in a column doesn't fit the board
+      const trays = bits(m).filter((t) => runs(t, ws)), good = trays.filter((t) => ws.every((w) => pass[w].has(id(t)))), lean = leanest(good);
+      if (!lean.length) continue;
+      const bite = ws.filter((w) => trays.some((t) => !pass[w].has(id(t)) && ws.every((v) => v === w || pass[v].has(id(t))))).length;
+      out.push({ menu: m, lean, fair: lean.length > 1 && bite === ws.length, bite, share: good.length / trays.length, roles: new Set(m.map((s) => CODE.includes(s) ? 'code' : BOOKS.includes(s) ? 'book' : s)).size });
+    }
+    seen.set(key, out); return out;
+  }; })(), fair = (ws) => menusOf(ws).filter((m) => m.fair);
+  const rng = (n) => () => { n = n + 0x6D2B79F5 | 0; let x = Math.imul(n ^ n >>> 15, 1 | n); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+  const KEEPS = ['store', 'report', 'unique']; // a rush only makes sense if something has to be saved
+  const sensible = (ws) => (!ws.includes('spike') || ws.some((w) => KEEPS.includes(w))) && ws.every((w) => !NEEDS[w] || ws.includes(NEEDS[w]));
+  const inOrder = (ws) => [...ws].sort((a, b) => (b === 'timer') - (a === 'timer') || (b === 'once') - (a === 'once')); // what starts the work comes first
+  const sets = (story, n) => { const k = inOrder(Object.keys(S[story][3])), out = []; const rec = (i, a) => { if (a.length === n) return out.push(a); for (let j = i; j < k.length; j++) if (!a.some((x) => clash(x, k[j]))) rec(j + 1, [...a, k[j]]); }; rec(0, []); return out; };
+  /* the game's own ramp: two wishes, then three */
+  const levelOf = (n) => n < 3 ? 2 : 3;
+  const tasty = (m) => { const best = Math.max(...m.map((x) => x.roles)); return m.filter((x) => x.roles >= best - 1); };
+  function deal(seed, n, used = []) { // the same seed and number always give the same order
+    const r = rng(Math.imul(seed + 1, 7919) + n * 104729), mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const last = used.slice(-3).map((u) => u.story), had = new Set(used.map((u) => u.story + u.wishes.join()));
+    for (let want = levelOf(n); want > 1; want--) for (const story of mix(Object.keys(S).filter((s) => !last.includes(s)))) for (const wishes of mix(sets(story, want))) {
+      if (!sensible(wishes) || ALWAYS[story] && !wishes.includes(ALWAYS[story]) || had.has(story + wishes.join())) continue;
+      const m = fair(wishes);
+      if (m.length) return { story, wishes, ...mix(tasty(m))[0] };
+    }
+    return deal(seed, n, used.slice(-3)); // everything has been asked once
+  }
+  function custom(wishes, seed = 1) { // a fair menu if there is one, else the closest thing to it
+    const all = menusOf(wishes), good = all.filter((m) => m.fair), most = Math.max(...all.map((m) => m.bite * 9 + Math.min(m.lean.length, 3)));
+    const l = good.length ? tasty(good) : all.filter((m) => m.bite * 9 + Math.min(m.lean.length, 3) === most);
+    return l.length ? l[Math.floor(rng(seed)() * l.length)] : null;
+  }
+  return { W, S, NEEDS, inOrder, judge, works, runs, bits, clash, survivors, menusOf, fair, sets, sensible, deal, custom, stock };
+})(plain, (kind, dishes, words, gap) => [0, kind, dishes, words, gap], (kind, dishes, words) => [1, kind, dishes, words, '']);
+
+/* ---- おまかせ and お好み: both turn an order into a one-customer Apprentice shift ---- */
+let mk = null; // { kind: 'omakase' | 'okonomi', n, used, flowers, story, ws }
+const cur = () => mk ? 'order' : APS[ap];
+function loadOrder({ story, wishes, menu }) {
+  const [who, , line, words] = MAKER.S[story], is = (w) => wishes.includes(w);
+  JOBS2.order = [line, menu, wishes.map((w) => [words[w], MAKER.W[w].q, MAKER.W[w].do])];
+  JOB.order = { clock: is('timer'), twin: is('idle') || is('quick'), runs: is('long') ? ['lambda'] : is('own') ? ['run', 'render'] : [], loop: is('undo') ? 'undo' : 'retry' };
+  NEW.order = who;
+  showAp();
+}
+let ran = 0;
+function openOmakase() {
+  if (ran++) seed = seeded ? (seed + 1) >>> 0 : Math.floor(Math.random() * 1e6);
+  mk = { kind: 'omakase', n: 0, used: [], flowers: 0 }; stamps = [];
+  nextOmakase();
+}
+function nextOmakase() { const o = MAKER.deal(seed, mk.n, mk.used); mk.n++; mk.used.push({ story: o.story, wishes: o.wishes }); loadOrder(o); }
+const linkOf = (hash, q = '') => location.href.split(/[?#]/)[0] + q + hash;
+function leaveAp() { // the ✕ in the corner
+  running++;
+  if (mk?.kind === 'okonomi') return showBuild();
+  if (mk && stamps.length) return endOmakase();
+  mk = null; showStart();
+}
+function endOmakase() {
+  const served = stamps.length, first = stamps.filter((s) => s.tries === 1).length;
+  state = 'mkend'; hints.hidden = true;
+  screen.innerHTML = `<section class="front apend end" tabindex="-1" aria-label="End of the chef's choice shift"><div class="lacquer poster"><div class="tot"><p class="num">${served}</p><h2><span lang="ja">おまかせ</span><small>${served === 1 ? 'order' : 'orders'} served</small></h2></div><p class="mkn"><b>${mk.flowers}</b> with nothing to spare <span lang="ja">花丸</span></p><p class="mkn"><b>${first}</b> right on the first try</p></div>
+    <div class="acts">${button('omakase', 'もう一回', 'New shift')}${button('okonomi', 'お好み', 'Make an order', 1)}${button('link', 'リンク', 'Copy this shift', 1)}${button('home', '店先', 'Start screen', 1)}</div><div class="said" role="status"></div></section>`;
+  scrollTo(0, 0); $('.apend').focus({ preventScroll: true });
+  mk.link = linkOf('#omakase', `?seed=${seed}`);
+  announce(`You served ${served} ${served === 1 ? 'order' : 'orders'}. ${mk.flowers} had nothing to spare.`);
+  mk.over = 1;
+}
+async function copyLink() {
+  const text = mk?.link, said = $('.said');
+  if (!text) return;
+  try { await navigator.clipboard.writeText(text); if (said.isConnected) said.textContent = 'Link copied.'; return; } catch {}
+  if (!said.isConnected) return;
+  said.innerHTML = '<label for="mklink">Copy this link:</label><textarea id="mklink" readonly></textarea>';
+  const box = $('#mklink'); box.value = text; box.focus(); box.select();
+}
+/* お好み: pick a story and up to three wishes, and see how many trays survive each one */
+const kept = { story: 'bakery', ws: ['reply', 'report'] };
+const WHY = { 'reply+retry': 'Every retry here happens later, so the answer can’t come right away.', 'reply+undo': 'The undo comes from a workflow that finishes later, so the answer can’t come right away.', nocard: 'Here, only services that need a card can do that.' };
+function whyNone(ws) {
+  for (const a of ws) for (const b of ws) if (a < b && !MAKER.survivors([a, b]).ok.length) return [a, b, WHY[[a, b].sort().join('+')] ?? (a === 'nocard' || b === 'nocard' ? WHY.nocard : 'What helps one breaks the other.')];
+  return null;
+}
+function openOkonomi() { mk = { kind: 'okonomi' }; stamps = []; showBuild(); }
+function showBuild() {
+  state = 'build'; hints.hidden = true;
+  screen.innerHTML = `<section class="mk" aria-label="Make an order"><div class="mkh" tabindex="-1"><h1><span lang="ja">お好み</span><small>Make an order</small></h1><p>Pick a customer and up to three wishes. Watch how many trays are left.</p><button type="button" class="btn alt quit" data-do="shutmk" aria-label="Back to the start screen"><b aria-hidden="true">✕</b></button></div>
+    <div class="mks" role="group" aria-label="Customer">${Object.entries(MAKER.S).map(([k, s]) => `<button type="button" class="mkc" data-story="${k}"><span class="who">${personOf(s[0])}</span><small>${s[1]}</small></button>`).join('')}</div>
+    <div class="mkw"><p class="fq"></p><div class="chips" role="group" aria-label="Wishes"></div></div>
+    <div class="mkt" role="group" aria-label="Trays left"></div>
+    <div class="ago"><p></p>${button('playmk', '作る', 'Play it')}</div></section>`;
+  drawBuild(); scrollTo(0, 0); $('.mkh').focus({ preventScroll: true });
+}
+const blockOf = (w) => { // why this wish can't join the others
+  if (kept.ws.includes(w)) return '';
+  if (kept.ws.length === 3) return 'Three wishes is the most. Take one off first.';
+  const need = MAKER.NEEDS[w], words = MAKER.S[kept.story][3];
+  if (need && !kept.ws.includes(need)) return `First pick “${words[need]}”.`;
+  for (const v of kept.ws) { const c = MAKER.clash(v, w); if (c) return c; }
+  return '';
+};
+function drawBuild(say) {
+  const [, , line, words] = MAKER.S[kept.story], ws = MAKER.inOrder(Object.keys(words).filter((w) => kept.ws.includes(w)));
+  kept.ws = ws;
+  $$('.mkc').forEach((b) => b.setAttribute('aria-pressed', b.dataset.story === kept.story));
+  $('.mkw .fq').textContent = `“${line}”`;
+  const at = $(`[data-story=${kept.story}]`), row = at.parentElement; if (row.scrollWidth > row.clientWidth) row.scrollLeft = at.offsetLeft - row.offsetLeft - (row.clientWidth - at.offsetWidth) / 2;
+  const had = document.activeElement?.dataset?.chip;
+  $('.chips').innerHTML = Object.entries(words).map(([w, text]) => { const on = ws.includes(w), no = blockOf(w); return `<button type="button" class="chip" data-chip="${w}" aria-pressed="${on}"${no ? ' aria-disabled="true"' : ''}><i class="wm">${on ? YES : TODO}</i><span>${text}</span></button>`; }).join('');
+  if (had) $(`[data-chip=${had}]`)?.focus({ preventScroll: true });
+  const pool = MAKER.bits(MAKER.stock(ws)).filter((t) => MAKER.runs(t, ws)), rows = [['Any tray that can run', pool.length]];
+  ws.forEach((w, i) => rows.push([words[w], pool.filter((t) => MAKER.works(t, ws.slice(0, i + 1).concat(ws.includes('timer') ? 'timer' : []))).length]));
+  $('.mkt').innerHTML = rows.map(([t, n], i) => `<div class="mkr${n ? '' : ' zero'}"><span>${i ? '+ ' : ''}${t}</span><i style="--w:${pool.length ? n / pool.length : 0}"></i><b>${n}</b></div>`).join('');
+  const left = rows.at(-1)[1], none = left ? null : whyNone(ws);
+  const text = !ws.length ? 'Pick a wish to start.' : left ? `${left} ${left === 1 ? 'tray is' : 'trays are'} left.` : none ? ws.length > 2 ? `0 trays left. ${none[2]}` : `No tray can do both. ${none[2]}` : 'No tray can do all of these together.';
+  mk.order = ws.length && left ? MAKER.custom(ws, left) : null;
+  const p = $('.mk .ago p'); p.textContent = say || text; p.classList.toggle('bad', !left && !say);
+  $('[data-do=playmk]').disabled = !mk.order;
+  history.replaceState(null, '', `#okonomi=${[kept.story, ...ws].join('.')}`);
+  return text;
+}
+function pickStory(k) { if (k === kept.story) return; kept.story = k; const has = Object.keys(MAKER.S[k][3]); kept.ws = kept.ws.filter((w) => has.includes(w)); kept.ws = kept.ws.filter((w) => !MAKER.NEEDS[w] || kept.ws.includes(MAKER.NEEDS[w])); announce(`${MAKER.S[k][1]}. ${drawBuild()}`); }
+function pickChip(w) {
+  const no = blockOf(w);
+  if (no) { drawBuild(no); return announce(no); }
+  kept.ws = kept.ws.includes(w) ? kept.ws.filter((x) => x !== w && MAKER.NEEDS[x] !== w) : [...kept.ws, w];
+  announce(drawBuild());
+}
+function playBuilt() { if (state === 'build' && mk.order) { stamps = []; loadOrder({ story: kept.story, wishes: kept.ws, menu: mk.order.menu }); } }
+function closeBuild() { mk = null; history.replaceState(null, '', location.pathname + location.search); showStart(); }
+
 /* ---- input ---- */
-const actions = { start: openShop, serve, result: showResult, next, copy, shut, first: openFirst, go1: serveFirst, hint: () => caption(HINTS[scene1.why]), home: () => { running++; showStart(); }, how, gotit: () => book1.close(), second: openAp, serve2: serveAp };
+const actions = { start: openShop, serve, result: showResult, next, copy, shut, first: openFirst, go1: serveFirst, hint: () => caption(HINTS[scene1.why]), home: () => { running++; mk = null; showStart(); }, how, gotit: () => book1.close(), second: openAp, serve2: serveAp, leave: leaveAp, omakase: openOmakase, okonomi: openOkonomi, playmk: playBuilt, shutmk: closeBuild, link: copyLink };
 let lastAct = 0;
 function putBack(s) { shut(false); toggle(s); $(`[data-dish=${s}]`).focus({ preventScroll: true }); }
 document.addEventListener('click', (e) => {
@@ -1468,6 +1756,8 @@ document.addEventListener('click', (e) => {
   if (!b || b.disabled) return;
   if (b.dataset.fd) flip(b.dataset.fd);
   else if (b.dataset.mi) pick2(b.dataset.mi);
+  else if (b.dataset.story) pickStory(b.dataset.story);
+  else if (b.dataset.chip) pickChip(b.dataset.chip);
   else if (b.dataset.wish) think(+b.dataset.wish);
   else if (b.dataset.rule) showRule(b.dataset.rule);
   else if (b.dataset.dish) toggle(b.dataset.dish);
@@ -1482,7 +1772,7 @@ addEventListener('keydown', (e) => {
   if (e.repeat && !e.key.startsWith('Arrow') && e.key !== 'Tab') return e.preventDefault();
   const here = document.activeElement;
   if (e.key === 'Enter' && !here.closest('button')) {
-    const b = $({ start: '.duo .btn:not(.alt)', fend: '[data-do=second]', ap: '[data-do=serve2]', apend: '[data-do=start]', first: '[data-do=go1]', fshow: '[data-do=go1]', fwon: '[data-do=go1]', day: '[data-do=result]', result: '[data-do=next]', end: '[data-do=start]' }[state] ?? 'none');
+    const b = $({ start: '.duo .btn:not(.alt)', fend: '[data-do=second]', ap: '[data-do=serve2]', apend: '[data-do=start]', mkend: '[data-do=omakase]', build: '[data-do=playmk]:not(:disabled)', first: '[data-do=go1]', fshow: '[data-do=go1]', fwon: '[data-do=go1]', day: '[data-do=result]', result: '[data-do=next]', end: '[data-do=start]' }[state] ?? 'none');
     if (b) { e.preventDefault(); b.click(); }
     return;
   }
@@ -1516,9 +1806,14 @@ addEventListener('keydown', (e) => {
     to?.focus();
   }
 });
-const relink = () => { if (state === 'ap' || state === 'apwon') { showBoard(); if (book1.open && $('.bf', book1)) drawFlow($('.bf', book1), APS[ap], menu, seen); } if (state === 'pick' && $('.links')) drawLinks(cancels(onTray(), O[now()])); };
+const relink = () => { if (state === 'ap' || state === 'apwon') { showBoard(); if (book1.open && $('.bf', book1)) drawFlow($('.bf', book1), cur(), menu, seen); } if (state === 'pick' && $('.links')) drawLinks(cancels(onTray(), O[now()])); };
 addEventListener('resize', relink); document.fonts?.ready.then(relink);
-if (location.hash === '#first') openFirst(); else if (location.hash === '#second') openAp(); else showStart();
+if (location.hash === '#first') openFirst(); else if (location.hash === '#second') openAp(); else if (location.hash === '#omakase') openOmakase();
+else if (location.hash.startsWith('#okonomi')) {
+  const [story, ...ws] = (location.hash.split('=')[1] ?? '').split('.');
+  if (Object.hasOwn(MAKER.S, story)) { kept.story = story; kept.ws = []; for (const w of ws) if (Object.hasOwn(MAKER.S[story][3], w) && !blockOf(w)) kept.ws.push(w); }
+  openOkonomi();
+} else showStart();
 </script>
 </body>
 </html>

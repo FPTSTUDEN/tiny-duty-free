@@ -51,3 +51,13 @@ Leftovers Kitchen shows that a service has many uses, but still matches them to 
 - Three modes. **First day** shows each cause happening. **Apprentice** says only how each dish works ("Runs one query at a time") and asks questions, so players work out the effect. **Full shift** has the keywords and meters.
 - Apprentice draws the tray as a flow diagram. Shapes show roles, solid lines mean users wait, and dashed lines mean later. Every arrow is a claim about the real services, so `wire()` only draws links that exist. A missing part shows as **?**, and only after a miss.
 - Wording uses the real terms (compute, queue, cold start, retries), each with a short plain explanation. The food is only the look.
+
+### 8. おまかせ / お好み, the order maker (built: `pairing.html#omakase` and `#okonomi`)
+
+- Every order is something to do plus conditions: "**take** orders and **notify** fans, *when everyone arrives at once*, *without selling a seat twice*". So orders can be made from rules instead of written by hand.
+- Each wish is one rule that reads the whole tray, with its own question as the hint. Only the short phrases are written for each story (cake shop, ticket site and so on).
+- An order counts as a good puzzle when at least two different trays work, and every wish turns away a tray that passes all the others. The game tries every menu of five and keeps the good ones, about 240 orders from 12 stories.
+- Two settings, to see which is more fun. **おまかせ** (the game picks): endless, two wishes at first, then three; `?seed=` shares a run. **お好み** (you pick): build an order from wishes and watch how many trays survive. "Answer right away" with "try again after a crash" leaves none, which is a lesson too.
+- The handmade Apprentice customers stay first, because their order teaches step by step. They are also the test: the rules must agree with every handmade answer.
+- Menus that would need a doubtful link, such as Supabase reading a queue, are never dealt.
+- When the honest answer is "it depends", that service stays off the menu.
