@@ -7,9 +7,15 @@ Rules for the whole project. Before using PixAI or the scripts in `image_gen_bro
 - Commit only when the user asks. Never push unless the user asks for that too.
 - Commit only your own files, by path. Leave files another agent changed until the user says it is finished.
 
+## Boards
+
+- Finished boards are in `boards/`, unfinished ones in `boards/drafts/`, and ones a newer board replaced in `boards/archive/`. Previews use the same folders under `previews/`. Move boards; don't delete them.
+- Read `board_plan.md` before starting a board, and update it when one is done.
+- Check every free amount on the service's official site before printing it. Name the model or plan a number belongs to.
+
 ## Files several agents edit
 
-`README.md`, `index.html`, `image_gen_prompts/README.txt` and `image_gen_prompts/image_map.md` are shared.
+`README.md`, `index.html`, `board_plan.md`, `image_gen_prompts/README.txt` and `image_gen_prompts/image_map.md` are shared.
 
 - Run `git diff` on a shared file before editing it. If it has uncommitted changes you didn't make, hold your edit and tell the user what you want to add.
 - Don't commit, revert or rewrite another agent's lines. Once the user says that agent is finished, commit its changes first, then make yours.

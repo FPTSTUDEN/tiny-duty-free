@@ -4,6 +4,8 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `8524b929` | Quiz champion diving for the buzzer with a jelly pouch | 14b Groq | **Image 4 used** as `assets/buzzer-champion.png` (the board covers the lettering on the pouch) |
+| `6ef5c654` | Kneeling woman pushing down with both palms | 13b Gemini | **Image 4 used** as `assets/push-all-pen.png` (stray pens removed; the fingertips of one hand are trimmed, so keep something in front of them) |
 | `b7c31be9` | Young man in a lab coat lifting a candy ribbon, tongue out | 20b Step Functions | **Image 2 used** as `assets/candy-procedure.png` |
 | `0344648b` | Stern older man in a lab coat stirring candy | 20 Step Functions | Rejected: looks like a Western comic. The prompt now opens with "cute young adult anime man" |
 | `50a8435e` | Woman in a bathrobe and sheet mask showing a pass | 19b Cognito | **Image 4 used** as `assets/face-pass-vip.png` (lanyard and hair restored after the cut-out) |
@@ -45,7 +47,7 @@ As of 2026-12-27:
 
 - **Done:** boards 04, 05, 06, 07b, 08b, 08d and 09b have final art.
 - **Board 08c (robot ramune):** the prompt is written but not generated. The user preferred an idea with a person in it, which became 08d.
-- **Boards 07, 08, 09 and 10 to 14:** no final art chosen.
+- **Boards 07, 08, 09 and 10 to 12, plus the first 13 and 14:** no final art chosen.
 - **Boards 15b, 16b and 17b (AWS):** final art is in. Boards 15 to 17 are drawn in SVG and need no art.
 - **Boards 18b, 19b, 20b and 21c (AWS):** final art is in.
 - **Product mockups:** the energy drink can, hand warmer packet, chocolate box and bento box are done, in `mockups/`. The ramune box needs art for board 08c first.

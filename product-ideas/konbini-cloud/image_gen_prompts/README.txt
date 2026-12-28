@@ -28,8 +28,12 @@ The best boards are not a picture with explanations around it. The product itsel
    - 04 Vercel: a free hobby plan + being proud of something nobody asked for = chocolate to go with a midnight project.
    - 08b GitHub Actions: tests before deploy + a cook who tastes before serving = ramen that is ready when the build is.
    - 09b Neon: databases that sleep and branch + an ice pop you snap in two = one half naps, the other wakes up.
+   - Name the one thing the service is known for first. The product has to show that at a glance; the joke comes second. If it takes a caption to see "fast" or "versatile", pick another product.
+   - Moments people have lived through beat clever food puns: pushing every button on a multi-color pen, shouting a quiz answer early.
 
 2. Let the product do the explaining. Turn a physical part of the food or its package into the diagram. On 08b the noodles are the pipeline. On 04 the chocolate squares are the commit graph. On 09b the branch line grows into the ice pop's frame. If the diagram could move to another product unchanged, it is not finished.
+   - Give the character a job in it. On 20b he is step 3 of the workflow. On 19b she has just walked through the doors.
+   - Look for a limit the product already has. A sheet mask dries out like a sign-in token expires. Pairs like that explain the small print and are often the best joke on the board.
 
 3. Commit to one big move. Something should stop a person walking past the shelf: a giant 0ms, a title hung like a shop curtain, a whole board shaped like an ice pop. Pick the layout for this idea. Do not start from the last board and swap the words.
    - A character in a portrait frame beside a panel is the overused layout. For the boldest ideas, let the cut-out character stand on the package itself and tangle with the product, like the runner on 05, or shape the frame as the product, like the ice pop on 09b. Mix in framed boards too; if every board breaks out, none of them stands out.
@@ -55,6 +59,9 @@ Use this look only for services that need a payment card, such as AWS. Check tha
 - Everything between the stripe and the number belongs to the idea. Pick colors for the product; the card does not have a house color.
 - For bold boards, put the drawing in .art, on top of .card, so it can fill the card and spill onto the pegboard. Let one or two things cross the edge, never the 要カード badge or the billing line. Put backgrounds inside .card so they stay clipped.
 
+PROMPT WRITING
+Say "cute young adult anime woman" or "man" in the first sentence, then describe the eyes, face and hair. When "anime" was only in the ART STYLE line, the character came out looking like a Western comic (the first soup auntie and the first candy set).
+
 PROMPT TEMPLATE
 A guide, not a requirement:
   TITLE — CHARACTER OR CONCEPT
@@ -66,8 +73,8 @@ A guide, not a requirement:
   Do not include: text, logos, watermark, anything else to avoid
 
 PROMPTS AND BOARDS
-Replaced boards are in boards/archive: 07, 08, 09, 15, 15c, 15d, 16, 17, 18, 19, 20, 21, 21b, 22, 24.
-Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 13, 14. Render them with the folder, such as "node render-board.cjs drafts/08c-one-job-robo".
+Replaced boards are in boards/archive: 07, 08, 09, 13, 14, 15, 15c, 15d, 16, 17, 18, 19, 20, 21, 21b, 22, 24.
+Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12. Render them with the folder, such as "node render-board.cjs drafts/08c-one-job-robo".
   vercel_personal_project_chocolate.txt   boards 01, 04
   vercel_personal_project_it_works.txt    board 04 (alternate take)
   vercel_personal_project_building.txt    board 04 (alternate take)
@@ -92,7 +99,11 @@ Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 13, 14. Render the
   sqs_leave_it_gummy.txt                  board 21c
   cloudwatch_not_looking.txt              board 22b
   xray_fish_doctor.txt                    board 24b
-No prompt yet: boards 10, 10b, 11, 12, 13, 14
+  gemini_push_all_pen.txt                 board 13b
+  gemini_everything_parfait.txt           board 13b (alternate take)
+  groq_buzzer_jelly.txt                   board 14b
+  groq_sonic_sushi.txt                    board 14b (alternate take)
+No prompt yet: boards 10, 10b, 11, 12
 No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24 (drawn in SVG)
 Prompt not written yet: board 21b
 
