@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top strong{font:400 16px/1.2 var(--d);margin-right:auto}
 .top button{border:2px solid var(--ink);background:var(--yel);font-weight:900;font-size:13px;padding:5px 12px}
 .top button+button{background:#fff}
-.picks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.picks{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
 .picks button{position:relative;text-align:left;border:2px solid var(--ink);background:#fff;padding:4px 34px 4px 8px;font-size:11.5px;line-height:1.3;min-width:0}
 .picks b{display:block;font-size:13px}
 .picks button:hover,.top button:hover{background:#fff3a0}
@@ -183,7 +183,7 @@ button.tile:hover{background:var(--yel)}
 .a-can{--s:.94}.c1 .a-can{--s:.82;--y:.13}.c1 .a-choco{--s:.82;--y:.14}.c1 .a-tin{--s:.9;--x:-.055;--y:.1}.c1 .a-bento{--s:.98}.c2 .s0 .a-bento{--s:.92}.c2 .s0 .a-onigiri{--s:.72}
 .c1 [data-id=onigiri],.c1 [data-id=popper]{--cw:335}.c1 [data-id=lamb]{--cw:360}.c1 [data-id=bento]{--cap:78}
 .c2 .s0[data-id=onigiri] .pack{--W:130;left:calc(385*var(--u))}.c3 .s0[data-id=onigiri] .pack{--W:140;left:calc(358*var(--u))}.c3 .s0[data-id=onigiri] .price{left:calc(408*var(--u))}
-[data-id=bento]>.clip{clip-path:inset(-60cqw calc(5*var(--u)) calc(5*var(--u)) -60cqw)}[data-id=bento]{--R:5}.a-choco{--s:.86;--x:-.07}.a-ramen{--s:.9;--y:.01}.a-onigiri{--s:.78}.a-tin{--s:1.06;--x:-.02}
+[data-id=bento]>.clip{clip-path:inset(-60cqw calc(5*var(--u)) calc(5*var(--u)) -60cqw)}[data-id=bento]{--R:5}.a-choco{--s:.86;--x:-.07}.a-ramen{--s:.9;--y:.01}.a-onigiri{--s:.78}.a-tin{--s:1.06;--x:-.02}.c1 .a-gummy{--s:.76;--x:-.02;--y:.13}.c2 .s0 .a-gummy{--s:.8;--x:-.02;--y:.04}.c3 .s0 .a-gummy{--s:.84;--x:-.02;--y:.03}.c1 [data-id=gummy]{--cw:335}@container (min-width:785.1px){.c1 .tile b{font-size:.92em}.c3 .s0[data-id=gummy] .stripe{width:calc(535*var(--u))}}
 /* phone: the same flyer refolded. --u becomes 1/390 of the width */
 @media screen and (max-width:830px){.paper{width:min(560px,100% - 12px);margin-top:22px}.pin{left:3px!important}.pin+.pin{left:auto!important;right:3px!important}.picks{grid-template-columns:repeat(2,1fr)}.picks b{font-size:12px}.bar{padding:10px 8px}.top strong{width:100%}}
 @container (max-width:785px){
@@ -248,7 +248,7 @@ button.tile:hover{background:var(--yel)}
 .tiles{grid-template-columns:repeat(var(--m),1fr)}
 .tile{font-size:max(11px,calc(12*var(--u)));height:calc(158*var(--u));border-top:calc(2*var(--u)) dashed var(--ink);margin-top:calc(-2*var(--u))}
 .tile .band b{font-size:calc(13*var(--u))}
-.filler{display:flex;background:var(--red)!important;color:#fff;padding-top:calc(40*var(--u))}
+.filler{display:flex;grid-column:span 2;background:var(--red)!important;color:#fff;padding-top:calc(40*var(--u))}
 .filler b{font:400 calc(17*var(--u))/1.2 var(--d);margin-bottom:calc(6*var(--u))}
 .coupons{display:block;margin-top:calc(28*var(--u))}
 .coupon{height:auto;min-height:calc(88*var(--u));padding-bottom:calc(10*var(--u));border-left:0;border-top:calc(3*var(--u)) dashed var(--ink)}
@@ -312,6 +312,8 @@ const PRODUCTS = {
     art: 'key-keeper', alt: 'A key keeper in a blue suit sitting on a giant tin with a huge key over one shoulder', br: ['ダイナモ缶'], em: 5 },
   popper: { board: '17b-sns-party-popper', card: true, c: '#d6246e', jp: '一斉クラッカー', en: 'Fan-Out Popper', by: 'Amazon SNS', line: 'Why tell everyone one at a time?', facts: ['Publish once and every subscriber gets it', '1 million publishes a month free'],
     art: 'party-popper', alt: 'A laughing person in a party hat about to fire a giant party popper', br: ['一斉', 'クラッカー'], em: 5 },
+  gummy: { board: '21c-sqs-leave-it-gummy', card: true, c: '#8b5cf6', jp: '置いといてグミ', en: 'Leave-It-There Gummy', by: 'Amazon SQS', line: 'Work can wait its turn.', facts: ['1 million requests a month free', 'Messages wait 4 days by default, 14 at most'],
+    art: 'gummy-queue', alt: 'A person in a blue hoodie sitting cross-legged, eating a line of numbered gummies and pointing at the floor', br: ['置いといて', 'グミ'], em: 5 },
 };
 const IDS = Object.keys(PRODUCTS), START = ['can', 'ice', 'lamb'];
 const $ = (s) => document.querySelector(s), sheet = $('.sheet'), feat = $('.feat'), tiles = $('.tiles'), picks = $('.picks'), say = $('.say');
@@ -353,7 +355,7 @@ function render(ids, message = '') {
   feat.innerHTML = ids.map(deal).join('');
   tiles.style.setProperty('--n', rest.length);
   tiles.style.setProperty('--m', rest.length === 9 ? 3 : 4);
-  tiles.innerHTML = rest.map(tile).join('') + (rest.length === 7 ? '<div class="tile filler" aria-hidden="true"><b>毎度<br>あり！</b>Thank you!</div>' : '');
+  tiles.innerHTML = rest.map(tile).join('') + (rest.length === 10 ? '<div class="tile filler" aria-hidden="true"><b>毎度<br>あり！</b>Thank you!</div>' : '');
   picks.querySelectorAll('button').forEach((b) => { const n = ids.indexOf(b.dataset.id) + 1; b.setAttribute('aria-pressed', !!n); b.querySelector('i').textContent = n || ''; });
   say.textContent = message;
   history.replaceState(null, '', `#${ids}`);
