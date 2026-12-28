@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nori Hayama, developer</title>
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css">
+<link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css">
+<link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<script>
+/* ------------------------------------------------------------------
+   EDIT ME. Everything on the page comes from here. All of it is made up.
+   can.art: umbrella, train, fridge, receipt, cats, soldout
+   ------------------------------------------------------------------ */
+const BIO = {
+  nameJa: '葉山のり',
+  name: 'Nori Hayama',
+  role: 'Web developer, Osaka',
+  about: 'I make small web things that open fast and do one job. Most of them started as a problem I had on the way home.',
+  speech: { ja: 'もうすぐ補充！', en: 'Restocking soon!' },
+  email: 'nori@example.com',
+  links: [
+    { label: 'GitHub', url: 'https://example.com/github' },
+    { label: 'Blog', url: 'https://example.com/blog' },
+  ],
+  ingredients: ['TypeScript', 'React', 'Hono', 'SQLite', 'Postgres', 'Go', 'CSS (extra)', 'canned coffee'],
+  allergy: 'Made in a room that also handles semicolons.',
+  facts: [
+    { ja: '保存方法', en: 'Storage', text: 'Keep near a window. Do not stack meetings.' },
+    { ja: '賞味期限', en: 'Best before', text: 'lunch' },
+  ],
+  shelves: [
+    { temp: 'hot', ja: 'あったか〜い', en: 'still working on it', cans: [
+      { ja: '雨やどり', en: 'Rain Check', art: 'umbrella', color: '#ff5c8a', text: 'Tells you which minute the rain will stop, so you know whether to wait in the shop or run.', made: 'TypeScript, Hono', url: 'https://example.com/rain' },
+      { ja: '終電前', en: 'Last Train', art: 'train', color: '#4b2a86', text: 'Knows your last train and how slowly you say goodbye. Messages you in time for both.', made: 'Go, Postgres', url: 'https://example.com/train' },
+      { ja: '準備中', en: 'Next one', art: 'soldout', color: '#fff4dc', text: 'Not in the machine yet. It is on the floor, in pieces, next to a strawberry.', made: 'buttons, tape', url: '' },
+    ]},
+    { temp: 'cold', ja: 'つめたい', en: 'finished', cans: [
+      { ja: '冷蔵庫番', en: 'Fridge Watch', art: 'fridge', color: '#2f7fe0', text: 'A list of what is in the fridge, sorted by what will go off first. The tofu is always first.', made: 'React, SQLite', url: 'https://example.com/fridge' },
+      { ja: '一枚請求', en: 'One-Page Invoice', art: 'receipt', color: '#ff8a2a', text: 'Fill in one page, get one PDF, go to bed. No account and no dashboard.', made: 'TypeScript, CSS', url: 'https://example.com/invoice' },
+      { ja: 'ねこ差分', en: 'Cat Diff', art: 'cats', color: '#ffd04a', text: 'Compares two photos of your cat and highlights what changed. Usually it is the angle of one ear.', made: 'React, Go', url: 'https://example.com/catdiff' },
+    ]},
+  ],
+  log: [
+    { when: '2024 to now', what: 'Developer at Tanuki Transit', note: 'Timetables, and the page that says sorry when they are wrong.' },
+    { when: '2021 to 2024', what: 'Front-end at Studio Yuzu', note: 'Shop sites for bakeries, bathhouses and one very serious umbrella maker.' },
+    { when: '2019 to 2021', what: 'Night shift, corner konbini', note: 'Learned queues, restocking and staying polite at 4 a.m.' },
+  ],
+};
+</script>
+<style>
+:root{--ink:#3d0b2c;--sun:#ffd04a;--teal:#0f8a7e;--deep:#0a6a62;--cream:#fff4dc;--pink:#ff5c8a;--mint:#a9efc9;--hot:#d92b3f;--cold:#1f66c9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sun);color:var(--ink);font:500 16px/1.5 'Zen Kaku Gothic New',sans-serif;overflow-x:hidden}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+.d{font-family:'Dela Gothic One',sans-serif;font-weight:400;line-height:1.15}
+b{font-weight:900}a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:4px solid var(--pink);outline-offset:3px;border-radius:8px}
+
+.machine{position:relative;width:min(1120px,calc(100% - 48px));margin:36px auto 0;background:var(--teal);border:5px solid var(--ink);border-bottom:0;border-radius:30px 30px 0 0;padding:0 28px}
+.stripe{height:16px;margin:0 -28px;border-bottom:5px solid var(--ink);background:linear-gradient(90deg,var(--pink) 0 50%,var(--cream) 50% 80%,#ff8a2a 80%);border-radius:24px 24px 0 0}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 40px;align-items:center;padding:24px 4px 26px;color:var(--cream)}
+header h1{font-size:clamp(60px,11.4vw,132px);line-height:1;white-space:nowrap}
+.who .d{font-size:30px}.who p+p{margin-top:8px;max-width:38ch;font-size:17px}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.window{background:var(--cream);border:5px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shelf{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.shelf+.shelf{border-top:5px solid var(--ink)}
+.cans{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0 0}
+.can{height:100%;display:flex;flex-direction:column;align-items:center}
+.can svg{width:min(112px,86%);height:auto;display:block;transition:transform .15s}
+.can:hover svg{transform:translateY(-6px)}
+.push{flex:1;position:relative;z-index:1;width:100%;padding:9px 4px 11px;color:#fff;font-weight:900;font-size:15px;line-height:1.2;text-align:center;background:var(--t)}
+.push i{display:block;width:46px;height:14px;margin:0 auto 6px;border-radius:9px;background:var(--cream);border:3px solid var(--ink)}
+.can[aria-pressed=true] .push i{background:var(--mint);box-shadow:0 0 0 3px var(--mint)}
+.temp{display:flex;justify-content:center;gap:10px;align-items:baseline;background:var(--t);color:#fff;padding:0 12px 8px}
+.temp [lang]{font-weight:900;font-size:19px}
+.hot{--t:var(--hot)}.cold{--t:var(--cold)}
+
+.side{display:flex;flex-direction:column;gap:16px}
+.led{background:var(--ink);color:var(--mint);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:66px}
+.led .d{font-size:28px}.led span:last-child{text-align:right;font-weight:900;line-height:1.3;font-size:15px}
+.slot{background:var(--sun);border:5px solid var(--ink);border-radius:16px;padding:16px;text-decoration:none;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.slot .d{font-size:27px}.slot small{font-size:15px;overflow-wrap:anywhere}
+.slot svg{grid-row:1/4;grid-column:2;width:56px}
+.slot .coin{transition:transform .2s}.slot:hover .coin{transform:translateX(14px)}
+.links{display:flex;gap:10px}
+.links a{flex:1;text-align:center;background:var(--cream);border:4px solid var(--ink);border-radius:99px;padding:6px 10px;font-weight:900;text-decoration:none}
+.links a:hover{background:var(--mint)}
+.label{flex:1;background:#fff;border:3px solid var(--ink);padding:14px 16px}
+.label h2{font-size:20px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.label h2 span{font:900 15px 'Zen Kaku Gothic New',sans-serif}
+.label p{line-height:1.6}.label p+p{margin-top:8px;padding-top:8px;border-top:1px solid var(--ink);font-size:15px}
+
+.label dl{margin:8px 0;border-top:1px solid var(--ink);padding-top:8px;font-size:15px;line-height:1.45}.label dt{font-weight:900}.label dd{margin:0 0 6px}.label dd:last-child{margin:0}
+.front{display:grid;grid-template-columns:420px minmax(0,1fr);gap:20px;padding:24px 0 34px;position:relative}
+.maker{position:relative;min-height:330px}
+.maker img{position:absolute;left:-104px;bottom:-128px;width:530px;filter:drop-shadow(2px 0 0 var(--cream)) drop-shadow(-2px 0 0 var(--cream)) drop-shadow(0 2px 0 var(--cream)) drop-shadow(0 -2px 0 var(--cream));z-index:2}
+.say{position:absolute;z-index:3;left:-52px;top:26px;background:#fff;border:4px solid var(--ink);border-radius:16px;padding:7px 14px;line-height:1.3}
+.say b{display:block;font-size:18px}
+.say:after{content:"";position:absolute;left:100%;top:22px;border:9px solid transparent;border-left:16px solid var(--ink)}
+.tray{align-self:stretch;background:var(--ink);border-radius:18px;border:5px solid var(--ink);box-shadow:0 0 0 6px var(--deep);display:grid;grid-template-columns:170px minmax(0,1fr);overflow:hidden;min-height:290px}
+.chute{position:relative;display:grid;place-items:center;overflow:hidden}
+.chute svg{width:112px;transform:rotate(-11deg)}
+.ticket{background:var(--cream);padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;border-radius:0 12px 12px 0}
+.ticket h2{font-size:clamp(24px,2.7vw,33px)}
+.ticket .ja{font-weight:900}
+.ticket .made{font-weight:900}
+.ticket a{margin-top:auto;background:var(--ink);color:var(--cream);font-weight:900;text-decoration:none;border-radius:99px;padding:8px 20px}
+.ticket a:hover{background:var(--pink);color:var(--ink)}
+.flap{color:var(--cream);font-size:15px;font-weight:900;text-align:right;margin-top:14px}
+
+.ground{position:relative;background:var(--ink);color:var(--cream);padding:112px 24px 56px}
+.in{width:min(1064px,100%);margin:auto;position:relative}
+.in h2{font-size:26px;margin-bottom:18px}.in h2 span{font:900 16px 'Zen Kaku Gothic New',sans-serif}
+.log{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.log li{padding-top:12px;border-top:4px solid var(--pink)}
+.log b{display:block;font-size:18px}.log .when{color:var(--sun);font-weight:900}
+.yen{position:absolute;right:24px;top:-86px;z-index:3;width:44px;height:44px;border-radius:50%}
+.yen svg{display:block;width:44px}.yen[hidden]{display:none}
+
+@media(prefers-reduced-motion:no-preference){
+  .drop svg{animation:drop .6s cubic-bezier(.5,0,.8,.5)}
+  @keyframes drop{0%{transform:translateY(-260px) rotate(20deg);animation-timing-function:ease-in}55%{transform:translateY(16px) rotate(-16deg)}75%{transform:translateY(-14px) rotate(-6deg)}100%{transform:rotate(-11deg)}}
+}
+@media(max-width:1060px){
+  .top{grid-template-columns:1fr 260px}.front{grid-template-columns:330px 1fr}.maker img{width:440px;left:-72px}.say{left:-30px;top:20px}.tray{grid-template-columns:130px 1fr}
+}
+@media(max-width:820px){
+  .machine{width:calc(100% - 24px);padding:0 12px;margin-top:16px;display:flex;flex-direction:column}
+  .stripe{margin:0 -12px}
+  header{grid-template-columns:1fr;padding:18px 4px}header h1{font-size:min(20vw,150px)}
+  .top,.front{display:contents}
+  .window{order:1}.out{order:2;margin:26px 6px 0}.side{order:3;margin-top:26px}.maker{order:4;height:min(104vw,560px)}
+  .tray{grid-template-columns:104px 1fr;min-height:250px}.chute svg{width:78px}.ticket{padding:16px}
+  .cans{padding:14px 0 0}.push{font-size:14px}
+  .maker img{width:min(104vw,560px);left:50%;transform:translateX(-52%);bottom:-34px}
+  .say{left:2px;top:34px}.flap{display:none}
+  .log{grid-template-columns:1fr;gap:18px}.ground{padding-top:62px}.yen{top:-14px}
+}
+</style>
+</head>
+<body>
+<main class="machine">
+  <div class="stripe"></div>
+  <header><h1 class="d" id="ja" lang="ja"></h1><div class="who"><p class="d" id="name"></p><p><b id="role"></b></p><p id="about"></p></div></header>
+  <div class="top">
+    <section class="window" id="window" aria-label="Projects"></section>
+    <aside class="side">
+      <div class="led" aria-live="polite"><span class="d" id="yen">¥0</span><span id="msg">Everything is free.<br>Press a button.</span></div>
+      <a class="slot" id="mail"><span class="d">Insert idea</span><b lang="ja">アイデア投入口</b><small id="addr"></small>
+        <svg viewBox="0 0 56 70" aria-hidden="true"><g class="coin"><circle cx="18" cy="35" r="17" fill="#fff4dc" stroke="#3d0b2c" stroke-width="4"/><path d="M18 25a7 7 0 0 1 4 13v3h-8v-3a7 7 0 0 1 4-13zM15 45h6" fill="#ff8a2a" stroke="#3d0b2c" stroke-width="2.5"/></g><rect x="38" y="4" width="16" height="62" rx="6" fill="#ffd04a"/><rect x="38" y="6" width="12" height="58" rx="6" fill="#3d0b2c"/></svg></a>
+      <div class="links" id="links"></div>
+      <section class="label"><h2 class="d"><b class="d" lang="ja">原材料名</b> <span>Ingredients</span></h2><p id="ing"></p><dl id="facts"></dl><p id="allergy"></p></section>
+    </aside>
+  </div>
+  <div class="front">
+    <div class="maker"><p class="say"><b lang="ja" id="sayja"></b><span id="sayen"></span></p><img src="assets/console-builder.png" alt="A developer in dungarees sits on the floor fixing a handheld console while a small cardboard cat robot passes the buttons"></div>
+    <div class="out"><section class="tray" aria-live="polite"><div class="chute" id="chute"></div><div class="ticket" id="ticket"></div></section><p class="flap"><span lang="ja">取出口</span> Please take your project</p></div>
+  </div>
+</main>
+<footer class="ground"><div class="in">
+  <button class="yen" id="lost" aria-label="Pick up the 10 yen coin under the machine"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#d9813a" stroke="#fff4dc" stroke-width="3"/><text x="22" y="29" text-anchor="middle" font-family="Dela Gothic One" font-size="18" fill="#3d0b2c">10</text></svg></button>
+  <h2 class="d"><b class="d" lang="ja">補充の記録</b> <span>Restock log</span></h2><ol class="log" id="log"></ol>
+</div></footer>
+<script>
+const $ = (id) => document.getElementById(id), INK = '#3d0b2c', CREAM = '#fff4dc';
+const s = `stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+const cat = (y, ear) => `<g transform="translate(50 ${y}) scale(.82)"><path d="M-20 13V-9l${ear}L-6-9H6L16-18 20-9V13Q0 23-20 13z" fill="#fff" ${s}/><path d="M-8 1v3M8 1v3M-3 8q3 3 6 0" fill="none" ${s}/></g>`;
+const ART = {
+  umbrella: `<path d="M20 74a30 30 0 0 1 60 0q-10-8-20 0-10-8-20 0-10-8-20 0z" fill="${CREAM}" ${s}/><path d="M50 71v26q0 8 8 8t8-8" fill="none" ${s}/><path d="M28 87v9M38 95v9M76 86v9" fill="none" stroke="${CREAM}" stroke-width="4.5" stroke-linecap="round"/>`,
+  train: `<circle cx="74" cy="48" r="9" fill="#ffd04a"/><path d="M27 100V66q0-15 15-15h16q15 0 15 15v34z" fill="${CREAM}" ${s}/><path d="M35 63h30v15H35z" fill="#a9efc9" ${s}/><circle cx="37" cy="90" r="4" fill="#ff5c8a"/><circle cx="63" cy="90" r="4" fill="#ff5c8a"/><path d="M33 101l-7 8M67 101l7 8" stroke="${CREAM}" stroke-width="4.5" stroke-linecap="round"/>`,
+  fridge: `<rect x="29" y="42" width="42" height="64" rx="6" fill="${CREAM}" ${s}/><path d="M29 64h42M37 50v7M37 72v13" fill="none" ${s}/><rect x="48" y="74" width="16" height="16" fill="#ffd04a" transform="rotate(6 56 82)"/><path d="M52 80l8 1M52 85l6 1" stroke="${INK}" stroke-width="2"/>`,
+  receipt: `<path d="M27 42h46v64l-8-6-7 6-8-6-8 6-7-6-8 6z" fill="#fff" ${s}/><path d="M36 54h28M36 64h28M36 74h14" fill="none" ${s}/><circle cx="60" cy="83" r="9" fill="none" stroke="#d92b3f" stroke-width="3.5"/><path d="M56 83h8M60 79v8" stroke="#d92b3f" stroke-width="2.5"/>`,
+  cats: cat(56, '4-9') + cat(94, '-8 7'),
+  soldout: `<path d="M50 48v22M39 59h22" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><rect x="14" y="82" width="72" height="22" fill="#d92b3f" transform="rotate(-8 50 93)"/><text x="50" y="99" text-anchor="middle" font-family="Dela Gothic One" font-size="15" fill="#fff" transform="rotate(-8 50 93)">SOON</text>`,
+};
+const can = (c) => { const dash = c.art === 'soldout', dark = ['#4b2a86', '#2f7fe0'].includes(c.color);
+  return `<svg viewBox="0 0 100 158" aria-hidden="true"><path d="M20 10h60l10 15v116l-9 13H19l-9-13V25z" fill="#cfd6dc" ${s}/><rect x="10" y="26" width="80" height="114" fill="${c.color}" ${s} ${dash ? 'stroke-dasharray="8 7"' : ''}/>${ART[c.art]}<text x="50" y="131" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="18" fill="${dark ? CREAM : INK}">${c.ja}</text></svg>`; };
+
+document.title = `${BIO.name}, developer`;
+$('ja').textContent = BIO.nameJa; $('name').textContent = BIO.name; $('role').textContent = BIO.role; $('about').textContent = BIO.about;
+$('sayja').textContent = BIO.speech.ja; $('sayen').textContent = BIO.speech.en;
+$('mail').href = `mailto:${BIO.email}`; $('addr').textContent = BIO.email;
+$('links').innerHTML = BIO.links.map((l) => `<a href="${l.url}">${l.label}</a>`).join('');
+$('ing').textContent = BIO.ingredients.join(', '); $('allergy').textContent = BIO.allergy;
+$('facts').innerHTML = BIO.facts.map((f) => `<dt><span lang="ja">${f.ja}</span> ${f.en}</dt><dd>${f.text}</dd>`).join('');
+$('log').innerHTML = BIO.log.map((l) => `<li><span class="when">${l.when}</span><div><b>${l.what}</b>${l.note}</div></li>`).join('');
+$('window').innerHTML = BIO.shelves.map((r, i) => `<div class="shelf ${r.temp}"><div class="cans">${r.cans.map((c, j) => `<button class="can" data-c="${i},${j}" aria-pressed="false">${can(c)}<span class="push"><i></i>${c.en}</span></button>`).join('')}</div><p class="temp"><span lang="ja">${r.ja}</span><b>${r.en}</b></p></div>`).join('');
+
+function vend(btn, first) {
+  const [i, j] = btn.dataset.c.split(','), c = BIO.shelves[i].cans[j];
+  document.querySelectorAll('.can').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+  $('chute').className = 'chute'; $('chute').innerHTML = can(c);
+  $('ticket').innerHTML = `<h2 class="d">${c.en}</h2><p>${c.text}</p><p class="made">Made with ${c.made}</p>${c.url ? `<a href="${c.url}">Open ${c.en}</a>` : ''}`;
+  if (first) return;
+  void $('chute').offsetWidth; $('chute').classList.add('drop');
+  $('msg').textContent = c.url ? 'Clunk. Mind your fingers.' : 'Sold out before it was made.';
+  document.querySelector('.tray').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+document.querySelectorAll('.can').forEach((b) => b.addEventListener('click', () => vend(b)));
+vend(document.querySelector('.can'), true);
+$('lost').addEventListener('click', () => { $('yen').textContent = '¥10'; $('msg').textContent = 'You checked under the machine. Respect.'; $('lost').hidden = true; });
+</script>
+</body>
+</html>
