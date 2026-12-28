@@ -88,8 +88,10 @@ PROMPTS AND BOARDS
   step_functions_candy_kit.txt            board 20
   sqs_tissue_box.txt                      board 21
   sqs_leave_it_gummy.txt                  board 21c
+  cloudwatch_not_looking.txt              board 22b
+  xray_fish_doctor.txt                    board 24b
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
-No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 24 (drawn in SVG)
+No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24 (drawn in SVG)
 Prompt not written yet: board 21b
 
 ALTERNATE ART STYLES

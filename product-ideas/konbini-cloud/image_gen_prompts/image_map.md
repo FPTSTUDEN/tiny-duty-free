@@ -4,6 +4,8 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `e8ef38aa` | Young man laughing at his phone, mug held out behind him | 22b CloudWatch | **Image 3 used** as `assets/milk-not-looking.png` (steam and sparkles removed, mug recolored yellow) |
+| `6be256c1` | Fish doctor pointing with red chopsticks | 24b X-Ray | **Image 4 used** as `assets/fish-doctor.png` |
 | `ca976cfe` | Soup auntie in the usual anime style, arm reaching left | 18b CloudFront | Image 1 saved as `assets/soup-auntie-v2.png` (steam removed). **Not on the board yet**; prompt `cloudfront_soup_auntie.txt` |
 | `43df41e3` | Woman chewing, pointing at the floor | 21c SQS | **Image 4 used** as `assets/gummy-lounger.png` (candy removed; the board draws a sign over the box in her lap) |
 | `dbd4171d` | Soup auntie offering a can, "Flat Vintage Poster" LoRA | 18b CloudFront | **Image 4 used** as `assets/soup-auntie.png`. Clean cut-out, but this LoRA lost the anime look and reads as a Western comic; the usual two LoRAs are the better choice |
