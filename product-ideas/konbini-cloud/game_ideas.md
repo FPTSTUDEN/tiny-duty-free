@@ -44,8 +44,9 @@ Leftovers Kitchen shows that a service has many uses, but still matches them to 
 
 ### 7. 食べ合わせ / Good Pairing (built: `pairing.html`)
 
-- *Tabeawase* is the idea that some foods go well together and others clash. Each service is a dish with good and bad keywords, such as **Holds the rush** or **Echo** (the same order may arrive twice).
-- Dishes change each other on the tray. SQS brings Echo, and any database that **Refuses duplicates** cancels it. D1 answers one query at a time, and a queue in front fixes that.
-- Keywords are plain-text rules, not made-up stats. They move four small meters (Rush, Trust, Speed, Ease; 0 to 3 pips), and every change shows its reason. The pips are the game's own scale.
+- *Tabeawase* is the idea that some foods go well together and others clash. Each service is a dish with good and bad keywords, such as **Absorbs spikes** or **Duplicates** (the same message may be delivered twice).
+- Dishes change each other on the tray. SQS brings Duplicates, and any database that checks **Unique IDs** cancels it. D1 runs one query at a time, and a queue in front fixes that.
+- Keywords are plain-text rules, not made-up stats. They move four small meters (Scale, Reliability, Speed, Simplicity; 0 to 3 pips), and every change shows its reason. The pips are the game's own scale.
 - Each customer wants different things, so the best tray for one is wrong for another. Several trays can work, and the result shows what yours gave up. This absorbs idea 5.
-- Three modes. **First day** shows each cause happening. **Apprentice** says only how each dish works ("One clerk, one question at a time") and asks questions, so players work out the effect. **Full shift** has the keywords and meters.
+- Three modes. **First day** shows each cause happening. **Apprentice** says only how each dish works ("Runs one query at a time") and asks questions, so players work out the effect. **Full shift** has the keywords and meters.
+- Wording uses the real terms (compute, queue, cold start, retries), each with a short plain explanation. The food is only the look.

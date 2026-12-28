@@ -89,7 +89,7 @@ svg{display:block}
 .mt .top{display:flex;align-items:center;gap:7px}
 .mt h3{display:flex;align-items:baseline;gap:5px;font-size:14px;line-height:1.3;min-width:74px}
 .mt h3 span{font:400 12px/1 var(--d);color:#7a3550}
-.mt h3 small{display:none}
+.mt h3 small{display:none}.mt h3 span{white-space:nowrap}
 .pips{display:flex;gap:2px}
 .pip{width:21px;height:21px;padding:1px;border:2px solid #0000;border-radius:5px}
 .pip.gm{border:2.5px solid var(--ink);background:#ffd9a8}.pip.gn{border:2.5px dashed #7a5a3a;border-radius:20px}
@@ -419,34 +419,34 @@ alumni:{quiet:1,must:{nocard:1,speed:2},nice:{ease:2},need:['mem','awake']},
 /* id: [name, sentence, meter, pips, what stops it, how it reads in a sentence] */
 const KW = {
   cook: ['Runs your code', '', '', 0, '', 'runs your code'],
-  hands: ['Many hands', 'Serves many people at the same time.', 'rush', 1, '', 'serves many people at once'],
-  hands2: ['No line at the shelf', 'Handles many reads and writes at once.', 'rush', 1, '', 'handles many reads and writes at once'],
-  quick: ['Always warm', 'No cold start to wait for.', 'speed', 1, '', 'is always warm'],
-  big: ['Big jobs', 'One run can take up to 30 minutes.', '', 0, '', 'can handle big jobs'],
-  holds: ['Holds the rush', 'Extra orders wait in line.', 'rush', 1, '', 'holds the rush'],
-  again: ['Tries again', 'Failed work gets another go.', 'trust', 1, '', 'tries again when work fails'],
-  mem: ['Remembers', '', '', 0, '', 'remembers'],
-  refuse: ['Refuses duplicates', 'Give each order its own number and a second copy is turned away.', 'trust', 1, '', 'refuses duplicates'],
-  reports: ['Answers any question', 'It speaks SQL, so totals and reports are easy.', '', 0, '', 'answers any question'],
-  login: ['Has a front door', 'Sign-in is included.', '', 0, '', 'includes sign-in'],
-  tell: ['Tells everyone', 'Publish once and every subscriber gets it.', '', 0, '', 'tells everyone'],
-  planb: ['Plan B', 'If a later step fails, it can run your undo step.', '', 0, '', 'has a Plan B'],
-  bites: ['Small bites', '10 ms of CPU per request on Free, so no heavy work.', '', 0, ''],
-  cold: ['Cold start', 'The first visit after a quiet spell is slower.', 'speed', -1, 'Cancelled by Steady visitors.'],
-  echo: ['Echo', 'The same order may arrive twice.', 'trust', -1, 'Cancelled by Refuses duplicates.'],
-  later: ['Later', "The buyer doesn't get the result right away.", 'speed', -1, ''],
-  desk: ['One at a time', 'Each database answers one query at a time.', 'rush', -1, 'Cancelled by Holds the rush: the line feeds it at a pace it can handle.'],
-  noreport: ['Set questions only', 'Fast for lookups you planned, awkward for new ones.', '', 0, ''],
-  nap: ['Naps', 'Sleeps after 5 quiet minutes on Free, then takes a moment to wake.', 'speed', -1, 'Cancelled by Steady visitors.'],
-  pause: ['Long sleep', 'A Free project with little activity for 7 days gets paused, and stays closed until you restore it.', '', 0, 'Only matters when an order is Quiet for months.'],
-  awake: ['Open after months', '', '', 0, ''],
+  hands: ['Scales out', 'Runs many requests at the same time.', 'rush', 1, '', 'scales out to many requests at once'],
+  hands2: ['High throughput', 'Handles many reads and writes at once.', 'rush', 1, '', 'handles many reads and writes at once'],
+  quick: ['No cold start', 'Your code is ready when a request comes in.', 'speed', 1, '', 'has no cold start'],
+  big: ['Long jobs', 'One run can take up to 30 minutes.', '', 0, '', 'can run long jobs'],
+  holds: ['Absorbs spikes', 'Requests wait in a queue until your code is ready.', 'rush', 1, '', 'absorbs traffic spikes'],
+  again: ['Retries', 'Failed work is tried again.', 'trust', 1, '', 'retries failed work'],
+  mem: ['Stores data', '', '', 0, '', 'stores the data'],
+  refuse: ['Unique IDs', 'Give each order its own ID, and the database rejects a second copy.', 'trust', 1, '', 'rejects an ID it already has'],
+  reports: ['SQL queries', 'Ask new questions any time, such as monthly totals.', '', 0, '', 'answers SQL queries'],
+  login: ['User sign-in', 'Accounts and sign-in are included.', '', 0, '', 'includes user sign-in'],
+  tell: ['Notifies all', 'Publish once and every subscriber gets the message.', '', 0, '', 'notifies every subscriber'],
+  planb: ['Undo step', 'If a later step fails, it can run a step that undoes the first.', '', 0, '', 'can run an undo step'],
+  bites: ['10 ms CPU limit', 'Each request gets 10 ms of CPU time on Free, so no heavy work.', '', 0, ''],
+  cold: ['Cold start', 'After a quiet spell, the first request waits while your code loads.', 'speed', -1, 'Cancelled by Steady traffic.'],
+  echo: ['Duplicates', 'The same message may be delivered twice.', 'trust', -1, 'Cancelled by Unique IDs.'],
+  later: ['Async', "Work happens later, so the user doesn't get the result right away.", 'speed', -1, ''],
+  desk: ['1 query at a time', 'Each database runs its queries one by one.', 'rush', -1, 'Cancelled by Absorbs spikes: the queue feeds it at a pace it can handle.'],
+  noreport: ['Lookups by key', 'Fast for lookups you planned, awkward for new questions.', '', 0, ''],
+  nap: ['Scales to zero', 'Sleeps after 5 idle minutes on Free, then takes a moment to wake.', 'speed', -1, 'Cancelled by Steady traffic.'],
+  pause: ['Pauses when idle', 'A Free project with little activity for 7 days is paused until you restore it.', '', 0, 'Only matters when an order has No traffic for months.'],
+  awake: ['Online after months', '', '', 0, ''],
   card: ['要カード', 'Needs a card on file.', '', 0, ''],
-  door: ['Crowded door', 'Every run opens its own connection. Use the pooled address.', 'ease', -1],
-  town: ['Across town', 'A 要カード dish with a Cloudflare or Supabase one means keys for two companies.', 'ease', -1],
-  dishes: ['Full tray', 'Each dish after the second is one more to look after.', 'ease', -1],
+  door: ['Many connections', 'Every run opens its own database connection. Use the pooled address.', 'ease', -1],
+  town: ['Two clouds', 'A 要カード dish with a Cloudflare or Supabase one means two accounts and two sets of keys.', 'ease', -1],
+  dishes: ['More to manage', 'Each service after the second is one more to look after.', 'ease', -1],
 };
 const BAD = ['bites', 'cold', 'echo', 'later', 'desk', 'noreport', 'nap', 'pause'];
-const METERS = { rush: ['Rush', '混雑', 'Can it take a crowd?'], trust: ['Trust', '信頼', 'Nothing lost, nothing doubled'], speed: ['Speed', '速さ', 'Quick answers'], ease: ['Ease', '手軽', 'Little to look after'] };
+const METERS = { rush: ['Scale', '規模', 'Can it take a traffic spike?'], trust: ['Reliability', '信頼性', 'Nothing lost, nothing duplicated'], speed: ['Speed', '速さ', 'Fast responses'], ease: ['Simplicity', '手軽さ', 'Little to manage'] };
 const BASE = { rush: 0, trust: 1, speed: 2, ease: 3 };
 const GLAZE = { workers: ['#ffe2c4', '#f7b27a'], lambda: ['#e7dccb', '#bda483'], queues: ['#fbe1e6', '#e9a5b5'], sqs: ['#dcebdc', '#93bd9b'], d1: ['#dcecf3', '#86b2cc'], dynamo: ['#fff0c7', '#e3bb58'], neon: ['#e6e2f7', '#a99ddb'], supabase: ['#fbf3dd', '#d3bd87'], sns: ['#d8eef0', '#83bdc3'], steps: ['#f3dcef', '#cd97c2'] };
 const SAY = {
@@ -486,7 +486,7 @@ function pairOf(k, t) {
   return null;
 }
 function source(k, t) {
-  if (k === 'dishes') return `${t.length} dishes`;
+  if (k === 'dishes') return `${t.length} services`;
   return (pairOf(k, t) ?? [having(t, k)]).map((g) => g.map(plain).join(', ')).join(' + ');
 }
 const signed = (n) => n < 0 ? `−${-n}` : `+${n}`;
@@ -497,7 +497,7 @@ function cancels(t, o) {
   if (o.steady) ['cold', 'nap'].forEach((k) => having(t, k).forEach((at) => out.push({ k, at, by: 'steady', src: null })));
   return out;
 }
-const cancelLine = (c) => c.src ? `${KW[c.by][0]} (${plain(c.src)}) cancels ${KW[c.k][0]} (${plain(c.at)}).` : `Steady visitors cancel ${KW[c.k][0]} (${plain(c.at)}).`;
+const cancelLine = (c) => c.src ? `${KW[c.by][0]} (${plain(c.src)}) cancels ${KW[c.k][0]} (${plain(c.at)}).` : `Steady traffic cancels ${KW[c.k][0]} (${plain(c.at)}).`;
 function check(t, id) {
   const o = O[id], j = judge(t, o), goals = [];
   ['cook', ...o.need].forEach((k) => goals.push({ type: 'need', k, ok: j.k.has(k) }));
@@ -519,7 +519,7 @@ function whyItWorks(t, id) {
   if (goals.trust) want.push('refuse', 'again');
   if (goals.speed) want.push('quick');
   want.forEach((k) => { const s = having(t, k)[0]; if (s) (job[s] ??= []).push(KW[k][5]); });
-  const said = t.map((s) => job[s] ? `${plain(s)} ${list(job[s])}.` : `${plain(s)} isn't needed, but it doesn't spoil the order.`);
+  const said = t.map((s) => job[s] ? `${plain(s)} ${list(job[s])}.` : `${plain(s)} isn't needed, but it does no harm.`);
   const cut = cancels(t, o).map(cancelLine), ends = Object.keys(goals).filter((m) => METERS[m]).map((m) => `${METERS[m][0]} ${j.m[m]}`);
   if (o.quiet && having(t, 'nap').length) cut.push('Neon naps, but it wakes up by itself.');
   return [...said, ...cut, `It ends with ${list(ends)}${j.card ? '' : ', and no card'}.`].join(' ');
@@ -530,40 +530,40 @@ const THING = { band: 'ticket order', club: 'sign-up', bakery: 'cake order', zin
 const BEATS = {
   open(t, o) {
     const cook = having(t, 'cook'), cold = having(t, 'cold'), nap = having(t, 'nap'), slow = [...cold, ...nap];
-    if (!cook.length) return ['walk', 0, t.slice(0, 2), "The first visitor arrives. Nothing on this tray runs your code, so nothing happens."];
-    if (o.quiet && having(t, 'pause').length) return ['slow', 0, ['supabase'], 'After quiet months, a visitor comes back. The Supabase project is paused, so the page is closed.'];
-    if (slow.length && !o.steady) return ['slow', 0, slow, `The first visitor after a quiet spell waits a little. ${[cold.length ? 'Lambda has a cold start' : '', nap.length ? 'Neon has to wake up' : ''].filter(Boolean).join(', and ')}.`];
-    if (slow.length) return ['walk', 1, slow, `Visitors keep coming, so ${[cold.length ? 'Lambda never gets cold' : '', nap.length ? 'Neon never naps' : ''].filter(Boolean).join(' and ')}.`];
-    if (having(t, 'quick').length) return ['walk', 1, ['workers'], 'The first visitor arrives. Workers is always warm, so there is no cold start.'];
-    return ['walk', 1, cook, `The first visitor arrives, and ${plain(cook[0])} runs your code.`];
+    if (!cook.length) return ['walk', 0, t.slice(0, 2), "The first request arrives. Nothing on this tray runs your code, so nothing happens."];
+    if (o.quiet && having(t, 'pause').length) return ['slow', 0, ['supabase'], 'After months without traffic, a visitor comes back. The Supabase project is paused, so the page is offline.'];
+    if (slow.length && !o.steady) return ['slow', 0, slow, `The first request after a quiet spell is slow. ${[cold.length ? 'Lambda has a cold start' : '', nap.length ? 'Neon has to wake up' : ''].filter(Boolean).join(', and ')}.`];
+    if (slow.length) return ['walk', 1, slow, `Requests keep coming, so ${[cold.length ? 'Lambda stays warm' : '', nap.length ? 'Neon never scales to zero' : ''].filter(Boolean).join(' and ')}.`];
+    if (having(t, 'quick').length) return ['walk', 1, ['workers'], 'The first request arrives. Workers has no cold start, so it answers right away.'];
+    return ['walk', 1, cook, `The first request arrives, and ${plain(cook[0])} runs your code.`];
   },
   crowd(t) {
     const hold = having(t, 'holds')[0], desk = t.includes('d1'), many = [...having(t, 'hands'), ...having(t, 'hands2')];
-    if (hold) return ['line', 1, [hold, desk ? 'd1' : many[0]].filter(Boolean), `A rush! ${plain(hold)} holds the extra orders in line${desk ? ', and D1 takes them at its own pace' : ''}.`];
-    if (desk) return ['crush', 0, ['d1'], 'A rush! D1 answers one query at a time, and nothing holds the line for it.'];
-    if (many.length) return ['line', 1, many.slice(0, 2), `A rush! ${list(many.map(plain))} can serve many at once.`];
-    return ['crush', 0, t.slice(0, 1), 'A rush! Nothing on this tray is made for a crowd.'];
+    if (hold) return ['line', 1, [hold, desk ? 'd1' : many[0]].filter(Boolean), `Traffic spike! ${plain(hold)} queues the extra requests${desk ? ', and D1 takes them at its own pace' : ''}.`];
+    if (desk) return ['crush', 0, ['d1'], 'Traffic spike! D1 runs one query at a time, and there is no queue in front of it.'];
+    if (many.length) return ['line', 1, many.slice(0, 2), `Traffic spike! ${list(many.map(plain))} can handle many requests at once.`];
+    return ['crush', 0, t.slice(0, 1), 'Traffic spike! Nothing on this tray is made for that.'];
   },
   twice(t, o, id) {
     const echo = having(t, 'echo')[0], no = having(t, 'refuse')[0], again = having(t, 'again')[0], it = THING[id];
-    if (echo && no) return ['refuse', 1, [no], `The same ${it} arrives twice. ${plain(no)} turns the second copy away.`];
-    if (echo) return ['double', 0, [echo], `The same ${it} arrives twice from ${plain(echo)}. Nothing here refuses duplicates.`];
-    if (again) return ['walk', 1, [again], `One ${it} fails. ${plain(again)} gives it another go.`];
-    if (no) return ['refuse', 1, [no], `Someone sends the same ${it} twice. ${plain(no)} turns the second copy away.`];
-    return ['walk', 0, t.slice(0, 1), `One ${it} fails. Nothing on this tray tries again.`];
+    if (echo && no) return ['refuse', 1, [no], `The same ${it} is delivered twice. ${plain(no)} already has that ID and rejects the copy.`];
+    if (echo) return ['double', 0, [echo], `The same ${it} is delivered twice by ${plain(echo)}. Nothing here checks for duplicates.`];
+    if (again) return ['walk', 1, [again], `One ${it} fails. ${plain(again)} retries it.`];
+    if (no) return ['refuse', 1, [no], `Someone sends the same ${it} twice. ${plain(no)} already has that ID and rejects the copy.`];
+    return ['walk', 0, t.slice(0, 1), `One ${it} fails. Nothing on this tray retries it.`];
   },
   has(k, yes, no) { return (t) => { const s = having(t, k)[0]; return s ? ['walk', 1, [s], yes(plain(s))] : ['walk', 0, t.slice(0, 1), no]; }; },
 };
-const has = BEATS.has, keeps = (what) => has('mem', (s) => `${what} ${s} remembers it.`, `${what} Nothing on this tray remembers it.`);
-const signin = has('login', (s) => `Members sign in. ${s} includes the front door.`, 'Members try to sign in. Nothing on this tray has a front door.');
+const has = BEATS.has, keeps = (what) => has('mem', (s) => `${what} ${s} stores it.`, `${what} Nothing on this tray stores it.`);
+const signin = has('login', (s) => `Members sign in. ${s} includes user sign-in.`, 'Members try to sign in. Nothing on this tray handles sign-in.');
 const DAY = {
   band: [BEATS.open, BEATS.crowd, BEATS.twice], club: [BEATS.open, keeps('A new member signs up.'), BEATS.twice],
-  bakery: [BEATS.open, BEATS.twice, has('reports', (s) => `Time for the monthly totals. ${s} speaks SQL, so they are easy.`, 'Time for the monthly totals. Nothing on this tray answers any question.')],
-  zine: [BEATS.open, has('big', (s) => `Hundreds of photos go in. One ${s} run can take up to 30 minutes.`, 'Hundreds of photos go in. Nothing on this tray can take a job that big.'), BEATS.twice],
+  bakery: [BEATS.open, BEATS.twice, has('reports', (s) => `Time for the monthly totals. One SQL query to ${s} adds them up.`, 'Time for the monthly totals. Nothing on this tray can run that query.')],
+  zine: [BEATS.open, has('big', (s) => `Hundreds of photos go in. One ${s} run can take up to 30 minutes.`, 'Hundreds of photos go in. Nothing on this tray can run a job that long.'), BEATS.twice],
   points: [BEATS.open, signin, keeps('A customer earns a point.')],
-  festival: [BEATS.open, BEATS.crowd, has('tell', (s) => `The parade is moving! ${s} publishes once, and every subscriber gets it.`, 'The parade is moving! Nothing on this tray tells everyone.')],
-  trip: [BEATS.open, has('planb', (s) => `The hotel is full. ${s} runs the undo step, and the bus is cancelled.`, 'The hotel is full. This tray has no Plan B, so the bus stays booked.'), BEATS.twice],
-  alumni: [BEATS.open, keeps('Someone adds an old class photo caption.'), BEATS.twice].map((f, i) => (t, o, id) => i && having(t, 'pause').length ? ['walk', 0, ['supabase'], i === 1 ? 'Someone wants to add a photo caption. The page is still closed.' : 'Evening, and still closed. Someone has to restore the project first.'] : f(t, o, id)),
+  festival: [BEATS.open, BEATS.crowd, has('tell', (s) => `The parade is moving! One message to ${s}, and every subscriber gets it.`, 'The parade is moving! Nothing on this tray sends notifications.')],
+  trip: [BEATS.open, has('planb', (s) => `The hotel is full. ${s} runs the undo step, and the bus is cancelled.`, 'The hotel is full. This tray has no undo step, so the bus stays booked.'), BEATS.twice],
+  alumni: [BEATS.open, keeps('Someone adds an old class photo caption.'), BEATS.twice].map((f, i) => (t, o, id) => i && having(t, 'pause').length ? ['walk', 0, ['supabase'], i === 1 ? 'Someone wants to add a photo caption. The page is still offline.' : 'Evening, and still offline. Someone has to restore the project first.'] : f(t, o, id)),
 };
 const TIMES = [['朝', 'Morning', '#ffd9b8'], ['昼', 'Noon', '#bfe3ee'], ['夕方', 'Evening', '#e9a7a0']];
 const dayOf = (t, id) => DAY[id].map((f, i) => { const [kind, ok, dishes, text] = f(t, O[id], id); return { kind, ok, dishes, text, time: TIMES[i] }; });
@@ -612,7 +612,7 @@ function showStart() {
   const g = ['d1', 'workers', 'sqs', 'queues', 'dynamo'], main = seeded || apDone ? 2 : finished ? 1 : 0;
   screen.innerHTML = `<section class="front"><div class="lacquer poster"><h1 aria-label="食べ合わせ / Good Pairing"><span class="plates" lang="ja" aria-hidden="true">${[...'食べ合わせ'].map((c, i) => `<i style="${glaze(g[i])}">${c}</i>`).join('')}</span><span class="en" aria-hidden="true">Good Pairing</span></h1>
     <div class="loop"></div></div>
-    <div class="howto"><div><p>Some dishes fix each other's problems. Find the trays that work.</p>${best === null ? '' : `<p class="best">Best so far: ${best}/${MAX}</p>`}<button type="button" class="small" data-do="how">How it works</button></div><div class="duo tri">${button('first', '初日', 'First day', main !== 0)}${button('second', '見習い', 'Apprentice', main !== 1)}${button('start', '通常営業', 'Full shift', main !== 2)}</div></div></section>`;
+    <div class="howto"><div><p>Every dish is a cloud service. Combine them so the app works.</p>${best === null ? '' : `<p class="best">Best so far: ${best}/${MAX}</p>`}<button type="button" class="small" data-do="how">How it works</button></div><div class="duo tri">${button('first', '初日', 'First day', main !== 0)}${button('second', '見習い', 'Apprentice', main !== 1)}${button('start', '通常営業', 'Full shift', main !== 2)}</div></div></section>`;
   $$('.duo .btn')[main].focus({ preventScroll: true });
   loopIn($('.loop'), 'rush', ['workers', 'queues', 'd1'], '-10 24 450 240');
 }
@@ -630,7 +630,7 @@ function showOrder() {
   screen.innerHTML = `<section class="play" aria-label="Order ${turn + 1} of 8">
     <div class="order" tabindex="-1"><div class="who">${person(id)}<p class="ttl" aria-hidden="true"><span lang="ja">${POSTERS[id]}</span><small>${TITLES[id]}</small></p></div><div class="slip"><h2><span lang="ja">ご注文</span><span>Order ${turn + 1}/8</span></h2><p class="say">“${SAY[id][1]}”</p><ul class="needs" aria-label="The tray needs"></ul></div></div>
     <div class="meters" role="group" aria-label="Meters, 0 to 3 pips">${Object.entries(METERS).map(([m, [en, jp, hint]]) => { const [type, n] = goalOf(m); return `<div class="mt" data-m="${m}"><div class="top"><h3 title="${hint}">${en}<span lang="ja">${jp}</span></h3><div class="pips" role="img">${[1, 2, 3].map((i) => `<span class="pip${n === i ? type === 'must' ? ' gm' : ' gn' : ''}">${PLUM}</span>`).join('')}</div>${type ? `<span class="goal ${type}"></span>` : ''}</div><p class="why"></p></div>`; }).join('')}</div>
-    <div class="stage"><div class="tray lacquer" role="group" aria-label="Tray">${o.steady ? '<p class="cond"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#f08a1d"/><path stroke="#c55c00" stroke-width="2.4" stroke-linecap="round" d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6l1.4 1.4M15 15l1.4 1.4M3.6 16.4L5 15M15 5l1.4-1.4"/></svg>Steady visitors, all day</p>' : o.quiet ? '<p class="cond"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#5b57b0" d="M12 2A8.5 8.5 0 1 0 18.5 13A7 7 0 0 1 12 2z"/></svg>Quiet for months</p>' : ''}
+    <div class="stage"><div class="tray lacquer" role="group" aria-label="Tray">${o.steady ? '<p class="cond"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#f08a1d"/><path stroke="#c55c00" stroke-width="2.4" stroke-linecap="round" d="M10 1v2M10 17v2M1 10h2M17 10h2M3.6 3.6l1.4 1.4M15 15l1.4 1.4M3.6 16.4L5 15M15 5l1.4-1.4"/></svg>Steady traffic, all day</p>' : o.quiet ? '<p class="cond"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#5b57b0" d="M12 2A8.5 8.5 0 1 0 18.5 13A7 7 0 0 1 12 2z"/></svg>No traffic for months</p>' : ''}
       <ol class="slots">${slots.map((_, i) => `<li data-slot="${i}"></li>`).join('')}<li class="seam" role="presentation" style="grid-area:2/1/3/3"></li></ol><svg class="links" aria-hidden="true"></svg><div class="fx" aria-hidden="true"></div></div>
       <div class="shelf" role="group" aria-label="Dishes">${DISHES.map((s, i) => `<button type="button" class="sd${FOOD[s].card ? ' card' : ''}" data-dish="${s}">${food(s)}${FOOD[s].card ? '<i class="yc" lang="ja">要カード</i>' : ''}<kbd aria-hidden="true">${(i + 1) % 10}</kbd><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5l5 5L17 5"/></svg><span class="n">${plain(s).replace(' ', ' <br>')}</span></button>`).join('')}</div></div>
     <aside class="info" tabindex="0" aria-label="About this dish"></aside>
@@ -639,7 +639,7 @@ function showOrder() {
   read(null); refresh();
   scrollTo(0, 0);
   $('.order').focus({ preventScroll: true });
-  announce(`Order ${turn + 1} of 8. ${SAY[id][1]} Needs: ${check([], id).goals.map((g) => g.type === 'need' ? (g.k === 'nocard' ? 'no card' : KW[g.k][0]) : `${g.type === 'must' ? 'must have' : 'nice to have'} ${METERS[g.k][0]} ${g.want}`).join(', ')}.${o.steady ? ' Steady visitors, all day.' : o.quiet ? ' Quiet for months.' : ''}`);
+  announce(`Order ${turn + 1} of 8. ${SAY[id][1]} Needs: ${check([], id).goals.map((g) => g.type === 'need' ? (g.k === 'nocard' ? 'no card' : KW[g.k][0]) : `${g.type === 'must' ? 'must have' : 'nice to have'} ${METERS[g.k][0]} ${g.want}`).join(', ')}.${o.steady ? ' Steady traffic, all day.' : o.quiet ? ' No traffic for months.' : ''}`);
 }
 
 /* ---- the live tray ---- */
@@ -716,7 +716,7 @@ function stampOut(c, i) {
   $('svg', e).animate([{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1, offset: .4 }, { opacity: 0, scale: 1.35 }], { duration: 520, delay: land, fill: 'both' });
   tray.animate([{ translate: '0' }, { translate: '0 9px', rotate: '.5deg' }, { translate: '0 -5px', rotate: '-.4deg' }, { translate: '0 2px' }, { translate: '0' }], { duration: 280, delay: land });
   $('.hanko', chipAt).animate([{ opacity: 0 }, { opacity: 0, offset: .95 }, { opacity: 1 }], { duration: land + 820, fill: 'backwards' });
-  const cap = document.createElement('p'); cap.className = 'cap'; cap.textContent = c.src ? `${KW[c.by][0]} beats ${KW[c.k][0]}!` : `Steady visitors beat ${KW[c.k][0]}!`;
+  const cap = document.createElement('p'); cap.className = 'cap'; cap.textContent = c.src ? `${KW[c.by][0]} beats ${KW[c.k][0]}!` : `Steady traffic beats ${KW[c.k][0]}!`;
   if (i === 0) { $('.fx').append(cap); cap.style.top = to.cy < tray.clientHeight / 2 ? '76%' : '24%'; cap.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none', offset: .12 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { duration: 1400, delay: land, fill: 'both' }).finished.catch(() => {}).then(() => cap.remove()); }
   main.finished.catch(() => {}).then(() => e.remove());
 }
@@ -811,9 +811,9 @@ const SEAL = {
 };
 const WORD = { perfect: ['花丸！', 'Perfect'], good: ['よくできました', 'Served well'], miss: ['また今度', 'Not served well'] };
 function explain(g, c, t) {
-  if (g.k === 'nocard') return `They asked for no 要カード. ${list(having(t, 'card').map(plain))} ${having(t, 'card').length > 1 ? 'need' : 'needs'} a card on file.`;
-  if (g.k === 'awake') return having(t, 'pause').length ? 'Open after months: Supabase takes a long sleep on Free, and stays closed until someone restores it.' : 'Open after months: nothing on this tray remembers the page.';
-  if (g.type === 'need') return `${KW[g.k][0]}: nothing on this tray does that.${g.k === 'big' && t.includes('workers') ? ' Workers takes small bites.' : g.k === 'reports' && t.includes('dynamo') ? ' DynamoDB takes set questions only.' : ''}`;
+  if (g.k === 'nocard') return `They don't want to put a card on file (要カード). ${list(having(t, 'card').map(plain))} ${having(t, 'card').length > 1 ? 'need' : 'needs'} a card on file.`;
+  if (g.k === 'awake') return having(t, 'pause').length ? 'Online after months: Supabase pauses idle projects on Free, and someone has to restore them.' : 'Online after months: nothing on this tray stores the page.';
+  if (g.type === 'need') return `${KW[g.k][0]}: nothing on this tray does that.${g.k === 'big' && t.includes('workers') ? ' Workers has a 10 ms CPU limit on Free.' : g.k === 'reports' && t.includes('dynamo') ? ' DynamoDB is built for lookups by key.' : ''}`;
   const down = c.j.r.filter(([m, n]) => m === g.k && n < 0), up = c.j.r.some(([m, n]) => m === g.k && n > 0);
   return `${METERS[g.k][0]} ${g.type === 'must' ? 'had to be' : 'would have been nice at'} ${g.want}. This tray has ${g.got}. ${down.length ? down.map((x) => reason(x, t)).join('. ') + '.' : up ? 'It needed one more good point.' : 'Nothing on this tray raises it.'}`;
 }
@@ -873,22 +873,22 @@ band:{shelf:['workers','queues','d1','neon'],start:[],ok:j=>has(j,'cook','mem')&
 return F;
 })();
 const DAY1 = {
-  stand: ['folder-onigiri', 'A lemonade stand! Please keep a list of my orders.', '#cdeaf0'],
-  rush: ['runner-v2', 'The whole school is coming for lemonade. Right now!', '#cdeaf0'],
+  stand: ['folder-onigiri', 'An order page for my lemonade stand. Save every order, please.', '#cdeaf0'],
+  rush: ['runner-v2', 'The whole school is opening my order page. Right now!', '#cdeaf0'],
   again: ['twin-soda-ice', "Print my photo, please. Just one. I'm order number 7.", '#e2daf3'],
-  sleep: ['hand-warmer', 'Our reunion page. Nobody opens it for months. Then we do.', '#fbdcc4'],
+  sleep: ['hand-warmer', 'Our reunion page. Nobody visits for months. Then we do.', '#fbdcc4'],
   band: ['party-popper', 'Concert tickets! Everyone at once, and no seat sold twice.', '#f8cfd9'],
 };
 const DAYS = Object.keys(DAY1);
 const RULES = {
-  stand: ['Code runs, then forgets. A database remembers.', 'The list is still there tomorrow.', "It's one more dish on the tray.", 'database'],
-  rush: ["One counter can't take a crowd. A line lets it work at its own pace.", 'Survives a rush.', 'Answers come later.', 'queue'],
-  again: ["A queue hands an order out again until it hears “done”. Number the orders to spot a repeat.", 'A failed order gets another go.', 'The same order can come twice.', 'at-least-once delivery, idempotency'],
-  sleep: ["Some services switch off when nobody's around.", "Nothing runs while you're away.", 'A slow start, or a closed door.', 'scale to zero (Neon), project pausing (Supabase Free)'],
+  stand: ['Compute runs your code, then forgets. A database stores the data.', 'The orders are still there tomorrow.', "It's one more service to run.", 'stateless compute, database'],
+  rush: ['A traffic spike can overload a database. A queue lets it work at its own pace.', 'Survives a spike.', 'Results come later.', 'message queue, asynchronous processing'],
+  again: ['A queue delivers a message again until your code confirms it. Give each order an ID to spot repeats.', 'Failed work gets retried.', 'The same message can come twice.', 'at-least-once delivery, idempotency'],
+  sleep: ['Some free services switch off when there is no traffic.', "Nothing runs while nobody's there.", 'A slow first load, or a page that stays offline.', 'scale to zero (Neon), project pausing (Supabase Free)'],
 };
 const HINTS = {
-  nocook: 'Someone has to do the work. Try Workers.', nomem: 'Something has to write it down. Try D1.', jam: 'Give the orders somewhere to wait. Try Queues.', noline: 'Give the orders somewhere to wait. Try Queues.',
-  lost: 'Something has to hand 7 out again. Try Queues.', doubled: 'Write down which numbers are done. Try D1.', closed: 'Take Supabase off. Try Neon or D1.',
+  nocook: 'Something has to run the code. Try Workers.', nomem: 'Something has to store the data. Try D1.', jam: 'Give the requests somewhere to wait. Try Queues.', noline: 'Give the requests somewhere to wait. Try Queues.',
+  lost: 'Something has to retry order 7. Try Queues.', doubled: 'Store which order IDs are done. Try D1.', closed: 'Take Supabase off. Try Neon or D1.',
 };
 function causeOf(id, t) { // which problem shows first
   const f = FIRST[id], on = (s) => t.includes(s);
@@ -967,7 +967,7 @@ function sceneOf(id, t, idle) {
   const clock = (x, y, a, b) => { add(D.face, { x, y, o: during(a, b) }); add(D.hand, { x, y, r: [[a, 0], [b > 50 ? 4 : b, 720]], o: during(a, b) }); };
   const crowd = (count, faces, away = {}) => Array.from({ length: count }, (_, i) => { const x = [92, 66, 40, 14, 79, 27][i], y = FLOOR + [8, 16, 8, 16, -4, -4][i]; return [i, x, y]; }).sort((a, b) => a[2] - b[2]).forEach(([i, x, y]) => who(FANS[i], faces(i), { x: [[0, x - 170], [.35 + i * .07, x], ...(away[i] ? [[away[i], x], [away[i] + .7, x - 130]] : [])], y }, id === 'rush'));
   const gift = id === 'band' || id === 'sleep' ? null : id === 'again' ? D.photo : D.cup;
-  const first = id === 'rush' ? 'The whole school orders at once.' : 'Every fan orders at once.', many = id === 'rush' || id === 'band';
+  const first = id === 'rush' ? 'Traffic spike! The whole school orders at once.' : 'Traffic spike! Every fan orders at once.', many = id === 'rush' || id === 'band';
   let dur = 4.2;
 
   if (why === 'nocook') {
@@ -975,8 +975,8 @@ function sceneOf(id, t, idle) {
     crowd(people, () => [[0, 'flat'], [1.7, 'sad']]);
     for (let i = 0; i < people; i++) { const x = [92, 66, 40, 14, 79][i], end = line ? RAIL[i] : [people > 1 ? 212 + i * (people > 2 ? 13 : 40) : 236, FLOOR - 66 - (people > 2 ? i * 9 : 0)]; add(id === 'sleep' ? D.talk('?') : D.slip(seven ? 7 : i + 1), id === 'sleep' ? { x: 104, y: 122, o: during(.7) } : { ...via([.5, x, 170], [.7 + i * .1, x, 150], [1.1 + i * .1, ...end]), o: during(.4) }); }
     clock(236, 100, 1.2); dur = 3.4;
-    say(0, many ? first : seven ? 'Order 7 arrives.' : id === 'sleep' ? 'A visitor comes.' : 'Two orders arrive.');
-    say(1.5, { stand: 'The orders pile up. Nobody is making lemonade.', rush: line ? 'They wait in line, but nobody makes lemonade.' : 'The orders pile up. Nobody is making lemonade.', again: 'Order 7 just waits. Nobody prints it.', sleep: 'Nobody is there to show the page.', band: line ? 'They wait in line, but nobody sells tickets.' : 'The orders pile up. Nobody is selling tickets.' }[id]);
+    say(0, many ? first : seven ? 'Order 7 comes in.' : id === 'sleep' ? 'A visitor opens the page.' : 'Two orders come in.');
+    say(1.5, { stand: 'No code is running, so nothing handles the orders.', rush: line ? 'The orders wait in the queue. No code handles them.' : 'No code is running, so nothing handles the orders.', again: 'No code is running, so nothing prints it.', sleep: 'No code is running, so no page loads.', band: line ? 'The orders wait in the queue. No code handles them.' : 'No code is running, so nothing handles the orders.' }[id]);
   } else if (id === 'sleep') {
     const shut = why === 'closed', nap = why === 'ok' && on('neon');
     add('<path fill="#121a4a" stroke="none" d="M-900 -900H1500V900H-900z"/>', { o: [[.3, 0], [.9, .62], [1.8, .62], [2.2, 0]] });
@@ -996,15 +996,15 @@ function sceneOf(id, t, idle) {
       add(D.bang, { x: gate + 2, y: 128, s: [[3, .1], [3.15, .8]], o: during(3) });
     } else if (why === 'nomem') { add(D.page(0), { ...via([2.6, 226, 150], [3.2, 140, 150]), s: 1.25, o: during(2.6) }); dur = 3.9; }
     else { const go = nap ? 3.4 : 2.7; add(D.page(1), { ...via([go, M.x, FLOOR - 74 * M.k], [go + .35, 236, 150], [go + .75, 140, 150]), s: [[go, .5], [go + .75, 1.25]], o: during(go) }); dur = nap ? 4.7 : 4; }
-    say(0, 'Months go by. Nobody visits.');
-    say(1.9, shut ? 'A visitor comes. Supabase is shut until someone reopens it.' : why === 'nomem' ? 'A visitor comes. Nobody kept the page.' : nap ? 'A visitor comes. Neon wakes up by itself.' : 'A visitor comes. D1 was there all along.');
+    say(0, 'Months go by without any traffic.');
+    say(1.9, shut ? 'Supabase paused the project. Someone has to restore it.' : why === 'nomem' ? 'The page is empty. Nothing stored its data.' : nap ? 'Neon was asleep. The visit wakes it up.' : 'D1 still has the data. The page loads.');
   } else if (why === 'lost') {
     who(FANS[1], [[0, 'flat'], [2.3, 'sad']], { x: [[0, -60], [.4, 72]], y: FLOOR + 8 });
     add(D.slip(7), { ...via([.4, 96, 160], [1, 222, 152], [1.8, 222, 152], [2.3, 172, FLOOR + 36]), r: [[1.8, 0], [2.3, -70]], o: during(.3) });
     add(D.torn, { ...via([1.2, 240, 140], [1.6, 240, 96], [2, 240, 96], [2.5, 276, FLOOR + 36]), s: 1.15, r: [[2, 0], [2.5, 24]], o: during(1.2) });
     add(D.bang, { x: 276, y: 86, s: [[1.6, .1], [1.8, .9]], o: during(1.6, 2.5) });
     clock(72, 116, 2.5); dur = 3.9;
-    say(0, 'Order 7 goes to the printer.'); say(1.5, 'The print fails. Nobody tries again.');
+    say(0, 'Workers starts printing order 7.'); say(1.5, 'The print fails, and nothing retries it.');
   } else if (id === 'again') {
     const ok = why === 'ok', out = [208, 152];
     who(FANS[1], ok ? [[0, 'flat'], [2, 'ok']] : [[0, 'flat'], [2, 'ok'], [4.1, 'sad']], { x: [[0, -60], [.35, 40]], y: FLOOR + 8 });
@@ -1023,8 +1023,8 @@ function sceneOf(id, t, idle) {
       add(D.cross, { x: 276, y: 58, s: [[4.45, .1], [4.6, 1]], o: during(4.45) });
     } else { add(D.photo, { ...via([3.8, 222, 140], [4.25, 90, 128]), o: during(3.8), s: [[3.8, .5], [4.25, 1]], r: 8 }); add(D.bang, { x: 112, y: 88, s: [[4.25, .1], [4.4, .8]], o: during(4.25) }); }
     dur = 4.9;
-    say(0, 'Order 7 is printed.'); say(2.1, 'The “done” note gets lost on the way back.');
-    say(3.3, ok ? '7 comes again. The book says it’s done already.' : 'So 7 is handed out again. Two prints!');
+    say(0, 'Workers prints order 7.'); say(2.1, 'The “done” message to the queue gets lost.');
+    say(3.3, ok ? '7 is delivered again. The database knows it’s done.' : 'So the queue delivers 7 again. Two prints!');
   } else if (id === 'band' && why === 'nomem') {
     add(D.chair, { x: 350, y: FLOOR });
     [[0, 0, 300], [1, 1.7, 399]].forEach(([i, a, end]) => {
@@ -1032,7 +1032,7 @@ function sceneOf(id, t, idle) {
       add(D.slip(5, '#ffe9a8'), { ...via([a + .45, 218, 150], [a + .85, 104, 134], [a + .9, 104, 134], [a + 1.7, end, 128]), o: during(a + .45) });
     });
     add(D.bang, { x: 350, y: 112, s: [[3.45, .1], [3.65, 1.05]], o: during(3.45) }); dur = 4.2;
-    say(0, 'One fan gets seat 5.'); say(1.7, 'Nobody wrote it down. Seat 5 is sold twice.');
+    say(0, 'Workers sells seat 5.'); say(1.7, 'The sale was never stored. Seat 5 sells twice.');
   } else if (why === 'ok' && id === 'band') {
     crowd(4, (i) => [[0, 'flat'], [2 + i * .3, 'ok']]);
     for (let i = 0; i < 4; i++) {
@@ -1045,7 +1045,7 @@ function sceneOf(id, t, idle) {
     add(D.ring, { x: M.x - 19 * M.k, y: FLOOR - 63 * M.k, s: [[3.7, 1.8], [3.85, M.k]], o: during(3.7) });
     add(D.cross, { x: 276, y: 58, s: [[4.15, .1], [4.3, 1]], o: during(4.15) });
     dur = 5;
-    say(0, 'Everyone at once. The orders wait in line.'); say(3, '3 comes again. The book says it’s sold.'); say(4.25, 'One seat each. Nobody is left out.');
+    say(0, 'Traffic spike! The orders wait in the queue.'); say(3, '3 is delivered again. The database rejects the copy.'); say(4.25, 'One seat each. No order lost.');
   } else if (why === 'ok' && id === 'rush') {
     crowd(5, (i) => [[0, 'flat'], [2.1 + i * .45, 'ok']]);
     for (let i = 0; i < 5; i++) {
@@ -1054,7 +1054,7 @@ function sceneOf(id, t, idle) {
       add(txt(0, 0, i + 1, 19), { x: M.x + [-29, -12, 12, 29][i % 4] * M.k, y: FLOOR + (i > 3 ? -58 : -76) * M.k, s: [[go + .7, .2], [go + .85, 1.5], [go + 1, 1]], o: during(go + .7) });
       add(D.cup, { ...via([go + .55, 222, 150], [go + .95, from + 14, [184, 192, 184, 192, 172][i]]), o: during(go + .55) });
     }
-    dur = 4.4; say(0, first); say(1.3, 'They wait in line and go in one by one.');
+    dur = 4.4; say(0, first); say(1.3, 'The queue holds them. D1 saves one at a time.');
   } else if (why === 'jam') {
     crowd(6, (i) => [[0, 'flat'], [i ? 2.9 : 9, 'sad']], { 2: 3.5, 3: 3.4, 5: 3.5 });
     const pile = [[-52, -20], [-60, -44], [-50, -68], [-62, -92], [-52, -116]], fall = [[-66, 14, -20], [-104, 20, -80], [-128, 6, 60], [-30, 26, 80], [-84, 34, 24]];
@@ -1065,7 +1065,7 @@ function sceneOf(id, t, idle) {
     note(1, 0, 0, 2.4);
     add(D.bang, { x: M.x - 62, y: FLOOR - 134, s: [[2.6, .1], [2.8, 1.15]], o: during(2.6) });
     clock(M.x + 4, FLOOR - 124, 1.3, 2.4); dur = 4.4;
-    say(0, first); say(1.7, 'One counter takes one order at a time. It jams.');
+    say(0, first); say(1.7, 'D1 runs one query at a time. It gets overloaded.');
   } else if (why === 'noline') {
     crowd(6, (i) => [[0, 'flat'], i ? [1.7, 'sad'] : [2, 'ok']], { 2: 3, 3: 2.9, 5: 3, 1: 3.2 });
     for (let i = 0; i < 6; i++) {
@@ -1074,7 +1074,7 @@ function sceneOf(id, t, idle) {
       else add(D.slip(i + 1), { ...via([a, from, 160], [a + .4, CX - 34, 140 - i * 7], [a + .75, 126 + i * 11, FLOOR + 6 + i % 3 * 13]), r: [[a + .4, 0], [a + .75, -50 + i * 26]], o: during(a) });
     }
     add(D.bang, { x: CX - 44, y: 92, s: [[1.2, .1], [1.4, .95]], o: during(1.2) }); dur = 3.9;
-    say(0, first); say(1.5, "There's no line. Buyers are turned away.");
+    say(0, first); say(1.5, 'No queue to wait in. The extra orders fail.');
   } else { // stand and rush: made, and written down or not
     const ok = why === 'ok', B = [236, 64], kids = id === 'rush';
     if (kids) [[14, -4], [27, 8]].forEach(([x, dy], i) => who(FANS[i + 3], [[0, 'flat']], { x: [[0, x - 160], [.4, x - 4]], y: FLOOR + dy }, true));
@@ -1090,9 +1090,9 @@ function sceneOf(id, t, idle) {
     who('#2f8f7a', [[0, 'flat'], [3.4, ok ? 'ok' : 'sad']], { x: [[2.6, -60], [3.1, 120]], y: FLOOR + 30 });
     const list = (m, a, b) => add(`<rect x="-27" y="-34" width="54" height="66" rx="4" fill="#fff"/><path fill="#a9663a" d="M-12 -40H12V-28H-12z"/>${txt(0, -7, `1 ${m}`, 21, m === '?' ? '#b3210f' : INK)}${txt(0, 20, `2 ${m}`, 21, m === '?' ? '#b3210f' : INK)}`, { x: [[2.6, -20], [3.1, 160]], y: FLOOR - 4, o: during(a, b) });
     list('…', 2.6, 3.45); list(ok ? '✓' : '?', 3.45);
-    say(0, 'The cook makes each order, then forgets it.');
-    if (ok) { [0, 1].forEach((k) => add(D.ring, { x: M.x + (k ? 20 : -20) * M.k, y: FLOOR - 80 * M.k, s: [[3.2, 1.8], [3.35, M.k]], o: during(3.2) })); say(2.7, 'Where is the list? The book has it.'); }
-    else { add(D.cook('sad'), { x: 236, y: FLOOR - 22, o: during(3.3), front: 1 }); add(D.bubble(txt(0, 10, '?', 29, '#b3210f')), { x: B[0], y: B[1], s: [[3.3, .1], [3.5, 1.2]], o: during(3.3) }); say(2.7, 'Where is the list? Nobody wrote one.'); }
+    say(0, 'Workers handles each order, then forgets it.');
+    if (ok) { [0, 1].forEach((k) => add(D.ring, { x: M.x + (k ? 20 : -20) * M.k, y: FLOOR - 80 * M.k, s: [[3.2, 1.8], [3.35, M.k]], o: during(3.2) })); say(2.7, 'Where are the orders? Saved in the database.'); }
+    else { add(D.cook('sad'), { x: 236, y: FLOOR - 22, o: during(3.3), front: 1 }); add(D.bubble(txt(0, 10, '?', 29, '#b3210f')), { x: B[0], y: B[1], s: [[3.3, .1], [3.5, 1.2]], o: during(3.3) }); say(2.7, 'Where are the orders? Nothing stored them.'); }
   }
   // the worried cook belongs behind the table, where the calm one stands
   const late = P.filter((p) => p.front); late.forEach((p) => { P.splice(P.indexOf(p), 1); P.splice(2, 0, p); });
@@ -1201,10 +1201,10 @@ function won() { if (book1.open) return; if (RULES[fid()]) showRule(fid(), true)
 function showRule(id, fresh) {
   const [rule, good, bad, real] = RULES[id], i = Object.keys(RULES).indexOf(id) + 1;
   newRule = fresh ? id : '';
-  book1.innerHTML = `<div class="rp"></div><div class="rt"><h2 id="rh"><small><span lang="ja">きまり</span> Rule ${i}</small>${rule}</h2><ul><li>${YES}<span><b>Good:</b> ${good}</span></li><li>${WARN.replace('#ffd23d', '#e59a00')}<span><b>Bad:</b> ${bad}</span></li></ul><p class="real">In real life: ${real}</p><button type="button" class="btn" data-do="gotit">${fresh ? '<b lang="ja">次のお客さん</b><small>Next customer</small>' : '<b lang="ja">とじる</b><small>Close</small>'}</button></div>`;
+  book1.innerHTML = `<div class="rp"></div><div class="rt"><h2 id="rh"><small><span lang="ja">きまり</span> Rule ${i}</small>${rule}</h2><ul><li>${YES}<span><b>Good:</b> ${good}</span></li><li>${WARN.replace('#ffd23d', '#e59a00')}<span><b>Bad:</b> ${bad}</span></li></ul><p class="real">Look it up: ${real}</p><button type="button" class="btn" data-do="gotit">${fresh ? '<b lang="ja">次のお客さん</b><small>Next customer</small>' : '<b lang="ja">とじる</b><small>Close</small>'}</button></div>`;
   loopIn($('.rp', book1), id, { stand: ['workers', 'd1'], rush: ['workers', 'queues', 'd1'], again: ['workers', 'queues', 'd1'], sleep: ['workers', 'neon'] }[id]);
   book1.showModal(); $('[data-do=gotit]').focus();
-  announce(`Rule ${i}. ${rule} Good: ${good} Bad: ${bad} In real life: ${real}.`);
+  announce(`Rule ${i}. ${rule} Good: ${good} Bad: ${bad} Look it up: ${real}.`);
 }
 book1.addEventListener('close', () => { const go = newRule; newRule = ''; $$('*', book1).length && (book1.innerHTML = ''); if (go) { day++; showCustomer(); } else afterCard(); });
 function endFirst() {
@@ -1217,56 +1217,56 @@ function endFirst() {
 }
 function how() {
   newRule = '';
-  book1.innerHTML = `<div class="rt"><h2 id="rh"><small lang="ja">しくみ</small>The full shift</h2><p>Every service has good points and bad ones. Put one to four on the tray. In a good pairing, one dish cancels another's problem.</p><p class="real">Pips are this game's own scale, 0 to 3. Rush: takes a crowd. Trust: nothing lost or doubled. Speed: quick answers. Ease: little to look after.</p><button type="button" class="btn" data-do="gotit"><b lang="ja">とじる</b><small>Close</small></button></div>`;
+  book1.innerHTML = `<div class="rt"><h2 id="rh"><small lang="ja">しくみ</small>The full shift</h2><p>Every dish is a real cloud service, with strengths and limits. Put one to four on the tray. In a good pairing, one service covers another's limit.</p><p class="real">Pips are this game's own scale, 0 to 3. Scale: takes a traffic spike. Reliability: nothing lost or duplicated. Speed: fast responses. Simplicity: little to manage.</p><button type="button" class="btn" data-do="gotit"><b lang="ja">とじる</b><small>Close</small></button></div>`;
   book1.showModal(); $('[data-do=gotit]').focus();
 }
 
 /* ---- the apprentice shift: dishes say how they work, the player works out what follows ---- */
 const FACTS = {
-  workers: ['Cook', 'Many cooks, always awake.', 'Tiny jobs only: 10 ms each on Free.'],
-  lambda: ['Cook', "Cooks go home when it's quiet.", 'One job can take 30 minutes.'],
-  queues: ['Line', 'Keeps orders in a line.', 'Hands it out until it hears “done”.'],
-  sqs: ['Line', 'Keeps orders in a line.', 'Hands it out until it hears “done”.'],
-  d1: ['Notebook', 'One clerk, one question at a time.', 'Answers questions nobody planned.'],
-  dynamo: ['Notebook', 'Many clerks at once.', 'Best at finding things by number.'],
-  neon: ['Notebook', 'Answers questions nobody planned.', 'Naps when quiet. Wakes when called.'],
-  supabase: ['Cook + notebook', 'On Free, closes after a quiet week until you reopen it.'],
-  sns: ['Megaphone', 'Say it once. Everyone who signed up hears it.'],
-  steps: ['Recipe', 'Can try a step again.', 'If one fails, it can run your undo.'],
+  workers: ['Compute', 'Runs your code. No cold start.', '10 ms of CPU per request on Free.'],
+  lambda: ['Compute', 'Cold start after a quiet spell.', 'One run can take 30 minutes.'],
+  queues: ['Queue', 'Messages wait until your code is free.', 'Resends each until it\'s confirmed.'],
+  sqs: ['Queue', 'Messages wait until your code is free.', 'Resends each until it\'s confirmed.'],
+  d1: ['SQL database', 'SQL: can answer any question.', 'Runs one query at a time.'],
+  dynamo: ['NoSQL database', 'Handles many requests at once.', 'Finds items by ID. Poor at totals.'],
+  neon: ['SQL database', 'SQL: can answer any question.', 'Sleeps when idle, wakes on request.'],
+  supabase: ['Compute + database', 'On Free, a quiet week pauses it until you restore it.'],
+  sns: ['Notifications', 'Publish once, and every subscriber gets it.'],
+  steps: ['Workflow', 'Runs steps in order. Can retry one.', 'Can run an undo step on failure.'],
 };
 const NOTEBOOKS = ['d1', 'dynamo', 'neon', 'supabase'];
 const any = (t, ...k) => k.find((s) => t.includes(s)), bookOf = (t, ...first) => any(t, ...first, ...NOTEBOOKS);
 /* wish: [what they want, a question to think about, (tray) => [worked, scene, dishes in it, what happened]] */
 const no = (kind, dishes, words) => [0, kind, dishes, words], yes = (kind, dishes, words) => [1, kind, dishes, words];
 const JOBS2 = {
-  bakery: ['I bake cakes. People order at my counter.', ['workers', 'queues', 'd1', 'dynamo', 'neon'], [
-    ['A yes or no while they wait', 'If you stand in a line, when do you get your answer?', (t) => t.includes('queues') ? no('slow', ['queues'], 'The order went into the line. The customer left without an answer.') : yes('walk', [any(t, 'workers')], 'Workers answered on the spot.')],
-    ['“How many strawberry cakes in May?”', 'Nobody planned for this question. Which notebook can still answer?', (t) => any(t, 'd1', 'neon') ? yes('walk', [any(t, 'd1', 'neon')], `${plain(any(t, 'd1', 'neon'))} counted May, though nobody had planned it.`) : t.includes('dynamo') ? no('slow', ['dynamo'], 'DynamoDB finds cake 12 at once. Counting all of May is hard.') : no('walk', ['workers'], 'Nobody wrote the orders down.')],
+  bakery: ['My bakery takes cake orders online.', ['workers', 'queues', 'd1', 'dynamo', 'neon'], [
+    ['Buyers see “order confirmed” right away', 'If the order waits in a queue, when does the buyer get an answer?', (t) => t.includes('queues') ? no('slow', ['queues'], 'The order went into the queue. The buyer left before the answer came.') : yes('walk', [any(t, 'workers')], 'Workers answered in the same request.')],
+    ['“How many strawberry cakes in May?”', 'Nobody planned for this question. Which database can still answer it?', (t) => any(t, 'd1', 'neon') ? yes('walk', [any(t, 'd1', 'neon')], `One SQL query to ${plain(any(t, 'd1', 'neon'))} counted May.`) : t.includes('dynamo') ? no('slow', ['dynamo'], 'DynamoDB finds order 12 at once. Counting all of May is hard.') : no('walk', ['workers'], 'The orders were never stored.')],
   ]],
-  alumni: ['Our class page. We look twice a year, then forget it.', ['workers', 'lambda', 'd1', 'neon', 'supabase'], [
-    ['Still open after six quiet months', 'Who closes when nobody comes? Who can open again alone?', (t) => t.includes('supabase') ? no('walk', ['supabase'], 'Supabase had closed. Someone has to reopen it first.') : bookOf(t) ? yes('walk', [bookOf(t)], `${plain(bookOf(t))} still had the page.`) : no('walk', t.slice(0, 1), 'Nobody kept the page.')],
-    ['The first click opens right away', 'Who would have to wake up, or come back to work?', (t) => t.includes('neon') ? no('slow', ['neon'], 'Neon woke up by itself, but the first visitor had to wait.') : t.includes('lambda') ? no('slow', ['lambda'], 'The cooks had gone home. The first visitor had to wait.') : yes('walk', ['workers'], 'Nobody was asleep, so nobody had to wait.')],
+  alumni: ['Our class website. We visit twice a year.', ['workers', 'lambda', 'd1', 'neon', 'supabase'], [
+    ['Still online after six quiet months', 'What stops when there is no traffic? Can it start again by itself?', (t) => t.includes('supabase') ? no('walk', ['supabase'], 'Supabase had paused the project. Someone has to restore it first.') : bookOf(t) ? yes('walk', [bookOf(t)], `${plain(bookOf(t))} still had the data.`) : no('walk', t.slice(0, 1), 'The data was never stored, so the page was empty.')],
+    ['The first visit loads fast', 'Which services have to start up before they can answer?', (t) => t.includes('neon') ? no('slow', ['neon'], 'Neon was asleep. It woke by itself, but the first visit was slow.') : t.includes('lambda') ? no('slow', ['lambda'], 'Lambda had a cold start, so the first visit was slow.') : yes('walk', ['workers'], 'Nothing had to start up, so the page loaded fast.')],
   ]],
-  band: ['Tickets for our show go on sale at noon.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
-    ['Every fan buys at the same moment', 'The clerk is busy with order 1. Where does order 2 go?', (t) => t.includes('queues') ? yes('line', ['queues'], 'The orders waited in line. None were turned away.') : t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB has many clerks, so nobody blocked the others.') : t.includes('d1') ? no('crush', ['d1'], 'The one clerk took order 1. The others piled up.') : yes('line', ['workers'], 'Many cooks served many fans.')],
-    ['One seat, one fan', 'Two fans want seat 5. How would anyone know it is gone?', (t) => any(t, 'd1', 'dynamo') ? yes('refuse', [any(t, 'dynamo', 'd1')], 'Seat 5 was in the notebook, so the second try was refused.') : no('double', ['workers'], 'Nobody wrote seat 5 down. It was sold twice.')],
+  band: ['Our ticket site opens at noon.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
+    ['Handles every fan at the same moment', 'The database is busy with order 1. Where does order 2 go?', (t) => t.includes('queues') ? yes('line', ['queues'], 'The orders waited in the queue. None were lost.') : t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB handled many orders at once.') : t.includes('d1') ? no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.') : yes('line', ['workers'], 'Workers ran many requests at once.')],
+    ['Never sells a seat twice', 'Two fans want seat 5. How would your code know it is sold?', (t) => any(t, 'd1', 'dynamo') ? yes('refuse', [any(t, 'dynamo', 'd1')], `Seat 5 was already in ${plain(any(t, 'dynamo', 'd1'))}, so the second sale was rejected.`) : no('double', ['workers'], 'The first sale was never stored. Seat 5 sold twice.')],
   ]],
-  zine: ['Turn my 300 photos into one printed book.', ['workers', 'lambda', 'sqs', 'dynamo', 'steps'], [
-    ['It takes 20 minutes to make', 'Whose cooks can stay on one job that long?', (t) => t.includes('lambda') ? yes('walk', ['lambda'], 'Lambda stayed on the job until the last photo.') : no('slow', ['workers'], 'Workers only do tiny jobs. This one never finished.')],
-    ['If the printer jams, try again', 'Who would notice that the job was never done?', (t) => any(t, 'steps', 'sqs') ? yes('walk', [any(t, 'steps', 'sqs')], `The printer jammed. ${plain(any(t, 'steps', 'sqs'))} tried the job again.`) : no('walk', ['lambda'], 'The printer jammed. Nobody asked for another try.')],
-    ['Just one book, please', 'If a job is handed out twice, how would you spot it?', (t) => !t.includes('sqs') ? yes('walk', ['steps'], 'One job, one book.') : t.includes('dynamo') ? yes('refuse', ['dynamo'], 'SQS handed it out twice. DynamoDB knew that number already.') : no('double', ['sqs'], 'The “done” got lost, so SQS handed it out again. Two books!')],
+  zine: ['Turn my 300 photos into one PDF.', ['workers', 'lambda', 'sqs', 'dynamo', 'steps'], [
+    ['The job runs for 20 minutes', 'Which compute service lets one job run that long?', (t) => t.includes('lambda') ? yes('walk', ['lambda'], 'Lambda ran until the last photo was done.') : no('slow', ['workers'], 'Workers hit its CPU limit. The job never finished.')],
+    ['If it crashes, it tries again', 'What would notice that the job never finished?', (t) => any(t, 'steps', 'sqs') ? yes('walk', [any(t, 'steps', 'sqs')], `The job crashed. ${plain(any(t, 'steps', 'sqs'))} retried it.`) : no('walk', ['lambda'], 'The job crashed, and nothing retried it.')],
+    ['It makes only one PDF', 'If a message is delivered twice, how would your code spot it?', (t) => !t.includes('sqs') ? yes('walk', ['steps'], 'One job, one PDF.') : t.includes('dynamo') ? yes('refuse', ['dynamo'], 'SQS sent it twice. DynamoDB already had that job ID.') : no('double', ['sqs'], 'The confirmation got lost, so SQS sent the job again. Two PDFs!')],
   ]],
-  trip: ['Book me a bus, then a hotel.', ['workers', 'queues', 'd1', 'dynamo', 'steps'], [
-    ['No hotel? Then cancel the bus', 'The bus is booked, then the hotel says no. Who goes back?', (t) => t.includes('steps') ? yes('walk', ['steps'], 'The hotel was full. Step Functions went back and cancelled the bus.') : no('walk', ['workers'], 'The hotel was full. The bus stayed booked.')],
-    ['Show me my trip next week', 'The cook forgets, and the recipe ends. Where does the trip stay?', (t) => any(t, 'd1', 'dynamo') ? yes('walk', [any(t, 'd1', 'dynamo')], `The trip was in ${plain(any(t, 'd1', 'dynamo'))} all along.`) : no('walk', ['workers'], 'A week later, nobody could find the trip.')],
+  trip: ['My app books a bus, then a hotel.', ['workers', 'queues', 'd1', 'dynamo', 'steps'], [
+    ['If the hotel fails, cancel the bus', 'The bus is booked, then the hotel step fails. What undoes the bus?', (t) => t.includes('steps') ? yes('walk', ['steps'], 'The hotel step failed. Step Functions ran the undo step for the bus.') : no('walk', ['workers'], 'The hotel step failed. The bus stayed booked.')],
+    ['Show my trip again next week', 'Compute forgets, and the workflow ends. Where is the trip stored?', (t) => any(t, 'd1', 'dynamo') ? yes('walk', [any(t, 'd1', 'dynamo')], `The trip was stored in ${plain(any(t, 'd1', 'dynamo'))}.`) : no('walk', ['workers'], 'The trip was never stored, so the page was empty.')],
   ]],
-  festival: ['The festival parade map, for the whole town.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
-    ['Everyone looks at once, nobody waits', 'One clerk, a line, or many clerks. Which means no waiting?', (t) => t.includes('dynamo') ? yes('line', ['dynamo'], 'Many clerks showed the map to many people at once.') : !t.includes('d1') ? no('walk', ['workers'], 'Nobody kept the map.') : t.includes('queues') ? no('slow', ['queues', 'd1'], 'They waited in line, and the parade went by.') : no('crush', ['d1'], 'The one clerk showed it to one person. The others piled up.')],
-    ['The parade moved! Tell everyone', 'Do people have to come and ask, or can you call out?', (t) => t.includes('sns') ? yes('line', ['sns'], 'SNS said it once, and everyone who signed up heard.') : no('walk', ['workers'], 'The map changed, but nobody was looking.')],
+  festival: ['A live map for the town festival.', ['workers', 'queues', 'd1', 'dynamo', 'sns'], [
+    ['Whole town loads it, no waiting', 'Which database can answer many requests at the same time?', (t) => t.includes('dynamo') ? yes('line', ['dynamo'], 'DynamoDB answered many requests at once.') : !t.includes('d1') ? no('walk', ['workers'], 'The map data was never stored.') : t.includes('queues') ? no('slow', ['queues', 'd1'], 'The requests waited in the queue, and the parade went by.') : no('crush', ['d1'], 'D1 runs one query at a time. It got overloaded.')],
+    ['The parade moved! Notify everyone', 'Will people keep reloading, or can your app send a message?', (t) => t.includes('sns') ? yes('line', ['sns'], 'One message to SNS, and every subscriber got it.') : no('walk', ['workers'], 'The map changed, but nobody was notified.')],
   ]],
 };
 const APS = Object.keys(JOBS2), COOKS = ['workers', 'lambda', 'supabase'], ASTORE = 'konbini-pairing-second';
-const LAZY = ['Somebody has to do the work', 'Which dish on the menu is a cook?', no('walk', [], 'Orders came in, but there was no cook.')];
+const LAZY = ['Something has to run your code', 'Which service on the menu is compute?', no('walk', [], 'Requests came in, but no code was running.')];
 function judge2(id, t) { // stops at the first wish that fails, the way a day would
   if (!any(t, ...COOKS)) return { ok: false, at: -1, out: [LAZY[2]] };
   const out = [];
@@ -1285,7 +1285,7 @@ function showAp() {
     <div class="fh" tabindex="-1"><div class="who">${personOf(SAY[id][0])}</div><div class="fsay"><p class="fn"><span lang="ja">見習い</span> Apprentice <b>${ap + 1}/${APS.length}</b></p><p class="fq">“${line}”</p></div><button type="button" class="btn alt quit" data-do="home" aria-label="Leave the apprentice shift"><b aria-hidden="true">✕</b></button></div>
     <div class="wl" role="group" aria-label="What they want. Press one for a question to think about.">${wishes.map(([w, q], i) => `<button type="button" class="wish" data-wish="${i}" aria-expanded="false"><i class="wm">${TODO}</i><span><b>${w}</b><small hidden>${q}</small></span><i class="wq" aria-hidden="true">?</i></button>`).join('')}</div>
     <div class="menu" role="group" aria-label="Menu">${dishes.map((s, i) => { const [role, ...facts] = FACTS[s]; return `<button type="button" class="mi" data-mi="${s}" aria-pressed="false"><kbd aria-hidden="true">${i + 1}</kbd>${food(s)}<span class="mn">${nameTag(s)}<em>${role}</em></span><span class="mf">${facts.map((f) => `<span>${f}</span>`).join('')}</span><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5l5 5L17 5"/></svg></button>`; }).join('')}</div>
-    <div class="ago"><p>Pick the dishes that make it work.</p>${button('serve2', '配膳', 'Serve')}</div></section>`;
+    <div class="ago"><p>Pick the services that make it work.</p>${button('serve2', '配膳', 'Serve')}</div></section>`;
   scrollTo(0, 0); $('.fh').focus({ preventScroll: true });
   announce(`Customer ${ap + 1} of ${APS.length}. ${line} They want: ${wishes.map((w) => w[0]).join('. ')}.`);
 }
@@ -1296,7 +1296,7 @@ function pick2(s) {
   if (!off && menu.length === 4) { say.textContent = 'The tray holds four. Take one off first.'; return announce(say.textContent); }
   menu = JOBS2[APS[ap]][1].filter((x) => x === s ? !off : menu.includes(x)); marks = []; setMarks();
   const b = $(`[data-mi=${s}]`); b.setAttribute('aria-pressed', !off);
-  say.textContent = menu.length ? `On the tray: ${list(menu.map(plain))}.` : 'Pick the dishes that make it work.';
+  say.textContent = menu.length ? `On the tray: ${list(menu.map(plain))}.` : 'Pick the services that make it work.';
   announce(`${plain(s)} is ${off ? 'off' : 'on'} the tray.`);
 }
 function think(i) {
@@ -1315,7 +1315,7 @@ function serveAp() {
   } else {
     const extra = spare(id, menu), lean = !extra.length, same = (t) => t.join() === menu.join();
     const other = traysOf(id).filter((t) => judge2(id, t).ok && !spare(id, t).length && !same(t) && !t.every((s) => menu.includes(s)))[0];
-    const left = lean ? '' : extra.length === 1 ? `${plain(extra[0])} had nothing to do. Without it, this is a 花丸.` : `You could do without ${extra.slice(0, -1).map(plain).join(', ')} or ${plain(extra.at(-1))}. A tray with nothing to spare gets a 花丸.`;
+    const left = lean ? '' : extra.length === 1 ? `${plain(extra[0])} wasn't needed. Without it, this is a 花丸.` : `You could do without ${extra.slice(0, -1).map(plain).join(', ')} or ${plain(extra.at(-1))}. A tray with nothing to spare gets a 花丸.`;
     state = 'apwon'; stamps.push({ id, tries, lean });
     book1.innerHTML = `${pic}<div class="rt"><div class="aw">${SEAL[lean ? 'perfect' : 'good']}<h2 id="rh"><small lang="ja">${lean ? '花丸！' : 'よくできました'}</small>${lean ? 'Nothing missing, nothing to spare.' : 'It works.'}</h2></div><ul>${r.out.map((o) => `<li>${YES}<span>${o[3]}</span></li>`).join('')}</ul>${left ? `<p class="th">${left}</p>` : ''}${other ? `<p class="real">Also works: ${other.map(plain).join(' + ')}</p>` : ''}<button type="button" class="btn" data-do="gotit">${ap + 1 < APS.length ? '<b lang="ja">次のお客さん</b><small>Next customer</small>' : '<b lang="ja">店じまい</b><small>Finish</small>'}</button></div>`;
     announce(`It works. ${r.out.map((o) => o[3]).join(' ')} ${left}`);
