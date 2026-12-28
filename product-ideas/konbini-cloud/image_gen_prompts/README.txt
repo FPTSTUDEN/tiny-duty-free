@@ -15,6 +15,8 @@ LESSONS FROM PAST ROUNDS
 - Ask for a plain flat background in a color missing from the subject: green for most, blue for green subjects, magenta for mint or yellow ones. Magenta spills into skin and pale hair, so avoid it when you can.
 - Keep effects out of the image. Draw steam, streaks, badges and speech bubbles on the board as SVG or HTML layers.
 - Do not rely on the generated image for exact logic. One object turning into another came out as two objects, and a guard stood in the wrong place. Draw the logic on the board as a small SVG scene, with labels only as captions.
+- Describe only what should be in the picture, not where it will be used. "Stands out on a bright yellow package" put a yellow box full of garbled text in all four images.
+- A friendly seller holding the product does not explain the service. Ask what the service does that a normal shop cannot, and make that the joke: the soup auntie only became a CDN once the same auntie stood in every city.
 - Check every image for extra hands, garbled lettering and color spill before picking.
 - Check service claims against official docs. Neon has no documented branch merge, Netlify Deploy Previews need a Git repo, and only GitHub's ubuntu-slim runner is a container.
 
@@ -81,7 +83,7 @@ PROMPTS AND BOARDS
   lambda_lamb_skewer.txt                  board 15b
   dynamodb_key_tin.txt                    board 16b
   sns_party_popper.txt                    board 17b
-  cloudfront_corn_soup.txt                board 18
+  cloudfront_corn_soup.txt                boards 18, 18b
   cognito_face_pass_mask.txt              board 19
   step_functions_candy_kit.txt            board 20
   sqs_tissue_box.txt                      board 21

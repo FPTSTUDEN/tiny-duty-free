@@ -4,6 +4,8 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `43df41e3` | Woman chewing, pointing at the floor | 21c SQS | **Image 4 used** as `assets/gummy-lounger.png` (candy removed; the board draws a sign over the box in her lap) |
+| `dbd4171d` | Soup auntie offering a can, "Flat Vintage Poster" LoRA | 18b CloudFront | **Image 4 used** as `assets/soup-auntie.png`. Clean cut-out, but this LoRA lost the anime look and reads as a Western comic; the usual two LoRAs are the better choice |
 | `62fc5b9b` | Ramen cook tasting noodles, hand on timer | 08b GitHub Actions | **Image 4 used** as `assets/ramen-taste-test.png` (clock face wiped; the board draws 3:00) |
 | `62ffe387` | Pink jacket, giant party popper | 17b SNS | **Image 2 used** as `assets/party-popper.png` |
 | `a3398f64` | Shopkeeper with giant key on a tin | 16b DynamoDB | **Image 4 used** as `assets/key-keeper.png`, with the lid scribble and bottle label painted over. Image 1 smirks |
