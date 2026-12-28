@@ -243,6 +243,9 @@ const CUSTOMERS = {
   popper: { answer: 'Amazon SNS', art: 'party-popper', box: [38, 40, 1168, 1632], sink: .24, card: 1, board: '17b-sns-party-popper', size: [520, 920], jp: '一斉クラッカー', en: 'Fan-Out Popper',
     clues: ["I have news, and I'm not telling everyone one at a time.", 'I say it once, and every subscriber hears it.', 'Queues, functions, web addresses, inboxes: they all get a streamer.'],
     why: 'SNS delivers one published message to every subscriber.', wrong: ['Amazon DynamoDB', 'Netlify', 'Neon', 'Cloudflare R2', 'Supabase'] },
+  gummy: { answer: 'Amazon SQS', art: 'gummy-queue', box: [19, 19, 1368, 1520], on: 1, card: 1, board: '21c-sqs-leave-it-gummy', size: [680, 1092], jp: '置いといてグミ', en: 'Leave-It-There Gummy',
+    clues: ["Mm, still chewing. Just leave it there.", 'Work lines up and waits until someone gets to it.', "It keeps for 4 days. 14 at most, if you ask nicely."],
+    why: 'SQS holds messages in a queue until something is ready to process them.', wrong: ['Amazon SNS', 'AWS Lambda', 'Vercel', 'Groq', 'Neon'] },
 };
 const NEVER_TOGETHER = ['warmer', 'ramen']; // same answer
 const NOPE = [['うーん…', 'Hmm, not that.'], ['ちがいます…', 'Not quite.'], ['それは昨日買いました', 'I bought that yesterday.']];
