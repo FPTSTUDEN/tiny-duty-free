@@ -16,7 +16,7 @@ Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlif
 - `kitchen.html`: Leftovers Kitchen, a game about the less obvious things each service can do; finds are saved in a secret menu book, and `?seed=` works here too
 - `pairing.html`: Good Pairing, a game where services fix or clash with each other on a tray, and each customer wants something different; `?seed=` works here too
 - `game_ideas.md`: ideas for more games
-- `boards/`: editable HTML, one per board (edit text or colors, then reload); `boards/archive/` holds earlier takes that a newer board replaced, with their previews in `previews/archive/`
+- `boards/`: editable HTML, one per board (edit text or colors, then reload); `boards/archive/` holds earlier takes that a newer board replaced, and `boards/drafts/` holds unfinished ones that still need art. Their previews are in the matching folders under `previews/`
 - `assets/`: artwork
 - `fonts/`: local copies of the fonts the boards use
 - `image_gen_prompts/`: image-generation prompts for the character art ([how they work](image_gen_prompts/README.txt))

@@ -67,6 +67,7 @@ A guide, not a requirement:
 
 PROMPTS AND BOARDS
 Replaced boards are in boards/archive: 07, 08, 09, 15, 15c, 15d, 16, 17, 18, 19, 20, 21, 21b, 22, 24.
+Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 13, 14. Render them with the folder, such as "node render-board.cjs drafts/08c-one-job-robo".
   vercel_personal_project_chocolate.txt   boards 01, 04
   vercel_personal_project_it_works.txt    board 04 (alternate take)
   vercel_personal_project_building.txt    board 04 (alternate take)
