@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konbini Cloud お弁当づめ / Pack the Bento</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box}
+:root{--d:'Dela Gothic One',sans-serif;--z:'Zen Kaku Gothic New',sans-serif;--ink:#2b1322;--red:#e0391f;--wall:#a82313;--lacquer:#24100f;--gold:#f3b93f;--paper:#fffaf0;--blue:#1d4fa8;--shade:#a45a0059}
+html{background:#ffcb35}
+body{margin:0;color:var(--ink);font:500 16px/1.4 var(--z);-webkit-text-size-adjust:100%;overflow-x:clip}
+/* midday sun on a checked cloth */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ linear-gradient(118deg,#0000 24%,#fff6 24% 41%,#0000 41% 44%,#fff6 44% 61%,#0000 61%),
+ repeating-linear-gradient(90deg,#fff8 0 56px,#0000 56px 112px),repeating-linear-gradient(#fff8 0 56px,#0000 56px 112px),#ffc526}
+p,h1,h2,h3,ol,ul{margin:0;padding:0;font-weight:inherit;font-size:inherit}
+ol,ul{list-style:none}
+b,h2,h3{font-weight:900}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:#0000}
+button:disabled{cursor:default}
+svg{display:block}
+[hidden]{display:none!important}
+.sr{position:absolute;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:4px solid #0b3cff;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+[tabindex="-1"]:focus{outline:0;box-shadow:none}
+.app{min-height:100vh;min-height:100svh;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:clip}
+.foot{display:flex;flex-wrap:wrap;gap:2px 24px;justify-content:center;padding:5px 14px 7px;font-size:12px;line-height:1.35;text-align:center}
+.hints{display:none}
+.hints kbd{font:900 12px/1 var(--z);display:inline-block;padding:2px 5px;margin:0 3px 0 10px;border-radius:4px;background:var(--ink);color:#fff}
+
+/* the lacquered box */
+.box{position:relative;background:var(--lacquer);border-radius:34px;padding:16px;box-shadow:inset 0 0 0 3px #4b2620,inset 0 0 0 6px var(--lacquer),inset 0 0 0 8px var(--gold),10px 14px 0 var(--shade)}
+.well{position:relative;background:var(--red);border-radius:16px;box-shadow:inset 0 12px 0 var(--wall),inset 7px 0 0 #c32d18,inset 0 -4px 0 #f2603f}
+.rice{background:#fffdf4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='72'%3E%3Cg fill='none' stroke='%23e6dcc0' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8 12q5-5 11-2M34 7q6 1 8 7M60 14q5-5 11-1M20 30q1-6 8-8M46 28q6-3 11 1M74 34q-2 6-8 7M8 48q6 1 8 7M32 46q6-3 11 1M58 52q1 6-3 10M76 58q5 0 7 4M24 66q6-4 11-1'/%3E%3C/g%3E%3C/svg%3E");box-shadow:inset 0 12px 0 var(--wall),inset 7px 0 0 #c32d18,inset 0 18px 0 #efe5c9}
+.nori{font-family:var(--d);color:#14261f}
+.btn{min-height:58px;padding:8px 26px;border-radius:16px;background:var(--red);color:#fff;box-shadow:0 6px 0 #931b0c,6px 12px 0 var(--shade);text-align:center;line-height:1.2;transition:transform .12s,box-shadow .12s}
+.btn b{display:block;font:400 19px/1.3 var(--d)}.btn small{font:900 14px/1.2 var(--z)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 6px 0 #c9b48b,6px 12px 0 var(--shade)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #931b0c}
+.btn:focus-visible{box-shadow:0 0 0 3px #fff}
+
+/* start: the title is nori on rice */
+.start{display:grid;place-content:center;justify-items:center;gap:26px;padding:26px 14px 16px;position:relative}
+.start .box{display:grid;grid-template:1fr 1fr/minmax(0,2.35fr) minmax(0,1fr);gap:12px;width:min(1080px,calc(100vw - 28px),112vh)}
+.start .rice{grid-row:1/3;padding:6% 4% 4%;display:grid;grid-template-columns:auto 1fr;align-items:end;line-height:1}
+.start h1{display:contents;font-weight:400}
+.start h1 .nori{white-space:nowrap;font-size:min(225px,19.4vw,23.4vh);line-height:1.12;letter-spacing:-.03em}
+.start h1 .l1{grid-column:1/3}
+.start h1 .en{font-size:min(44px,3.7vw,4.6vh);letter-spacing:0;white-space:normal;line-height:1.1;padding:0 0 .75em .5em}
+.start .well svg{width:100%;height:100%;position:absolute;inset:0;padding:20px 12px 10px}
+.start .props{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.start .props svg{position:absolute;width:190px}
+.sleeve{display:flex;align-items:center;gap:26px;background:var(--paper);padding:16px 18px 20px 26px;border-radius:6px;box-shadow:8px 10px 0 var(--shade);border-left:12px solid var(--blue);max-width:820px}
+.sleeve p{font-size:18px;font-weight:900;line-height:1.45}
+.sleeve .btn{flex:none}
+
+/* playing */
+.play{position:relative;display:grid;gap:10px;padding:8px 10px 0;width:100%;max-width:760px;margin:0 auto;grid-template:auto clamp(376px,calc(100svh - 454px),430px) auto/minmax(0,1fr);align-content:start}
+.order{display:grid;grid-template-columns:34% minmax(0,1fr);height:146px;gap:4px}
+.who{position:relative;min-height:0}
+.who svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-30px -30px -16px)}
+.slip{position:relative;align-self:center;background:var(--paper) repeating-linear-gradient(#0000 0 25px,#8dbb9a66 25px 26px);padding:0 12px 8px;box-shadow:6px 8px 0 var(--shade);transform:rotate(.6deg)}
+.slip h2{display:flex;justify-content:space-between;margin:0 -12px 6px;padding:3px 12px;background:#2c7a4b;color:#fff;font-size:13px}
+.slip .q{font-weight:900;font-size:15px;line-height:1.36;text-wrap:pretty}
+.slip .rule{display:inline-flex;align-items:center;gap:6px;margin-top:5px;padding:2px 8px;border:2.5px solid #c4230f;border-radius:5px;color:#b21c0a;font-size:13px;font-weight:900;transform:rotate(-1.6deg);background:var(--paper)}
+.bench{position:relative;z-index:2;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.shaker{position:relative;min-height:0;display:grid}
+.play .box{display:grid;gap:10px;padding:13px;border-radius:28px;grid-template:minmax(0,1fr) minmax(0,1fr)/repeat(20,minmax(0,1fr))}
+.n4 .comp:nth-child(1){grid-area:1/1/2/12}.n4 .comp:nth-child(2){grid-area:1/12/2/21}.n4 .comp:nth-child(3){grid-area:2/1/3/10}.n4 .comp:nth-child(4){grid-area:2/10/3/21}
+.n3 .comp:nth-child(1){grid-area:1/1/3/11}.n3 .comp:nth-child(2){grid-area:1/11/2/21}.n3 .comp:nth-child(3){grid-area:2/11/3/21}
+.comp{display:flex;flex-direction:column;min-height:0;min-width:0;padding:7px 7px 5px}
+.slot{position:absolute;inset:0;width:100%;border-radius:inherit}
+.slot:focus-visible{outline-offset:-5px;box-shadow:inset 0 0 0 8px #fff;z-index:0}
+.job{position:relative;z-index:3;align-self:flex-start;pointer-events:none;background:#fff3cf;padding:2px 8px 3px;border-radius:3px;box-shadow:2px 3px 0 #7d140966;font-size:12.5px;line-height:1.22;max-width:100%}
+.job b{display:block;font-size:14px;line-height:1.3}
+.baran{position:absolute;left:8px;right:8px;bottom:5px;height:38px;width:calc(100% - 16px);pointer-events:none}
+.hold{position:relative;flex:1;min-height:0;z-index:2;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);pointer-events:none}
+.picking .comp:not(.locked) .slot::after,.repack .comp:not(.locked) .slot::after{content:"";position:absolute;inset:16px 9px 7px 12px;border:3px dashed #ffe9b0;border-radius:12px}
+.comp.over::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff5;box-shadow:inset 0 0 0 5px #fff}
+
+.piece{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;min-height:0;min-width:0;width:100%;height:100%;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:14px;transition:scale .15s,translate .15s}
+.piece svg{flex:1;min-height:0;width:100%;overflow:visible;filter:drop-shadow(3px 4px 0 #2b132238)}
+.tag{flex:none;position:relative;margin-top:-5px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px 6px;background:#fff;border:2px solid var(--ink);border-radius:7px;padding:0 7px 1px;font-weight:900;font-size:13px;line-height:1.35;max-width:100%}
+.tag span,.tag i{white-space:nowrap}
+.tag.card{background:#121012;color:#fff;padding:2px 6px}
+.tag i{font:400 12px/1.25 var(--d);background:#ffcf4d;color:#121012;border-radius:3px;padding:0 5px}
+.piece.sel{scale:1.07;translate:0 -4px}
+.piece.sel::before{content:"";position:absolute;inset:-3px;border:4px solid #0b3cff;border-radius:16px;background:#ffffffb0}
+.piece.sel>*{position:relative}
+.piece.lift{opacity:.25}
+.ghost{position:fixed;z-index:99;margin:0;pointer-events:none;rotate:-5deg;scale:1.12}
+.locked .piece{pointer-events:none}
+
+/* white enamel prep tray */
+.tray{position:relative;z-index:3;background:#fbfefd;border:5px solid var(--blue);border-radius:24px;box-shadow:inset 0 0 0 5px #dfeaf0,6px 9px 0 var(--shade);padding:8px 10px}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}
+.cells li{position:relative;height:100px;border-radius:14px;background:#eaf2f5}
+.cells kbd{display:none}
+
+.lidbtn{position:relative;z-index:3;min-height:58px;border-radius:22px 22px 0 0;background:var(--red);box-shadow:inset 0 0 0 4px var(--lacquer),inset 0 0 0 7px var(--gold);display:grid;place-items:center;padding:9px 12px 7px;overflow:hidden}
+.lidbtn .crest{display:none}
+.plaque{background:var(--paper);border-radius:6px;padding:2px 16px 3px;text-align:center;line-height:1.25;position:relative;font-size:13px;font-weight:900}
+.plaque b{font:400 17px/1.25 var(--d);margin-right:6px}
+.plaque em{font-style:normal;font-weight:500;margin-left:6px}
+.lidbtn:disabled{background:#c9584a}.lidbtn:disabled .plaque{background:#f0e3cf}
+.lidbtn:not(:disabled) .plaque{background:#ffd84f;box-shadow:3px 4px 0 #8c1a0c}
+.lidbtn:not(:disabled):hover .plaque{background:#ffe78c}
+
+/* the lid in motion */
+.lid{position:absolute;inset:-5px;z-index:10;border-radius:36px;background:var(--red);box-shadow:inset 0 0 0 7px var(--lacquer),inset 0 0 0 10px var(--gold),inset 0 22px 0 10px #ef5a3c,12px 18px 0 var(--shade);display:grid;place-items:center;overflow:hidden}
+.crest{position:absolute;inset:0;width:100%;height:100%}
+.event{position:relative;width:104%;background:var(--paper);padding:18px 34px 20px;text-align:center;transform:rotate(-2.5deg);border-block:6px double var(--red);font-weight:900;font-size:clamp(20px,2.4vw,32px);line-height:1.25;text-wrap:balance}
+.event small{display:block;font:400 16px/1.4 var(--d);color:#b21c0a}
+.sfx{position:absolute;z-index:12;font:400 clamp(38px,5vw,74px)/1 var(--d);color:var(--ink);-webkit-text-stroke:10px #fff;paint-order:stroke fill;pointer-events:none;opacity:0;white-space:nowrap}
+.sfx.a{left:-4%;top:-5%;rotate:-14deg}.sfx.b{right:-5%;bottom:-3%;rotate:-9deg}
+
+/* after the shake */
+.cloth{position:absolute;inset:0;z-index:20;pointer-events:none}
+.cloth .spilled{position:absolute;width:126px;height:112px}
+.cloth .many{width:98px;height:104px}.cloth .many .splat{width:130px;left:-16px}
+.cloth .splat{position:absolute;z-index:-1;width:170px;height:130px;left:-22px;top:-8px;flex:none;filter:none}
+.crumb{position:absolute;border-radius:40% 60% 50%;width:9px;height:8px}
+.mark{position:absolute;z-index:4;right:-9px;top:54%;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:400 19px/1 var(--d);background:#fff;border:3px solid var(--ink);pointer-events:none}
+.p3{background:#1f8a4c!important;color:#fff}.p1{background:#ffd23d!important}.p0{background:var(--ink)!important;color:#fff}
+.stain{position:absolute;inset:auto 18% 18% 18%;height:40%;pointer-events:none;width:64%}
+.slid{transform:translate(9px,5px) rotate(15deg)}
+.shine{position:absolute;inset:0;z-index:1;pointer-events:none;width:100%;height:100%}
+
+.result{position:relative;z-index:3;background:var(--paper);box-shadow:8px 10px 0 var(--shade);border-top:10px solid var(--red);padding:12px 16px 18px;margin:0 2px 16px}
+.result h2{font-size:17px;line-height:1.3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.result h2 span:last-child{color:#a81a09}
+.rows{display:grid;gap:12px;margin:10px 0 16px}
+.rows li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px;border-top:2px dotted #b99c78;padding-top:10px}
+.pt{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:400 20px/1 var(--d);border:3px solid var(--ink)}
+.rows .j{font-size:13px;line-height:1.3}
+.rows h3{font-size:17px;line-height:1.25}
+.rows .w,.rows .best{grid-column:1/3}
+.rows .w{font-size:15px;line-height:1.38;margin-top:4px}
+.rows h3 small{display:block;font-size:12px;white-space:nowrap}
+.nb{white-space:nowrap}
+.rows .best{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;font-weight:900;line-height:1.25;background:#e2f3dc;border-radius:8px;padding:3px 10px 3px 6px;width:fit-content}
+.rows .best svg{width:46px;height:34px;flex:none}
+.acts{display:grid;gap:14px;align-content:center}
+.acts p{font-size:14px;font-weight:900;text-align:center;line-height:1.35}
+
+/* the end of the rush */
+.end{display:grid;place-content:center;justify-items:center;gap:20px;padding:14px 12px 20px;grid-template-columns:minmax(0,920px)}
+.lids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,34px);width:min(100%,720px)}
+.lids li{display:grid;grid-template-rows:clamp(110px,24vh,200px) auto}
+.mini{position:relative;z-index:1;background:var(--red);border-radius:18px;box-shadow:inset 0 0 0 5px var(--lacquer),inset 0 0 0 7px var(--gold),6px 8px 0 var(--shade);color:#fff;text-align:center;padding:12px 6px 13px;font:400 clamp(24px,4vw,36px)/1.1 var(--d)}
+.mini small{font-size:.55em}
+.mini .sq{display:flex;gap:5px;justify-content:center;margin-top:7px}
+.mini .sq i{width:17px;height:17px;border-radius:4px;border:2px solid #fff}
+.total{width:100%}
+.total .rice{padding:30px 26px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 34px}
+.total .num{font-size:clamp(58px,16vw,150px);line-height:1;letter-spacing:-.02em}.total .num small{font-size:.42em}
+.total h2{font:400 clamp(30px,5vw,52px)/1.2 var(--d)}.total h2 small{display:block;font:900 20px/1.3 var(--z)}
+.ume{width:104px;height:104px;border-radius:50%;background:#c81f2c;box-shadow:inset 12px 12px 0 #e8505a,inset -8px -8px 0 #9e1220,5px 6px 0 #e3d8bb;color:#fff;display:grid;place-items:center;font:400 27px/1 var(--d)}
+.endacts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.said{min-height:22px;font-weight:900;text-align:center;width:100%}
+.said textarea{display:block;font:500 16px/1.4 var(--z);width:min(100%,360px);height:112px;margin:6px auto 0;border:3px solid var(--ink);border-radius:8px;padding:8px}
+
+@media(max-width:767px){
+ .play .comp:nth-child(odd){grid-column-end:11}.play .n4 .comp:nth-child(even),.play .n3 .comp:nth-child(n+2){grid-column:11/21}
+ .comp .tag{margin-top:-8px;gap:1px 4px;padding-inline:5px}
+ .start .box{grid-template:auto 118px/repeat(3,minmax(0,1fr));gap:9px;padding:13px;border-radius:28px}
+ .start .rice{grid-area:1/1/2/4;padding:30px 10px 14px}
+ .start h1 .nori{font-size:min(26vw,150px)}.start h1 .en{font-size:min(5.6vw,34px);padding-bottom:.9em}
+ .start .only-wide{display:none}
+ .start .well svg{padding:16px 6px 6px}
+ .sleeve{flex-direction:column;gap:14px;align-items:stretch;padding:14px 18px 20px}.sleeve p{font-size:16px}
+ .start .props{display:none}
+ .total .rice{grid-template-columns:minmax(0,1fr) auto;padding:28px 16px 14px}.total h2{grid-column:1/3;grid-row:2}
+ .ume{width:78px;height:78px;font-size:21px}
+ .endacts .btn{padding:8px 16px}
+ .play .job{max-width:100%}
+ .start .slim{display:grid}
+}
+@media(max-width:767px) and (max-height:800px){.cells li{height:94px}}
+@media(min-width:768px){.start .slim{display:none}}
+@media(max-width:1179px){
+ body::before{background:linear-gradient(118deg,#0000 24%,#fff6 24% 41%,#0000 41% 44%,#fff6 44% 61%,#0000 61%),repeating-linear-gradient(90deg,#fff8 0 32px,#0000 32px 64px),repeating-linear-gradient(#fff8 0 32px,#0000 32px 64px),#ffc526}
+ .play.res .bench{padding-bottom:66px}.play.res .result{margin-top:-56px}.play.res.spill .result{margin-top:50px}
+}
+@media(min-width:768px) and (max-width:1179px){.play{grid-template-rows:auto clamp(376px,calc(100svh - 430px),620px) auto}.order{height:210px;grid-template-columns:30% minmax(0,1fr);gap:16px}.slip .q{font-size:20px}.job{font-size:14px}.job b{font-size:16px}.tag{font-size:15px}.cells{grid-template-columns:repeat(6,minmax(0,1fr))}.cells li{height:112px}}
+
+@media(min-width:1180px) and (min-height:640px){
+ .hints{display:block}.foot{justify-content:space-between;padding-inline:26px}
+ .play{--bw:min(46vw,(100svh - 262px)*1.24);max-width:none;height:calc(100svh - 32px);padding:20px 24px 4px;gap:18px 26px;grid-template:minmax(0,1fr) auto/minmax(300px,27vw) minmax(0,1fr)}
+ .order{height:auto;min-height:0;display:flex;flex-direction:column;gap:0}
+ .who{flex:1}
+ .slip{align-self:stretch;z-index:1;padding:0 20px 16px;transform:rotate(-1.2deg);background-image:repeating-linear-gradient(#0000 0 31px,#8dbb9a66 31px 32px)}
+ .slip h2{margin:0 -20px 12px;padding:6px 20px;font-size:15px}.slip .q{font-size:clamp(20px,1.65vw,28px)}.slip .rule{font-size:16px;margin-top:10px;padding:3px 12px}
+ .bench{grid-template:minmax(0,1fr)/var(--bw) 1fr;gap:34px}
+ .play .box{padding:18px;gap:12px;border-radius:38px}
+ .comp{padding:12px 12px 10px 14px}
+ .job{font-size:14.5px;padding:4px 12px 5px}.job b{font-size:17px}
+ .baran{height:62px}
+ .piece .tag{font-size:15px;margin-top:-4px}
+ .comp .tag{font-size:16px}.comp .tag i{font-size:13px}
+ .tray{grid-column:1/3;padding:12px 16px;max-width:1500px;width:100%;margin:auto;height:182px}
+ .cells{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;height:100%;grid-auto-rows:minmax(0,1fr)}
+ .cells li{height:auto}
+ .cells .piece{inset:5px 4px;width:auto;height:auto}
+ .cells kbd{display:grid;place-items:center;position:absolute;left:6px;top:6px;z-index:2;width:22px;height:22px;border-radius:6px;background:var(--blue);color:#fff;font:900 13px/1 var(--z);pointer-events:none}
+ .lidbtn{align-self:center;height:92%;width:var(--bw);border-radius:38px;rotate:5deg;translate:0 6px;place-items:center start;padding:0 0 0 26px;box-shadow:inset 0 0 0 7px var(--lacquer),inset 0 0 0 10px var(--gold),10px 14px 0 var(--shade);transition:translate .25s,rotate .25s}
+ .lidbtn .crest{display:block}
+ .lidbtn:not(:disabled){translate:-10px 0;rotate:2deg}
+ .plaque{padding:14px 18px 15px;font-size:17px;rotate:-2deg}.plaque b{display:block;font-size:25px;margin:0}.plaque em{display:block;font-size:15px;margin:3px 0 0}
+ .cloth .spilled{width:148px;height:126px}
+ .result{grid-column:1/3;margin:0 0 6px;padding:10px 22px 14px;min-height:182px;display:grid;align-content:start;grid-template-columns:minmax(0,1fr) 218px;gap:4px 24px}
+ .result h2{grid-column:1/2}.acts{grid-area:1/2/3/3}
+ .rows{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:20px;margin:2px 0 0}
+ .rows li{display:block;border-top:0;padding-top:0}.rows .pt{float:left;margin:0 10px 0 0}.rows .w{clear:left;padding-top:4px}
+ .mark{width:46px;height:46px;font-size:24px;right:-12px}
+}
+@keyframes pop{from{scale:.6;opacity:0}60%{scale:1.06}}
+.result.in{animation:rise .35s ease-out}
+@keyframes rise{from{translate:0 40px;opacity:0}}
+.mark.in{animation:pop .3s ease-out}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<body>
+<main class="app"><div class="screen" style="display:grid"></div>
+<footer class="foot"><span class="hints" hidden><kbd>1–6</kbd>pick up<kbd>← ↑ ↓ →</kbd>choose a compartment<kbd>Enter</kbd>place<kbd>Backspace</kbd>take back</span><span>架空のお店です。各サービスとは無関係です。/ An imaginary, fan-made shop. Not affiliated with these services.</span></footer>
+</main><p class="sr" aria-live="assertive"></p>
+<script>
+/* ---- the food: every drawing is 160 x 120, ink outline, flat colour ---- */
+const INK = '#2b1322';
+const art = (inner) => `<svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">${inner}</g></svg>`;
+const flat = (inner) => `<g stroke="none">${inner}</g>`;
+const gum = [[27, 31, -7, '#ff4f87'], [75, 27, 5, '#ff8f1f'], [123, 34, 9, '#1db894'], [131, 82, -6, '#8a5cf0'], [83, 90, 6, '#ff4f87'], [35, 86, -8, '#ff8f1f']];
+const key = (x, y, r, tint) => `<g transform="translate(${x} ${y}) rotate(${r})"><path fill="#ffc83a" d="M-5 -9V32H12V25H4V19H10V12H5V-9z"/><circle cy="-18" r="13" fill="#ffc83a"/><circle cy="-18" r="5" fill="${tint}"/></g>`;
+const meat = (x, d) => `<g transform="translate(${x} ${d})"><path fill="#a04a1f" d="M-19 -20Q-15 -31 2 -28Q20 -28 19 -10Q23 8 17 22Q8 31 -7 27Q-21 26 -19 8Q-23 -6 -19 -20z"/>${flat('<path fill="#d57b34" d="M-13 -18Q-9 -25 2 -23Q14 -23 14 -9Q3 -15 -14 -8z"/><path fill="#ffc27a" d="M-7 -19Q-2 -21 4 -19L3 -15Q-2 -17 -7 -15z"/>')}<path stroke="#5b2410" stroke-width="4.5" d="M-11 5L10 -1M-9 17L10 11"/></g>`;
+const nigiri = (x, y) => `<g transform="translate(${x} ${y}) rotate(-12)"><path fill="#fffdf6" d="M-29 2Q-29 21 -15 21H16Q29 21 29 2z"/><path fill="#ff8551" d="M-35 5Q-37 -13 -17 -16Q8 -21 27 -12Q39 -5 35 7Q20 1 0 2Q-20 2 -35 5z"/><path stroke="#ffe0cc" stroke-width="4" d="M-19 -9L-24 -2M-3 -12L-8 -4M13 -11L9 -4"/></g>`;
+const FOOD = {
+  workers: { name: 'Workers', full: 'Cloudflare Workers', c: '#ff7a1a', art: `<g transform="translate(80 60) rotate(64)"><path fill="#cfd6dd" d="M-22 -66H22L27 -54H-27zM-22 66H22L27 54H-27z"/><path fill="#ff7a1a" d="M-26 -58H26Q33 -53 33 -44V44Q33 53 26 58H-26Q-33 53 -33 44V-44Q-33 -53 -26 -58z"/><path fill="#1c1b52" d="M-33 -20L33 -40V20L-33 40z"/>${flat('<path fill="#ffb066" d="M-25 -48h9v23l-9 3zM-25 43l9-3v9h-9z"/><path fill="#d95608" d="M22 25l9-3v24l-9 6z"/>')}<path fill="#ffd93d" stroke-width="3" transform="rotate(-64) scale(1.1)" d="M7 -24L-15 4H-2L-7 24L15 -6H2z"/></g>` },
+  queues: { name: 'Queues', full: 'Cloudflare Queues', c: '#ff9dbd', art: `<g transform="rotate(-13 80 60)"><path stroke-width="11" d="M4 60H156"/><path stroke="#dca55c" stroke-width="4.5" d="M4 60H156"/>${[[34, '#ff9dbd', '#e8759b', '#ffd3e1'], [79, '#fffaf0', '#e6d9bf', '#fff'], [124, '#a5d86b', '#7bb545', '#d6f2ae']].reverse().map(([x, a, b, h]) => `<circle cx="${x}" cy="60" r="26" fill="${a}"/>${flat(`<path fill="${b}" d="M${x + 14} 41A24 24 0 0 1 ${x - 17} 77A28 28 0 0 0 ${x + 14} 41z"/><ellipse cx="${x - 9}" cy="47" rx="8" ry="5" fill="${h}" transform="rotate(-30 ${x - 9} 47)"/>`)}`).join('')}</g>` },
+  d1: { name: 'D1', full: 'Cloudflare D1', c: '#7a3d22', art: `<g transform="rotate(-6 80 60)"><path fill="#5a2917" d="M18 10H142V84Q134 82 132 91Q122 88 120 98Q110 97 110 110H18z"/>${flat([0, 1, 2, 3].map((r) => [0, 1, 2].map((c) => r === 3 && c === 2 ? '' : `<path fill="${r ? r === 2 ? '#ffe7bd' : '#8a4a2b' : '#ff9433'}" d="M${[23, 53, 107][c]} ${15 + r * 24}h${[25, 49, 30][c]}v19h${-[25, 49, 30][c]}z"/><path fill="${r ? r === 2 ? '#fff6e2' : '#b06b43' : '#ffc07d'}" d="M${[23, 53, 107][c]} ${15 + r * 24}h${[25, 49, 30][c]}l-5 5h${-[25, 49, 30][c] + 10}v14l-5 0z"/>`).join('')).join(''))}</g>` },
+  r2: { name: 'R2', full: 'Cloudflare R2', c: '#f2b23c', art: `<path fill="#245a9c" d="M22 46H8Q2 60 8 74H22zM138 46H152Q158 60 152 74H138z"/><ellipse cx="80" cy="60" rx="65" ry="53" fill="#3a7ccb"/><ellipse cx="80" cy="60" rx="54" ry="42" fill="#f4b63f"/>${flat('<path fill="#d98d1e" d="M28 50A54 42 0 0 1 132 50A58 44 0 0 0 28 50z"/>')}<circle cx="55" cy="51" r="19" fill="#fff3d2"/><circle cx="55" cy="51" r="11" stroke="#e0bd7e" stroke-width="3"/><path fill="#8b8794" d="M75 47L112 29L110 60z"/><path stroke="#5f5b69" stroke-width="3" d="M88 47l10 5M96 41l10 6"/><ellipse cx="108" cy="73" rx="17" ry="14" fill="#fff"/><circle cx="109" cy="73" r="7.5" fill="#ff9a1f"/><path fill="#c9753a" d="M47 80L76 68Q86 72 83 82L55 94Q43 92 47 80z"/><ellipse cx="51" cy="87" rx="6" ry="7.5" fill="#fff0d0"/>` },
+  neon: { name: 'Neon', full: 'Neon', c: '#7fe4f3', art: [[-9, 53, '<path d="M-12 -2q4 5 8 0M4 -2q4 5 8 0M-4 10h8"/>'], [10, 107, '<path stroke-width="6" d="M-8 -3v1M8 -3v1"/><path fill="#fff" d="M-7 7h14q-2 10 -7 10t-7 -10z"/>']].map(([r, x, face]) => `<g transform="translate(${x} 52) rotate(${r})"><path fill="#f0c98b" d="M-6 34H6V62Q0 67 -6 62z"/><path fill="#56d3ec" d="M-23 -22Q-23 -46 0 -46Q23 -46 23 -22V32Q23 39 16 39H-16Q-23 39 -23 32z"/>${flat('<path fill="#c5f7ff" d="M-17 -21Q-17 -39 -2 -40Q-10 -33 -10 -20V20H-17z"/><path fill="#25a9cc" d="M20 -8V31Q20 36 15 36H-6Q14 32 20 -8z"/><circle cx="8" cy="-27" r="4" fill="#fff"/><circle cx="0" cy="-17" r="2.5" fill="#fff"/>')}<g stroke-width="3.6">${face}</g></g>`).join('') },
+  supabase: { name: 'Supabase', full: 'Supabase', c: '#35c67d', art: `<circle cx="36" cy="54" r="21" fill="#ffd34a"/><path stroke="#c98a12" stroke-width="3.5" d="M36 55q-6-2-4-8t11-3t2 16t-19-2"/><path fill="#b9642a" d="M106 40q8-12 20-7t16 12t0 18t-12 16h-24z"/>${flat('<path fill="#e0944f" d="M113 44q6-8 14-3l-4 7z"/>')}<path fill="#fff" d="M10 62l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7L139 112Q80 122 21 112z"/><path stroke="#f0a7b4" stroke-width="4" d="M29 76l6 30M131 76l-6 30M46 78l3 31M114 78l-3 31"/><path fill="#35c67d" d="M52 34Q46 27 50 17Q56 7 66 11Q71 13 73 18H87Q89 13 94 11Q104 7 110 17Q114 27 108 34Q116 44 110 55Q122 72 113 92Q80 101 47 92Q38 72 50 55Q44 44 52 34z"/>${flat('<path fill="#c9f5d4" d="M56 88Q54 66 80 64Q106 66 104 88Q80 95 56 88z"/><circle cx="61" cy="22" r="8" fill="#fff"/><circle cx="99" cy="22" r="8" fill="#fff"/>')}<path stroke-width="7" d="M62 23v1M98 23v1"/><path d="M50 14l18 5M110 14l-18 5M66 48q14 -7 28 0"/><path fill="#22a463" d="M44 66Q60 82 91 73Q99 72 98 79Q92 88 70 88Q50 88 42 78zM116 66Q100 82 82 76Q74 74 71 79Q78 90 94 89Q112 87 118 78z"/>` },
+  vercel: { name: 'Vercel', full: 'Vercel', c: '#ff8fb0', art: [[112, 66, 17, .74, '#fff4dc', '#ff7fa5'], [58, 62, -14, 1.02, '#ff9cbc', '#fff']].map(([x, y, r, s, dip, line]) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path fill="#e8263d" d="M0 -36Q30 -46 42 -22Q50 8 8 48Q0 55 -8 48Q-50 8 -42 -22Q-30 -46 0 -36z"/><path fill="${dip}" d="M-44 -4Q-33 7 -22 -1Q-10 -9 0 1Q11 10 22 0Q33 -8 44 -4Q40 20 8 48Q0 55 -8 48Q-40 20 -44 -4z"/><path stroke="${line}" stroke-width="5" d="M-28 11L-12 5L-15 22L4 9L2 30L22 11L15 27"/>${flat('<g fill="#ffd9a0"><circle cx="-26" cy="-20" r="2.6"/><circle cx="-10" cy="-16" r="2.6"/><circle cx="10" cy="-14" r="2.6"/><circle cx="27" cy="-19" r="2.6"/></g>')}<path fill="#3fae52" d="M0 -30L-13 -24L-17 -35L-32 -34L-20 -45L-4 -44L2 -56L9 -43L23 -45L31 -33L17 -34L12 -24z"/></g>`).join('') },
+  netlify: { name: 'Netlify', full: 'Netlify', c: '#fff8e6', art: `<path fill="#fffdf6" d="M80 5Q93 5 101 19L142 84Q154 111 128 113H32Q6 111 18 84L59 19Q67 5 80 5z"/>${flat('<path fill="#e5dcc6" d="M101 23L138 84Q149 109 128 110H112Q134 104 126 84L98 32z"/><path fill="#ff7d5c" d="M69 21Q80 11 91 21Q93 31 80 32Q67 31 69 21z"/>')}<path stroke="#d8ccb0" stroke-width="3.4" d="M52 45q4-4 8-2M99 48q5 0 7 5M34 77q5-3 8 1M116 72q5-2 8 2M68 45q5 2 5 6M30 96q5 1 6 5"/><path fill="#163b34" d="M48 113V62H71L79 71H112V113z"/><path stroke="#3b7467" stroke-width="3.4" d="M56 79H104M60 91h14M84 100h16"/>` },
+  actions: { name: 'GitHub Actions', full: 'GitHub Actions', c: '#ffd75c', art: `<path fill="#e9e3d8" d="M38 42Q14 34 13 12Q38 0 62 28z"/>${flat('<path fill="#ff5a3c" d="M22 15Q36 12 48 26L40 33Q25 27 22 15z"/>')}<path fill="#fffdf6" d="M32 44L46 108Q80 122 114 108L128 44z"/><path fill="#2456b8" d="M36 62Q80 78 124 62L117 95Q80 108 43 95z"/><path stroke="#fff" stroke-width="3.6" d="M50 87V75H62V83H56M70 90V78H82V86H76M90 89V77H102V84H96"/><ellipse cx="80" cy="43" rx="49" ry="20" fill="#fffdf6"/><ellipse cx="80" cy="43" rx="41" ry="14" fill="#ffd75c"/><path stroke="#d99a1b" stroke-width="3.4" d="M47 45q10-9 20-1t20 0t20 2M55 52q12-6 22 0t22-1"/><ellipse cx="63" cy="36" rx="15" ry="10" fill="#fff"/><ellipse cx="63" cy="36" rx="7" ry="5" fill="#ff9a1f" stroke-width="3"/><circle cx="96" cy="35" r="12" fill="#fff"/><path stroke="#ff5c8f" stroke-width="4" d="M96 36q-4-1-2-4t6 1t-3 8"/><path fill="#1f4a35" d="M109 38L112 10L132 14L122 44z"/>` },
+  gemini: { name: 'Gemini', full: 'Gemini API', c: '#a98bff', art: `<path fill="#d9ecff" d="M72 92H88V104H102Q106 115 80 115Q54 115 58 104H72z"/><path fill="#e2a052" d="M111 4L121 9L104 46L93 42z"/><circle cx="60" cy="30" r="19" fill="#ff93b8"/><circle cx="98" cy="31" r="18" fill="#fff0c4"/>${flat('<path fill="#ffc6d9" d="M47 27q3-11 13-11l-3 8z"/>')}<path fill="#a98bff" d="M35 40H125L111 88Q80 104 49 88z"/>${flat('<path fill="#ffe36e" d="M38 42H122L118 55Q80 63 42 55z"/><path fill="#ff7f9f" d="M45 67Q80 77 115 66L112 77Q80 88 48 77z"/><path fill="#4e8df5" d="M48 77Q80 88 112 77L109.5 86Q80 99 50.5 86z"/><path fill="#fff" opacity=".65" d="M44 46h8l8 38l-7-2z"/>')}<path d="M35 40H125L111 88Q80 104 49 88z"/><path fill="#5b7cff" d="M79 1Q82 16 96 20Q82 24 79 39Q76 24 62 20Q76 16 79 1z"/>` },
+  groq: { name: 'Groq', full: 'Groq API', c: '#ff8551', art: `<path stroke-width="6" d="M3 38H25M10 60H20M3 82H27"/><ellipse cx="94" cy="64" rx="62" ry="48" fill="#19a0a8"/><ellipse cx="94" cy="60" rx="54" ry="40" fill="#e6fbf7"/><ellipse cx="94" cy="60" rx="45" ry="32" stroke="#19a0a8" stroke-width="3"/>${nigiri(84, 45)}${nigiri(103, 74)}` },
+  lambda: { name: 'Lambda', full: 'AWS Lambda', card: 1, c: '#a04a1f', art: `<g transform="rotate(15 80 60)"><path stroke-width="11" d="M2 60H158"/><path stroke="#e2b069" stroke-width="4.5" d="M2 60H158"/>${[52, 100].map((x) => `<path fill="#7ccb4f" d="M${x - 6} 38Q${x} 34 ${x + 6} 38V82Q${x} 86 ${x - 6} 82z"/>`).join('')}${meat(28, 59)}${meat(76, 61)}${meat(124, 59)}</g>` },
+  sqs: { name: 'SQS', full: 'Amazon SQS', card: 1, c: '#ff8f1f', art: `<path stroke-width="14" d="${gum.map(([x, y], i) => (i ? 'L' : 'M') + x + ' ' + y).join('')}"/>${gum.map(([x, y, r, c], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="${c}"/>${flat('<rect x="-14" y="-16" width="24" height="5" rx="2.5" fill="#fff" opacity=".75"/>')}<text y="13" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="29" fill="#fff" stroke-width="6" paint-order="stroke">${i + 1}</text></g>`).join('')}` },
+  sns: { name: 'SNS', full: 'Amazon SNS', card: 1, c: '#ff3f97', art: `${[['M72 44Q70 24 88 22T96 4', '#20b8d8'], ['M80 50Q92 28 110 34T128 10', '#ffd23d'], ['M88 58Q112 40 122 54T152 38', '#38c172'], ['M92 70Q112 66 120 80T154 78', '#8a5cf0'], ['M88 80Q98 84 102 98T126 108', '#ff7a1a']].map(([d, c]) => `<path stroke-width="13" d="${d}"/><path stroke="${c}" stroke-width="6.5" d="${d}"/>`).join('')}<path fill="#ff3f97" d="M12 113Q6 112 9 105L42 28L98 82L19 113z"/>${flat('<path fill="#ffe14d" d="M35 45L80 88L63 95L27 61zM20 78L46 102L30 108L14 92z"/>')}<path d="M12 113Q6 112 9 105L42 28L98 82L19 113z"/><ellipse cx="70" cy="55" rx="38" ry="15" transform="rotate(44 70 55)" fill="#8c1457"/><g stroke-width="3"><path fill="#ff3f97" d="M112 14l10-6l4 9l-10 5zM141 56l11 3l-4 9l-10-4z"/><path fill="#ffd23d" d="M106 72l8 6l-7 7l-7-6zM140 94l10-3l2 9l-10 3z"/></g>` },
+  dynamo: { name: 'DynamoDB', full: 'Amazon DynamoDB', card: 1, c: '#ffc83a', art: `<g transform="rotate(-5 80 60)"><rect x="13" y="9" width="134" height="102" rx="20" fill="#3551d6"/>${flat('<path fill="#7f95ff" d="M31 14H128V19H31Q20 20 19 31H18Q18 15 31 14z"/>')}<rect x="25" y="21" width="110" height="78" rx="11" fill="#ffe9ef"/><path stroke="#f5b9c9" stroke-width="4" d="M29 45H131M29 73H131" opacity=".9"/>${key(48, 57, 6, '#ff5c8f')}${key(80, 57, -5, '#38c9e0')}${key(112, 57, 8, '#7ccb4f')}</g>` },
+  cognito: { name: 'Cognito', full: 'Amazon Cognito', card: 1, c: '#19b5c0', art: `<g transform="rotate(7 80 60)"><path fill="#12a5b3" d="M31 5l7 5l7-5l7 5l7-5l7 5l7-5l7 5l7-5l7 5l7-5l7 5l7-5l7 5l7-5V115l-7-5l-7 5l-7-5l-7 5l-7-5l-7 5l-7-5l-7 5l-7-5l-7 5l-7-5l-7 5l-7-5l-7 5z"/>${flat('<path fill="#6fe0e4" d="M34 18h7v84h-7z"/>')}<path fill="#fff" d="M80 18Q112 18 112 48Q112 84 91 98Q80 105 69 98Q48 84 48 48Q48 18 80 18z"/><path fill="#ffb3a1" d="M56 50Q65 41 74 51Q65 58 56 50zM104 50Q95 41 86 51Q95 58 104 50zM68 80Q80 73 92 80Q80 91 68 80z"/><path d="M80 57Q76 66 80 68"/></g>` },
+  steps: { name: 'Step Functions', full: 'AWS Step Functions', card: 1, c: '#9bd92c', art: `<g transform="rotate(4 80 60)"><path fill="#a6e02f" d="M22 14H138Q152 14 152 28V92Q152 106 138 106H22Q8 106 8 92V28Q8 14 22 14z"/>${flat('<path fill="#d8f78a" d="M24 19H136V24H24Q15 24 14 34H13Q12 19 24 19z"/>')}<path stroke="${INK}" stroke-width="5" d="M34 40H72M72 40L34 82M34 82H72"/>${[[36, 39, '#8a5cf0'], [84, 39, '#27b9e5'], [36, 82, '#ff5c97'], [84, 82, '#ffb21f']].map(([x, y, c], i) => `<circle cx="${x}" cy="${y}" r="20" fill="${c}"/>${flat(`<path fill="#fff" opacity=".45" d="M${x - 14} ${y - 4}a15 15 0 0 1 12-10v5q-6 1-8 6z"/>`)}<text x="${x}" y="${y + 10}" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="28" fill="#fff" stroke-width="6" paint-order="stroke">${i + 1}</text>`).join('')}<path stroke-width="10" d="M129 58V99"/><path stroke="#fff" stroke-width="4" d="M129 58V99"/><circle cx="129" cy="43" r="17" fill="#c89bff"/><path stroke="#fff" stroke-width="3.5" d="M129 44q-4-1-2-5t8 1t-3 11t-14-3"/></g>` },
+};
+const food = (id) => art(FOOD[id].art);
+
+/* ---- the orders. fit: piece -> [points, reason]; anything else scores 0 with the spill line ---- */
+const QUEUE = "It can store them, but you'd build the queue yourself.", TODO = "You could keep a to-do list in it, but you'd build the queue yourself.";
+const RLS = 'Row Level Security: the database itself decides who sees which rows.', KEY = 'Finds an item by its key. Made for exactly this.', FULLSQL = 'It works. A full SQL database is more than one lookup needs.';
+const PUBSUB = 'Publish once and every subscriber gets it.', CONNECT = "It can run code, but you'd connect it to each push yourself.", NOPHOTO = "It isn't made to keep photo files, so they slid right out.";
+const NOCARD = 'The customer said no 要カード.';
+const slot = (jp, en, spill, fit) => ({ jp, en, spill, fit });
+const ORDERS = {
+  club: { who: 'console', noCard: true, say: "My club's recipe page is just a folder of files. No 要カード, please.", hand: ['netlify', 'workers', 'supabase', 'dynamo', 'gemini', 'groq'], shake: "A nosy member tries to read everyone's notes!", slots: [
+    slot('公開', 'Put the folder online', 'Nothing here puts a folder online, so the page never opened.', { netlify: [3, "Drop the folder in and it's a live site."], workers: [1, 'It works, but you set up a project first.'] }),
+    slot('会員メモ', 'Notes only their owner can read', 'Nothing here checks who is reading, so the notes got out.', { supabase: [3, RLS] }),
+    slot('手書きレシピ', 'Read photos of recipe cards', "It can't read a photo, so the recipes stayed on paper.", { gemini: [3, 'It takes photos and text in one request.'], groq: [1, 'Some of its models can read images, but speed is its specialty.'] })] },
+  band: { who: 'popper', say: 'Tickets for my band go on sale at noon. Everyone orders at once.', hand: ['lambda', 'sqs', 'dynamo', 'sns', 'neon', 'actions'], shake: 'Noon! The whole fan club orders at once!', slots: [
+    slot('注文を受ける', 'Take each order', 'Nothing here runs code for each order, so the line never moved.', { lambda: [3, 'Runs your code when an order arrives, and scales with the crowd.'] }),
+    slot('行列をあずかる', 'Hold the rush', 'Nothing here can hold a line, so the orders fell out.', { sqs: [3, 'Orders wait in the queue until your code gets to them.'], dynamo: [1, QUEUE], neon: [1, QUEUE], sns: [0, "SNS passes messages on at once and doesn't hold a line, so the orders flew out."] }),
+    slot('注文番号でさがす', 'Find an order by number', "It doesn't keep records you can look up, so the orders got lost.", { dynamo: [3, KEY], neon: [1, FULLSQL] }),
+    slot('ファンに知らせる', 'Tell every fan at once', "It can't send news to a crowd, so nobody heard.", { sns: [3, PUBSUB], lambda: [1, 'It works, but you write the loop that tells each fan.'], sqs: [0, 'A queue is for handing out work, not for telling everyone, so most fans heard nothing.'] })] },
+  photo: { who: 'runner', say: 'Players all over the world send photos to my game. Fast, please!', hand: ['workers', 'r2', 'd1', 'queues', 'lambda', 'dynamo'], shake: 'Everyone uploads at the same second!', slots: [
+    slot('すぐ返事', 'Answer players everywhere', "It doesn't run your code, so players got silence.", { workers: [3, "Runs on Cloudflare's global network, close to players."], lambda: [1, 'It works, but it runs in the AWS Region you pick.'] }),
+    slot('写真の置き場', 'Keep the photos', NOPHOTO, { r2: [3, 'Object storage, with no egress fees when photos are downloaded.'] }),
+    slot('得点表', 'Keep scores in SQL tables', 'There are no tables here, so the scores got mixed up.', { d1: [3, 'A serverless SQL database, right beside Workers.'], dynamo: [1, "It keeps scores, but it isn't SQL and has no JOIN."] }),
+    slot('あとで縮小', 'Shrink photos later', 'Nothing here saves work for later, so photos piled up.', { queues: [3, 'Holds the work, then hands it over in batches.'], d1: [1, TODO], dynamo: [1, TODO] })] },
+  zine: { who: 'warmer', say: 'I want to try a scary change to my hobby zine site without breaking it.', hand: ['neon', 'vercel', 'actions', 'd1', 'lambda', 'r2'], shake: 'The scary change deletes half the table!', slots: [
+    slot('データの写し', 'Test on a copy of the data', 'There was no separate copy, so the real data took the hit.', { neon: [3, 'A branch copies the database, data included. The original stays safe.'] }),
+    slot('下見リンク', 'A preview link for every push', "It doesn't make preview links, so nobody saw it coming.", { vercel: [3, 'Every push gets its own preview address.'] }),
+    slot('自動テスト', 'Run the tests on every push', "It doesn't run tests, so the bug walked right in.", { actions: [3, 'Runs your tests on every push. A failed step stops the job.'], lambda: [1, CONNECT] })] },
+  cake: { who: 'ramen', say: 'Bake, cool, decorate, in that order. If a step fails, try it again.', hand: ['steps', 'lambda', 'cognito', 'dynamo', 'sqs', 'supabase'], shake: 'The cooling step fails halfway!', slots: [
+    slot('だんどり', 'Keep the steps in order', 'Nothing here knows what comes next, so the cake got decorated first.', { steps: [3, 'Tracks each step and can retry the ones that fail.'], sqs: [1, "It holds work in line, but doesn't track which step a cake is on."], lambda: [1, 'You could code the order yourself, retries and all.'] }),
+    slot('作業する人', 'Do the work in each step', "It can't run your code, so nobody baked.", { lambda: [3, 'Runs a bit of code for each step, then stops.'] }),
+    slot('会員ログイン', 'Sign customers in', "It can't sign anyone in, so strangers picked up the cake.", { cognito: [3, "Sign-up and sign-in for your app's users."], supabase: [1, 'It has sign-in too, but it brings a whole database along.'] }),
+    slot('予約番号でさがす', 'Find an order by number', "It doesn't keep records you can look up, so the order got lost.", { dynamo: [3, KEY], supabase: [1, FULLSQL] })] },
+  grandma: { who: 'soda', noCard: true, say: 'Grandma wants to chat with her fridge. She talks fast. No 要カード, please.', hand: ['gemini', 'groq', 'workers', 'd1', 'lambda', 'neon'], shake: 'Grandma asks ten questions in one breath!', slots: [
+    slot('中身を見る', 'Look at photos and listen to voice', "It can't see or hear, so the fridge just hummed.", { gemini: [3, 'Photos, voice and text can go in one request.'], groq: [1, 'It can do parts of this with separate models. Speed is its specialty.'] }),
+    slot('即答', 'Reply in a flash', "It can't chat, so Grandma talked to a door.", { groq: [3, 'Built for fast AI answers.'], gemini: [1, "It answers well, but instant replies are Groq's specialty."] }),
+    slot('つなぎ役', 'Run the code in between', "It doesn't run your code, so nothing was connected.", { workers: [3, 'A small program that starts quickly and connects the rest.'] }),
+    slot('会話の記録', 'Remember chats in SQL', "It doesn't keep tables, so it forgot her name.", { d1: [3, 'A small serverless SQL database, right beside Workers.'], neon: [1, 'It works. Copying whole databases is more than a chat log needs.'] })] },
+  festival: { who: 'onigiri', say: 'One announcement for the school festival: app, email and our very slow printer.', hand: ['sns', 'sqs', 'actions', 'vercel', 'dynamo', 'lambda'], shake: 'The printer jams for an hour!', slots: [
+    slot('一斉連絡', 'Tell everything at once', "It can't send news to many places, so only one heard.", { sns: [3, PUBSUB], lambda: [1, 'It works, but you write the loop that tells each one.'] }),
+    slot('遅いプリンター', 'Let the slow printer catch up', 'Nothing here can wait, so the pages were lost.', { sqs: [3, 'Pages wait in the queue until the printer is ready.'], dynamo: [1, QUEUE], sns: [0, "SNS sends right away and doesn't hold a line, so the pages flew past."] }),
+    slot('お知らせページ', 'Host the festival page', "It doesn't host pages, so visitors found nothing.", { vercel: [3, "Push the page and it's live. A school festival suits the Hobby plan."], lambda: [1, "It can return a page, but you'd build the rest yourself."] }),
+    slot('文字チェック', 'Check every push for mistakes', "It doesn't check anything, so the poster says 'Scool'.", { actions: [3, 'Runs your checks on every push.'], lambda: [1, CONNECT] })] },
+  album: { who: 'gummy', say: 'Family albums for my photo van. Big downloads, and nobody peeks at other families.', hand: ['r2', 'workers', 'queues', 'supabase', 'sqs', 'd1'], shake: 'The van goes viral. Everyone downloads at once!', slots: [
+    slot('大きな写真', 'Store big photos people download a lot', NOPHOTO, { r2: [3, "No egress fees, however often they're downloaded."], supabase: [1, 'It stores files too, but R2 has no egress fees.'] }),
+    slot('家族ごと', 'Each family sees only its own rows', 'Nothing here checks who is looking, so the neighbors peeked.', { supabase: [3, RLS], d1: [1, 'It works, but your own code has to filter every query.'] }),
+    slot('返事をする', 'Run the code behind the page', "It doesn't run your code, so the page stayed blank.", { workers: [3, "Runs your code on Cloudflare's global network."] }),
+    slot('現像待ち', 'Line up photos to process', 'Nothing here holds a line, so the photos piled up.', { queues: [3, 'Holds the work, and sits right beside Workers and R2.'], sqs: [1, "A fine queue, but you'd be connecting two clouds."], d1: [1, TODO] })] },
+};
+// size: the file. box: the drawing's edges inside it. tuck: how much of the bottom hides behind the slip or the box.
+const PEOPLE = {
+  console: { art: 'console-builder', size: [1408, 1408], box: [120, 86, 1250, 1358], tuck: .03 },
+  popper: { art: 'party-popper', size: [1232, 1632], box: [38, 40, 1168, 1632], tuck: .3 },
+  runner: { art: 'runner-v2', size: [1041, 1457], box: [12, 12, 1030, 1446], tuck: .34 },
+  warmer: { art: 'hand-warmer', size: [1232, 1632], box: [30, 144, 1194, 1632], tuck: .1 },
+  ramen: { art: 'ramen-taste-test', size: [1075, 1357], box: [16, 8, 1075, 1346], tuck: .04 },
+  soda: { art: 'twin-soda-ice', size: [1232, 1632], box: [48, 116, 1210, 1632], tuck: .1 },
+  onigiri: { art: 'folder-onigiri', size: [1408, 1408], box: [16, 32, 1402, 1408], tuck: .07 },
+  gummy: { art: 'gummy-queue', size: [1402, 1536], box: [19, 19, 1368, 1520], tuck: .03 },
+};
+const RANKS = [[100, '弁当の達人', 'Bento master'], [75, '看板職人', 'House favorite'], [45, '一人前', 'Fully trained'], [0, '見習い', 'Apprentice']];
+
+/* ---- rules ---- */
+const rankFor = (points, max) => RANKS.find((r) => points * 100 >= r[0] * max);
+function judge(order, i, piece) {
+  const o = ORDERS[order], s = o.slots[i];
+  return o.noCard && FOOD[piece].card ? [0, NOCARD] : s.fit[piece] ?? [0, s.spill];
+}
+const bestFor = (order, i) => ORDERS[order].hand.find((p) => judge(order, i, p)[0] === 3);
+const repackPoints = (raw) => raw === 3 ? 1 : 0;
+function rng(seed) { // mulberry32
+  let a = seed >>> 0;
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function shuffle(list, rand) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function drawRush(seed, first) {
+  const rand = rng(seed), ids = shuffle(Object.keys(ORDERS), rand);
+  if (first) ids.sort((a, b) => (b === first) - (a === first));
+  return ids.slice(0, 3).map((id) => ({ id, hand: shuffle(ORDERS[id].hand, rand) }));
+}
+
+/* ---- state ---- */
+const $ = (s, root = document) => root.querySelector(s), $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const screen = $('.screen'), live = $('[aria-live]'), hints = $('.hints');
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide = () => matchMedia('(min-width:1180px) and (min-height:640px)').matches;
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+const asked = new URLSearchParams(location.search).get('seed');
+const seeded = asked !== null && asked.trim() !== '' && Number.isFinite(Number(asked));
+let seed = seeded ? Number(asked) >>> 0 : Math.floor(Math.random() * 1e6);
+let state = 'start', rush = [], turn = 0, done = [];
+let at = {};      // piece -> compartment number, for pieces in the box
+let held = null;  // the piece picked up
+let marks = [];   // per compartment: { piece, raw, reason, points, fixed }
+let pieces = {};  // piece -> its button
+const order = () => ORDERS[rush[turn].id];
+const inside = (i) => Object.keys(at).find((p) => at[p] === i);
+const locked = (i) => state === 'repack' && marks[i].raw > 0;
+const ja = (s) => `<span lang="ja">${s}</span>`;
+const button = (act, jp, en, alt) => `<button type="button" class="btn${alt ? ' alt' : ''}" data-do="${act}"><b lang="ja">${jp}</b><small>${en}</small></button>`;
+let speaking;
+function announce(text) { live.textContent = ''; clearTimeout(speaking); speaking = setTimeout(() => { live.textContent = text; }, 60); }
+const person = (id) => { const p = PEOPLE[ORDERS[id].who], [l, t, r, b] = p.box; return `<svg viewBox="${l} ${t} ${r - l} ${(b - t) * (1 - p.tuck)}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The customer"><image href="assets/${p.art}.png" width="${p.size[0]}" height="${p.size[1]}"/></svg>`; };
+const CLOUD = '<svg class="crest" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#f3b93f" stroke-width="7" stroke-linecap="round">' + [[90, 100, 1], [420, 60, .8], [470, 330, 1.1], [120, 350, .85], [300, 215, 1.3]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-60 28H64Q88 26 86 4Q82 -16 60 -14Q56 -46 22 -46Q-4 -46 -14 -24Q-44 -34 -54 -8Q-82 -6 -80 14Q-78 28 -60 28M-36 28Q-14 26 -14 8Q-18 -6 -32 0M18 28Q42 24 38 2Q30 -14 14 -4"/>`).join('') + '</g></svg>';
+const BARAN = '<svg class="baran" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#1f8a4c" d="M0 60V26L10 8L20 28L32 2L44 30L56 10L68 30L82 0L96 28L108 10L120 30L134 4L148 30L160 8L172 28L186 0L200 30L212 10L224 30L238 4L252 28L264 10L276 30L290 4L300 24V60z"/><path fill="#54bf6a" d="M0 60V46L12 30L24 46L38 28L52 48L66 30L80 46L96 28L110 48L124 30L138 46L152 28L166 48L180 30L196 46L210 28L224 48L238 30L252 46L268 28L282 46L300 30V60z"/></svg>';
+
+/* ---- screens ---- */
+function showStart() {
+  state = 'start'; hints.hidden = true;
+  screen.innerHTML = `<section class="start"><div class="props" aria-hidden="true">${[['workers', 'left:-34px;top:4%;rotate:-20deg'], ['queues', 'right:-46px;top:9%;rotate:24deg'], ['groq', 'left:-60px;bottom:10%;rotate:12deg'], ['sqs', 'right:-40px;bottom:12%;rotate:-14deg']].map(([f, s]) => food(f).replace('<svg', `<svg style="${s}"`)).join('')}</div>
+    <div class="box"><div class="well rice"><h1 aria-label="お弁当づめ / Pack the Bento"><span class="nori l1" lang="ja" aria-hidden="true">お弁当</span><span class="nori" lang="ja" aria-hidden="true">づめ</span><span class="nori en" aria-hidden="true">Pack<br>the Bento</span></h1></div><div class="well">${food('supabase')}</div><div class="well">${food('vercel')}</div><div class="well slim">${food('actions')}</div></div>
+    <div class="sleeve"><p>Pack the best cloud service for each job, then close the lid. The box will get shaken, and bad fits spill out.</p>${button('start', '詰めはじめる', 'Start packing')}</div></section>`;
+}
+function startRush() {
+  let first = null;
+  if (!seeded) { try { if (!localStorage.getItem('konbini-bento-played')) { first = 'club'; localStorage.setItem('konbini-bento-played', '1'); } } catch {} }
+  rush = drawRush(seed, first); turn = 0; done = [];
+  showOrder();
+}
+function showOrder() {
+  const o = order(), n = o.slots.length;
+  state = 'pack'; at = {}; held = null; marks = []; pieces = {}; hints.hidden = false;
+  screen.innerHTML = `<section class="play" aria-label="Order ${turn + 1} of 3">
+    <div class="order"><div class="who">${person(rush[turn].id)}</div><div class="slip" tabindex="-1"><h2><span lang="ja">ご注文</span><span>Order ${turn + 1}/3</span></h2><p class="q">“${o.say.replace('要カード', '<span class="nb" lang="ja">要カード</span>')}”</p>${o.noCard ? `<p class="rule">${ja('要カード お断り')}</p>` : ''}</div></div>
+    <div class="bench"><div class="shaker"><div class="box n${n}" role="group" aria-label="Bento box">${o.slots.map((s, i) => `<div class="well comp" data-comp="${i}">${i === 1 || i === 2 ? BARAN : ''}<button type="button" class="slot" data-slot="${i}"></button><p class="job" aria-hidden="true"><b lang="ja">${s.jp}</b>${s.en}</p><div class="hold"></div></div>`).join('')}</div></div>
+      <button type="button" class="lidbtn" data-do="close" disabled>${CLOUD}<span class="plaque"><b lang="ja">ふたを閉める</b>Close the lid<em></em></span></button><div class="cloth"></div></div>
+    <div class="tray" role="group" aria-label="Your pieces"><ul class="cells">${rush[turn].hand.map((p, i) => `<li data-cell="${p}"><kbd aria-hidden="true">${i + 1}</kbd></li>`).join('')}</ul></div></section>`;
+  for (const p of rush[turn].hand) {
+    const f = FOOD[p], b = document.createElement('button');
+    b.type = 'button'; b.className = 'piece'; b.dataset.piece = p;
+    b.innerHTML = food(p) + `<span class="tag${f.card ? ' card' : ''}">${f.card ? '<i lang="ja">要カード</i>' : ''}<span>${f.name}</span></span>`;
+    pieces[p] = b;
+    $(`[data-cell=${p}]`).append(b);
+  }
+  refresh();
+  scrollTo(0, 0);
+  $('.slip').focus({ preventScroll: true });
+  announce(`Order ${turn + 1} of 3. ${o.say} ${n} compartments: ${o.slots.map((s) => s.en).join(', ')}.`);
+}
+// Bring labels, locks and the lid in line with what is in the box. Nothing here knows which piece is right.
+function refresh() {
+  const slots = order().slots, playing = state === 'pack' || state === 'repack';
+  slots.forEach((s, i) => {
+    const p = inside(i), b = $(`[data-slot="${i}"]`);
+    b.setAttribute('aria-label', `Compartment ${i + 1}: ${s.en}. ${p ? `Holds ${FOOD[p].full}.` : 'Empty.'}${locked(i) ? ' Stays as it is.' : ''}`);
+    b.disabled = !playing || locked(i);
+    b.parentNode.classList.toggle('locked', !playing || locked(i));
+  });
+  rush[turn].hand.forEach((p, i) => {
+    const b = pieces[p], f = FOOD[p], boxed = p in at;
+    b.classList.toggle('sel', held === p);
+    b.setAttribute('aria-label', `${i + 1}: ${f.full}${f.card ? ', 要カード, card required' : ''}`);
+    b.setAttribute('aria-pressed', held === p);
+    // A packed piece is reached through its compartment, so that Tab stops there once.
+    b.tabIndex = boxed ? -1 : 0; b.toggleAttribute('aria-hidden', false);
+    if (boxed) b.setAttribute('aria-hidden', 'true'); else b.removeAttribute('aria-hidden');
+  });
+  $('.play').classList.toggle('picking', held !== null);
+  $('.play').classList.toggle('repack', state === 'repack');
+  const left = slots.filter((_, i) => inside(i) === undefined).length, lid = $('.lidbtn');
+  lid.disabled = left > 0;
+  $('em', lid).innerHTML = left ? `${ja(`あと${left}つ`)} / ${left} to go` : '';
+}
+
+/* ---- moving pieces ---- */
+function glide(els, change) {
+  const before = els.map((e) => e.getBoundingClientRect());
+  change();
+  if (calm()) return;
+  els.forEach((e, i) => {
+    const a = before[i], b = e.getBoundingClientRect();
+    if (a.width && b.width) e.animate([{ transform: `translate(${a.x + a.width / 2 - b.x - b.width / 2}px,${a.y + a.height / 2 - b.y - b.height / 2}px) scale(${a.height / b.height})`, zIndex: 9 }, { transform: 'none', zIndex: 9 }], { duration: 230, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+  });
+}
+function settle() {
+  for (const p of rush[turn].hand) {
+    const home = p in at ? $(`[data-comp="${at[p]}"] .hold`) : $(`[data-cell=${p}]`), b = pieces[p];
+    if (b.parentNode !== home) { b.classList.remove('spilled', 'slid', 'many'); b.style.cssText = ''; $('.splat', b)?.remove(); home.append(b); }
+  }
+}
+function put(p, i) {
+  if (locked(i) || (state !== 'pack' && state !== 'repack')) return;
+  const other = inside(i), from = at[p];
+  if (other === p) return drop();
+  if (from !== undefined && locked(from)) return;
+  held = null;
+  if (other !== undefined) { if (from !== undefined) at[other] = from; else delete at[other]; }
+  at[p] = i;
+  glide([pieces[p], other && pieces[other]].filter(Boolean), settle);
+  refresh();
+  const full = !$('.lidbtn').disabled;
+  announce(`${FOOD[p].full} is in ${order().slots[i].en}.${other ? ` ${FOOD[other].full} ${from !== undefined ? `moved to ${order().slots[from].en}` : 'is back on the tray'}.` : ''}${full ? ` Every compartment is full. You can ${state === 'repack' ? 'serve it' : 'close the lid'}.` : ''}`);
+}
+function takeBack(p) {
+  if (!(p in at) || locked(at[p])) return;
+  delete at[p]; held = null;
+  glide([pieces[p]], settle);
+  refresh();
+  announce(`${FOOD[p].full} is back on the tray.`);
+}
+function lift(p) { held = p; refresh(); announce(`${FOOD[p].full} picked up. Choose a compartment.`); }
+function drop() { held = null; refresh(); }
+function touchPiece(p, byKey) {
+  if (state !== 'pack' && state !== 'repack') return;
+  if (p in at && locked(at[p])) return;
+  if (held === p) return p in at ? takeBack(p) : drop();
+  if (held && p in at) return put(held, at[p]);
+  lift(p);
+  if (byKey) { const open = order().slots.map((_, i) => i).filter((i) => !locked(i)); $(`[data-slot="${at[p] ?? open.find((i) => inside(i) === undefined) ?? open[0]}"]`).focus({ preventScroll: true }); }
+}
+function touchSlot(i, byKey) {
+  if (held) {
+    if (at[held] === i) return takeBack(held);
+    put(held, i);
+    if (byKey && !$('.lidbtn').disabled) $('.lidbtn').focus({ preventScroll: true });
+  } else if (inside(i)) lift(inside(i));
+  else announce('Pick up a piece first.');
+}
+
+/* ---- dragging ---- */
+let drag = null, ateClick = 0;
+const compAt = (x, y) => { let hit = null, near = 22; for (const c of $$('.comp:not(.locked)')) { const r = c.getBoundingClientRect(), d = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); if (d < near) { near = d; hit = c; } } return hit; };
+screen.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('.piece');
+  if (!b || drag || e.button || (state !== 'pack' && state !== 'repack')) return;
+  if (at[b.dataset.piece] !== undefined && locked(at[b.dataset.piece])) return;
+  drag = { b, id: e.pointerId, x: e.clientX, y: e.clientY, ghost: null };
+});
+addEventListener('pointermove', (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.ghost) {
+    if (Math.hypot(dx, dy) < 7) return;
+    held = null; refresh();
+    const r = drag.b.getBoundingClientRect();
+    drag.ghost = drag.b.cloneNode(true);
+    drag.ghost.classList.add('ghost'); drag.ghost.removeAttribute('data-piece'); drag.ghost.setAttribute('aria-hidden', 'true');
+    Object.assign(drag.ghost.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    document.body.append(drag.ghost);
+    drag.b.classList.add('lift');
+    try { drag.b.setPointerCapture(drag.id); } catch {}
+  }
+  drag.ghost.style.transform = `translate(${dx}px,${dy}px)`;
+  const over = compAt(e.clientX, e.clientY);
+  $$('.comp').forEach((c) => c.classList.toggle('over', c === over));
+});
+function endDrag(e, cancelled) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const { b, ghost } = drag, p = b.dataset.piece;
+  drag = null;
+  if (!ghost) return;
+  ateClick = performance.now();
+  b.classList.remove('lift'); ghost.remove();
+  $$('.comp').forEach((c) => c.classList.remove('over'));
+  if (cancelled || !b.isConnected) return;
+  const over = compAt(e.clientX, e.clientY);
+  if (over && +over.dataset.comp !== at[p]) put(p, +over.dataset.comp);
+  else if (!over) takeBack(p);
+}
+addEventListener('pointerup', (e) => endDrag(e));
+addEventListener('pointercancel', (e) => endDrag(e, true));
+
+/* ---- the lid, the shake, the spill ---- */
+async function closeLid() {
+  if (state !== 'pack' || $('.lidbtn').disabled) return;
+  const o = order(), id = rush[turn].id, still = calm();
+  state = 'shake'; held = null; refresh();
+  marks = o.slots.map((_, i) => { const piece = inside(i), [raw, reason] = judge(id, i, piece); return { piece, raw, reason, points: raw, fixed: false }; });
+  const shaker = $('.shaker'), lidbtn = $('.lidbtn'), play = $('.play');
+  $('.slip').focus({ preventScroll: true });
+  if (!wide()) scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+  const from = lidbtn.getBoundingClientRect(), to = shaker.getBoundingClientRect();
+  lidbtn.style.visibility = 'hidden';
+  shaker.insertAdjacentHTML('beforeend', `<div class="lid">${CLOUD}<p class="event" style="visibility:hidden"><small lang="ja">ガタガタッ！</small>${o.shake}</p></div><span class="sfx a" lang="ja" aria-hidden="true">ガタッ</span><span class="sfx b" lang="ja" aria-hidden="true">ガタガタ</span>`);
+  const lid = $('.lid'), event = $('.event');
+  announce(`The lid is closed. ${o.shake}${still ? '' : ' The box shakes.'}`);
+  if (still) { event.style.visibility = ''; await wait(1700); }
+  else {
+    const dx = from.x + (wide() ? to.width / 2 : from.width / 2) - to.x - to.width / 2, dy = from.y + from.height / 2 - to.y - to.height / 2;
+    await lid.animate([{ transform: `translate(${dx}px,${dy}px) rotate(${wide() ? 2 : 0}deg)` }, { transform: `translate(${dx * .3}px,${dy * .3 - 40}px) rotate(-5deg) scale(1.16)`, offset: .62, easing: 'cubic-bezier(.6,0,.9,.4)' }, { transform: 'none' }], { duration: 520, easing: 'ease-out' }).finished;
+    shaker.animate([{ transform: 'scale(1)' }, { transform: 'scale(.975) translateY(6px)' }, { transform: 'scale(1.008)' }, { transform: 'none' }], { duration: 230 });
+    event.style.visibility = '';
+    event.animate([{ transform: 'rotate(-2.5deg) translateX(-105%)' }, { transform: 'rotate(-2.5deg) translateX(1.5%)', offset: .8 }, { transform: 'rotate(-2.5deg)' }], { duration: 300, easing: 'ease-out' });
+    await wait(1050);
+    await shake(shaker, lid);
+  }
+  if (!play.isConnected) return;
+  // Open.
+  if (!still) lid.animate([{ transform: 'none' }, { transform: 'translateY(8px) scale(.99)', offset: .15 }, { transform: `translate(${wide() ? -30 : 12}%,-190%) rotate(${wide() ? -38 : 24}deg) scale(1.25)` }], { duration: 560, easing: 'cubic-bezier(.4,0,.7,.6)' }).finished.then(() => lid.remove()); else lid.remove();
+  $$('.sfx').forEach((s) => s.remove());
+  state = 'open';
+  const spills = marks.filter((m) => !m.raw).length;
+  if (!wide()) { $('.tray').hidden = true; lidbtn.hidden = true; play.classList.add('res'); play.classList.toggle('spill', spills > 0); }
+  if (!still) await wait(170);
+  spillOut(still);
+  await wait(still ? 700 : 1500);
+  if (play.isConnected) showResult(spills > 0);
+}
+async function shake(shaker, lid) {
+  const jolts = [[-9, 3, -1.2], [11, -4, 1.5], [-14, 5, -2.1], [16, -7, 2.5], [-19, 4, -3], [21, -9, 3.2], [-17, 8, -2.6], [22, -5, 3.5], [-24, -8, -3.8], [18, 9, 2.9], [-12, 4, -1.8], [0, 0, 0]];
+  const k = wide() ? 1 : .42, all = [];
+  $$('.sfx').forEach((s, i) => s.animate([{ opacity: 0, scale: .5 }, { opacity: 1, scale: 1.15, offset: .16 }, { scale: .96, offset: .36 }, { scale: 1.1, offset: .6 }, { opacity: 1, scale: 1, offset: .9 }, { opacity: 0, scale: 1.2 }], { duration: 1000, delay: i * 260 }));
+  all.push(shaker.animate([{ transform: 'none' }, ...jolts.map(([x, y, r]) => ({ transform: `translate(${x * k}px,${y}px) rotate(${r * (k + 1) / 2}deg)` }))], { duration: 900 }));
+  lid.animate(jolts.map(([x, y, r]) => ({ transform: `translate(${-x * .35 * k}px,${-Math.abs(y) * .9}px) rotate(${-r * .5}deg)` })), { duration: 900 });
+  $$('.cells .piece').forEach((b, i) => b.animate([{ transform: 'none' }, { transform: 'translateY(-5px) rotate(3deg)' }, { transform: 'none' }, { transform: 'translateY(-4px) rotate(-3deg)' }, { transform: 'none' }], { duration: 300, iterations: 3, delay: i * 25 }));
+  $('.who svg').animate([{ transform: 'none' }, { transform: 'translateY(-9px)' }, { transform: 'none' }], { duration: 260, iterations: 4 });
+  // Crumbs fly out from under the lid.
+  const cloth = $('.cloth'), r = shaker.getBoundingClientRect(), c = cloth.getBoundingClientRect(), colors = marks.map((m) => FOOD[m.piece].c);
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.4, x = r.x - c.x + r.width / 2 + Math.cos(a) * r.width * .47, y = r.y - c.y + r.height / 2 + Math.sin(a) * r.height * .47, dot = document.createElement('i');
+    dot.className = 'crumb'; Object.assign(dot.style, { left: x + 'px', top: y + 'px', background: colors[i % colors.length], opacity: 0 });
+    cloth.append(dot);
+    dot.animate([{ opacity: 1, transform: 'none' }, { opacity: 1, transform: `translate(${Math.cos(a) * 62 * k}px,${Math.sin(a) * 52}px) scale(1.5)`, offset: .6 }, { opacity: 0, transform: `translate(${Math.cos(a) * 80 * k}px,${Math.sin(a) * 62 + 14}px) scale(.8)` }], { duration: 460, delay: 120 + i * 32, easing: 'ease-out' }).finished.then(() => dot.remove());
+  }
+  await all[0].finished;
+  // One last slam, so that the opening lands on a beat.
+  await shaker.animate([{ transform: 'none' }, { transform: `translateY(-26px) scale(1.05) rotate(${wide() ? 2 : 1}deg)`, offset: .5, easing: 'ease-in' }, { transform: 'translateY(9px) scale(.97)', offset: .85 }, { transform: 'none' }], { duration: 430, easing: 'ease-out' }).finished;
+}
+const splat = (c) => `<svg class="splat" viewBox="0 0 170 130" aria-hidden="true"><g fill="${c}" opacity=".62"><path d="M30 60Q18 34 48 30Q62 8 88 22Q124 10 132 40Q162 52 142 78Q146 108 110 104Q86 126 64 106Q28 112 30 84Q14 74 30 60z"/><circle cx="16" cy="38" r="7"/><circle cx="156" cy="100" r="8"/><circle cx="140" cy="20" r="5"/><circle cx="24" cy="112" r="5"/></g></svg>`;
+function spots(n) { // where spilled pieces land, measured inside .cloth
+  const c = $('.cloth').getBoundingClientRect(), b = $('.box').getBoundingClientRect(), w = wide() ? 148 : n > 2 ? 98 : 126, right = b.right - c.x;
+  if (wide()) {
+    const far = Math.min(innerWidth - c.x - w - 28, right + 170), rows = n === 1 ? [.36] : n === 2 ? [.1, .56] : n === 3 ? [0, .35, .7] : [-.02, .23, .48, .73];
+    return rows.map((y, i) => [i % 2 ? far : right + 2, b.height * y]);
+  }
+  const top = b.bottom - c.y - 22, free = c.width - w - 20;
+  return Array.from({ length: n }, (_, i) => [(n === 1 ? .5 : i / (n - 1)) * free + 10, top + (i % 2 ? 20 : 0)]);
+}
+function spillOut(still) {
+  const bad = marks.map((m, i) => ({ ...m, i })).filter((m) => !m.raw), land = spots(bad.length), cloth = $('.cloth');
+  marks.forEach((m, i) => {
+    const b = pieces[m.piece], comp = $(`[data-comp="${i}"]`);
+    if (m.raw === 3) {
+      if (!still) b.animate([{ transform: 'translateY(-26px) scale(1.12)' }, { transform: 'scale(1.09,.88)', offset: .45 }, { transform: 'translateY(-6px) scale(.97,1.05)', offset: .7 }, { transform: 'none' }], { duration: 480, easing: 'ease-in' });
+    } else if (m.raw === 1) {
+      b.classList.add('slid');
+      if (!still) b.animate([{ transform: 'translate(-16px,-14px) rotate(-12deg) scale(1.08)' }, { transform: 'translate(19px,9px) rotate(27deg)', offset: .4 }, { transform: 'translate(4px,3px) rotate(8deg)', offset: .7 }, { transform: 'translate(9px,5px) rotate(15deg)' }], { duration: 640, easing: 'ease-in-out' });
+    } else {
+      const k = bad.findIndex((x) => x.i === i), [x, y] = land[k], turnTo = [17, -20, 13, -15][k], a = b.getBoundingClientRect();
+      delete at[m.piece];
+      comp.insertAdjacentHTML('beforeend', `<svg class="stain" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><g fill="${FOOD[m.piece].c}" stroke="#7d1409" stroke-width="1.5"><circle cx="22" cy="30" r="5"/><circle cx="45" cy="20" r="3.5"/><circle cx="60" cy="38" r="6"/><circle cx="80" cy="24" r="4"/><circle cx="36" cy="43" r="3"/></g></svg>`);
+      b.classList.add('spilled'); b.classList.toggle('many', !wide() && bad.length > 2); b.insertAdjacentHTML('afterbegin', splat(FOOD[m.piece].c));
+      Object.assign(b.style, { left: x + 'px', top: y + 'px', transform: `rotate(${turnTo}deg)` });
+      cloth.append(b);
+      if (still) return;
+      const c = cloth.getBoundingClientRect(), w = b.offsetWidth, h = b.offsetHeight, dx = a.x + a.width / 2 - c.x - x - w / 2, dy = a.y + a.height / 2 - c.y - y - h / 2, spin = turnTo > 0 ? -330 : 340, time = { duration: 860, delay: k * 110, fill: 'backwards' };
+      b.animate([
+        { transform: `translate(${dx}px,${dy}px) rotate(${spin}deg) scale(1)`, easing: 'cubic-bezier(.2,.6,.5,1)' },
+        { transform: `translate(${dx * .45}px,${dy * .45 - (wide() ? 90 : 60)}px) rotate(${spin * .45}deg) scale(${wide() ? 1.55 : 1.3})`, offset: .42, easing: 'cubic-bezier(.5,0,.9,.6)' },
+        { transform: `rotate(${turnTo}deg) scale(1.16,.8)`, offset: .72 },
+        { transform: `translateY(-16px) rotate(${turnTo * 1.5}deg) scale(.96,1.05)`, offset: .85 },
+        { transform: `rotate(${turnTo}deg)` }], time);
+      $('.splat', b).animate([{ opacity: 0, scale: .1 }, { opacity: 0, scale: .1, offset: .7 }, { opacity: 1, scale: 1.12, offset: .85 }, { opacity: 1, scale: 1 }], time);
+    }
+  });
+  refresh();
+  announce(marks.map((m, i) => `${FOOD[m.piece].full} ${m.raw === 3 ? 'stayed put' : m.raw ? 'slid but stayed in' : 'spilled out'}`).join('. ') + '.');
+}
+function showMarks() {
+  $$('.mark,.shine').forEach((m) => m.remove());
+  marks.forEach((m, i) => {
+    const comp = $(`[data-comp="${i}"]`);
+    comp.insertAdjacentHTML('beforeend', `<span class="mark in p${m.points}" aria-hidden="true">${m.points}</span>`);
+    if (m.points === 3) comp.insertAdjacentHTML('beforeend', '<svg class="shine" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="#ffe27a" stroke="#2b1322" stroke-width="2.5" stroke-linejoin="round" d="M22 72q2 12 14 14q-12 2-14 14q-2-12-14-14q12-2 14-14zM176 26q2 9 11 11q-9 2-11 11q-2-9-11-11q9-2 11-11z"/></svg>');
+  });
+}
+function showResult(canRepack) {
+  const o = order(), id = rush[turn].id, play = $('.play'), after = !canRepack;
+  state = 'result'; refresh(); showMarks();
+  $('.tray').hidden = true; $('.lidbtn').hidden = true; hints.hidden = true; play.classList.add('res');
+  const got = marks.reduce((a, m) => a + m.points, 0), max = marks.length * 3;
+  const next = turn < 2 ? button('next', '次の注文', 'Next order') : button('next', '結果を見る', 'See the results');
+  play.insertAdjacentHTML('beforeend', `<section class="result in" tabindex="-1" aria-label="Results"><h2><span>${o.shake}</span><span>${got}/${max} ${ja('点')}</span></h2><ol class="rows">${marks.map((m, i) => {
+    const s = o.slots[i], best = bestFor(id, i);
+    return `<li><span class="pt p${m.points}" aria-label="${m.points} points">${m.points}</span><div><p class="j">${s.en}</p><h3>${FOOD[m.piece].full}${m.again ? `<small>${ja('詰めなおし')} / Repacked</small>` : ''}</h3></div><p class="w">${m.reason}</p>${after && m.raw < 3 ? `<p class="best">${food(best)}<span>${ja('いちばん')} / Best: ${FOOD[best].full}</span></p>` : ''}</li>`;
+  }).join('')}</ol><div class="acts">${canRepack ? `${button('repack', '詰めなおす', 'Repack')}<p>One try. A perfect fix earns 1 point.</p>${button('skip', 'このまま出す', 'Serve it as it is', 1)}` : next}</div></section>`);
+  $('.result').focus({ preventScroll: true });
+  announce(`${got} of ${max} points. ${marks.map((m, i) => `${o.slots[i].en}: ${FOOD[m.piece].full}, ${m.points}. ${m.reason}${after && m.raw < 3 ? ` Best: ${FOOD[bestFor(id, i)].full}.` : ''}`).join(' ')}${canRepack ? ' You can repack the spilled compartments once.' : ''}`);
+}
+function skip() { if (state !== 'result') return; $('.result').remove(); showResult(false); $('[data-do=next]').focus({ preventScroll: wide() }); }
+function repack() {
+  if (state !== 'result') return;
+  const play = $('.play'), loose = marks.filter((m) => !m.raw).map((m) => pieces[m.piece]);
+  state = 'repack'; hints.hidden = false;
+  glide(loose, () => {
+    $('.result').remove(); play.classList.remove('res', 'spill');
+    $('.tray').hidden = false;
+    const lid = $('.lidbtn'); lid.hidden = false; lid.style.visibility = ''; lid.dataset.do = 'serve';
+    $('.plaque', lid).innerHTML = '<b lang="ja">これで出す</b>Serve it<em></em>';
+    settle();
+  });
+  $$('.stain').forEach((s) => s.remove());
+  $$('.mark').forEach((m, i) => { if (!marks[i].raw) m.remove(); });
+  refresh();
+  if (!wide()) scrollTo(0, 0);
+  $('.comp:not(.locked) .slot').focus({ preventScroll: true });
+  announce(`Repack ${loose.length} ${loose.length === 1 ? 'compartment' : 'compartments'}: ${marks.map((m, i) => m.raw ? '' : order().slots[i].en).filter(Boolean).join(', ')}.`);
+}
+function serve() {
+  if (state !== 'repack' || $('.lidbtn').disabled) return;
+  held = null;
+  marks = marks.map((m, i) => {
+    if (m.raw) return m;
+    const piece = inside(i), [raw, reason] = judge(rush[turn].id, i, piece);
+    return { piece, raw, reason, points: repackPoints(raw), again: true };
+  });
+  showResult(false);
+}
+function next() {
+  if (state !== 'result') return;
+  done[turn] = marks.map((m) => m.points);
+  if (turn < 2) { turn++; showOrder(); } else showEnd();
+}
+const add = (list) => list.reduce((a, b) => a + b, 0);
+const total = () => [add(done.flat()), done.flat().length * 3];
+function showEnd() {
+  const [score, max] = total(), [, jp, en] = rankFor(score, max);
+  state = 'end'; hints.hidden = true;
+  screen.innerHTML = `<section class="end" tabindex="-1" aria-label="End of the lunch rush"><ol class="lids">${done.map((d, i) => `<li><div class="who">${person(rush[i].id)}</div><div class="mini" role="img" aria-label="Order ${i + 1}: ${add(d)} of ${d.length * 3} points">${add(d)}<small>/${d.length * 3}</small><span class="sq">${d.map((n) => `<i class="p${n}"></i>`).join('')}</span></div></li>`).join('')}</ol>
+    <div class="box total"><div class="well rice"><p class="nori num">${score}<small>/${max}</small></p><h2 class="nori"><span lang="ja">${jp}</span><small>${en}</small></h2><p class="ume">${Math.floor(score / max * 100)}%</p></div></div>
+    <div class="endacts">${button('again', 'もう一回', 'Another rush')}${button('copy', '結果をコピー', 'Copy result', 1)}</div><div class="said"></div></section>`;
+  scrollTo(0, 0);
+  $('.end').focus({ preventScroll: true });
+  announce(`The lunch rush is over. ${score} of ${max} points. Rank: ${en}.`);
+}
+const resultText = () => `Konbini Cloud お弁当づめ ${total().join('/')}\n${done.map((d) => d.map((n) => ['🟥', '🟨', '', '🟩'][n]).join('')).join('\n')}`;
+async function copy() {
+  const text = resultText(), ok = () => { $('.said').textContent = 'Copied. Paste it anywhere.'; announce('Result copied.'); };
+  try { await navigator.clipboard.writeText(text); if (state === 'end') ok(); return; } catch {}
+  if (state !== 'end') return;
+  $('.said').innerHTML = '<label for="result">Copy this text:</label><textarea id="result" readonly></textarea>';
+  const box = $('#result');
+  box.value = text; box.focus(); box.select();
+  let worked = false;
+  try { worked = document.execCommand('copy'); } catch {}
+  if (worked) { ok(); $('[data-do=copy]').focus({ preventScroll: true }); } else announce('The result is selected. Copy it with your keyboard or menu.');
+}
+function again() { seed = seeded ? (seed + 1) >>> 0 : Math.floor(Math.random() * 1e6); startRush(); }
+
+/* ---- input ---- */
+const actions = { start: startRush, close: closeLid, repack, skip, serve, next, again, copy };
+let lastAct = 0;
+screen.addEventListener('click', (e) => {
+  if (performance.now() - ateClick < 80) return; // the click that ends a drag
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  const byKey = e.detail === 0;
+  if (b.dataset.piece) touchPiece(b.dataset.piece, byKey);
+  else if (b.dataset.slot) touchSlot(+b.dataset.slot, byKey);
+  else if (b.dataset.do) { if (e.detail > 1 && performance.now() - lastAct < 400) return; lastAct = performance.now(); actions[b.dataset.do](); } // a double click presses once
+});
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('textarea')) return;
+  if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return e.preventDefault();
+  if (e.key === 'Enter' && !e.target.closest?.('button')) {
+    const b = state === 'start' ? $('[data-do=start]') : state === 'result' ? $('[data-do=next]') : null;
+    if (b) { e.preventDefault(); b.click(); }
+    return;
+  }
+  if (state !== 'pack' && state !== 'repack') return;
+  const here = document.activeElement?.dataset?.slot;
+  if (/^[1-6]$/.test(e.key) && !e.repeat) {
+    const p = rush[turn].hand[e.key - 1];
+    if (held && held !== p) held = null; // a number always picks up, it never swaps
+    touchPiece(p, true);
+  } else if (e.key === 'Backspace') {
+    e.preventDefault();
+    const p = held ?? (here !== undefined ? inside(+here) : undefined);
+    if (p) { if (p in at) takeBack(p); else drop(); }
+  } else if (e.key === 'Escape') { if (held) drop(); } else if (e.key.startsWith('Arrow')) {
+    e.preventDefault();
+    const open = $$('.slot:not(:disabled)');
+    if (here === undefined) return open[0]?.focus({ preventScroll: true });
+    const a = document.activeElement.getBoundingClientRect(), ax = a.x + a.width / 2, ay = a.y + a.height / 2;
+    const [ux, uy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    let to = null, close = 1e9;
+    for (const s of open) {
+      if (s === document.activeElement) continue;
+      const r = s.getBoundingClientRect(), dx = r.x + r.width / 2 - ax, dy = r.y + r.height / 2 - ay, along = dx * ux + dy * uy, off = Math.abs(dx * uy) + Math.abs(dy * ux);
+      if (along > 20 && along + off * 2 < close) { close = along + off * 2; to = s; }
+    }
+    to?.focus({ preventScroll: true });
+  }
+});
+let rewidth = innerWidth;
+addEventListener('resize', () => { // keep spilled food beside the box when the window changes
+  if (rewidth === innerWidth || state !== 'result') return;
+  rewidth = innerWidth;
+  const loose = $$('.cloth .spilled'), land = spots(loose.length);
+  $('.play').classList.toggle('spill', loose.length > 0); loose.forEach((b) => b.classList.toggle('many', !wide() && loose.length > 2));
+  loose.forEach((b, i) => Object.assign(b.style, { left: land[i][0] + 'px', top: land[i][1] + 'px' }));
+});
+showStart();
+</script>
+</html>
