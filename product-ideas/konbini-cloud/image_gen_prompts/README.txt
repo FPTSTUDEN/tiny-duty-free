@@ -47,7 +47,7 @@ Before calling it done:
 These are ways to find an idea, not a checklist to fill. Break one when the board is better for it, but keep the claims true. Do not rework finished boards unless the user asks. The "keep it out of the image" rules are only for generated art; the board can have as much as it needs, while it stays readable.
 
 CARD-REQUIRED BOARDS
-Use this look only for services that need a payment card, such as AWS. Check that on the official site first. Link boards/card-required.css and copy the structure of board 15d.
+Use this look only for services that need a payment card, such as AWS. Check that on the official site first. Link boards/card-required.css and copy the structure of board 15e.
 - A payment card hangs on a dark pegboard: .board is the pegboard, .card sits 20px inside it, .hole is the hook.
 - .stripe: the black magnetic stripe, with the yellow 要カード ("card required") badge and one line on when it starts to bill.
 - .cardrow: gold .chip plus the main free amount as the raised card number (.num), with its unit.
@@ -66,6 +66,7 @@ A guide, not a requirement:
   Do not include: text, logos, watermark, anything else to avoid
 
 PROMPTS AND BOARDS
+Replaced boards are in boards/archive: 07, 08, 09, 15, 15c, 15d, 16, 17, 18, 19, 20, 21, 21b, 22, 24.
   vercel_personal_project_chocolate.txt   boards 01, 04
   vercel_personal_project_it_works.txt    board 04 (alternate take)
   vercel_personal_project_building.txt    board 04 (alternate take)
@@ -84,8 +85,8 @@ PROMPTS AND BOARDS
   dynamodb_key_tin.txt                    board 16b
   sns_party_popper.txt                    board 17b
   cloudfront_corn_soup.txt                boards 18, 18b
-  cognito_face_pass_mask.txt              board 19
-  step_functions_candy_kit.txt            board 20
+  cognito_face_pass_mask.txt              boards 19, 19b
+  step_functions_candy_kit.txt            boards 20, 20b
   sqs_tissue_box.txt                      board 21
   sqs_leave_it_gummy.txt                  board 21c
   cloudwatch_not_looking.txt              board 22b
