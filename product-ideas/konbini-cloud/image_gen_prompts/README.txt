@@ -106,6 +106,9 @@ Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12. Render them with t
   cloud_run_heat_it_up.txt                board 25
   render_one_minute_server.txt            board 26
   firebase_shoulder_tap.txt               board 27
+  resend_letter_senbei.txt                board 28
+  sentry_found_it_plaster.txt             board 29
+  turnstile_no_pick_chocolate.txt         board 30
 No prompt yet: boards 10, 10b, 11, 12
 No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24 (drawn in SVG)
 Prompt not written yet: board 21b

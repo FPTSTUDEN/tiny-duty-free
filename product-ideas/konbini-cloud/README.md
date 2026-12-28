@@ -2,7 +2,7 @@
 
 Imaginary Japanese convenience store products inspired by cloud services with free tiers, designed as packaging.
 
-Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlify, GitHub Actions, Neon, Gemini API, Groq, Google Cloud Run, Render, Firebase Cloud Messaging and AWS (Lambda, DynamoDB, SNS, CloudFront, Cognito, Step Functions, SQS, CloudWatch, EventBridge Scheduler, X-Ray).
+Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues, Turnstile), Supabase, Netlify, GitHub Actions, Neon, Gemini API, Groq, Google Cloud Run, Render, Firebase Cloud Messaging, Resend, Sentry and AWS (Lambda, DynamoDB, SNS, CloudFront, Cognito, Step Functions, SQS, CloudWatch, EventBridge Scheduler, X-Ray).
 
 ## What's here
 
