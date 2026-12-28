@@ -347,19 +347,37 @@ dialog.card::backdrop{background:#2b1322a6}
 .duo.tri .btn{min-height:50px}
 @media(min-width:600px){.duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));min-width:430px}.duo.tri .btn{min-height:66px;padding-inline:8px}}
 @media(max-width:599px){.recs.six{grid-template-columns:repeat(3,minmax(0,1fr))}.howto .duo.tri{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.duo.tri .btn{padding-inline:2px}.duo.tri .btn b{font-size:15px}.duo.tri .btn small{font-size:12.5px}}
+.board{position:relative;display:grid;background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 18px),repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 18px),var(--lac);border:4px solid var(--ink);border-radius:10px;box-shadow:inset 0 0 0 3px var(--rim),4px 5px 0 var(--shade);height:134px;overflow:hidden}
+.bf{min-width:0;min-height:0;overflow:hidden;position:relative}.bf>svg{position:absolute;inset:0;display:block}.bf p{color:#fff;font-weight:900;font-size:15px;text-align:center;position:absolute;inset:0;display:grid;place-items:center;padding:0 14px}
+.key{display:none;position:absolute;left:14px;top:9px;gap:16px;color:#fff;font-weight:900;font-size:13px;z-index:1}.key span{display:flex;align-items:center;gap:6px}.key i{width:26px;border-top:3px solid #fff}.key .lk{border-top-style:dashed}
+.none .key{display:none!important}
+.ln path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}.ln .late{stroke-dasharray:5 7}.ln .tip{fill:#fff;stroke:none}.ln .sub{fill:#ffd23d;stroke:var(--ink);stroke-width:1.5}
+.ln.miss path{stroke:#ffb3a1;stroke-dasharray:5 7}.ln.miss .tip{fill:#ffb3a1;stroke:none}
+.wrap{fill:#ffffff1c;stroke:#ffd23d;stroke-width:2.5;stroke-dasharray:7 5}.wrap.miss{stroke:none;fill:none}
+.nd{fill:#fff9ec;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.nl,.lt{font-family:var(--z);font-weight:900;fill:#fff;text-anchor:middle}.nl[text-anchor=start]{text-anchor:start}.lt{fill:#ffd23d}
+.hole{fill:#ffffff24;stroke:#ffb3a1;stroke-width:3;stroke-dasharray:7 6}.q{font-family:var(--d);fill:#fff;text-anchor:middle}
+.idle{opacity:.55}.bd{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.dot{fill:#ffd23d;stroke:var(--ink);stroke-width:2;offset-rotate:0deg;animation:go 2.2s calc(var(--i)*.22s) 3 ease-in-out both}.dot.off{fill:#ff8a70}.dot.crush{animation-iteration-count:1}.dot.slow{animation-duration:5s;animation-iteration-count:1}
+@keyframes go{from{offset-distance:0}}
+.rp.flow{background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 18px),repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 18px),var(--lac);height:min(240px,30vh);min-height:130px}
+@media(min-width:600px){.board{height:170px}}
+@media(max-width:899px) and (min-height:600px){.board{position:sticky;bottom:69px;z-index:4}}
+@media(max-width:599px){.ln .late,.ln.miss path{stroke-dasharray:.5 5.5}.ap .fh{min-height:76px}.mi{min-height:66px;padding-block:2px}}
+@media(max-width:899px),(max-height:599px){.mi .tick{right:auto;left:3px;top:3px}}
 @media(max-height:779px) and (max-width:899px){.mi{min-height:66px;padding-block:2px}.ap .fh{min-height:76px}.ap{gap:5px}}
 @media(min-width:900px) and (min-height:600px){
- .ap{height:auto;min-height:calc(100svh - 32px);grid-template:auto minmax(0,1fr) auto/clamp(230px,22vw,350px) minmax(0,1fr)}
- .ap .fh{grid-area:1/1/4/2}
+ .board{grid-area:3/2;border-width:5px;height:clamp(178px,27vh,290px)}.board .key{display:flex}
+ .ap{height:auto;min-height:calc(100svh - 32px);gap:12px 22px;grid-template:auto minmax(min-content,1fr) auto auto/clamp(230px,22vw,350px) minmax(0,1fr)}
+ .ap .fh{grid-area:1/1/5/2}
  .wl{grid-area:1/2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
- .wish{border-width:4px;padding:8px 12px 10px;font-size:clamp(16px,1.35vw,21px);min-height:92px;align-content:center}.wish small{font-size:clamp(14px,1.1vw,17px);margin-top:3px}
+ .wish{border-width:4px;padding:8px 12px 10px;font-size:clamp(16px,1.35vw,21px);min-height:72px;align-content:center}.wish small{font-size:clamp(14px,1.1vw,17px);margin-top:3px}
  .menu{grid-area:2/2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-auto-rows:auto;grid-template-rows:minmax(0,1fr);gap:10px;padding:14px 10px 10px;border-width:5px}
- .mi{grid-template:minmax(60px,1fr) auto minmax(150px,auto)/minmax(0,1fr);justify-items:center;text-align:center;padding:26px 10px 12px;gap:8px;border-width:4px}
- .mi>svg:not(.tick){grid-row:auto;width:min(100%,190px);height:100%;min-height:0}
+ .mi{grid-template:minmax(56px,1fr) auto minmax(118px,auto)/minmax(0,1fr);justify-items:center;text-align:center;padding:14px 10px 8px;gap:7px;border-width:4px}
+ .mi>svg:not(.tick){grid-row:auto;width:min(100%,190px);height:0;min-height:100%}
  .mn{flex-direction:column;gap:3px}.mn .name{font-size:clamp(15px,1.25vw,19px)}.mn em{font-size:clamp(14px,1.1vw,17px)}
  .mf{font-size:clamp(14.5px,1.15vw,18px);line-height:1.3}.mf span+span{border-top:2px dotted #c79d6d;margin-top:6px;padding-top:6px}
  .mi kbd{display:block;position:absolute;left:9px;top:5px;font:900 14px/1.2 var(--z);color:#6d3b18}.mi .tick{width:30px;height:30px}
- .ago{grid-area:3/2}.ago p{font-size:18px;padding:12px 16px 14px}.ago .btn{min-height:66px;min-width:200px}.ago .btn b{font-size:22px}
+ .ago{grid-area:4/2}.ago p{font-size:18px;padding:12px 16px 14px}.ago .btn{min-height:66px;min-width:200px}.ago .btn b{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -1275,17 +1293,118 @@ function judge2(id, t) { // stops at the first wish that fails, the way a day wo
 }
 const traysOf = (id) => { const m = JOBS2[id][1], all = []; for (let b = 1; b < 1 << m.length; b++) all.push(m.filter((_, i) => b >> i & 1)); return all.filter((t) => t.length <= 4); };
 const spare = (id, t) => t.filter((s) => judge2(id, t.filter((x) => x !== s)).ok);
+/* ---- the flow board: draws how a request travels through the tray. An arrow is a claim, so wire() only draws links the real services have ---- */
+const SHAPE = { workers: 'box', lambda: 'box', supabase: 'box', queues: 'pipe', sqs: 'pipe', d1: 'can', dynamo: 'can', neon: 'can', sns: 'fan', steps: 'hex' };
+function wire(id, t, gap) { // gap: 'code' | 'out' | 'loop', the empty place to show after a miss
+  const E = [], hole = { k: 'gap' }, N = (s, k = s) => ({ s, k }), link = (a, b, later, loop) => E.push({ a, b, later: !!later, loop });
+  const a = any(t, ...COOKS), q = any(t, 'queues', 'sqs');
+  if (!a) return { cols: [[{ k: 'u' }], ...(gap ? [[hole]] : []), ...(t.length > 3 ? [t.slice(0, 2), t.slice(2)] : t.map((s) => [s])).map((c) => c.map((s) => ({ ...N(s), idle: 1 })))], E: gap ? [{ a: 'u', b: 'gap' }] : [] };
+  const job = id === 'zine' && t.includes('lambda') ? 'lambda' : a, twin = id === 'alumni' && t.includes('workers') && t.includes('lambda');
+  const cols = [[{ k: 'u' }], [N(a, 'a')]], idleQ = id === 'festival' && q && t.includes('dynamo'); // the map is read straight from DynamoDB
+  let from = ['a'], later = 0;
+  link('u', 'a');
+  if (twin) { cols[1].push(N('lambda', 'a2')); link('u', 'a2'); from.push('a2'); }
+  if (idleQ) cols[1].push({ ...N(q), idle: 1 });
+  else if (q) {
+    cols.push([N(q)]); link('a', q); later = 1; from = [q];
+    if (!t.includes('steps') || q === 'queues') { cols.push([N(job, 'b')]); link(q, 'b', 1); from = ['b']; } // SQS can start Step Functions itself; Queues needs a consumer
+  }
+  if (t.includes('steps')) { cols.push([N('steps'), N(job, 'c')]); link(from[0], 'steps', later); link('steps', 'c', 1, id === 'trip' ? 'undo' : 'retry'); from = ['c']; later = 1; }
+  else if (job !== a && !q) { cols.push([N(job, 'c')]); link('a', 'c', 1); from = ['c']; later = 1; }
+  const outs = t.filter((s) => s !== a && (NOTEBOOKS.includes(s) || s === 'sns')).map((s) => N(s));
+  if (gap === 'loop') { cols.find((c) => c.some((n) => n.k === from[0])).unshift(hole); link('gap', from[0], 1, '?'); }
+  if (gap === 'out') outs.push(hole);
+  if (outs.length) { cols.push(outs); outs.forEach((o) => from.forEach((f) => link(f, o.k, later))); }
+  return { cols, E };
+}
+function notesOf(id, t) { // links that need an extra piece the board has no room to draw
+  const { cols, E } = wire(id, t), by = Object.fromEntries(cols.flat().map((n) => [n.k, n.s])), out = new Set();
+  for (const { a, b } of E) {
+    const [x, y] = [by[a], by[b]];
+    if (y === 'd1' && x !== 'workers') out.add(`${plain(x)} reaches D1 through a small Worker.`);
+    if (x === 'sqs' && y === 'steps') out.add('EventBridge Pipes links SQS to Step Functions.');
+    if (x === 'sqs' && y === 'workers') out.add('Workers has to check SQS on a timer.');
+    if (x === 'steps' && y === 'workers') out.add('Step Functions calls Workers by its URL.');
+  }
+  return out.size > 1 ? 'SQS needs EventBridge Pipes here, and Workers is called by URL.' : [...out].join('');
+}
+const nodeName = (n) => n.k === 'u' ? 'Users' : n.k === 'gap' ? 'something missing' : plain(n.s);
+function readFlow(id, t) { // the same picture in words
+  const { cols, E } = wire(id, t), by = Object.fromEntries(cols.flat().map((n) => [n.k, n])), idle = cols.flat().filter((n) => n.idle).map(nodeName);
+  return [...E.map((e) => `${nodeName(by[e.a])} to ${nodeName(by[e.b])}${e.later ? ', later' : ''}`), ...(idle.length ? [`${list(idle)} not connected`] : [])].join('; ') + '.';
+}
+function drawFlow(box, id, t, res) { // res: [ok, kind, dishes, gap]
+  const W = box.clientWidth, H = box.clientHeight;
+  if (!W || !H) return;
+  const [ok, kind, dishes = [], gap] = res ?? [], { cols, E } = wire(id, t, gap), n = cols.length, rows = Math.max(...cols.map((c) => c.length)), loops = E.some((e) => e.loop);
+  const roomy = H > 150 && W > 480, fs = roomy ? 15 : 12, side = rows === 3, uw = roomy ? 44 : 32, end = side ? fs * 6.6 : cols.at(-1).some((x) => x.s === 'sns') ? fs * 1.9 : 4;
+  const pitch = Math.min(roomy ? 190 : 104, (W - 12 - uw - end) / Math.max(n - .5, 1)), nw = Math.min(roomy ? 112 : 58, pitch - (roomy ? 34 : 17));
+  const cell = (H - 8) / rows, nh = Math.min(roomy ? 78 : 42, nw * .8, side ? cell - (cols.slice(0, -1).some((c) => c.length > 1) ? fs + 10 : 8) : loops ? (H - 2 * fs - (roomy ? 68 : 42)) / 2 : rows === 2 ? (H - 2 * fs - 34) / 2 : H - fs - 26);
+  const used = uw / 2 + pitch * (n - 1) + nw / 2 + end, x0 = (W - used) / 2 + uw / 2, P = {};
+  cols.forEach((c, i) => c.forEach((x, j) => {
+    const looped = c.length === 2 && E.some((e) => e.loop && (e.a === x.k || e.b === x.k)), gapY = looped ? nh / 2 + (roomy ? 17 : 9) : 0;
+    P[x.k] = { ...x, x: x0 + i * pitch, y: looped ? H / 2 + (j ? gapY : -gapY) : side ? 4 + cell * (j + .5 + (rows - c.length) / 2) : H / 2 + (c.length === 2 ? (j ? 1 : -1) * (nh / 2 + fs / 2 + 5) - fs / 2 : -fs / 2), up: looped && !j };
+  }));
+  const f = (v) => v.toFixed(1), half = (p) => p.k === 'u' ? uw / 2 : nw / 2;
+  const seg = (e) => { const a = P[e.a], b = P[e.b], x1 = a.x + half(a), x2 = b.x - half(b) - 7, m = (x1 + x2) / 2; return `M${f(x1)} ${f(a.y)}C${f(m)} ${f(a.y)} ${f(m)} ${f(b.y)} ${f(x2)} ${f(b.y)}`; };
+  const tip = (x, y, r) => `<path class="tip" transform="translate(${f(x)} ${f(y)}) rotate(${r})" d="M2 0L-8 -5.5V5.5z"/>`;
+  const lines = E.map((e) => {
+    const a = P[e.a], b = P[e.b], miss = e.a === 'gap' || e.b === 'gap' ? ' miss' : '';
+    if (!e.loop) return `<g class="ln${miss}"><path class="${e.later ? 'late' : ''}" d="${seg(e)}"/>${tip(b.x - half(b) - 4, b.y, 0)}</g>`;
+    const y1 = a.y + nh / 2, y2 = b.y - nh / 2, d = nw * .32;
+    return `<rect class="wrap${miss}" x="${f(a.x - nw / 2 - 7)}" y="${f(a.y - nh / 2 - 6)}" width="${f(nw + 14)}" height="${f(b.y - a.y + nh + 12)}" rx="9"/><g class="ln${miss}"><path d="M${f(a.x - d)} ${f(y1)}V${f(y2 - 6)}M${f(a.x + d)} ${f(y2)}V${f(y1 + 6)}"/>${tip(a.x - d, y2 - 3, 90)}${tip(a.x + d, y1 + 3, -90)}</g>${roomy && !miss ? `<text class="lt" x="${f(a.x)}" y="${f((y1 + y2) / 2 + 5)}" font-size="${fs}">${e.loop}</text>` : ''}`;
+  }).join('');
+  const w = nw / 2, h = nh / 2, ry = Math.min(9, nh * .15), out = {
+    box: `<rect x="${-w}" y="${-h}" width="${nw}" height="${nh}" rx="8"/>`,
+    pipe: `<path d="M${-w + ry} ${-h}H${w - ry}A${ry} ${h} 0 0 1 ${w - ry} ${h}H${-w + ry}A${ry} ${h} 0 0 1 ${-w + ry} ${-h}z"/><path fill="none" d="M${w - ry} ${-h}A${ry} ${h} 0 0 0 ${w - ry} ${h}"/>`,
+    can: `<path d="M${-w} ${-h + ry}A${w} ${ry} 0 0 1 ${w} ${-h + ry}V${h - ry}A${w} ${ry} 0 0 1 ${-w} ${h - ry}z"/><path fill="none" d="M${-w} ${-h + ry}A${w} ${ry} 0 0 0 ${w} ${-h + ry}"/>`,
+    fan: `<path d="M${-w} ${-h}H${w * .62}L${w} 0L${w * .62} ${h}H${-w}z"/>`,
+    hex: `<path d="M${-w + 9} ${-h}H${w - 9}L${w} 0L${w - 9} ${h}H${-w + 9}L${-w} 0z"/>`,
+  };
+  const nodes = Object.values(P).map((p) => {
+    const at = `transform="translate(${f(p.x)} ${f(p.y)})"`;
+    const label = (s) => side && cols.at(-1).some((x) => x.k === p.k) ? `<text class="nl" x="${f(w + 7)}" y="${fs * .36}" font-size="${fs}" text-anchor="start">${s}</text>` : `<text class="nl" y="${f(p.up ? -h - 11 : (p.k === 'u' ? uw * .62 : h + (loops && p.k === 'c' ? 6 : 0)) + fs + 1)}" font-size="${fs}">${s}</text>`;
+    if (p.k === 'u') return `<g ${at}><g class="nd" transform="scale(${uw / 44})"><path fill="#e8674f" d="M-19 26V14Q-19 0 0 0T19 14V26z"/><circle cy="-11" r="14" fill="#ffe3c9"/><path fill="#2b1322" stroke="none" d="M-14 -12Q-13 -27 0 -27T14 -12Q6 -19 -14 -12z"/></g>${label('Users')}</g>`;
+    if (p.k === 'gap') return `<g ${at}><rect class="hole" x="${-w}" y="${-h}" width="${nw}" height="${nh}" rx="8"/><text class="q" y="${f(nh * .22)}" font-size="${f(nh * .62)}">?</text></g>`;
+    const top = SHAPE[p.s] === 'can' ? ry : 0, aw = nw - (SHAPE[p.s] === 'box' ? 10 : 20), ah = nh - 8 - top, fx = side ? w + 7 + fs * 2.6 : w + 3;
+    const fan = p.s === 'sns' ? `<g class="ln">${[-1, 0, 1].map((d) => `<path class="late" d="M${f(fx)} 0L${f(fx + fs)} ${f(d * h * .7)}"/><circle class="sub" cx="${f(fx + fs + 2)}" cy="${f(d * h * .7)}" r="3.5"/>`).join('')}</g>` : '';
+    return `<g ${at} class="${p.idle ? 'idle' : ''}" data-node="${p.k}">${fan}<g class="nd">${out[SHAPE[p.s]]}</g><svg x="${f(-aw / 2)}" y="${f(-ah / 2 + top * .7)}" width="${f(aw)}" height="${f(ah)}" viewBox="0 0 160 120" overflow="visible"><g stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">${FOOD[p.s].art}</g></svg>${label(p.s === 'steps' && !p.up && pitch < 90 ? `Step<tspan x="0" dy="${fs}">Functions</tspan>` : plain(p.s))}</g>`;
+  }).join('');
+  let dots = '', badge = '';
+  if (res) {
+    const keyOf = (s) => Object.values(P).filter((p) => p.s === s && !p.idle).at(-1)?.k, hit = gap ? ['gap'] : [...new Set(dishes.map(keyOf).filter(Boolean))];
+    badge = hit.map((k) => { const p = P[k], r = roomy ? 13 : 9; return `<g class="bd" transform="translate(${f(p.x + w - 2)} ${f(p.y - h)}) scale(${r / 13})">${kind === 'slow' ? '<circle r="13" fill="#fff"/><path d="M0 -7V0H5"/>' : `<circle r="13" fill="${ok ? '#1f7a45' : '#c4230f'}"/><path stroke="#fff" stroke-width="3.6" d="${ok ? 'M-6 0l4 5 8-9' : 'M-5 -5L5 5M5 -5L-5 5'}"/>`}</g>`; }).join('');
+    let k = gap === 'loop' ? E.find((e) => e.a === 'gap').b : hit.at(-1), way = [];
+    for (let e; k && k !== 'u' && (e = E.find((x) => x.b === k && x.a !== 'gap')); k = e.a) way.unshift(e);
+    const path = way.map((e, i) => e.loop ? `L${f(P[e.a].x)} ${f(P[e.a].y)}L${f(P[e.b].x)} ${f(P[e.b].y)}` : i ? seg(e).replace('M', 'L') : seg(e)).join('');
+    const c = { walk: 1, slow: 1, line: 5, crush: 5, refuse: 2, double: 2 }[kind];
+    if (path) dots = Array.from({ length: c }, (_, i) => { const back = kind === 'crush' ? 6 + i * 11 : kind === 'refuse' && i ? Math.min(30, pitch * .3) : 0; return `<circle class="dot ${kind}${kind === 'refuse' && i ? ' off' : ''}" r="${roomy ? 7 : 5}" style="offset-path:path('${path}');offset-distance:calc(100% - ${f(back)}px);--i:${i}"/>`; }).join('');
+  }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true">${lines}${dots}${nodes}${badge}</svg>`;
+}
+let seen = null; // the last result, kept on the board until the tray changes
+const gapOf = (id, r) => { const [ok, kind, dishes] = r.out.at(-1); return ok || r.at === -2 ? '' : r.at < 0 ? 'code' : !['walk', 'double'].includes(kind) || dishes.includes('supabase') ? '' : (id === 'trip' && r.at === 0) || (id === 'zine' && r.at === 1) ? 'loop' : 'out'; };
+function showBoard() {
+  const b = $('.board'), id = APS[ap];
+  if (!b) return;
+  b.classList.toggle('none', !menu.length);
+  b.setAttribute('aria-label', menu.length ? `Flow: ${readFlow(id, menu)}` : 'Flow: empty.');
+  if (menu.length) drawFlow($('.bf', b), id, menu, seen); else $('.bf', b).innerHTML = '<p>Pick a service and its path appears here.</p>';
+}
+
 let ap = 0, menu = [], tries = 0, marks = [], stamps = [], apDone = false;
 try { apDone = localStorage.getItem(ASTORE) === '1'; } catch {}
 function openAp() { ap = 0; stamps = []; showAp(); }
 function showAp() {
   const id = APS[ap], [line, dishes, wishes] = JOBS2[id];
-  state = 'ap'; hints.hidden = true; menu = []; tries = 0; marks = []; running++;
+  state = 'ap'; hints.hidden = true; menu = []; tries = 0; marks = []; seen = null; running++;
   screen.innerHTML = `<section class="fd ap" aria-label="Apprentice shift, customer ${ap + 1} of ${APS.length}">
     <div class="fh" tabindex="-1"><div class="who">${personOf(SAY[id][0])}</div><div class="fsay"><p class="fn"><span lang="ja">見習い</span> Apprentice <b>${ap + 1}/${APS.length}</b></p><p class="fq">“${line}”</p></div><button type="button" class="btn alt quit" data-do="home" aria-label="Leave the apprentice shift"><b aria-hidden="true">✕</b></button></div>
     <div class="wl" role="group" aria-label="What they want. Press one for a question to think about.">${wishes.map(([w, q], i) => `<button type="button" class="wish" data-wish="${i}" aria-expanded="false"><i class="wm">${TODO}</i><span><b>${w}</b><small hidden>${q}</small></span><i class="wq" aria-hidden="true">?</i></button>`).join('')}</div>
     <div class="menu" role="group" aria-label="Menu">${dishes.map((s, i) => { const [role, ...facts] = FACTS[s]; return `<button type="button" class="mi" data-mi="${s}" aria-pressed="false"><kbd aria-hidden="true">${i + 1}</kbd>${food(s)}<span class="mn">${nameTag(s)}<em>${role}</em></span><span class="mf">${facts.map((f) => `<span>${f}</span>`).join('')}</span><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M3 10.5l5 5L17 5"/></svg></button>`; }).join('')}</div>
+    <div class="board none" role="img"><div class="key" aria-hidden="true"><span><i></i>Users wait</span><span><i class="lk"></i>Later</span></div><div class="bf"></div></div>
     <div class="ago"><p>Pick the services that make it work.</p>${button('serve2', '配膳', 'Serve')}</div></section>`;
+  showBoard();
   scrollTo(0, 0); $('.fh').focus({ preventScroll: true });
   announce(`Customer ${ap + 1} of ${APS.length}. ${line} They want: ${wishes.map((w) => w[0]).join('. ')}.`);
 }
@@ -1294,10 +1413,11 @@ function pick2(s) {
   if (state !== 'ap') return;
   const off = menu.includes(s), say = $('.ago p');
   if (!off && menu.length === 4) { say.textContent = 'The tray holds four. Take one off first.'; return announce(say.textContent); }
-  menu = JOBS2[APS[ap]][1].filter((x) => x === s ? !off : menu.includes(x)); marks = []; setMarks();
+  menu = JOBS2[APS[ap]][1].filter((x) => x === s ? !off : menu.includes(x)); marks = []; seen = null; setMarks(); showBoard();
   const b = $(`[data-mi=${s}]`); b.setAttribute('aria-pressed', !off);
-  say.textContent = menu.length ? `On the tray: ${list(menu.map(plain))}.` : 'Pick the services that make it work.';
-  announce(`${plain(s)} is ${off ? 'off' : 'on'} the tray.`);
+  const note = menu.length ? notesOf(APS[ap], menu) : '';
+  say.textContent = note || (menu.length ? `On the tray: ${list(menu.map(plain))}.` : 'Pick the services that make it work.');
+  announce(`${plain(s)} is ${off ? 'off' : 'on'} the tray.${menu.length ? ` ${readFlow(APS[ap], menu)} ${note}` : ''}`);
 }
 function think(i) {
   $$('.wish').forEach((w, n) => { const open = n === i && w.getAttribute('aria-expanded') === 'false'; w.setAttribute('aria-expanded', open); $('small', w).hidden = !open; if (open) announce(`Think: ${JOBS2[APS[ap]][2][n][1]}`); });
@@ -1307,7 +1427,9 @@ function serveAp() {
   if (!menu.length) { const p = $('.ago p'); p.textContent = 'The tray is empty. Pick a dish first.'; return announce(p.textContent); }
   const id = APS[ap], r = judge2(id, menu), wishes = JOBS2[id][2];
   tries++; marks = r.at === -1 ? [] : r.out.map((o) => o[0]); setMarks();
-  const last = r.out.at(-1), [, kind, dishes, words] = last, pic = `<div class="rp" style="--sky:#bfe3ee">${scene({ kind, ok: last[0], dishes: dishes.filter(Boolean), time: TIMES[1] })}</div>`;
+  const last = r.out.at(-1), [, kind, dishes, words] = last, pic = '<div class="rp flow"><div class="bf" style="height:100%"></div></div>';
+  seen = r.ok ? [1, kind, [...new Set(r.out.flatMap((o) => o[2]))].filter(Boolean)] : [0, kind, dishes.filter(Boolean), gapOf(id, r)];
+  showBoard();
   if (!r.ok) {
     const [w, q] = r.at < 0 ? LAZY : wishes[r.at];
     book1.innerHTML = `${pic}<div class="rt"><h2 id="rh"><small>${w}</small>${words}</h2><p class="th"><b lang="ja">考えよう</b>${q}</p><button type="button" class="btn" data-do="gotit"><b lang="ja">もう一回</b><small>Change the tray</small></button></div>`;
@@ -1320,7 +1442,7 @@ function serveAp() {
     book1.innerHTML = `${pic}<div class="rt"><div class="aw">${SEAL[lean ? 'perfect' : 'good']}<h2 id="rh"><small lang="ja">${lean ? '花丸！' : 'よくできました'}</small>${lean ? 'Nothing missing, nothing to spare.' : 'It works.'}</h2></div><ul>${r.out.map((o) => `<li>${YES}<span>${o[3]}</span></li>`).join('')}</ul>${left ? `<p class="th">${left}</p>` : ''}${other ? `<p class="real">Also works: ${other.map(plain).join(' + ')}</p>` : ''}<button type="button" class="btn" data-do="gotit">${ap + 1 < APS.length ? '<b lang="ja">次のお客さん</b><small>Next customer</small>' : '<b lang="ja">店じまい</b><small>Finish</small>'}</button></div>`;
     announce(`It works. ${r.out.map((o) => o[3]).join(' ')} ${left}`);
   }
-  book1.showModal(); book1.scrollTop = 0; $('[data-do=gotit]').focus({ preventScroll: true });
+  book1.showModal(); book1.scrollTop = 0; drawFlow($('.bf', book1), id, menu, seen); $('[data-do=gotit]').focus({ preventScroll: true });
 }
 function afterCard() {
   if (state === 'ap') { $('[data-do=serve2]').focus({ preventScroll: true }); return; }
@@ -1394,7 +1516,7 @@ addEventListener('keydown', (e) => {
     to?.focus();
   }
 });
-const relink = () => { if (state === 'pick' && $('.links')) drawLinks(cancels(onTray(), O[now()])); };
+const relink = () => { if (state === 'ap' || state === 'apwon') { showBoard(); if (book1.open && $('.bf', book1)) drawFlow($('.bf', book1), APS[ap], menu, seen); } if (state === 'pick' && $('.links')) drawLinks(cancels(onTray(), O[now()])); };
 addEventListener('resize', relink); document.fonts?.ready.then(relink);
 if (location.hash === '#first') openFirst(); else if (location.hash === '#second') openAp(); else showStart();
 </script>

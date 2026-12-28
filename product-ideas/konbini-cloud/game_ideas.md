@@ -49,4 +49,5 @@ Leftovers Kitchen shows that a service has many uses, but still matches them to 
 - Keywords are plain-text rules, not made-up stats. They move four small meters (Scale, Reliability, Speed, Simplicity; 0 to 3 pips), and every change shows its reason. The pips are the game's own scale.
 - Each customer wants different things, so the best tray for one is wrong for another. Several trays can work, and the result shows what yours gave up. This absorbs idea 5.
 - Three modes. **First day** shows each cause happening. **Apprentice** says only how each dish works ("Runs one query at a time") and asks questions, so players work out the effect. **Full shift** has the keywords and meters.
+- Apprentice draws the tray as a flow diagram. Shapes show roles, solid lines mean users wait, and dashed lines mean later. Every arrow is a claim about the real services, so `wire()` only draws links that exist. A missing part shows as **?**, and only after a miss.
 - Wording uses the real terms (compute, queue, cold start, retries), each with a short plain explanation. The food is only the look.
