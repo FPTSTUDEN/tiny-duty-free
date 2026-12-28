@@ -19,3 +19,21 @@ Follow-ups to `game.html` (Night Shift, guess the service). In these the player 
 
 - One app grows from 10 users to a million. Swap services as they hit their free limits.
 - Teaches free tiers best, but depends on many exact limits that can change, so they would need regular checking.
+
+## Services are more than their advertised job
+
+Pack the Bento has one best answer per job. These takes reward creative uses instead. The uses below are from memory: check each in the official docs before building.
+
+### 4. 残りものキッチン / Leftovers Kitchen (built: `kitchen.html`)
+
+- The fridge holds only 3 services, but the customer needs 5 jobs done. Each service has several "recipes" (uses), so one can cover more than one job.
+- Example: with Lambda, DynamoDB and SQS, DynamoDB can remember orders, stop a seat being sold twice (conditional writes) and forget old sessions (TTL). SQS can hold the rush and delay a reminder.
+- Any combination that works is accepted. Bonus for using fewer services, and for finding unusual recipes, which are collected in a 裏メニュー (secret menu) book.
+
+### 5. 好みの味 / To Taste
+
+- No right answers, only trade-offs: cost, effort, speed. The same box is judged by different customers, such as a student with ¥0 and a shop that can't go down.
+
+### 6. 無茶ぶり定食 / The Impossible Order
+
+- You are dealt an odd service for the job and must make it work by choosing the right tricks. Then you see what it cost you, and whether anyone would really do it.
