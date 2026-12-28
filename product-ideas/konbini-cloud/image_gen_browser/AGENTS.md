@@ -14,7 +14,7 @@ Run from this folder. Needs Playwright installed globally (`npm i -g playwright`
 Helper scripts:
 
 - `node generate.cjs <prompt.txt> <ratio>`: fill in the form and check every setting. This is a dry run. Add `--go` to generate once, after the user has approved the cost.
-- `node cutout.cjs <image> <output.png>`: remove a flat background. Add `--shadow` if the image has shadows on the background.
+- `node cutout.cjs <image> <output.png>`: remove a flat background. Add `--shadow` if the image has shadows on the background, or `--clean` to drop loose bits such as a fake watermark. Then look at the result on a bright color like magenta: gaps in dark straps and hair don't show on a dark board.
 - `node render-board.cjs <board name>`: update a board's preview after editing it.
 - `node mockup-can.cjs <board name> <output.png>`: wrap a tall board around a 250ml can.
 - `node mockup-packet.cjs <board name> <output.png>`: print a board on a flat sachet. Works best on boards with a sunburst, like 08d; others are untested.
@@ -57,6 +57,8 @@ const { connect } = require('./browser.cjs'); // use the full path from another 
 4. Fill in the form, read the values back from the page, and get approval (rule 2).
 5. Generate once and wait. If the result is unclear, check the task list before retrying, so credits aren't spent twice.
 6. Show the results to the user. Download only the ones they pick, to `../assets/`, named after the product. Don't overwrite existing files.
+
+If you edit a prompt that is still in the form, `generate.cjs` stops with "No tab holds one of our prompts", because the old wording no longer matches a file. Put the old and new versions in one temporary folder and run it on the new one from there. Only do this when you know the form is yours.
 
 ## PixAI page notes
 
