@@ -1,9 +1,12 @@
 # PixAI image map
 
-Which board each PixAI set belongs to, so later sessions only need to check new images. IDs are the first 8 characters of the set's first thumbnail. Last checked 2026-12-27, newest first.
+Which board each PixAI set belongs to, so later sessions only need to check new images. IDs are the first 8 characters of the set's first thumbnail. Last checked 2026-12-28, newest first.
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `b7c31be9` | Young man in a lab coat lifting a candy ribbon, tongue out | 20b Step Functions | **Image 2 used** as `assets/candy-procedure.png` |
+| `0344648b` | Stern older man in a lab coat stirring candy | 20 Step Functions | Rejected: looks like a Western comic. The prompt now opens with "cute young adult anime man" |
+| `50a8435e` | Woman in a bathrobe and sheet mask showing a pass | 19b Cognito | **Image 4 used** as `assets/face-pass-vip.png` (lanyard and hair restored after the cut-out) |
 | `e8ef38aa` | Young man laughing at his phone, mug held out behind him | 22b CloudWatch | **Image 3 used** as `assets/milk-not-looking.png` (steam and sparkles removed, mug recolored yellow) |
 | `6be256c1` | Fish doctor pointing with red chopsticks | 24b X-Ray | **Image 4 used** as `assets/fish-doctor.png` |
 | `ca976cfe` | Soup auntie in the usual anime style, arm reaching left | 18b CloudFront | Image 1 saved as `assets/soup-auntie-v2.png` (steam removed). **Not on the board yet**; prompt `cloudfront_soup_auntie.txt` |
@@ -44,7 +47,7 @@ As of 2026-12-27:
 - **Board 08c (robot ramune):** the prompt is written but not generated. The user preferred an idea with a person in it, which became 08d.
 - **Boards 07, 08, 09 and 10 to 14:** no final art chosen.
 - **Boards 15b, 16b and 17b (AWS):** final art is in. Boards 15 to 17 are drawn in SVG and need no art.
-- **Boards 18 to 21 (AWS CloudFront, Cognito, Step Functions, SQS):** the prompts are written but not generated.
+- **Boards 18b, 19b, 20b and 21c (AWS):** final art is in.
 - **Product mockups:** the energy drink can, hand warmer packet, chocolate box and bento box are done, in `mockups/`. The ramune box needs art for board 08c first.
 
 ## Making images easy to cut out
