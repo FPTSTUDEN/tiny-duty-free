@@ -4,6 +4,7 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `ca976cfe` | Soup auntie in the usual anime style, arm reaching left | 18b CloudFront | Image 1 saved as `assets/soup-auntie-v2.png` (steam removed). **Not on the board yet**; prompt `cloudfront_soup_auntie.txt` |
 | `43df41e3` | Woman chewing, pointing at the floor | 21c SQS | **Image 4 used** as `assets/gummy-lounger.png` (candy removed; the board draws a sign over the box in her lap) |
 | `dbd4171d` | Soup auntie offering a can, "Flat Vintage Poster" LoRA | 18b CloudFront | **Image 4 used** as `assets/soup-auntie.png`. Clean cut-out, but this LoRA lost the anime look and reads as a Western comic; the usual two LoRAs are the better choice |
 | `62fc5b9b` | Ramen cook tasting noodles, hand on timer | 08b GitHub Actions | **Image 4 used** as `assets/ramen-taste-test.png` (clock face wiped; the board draws 3:00) |
