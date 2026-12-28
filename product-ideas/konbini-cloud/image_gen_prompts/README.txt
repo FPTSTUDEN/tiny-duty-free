@@ -44,6 +44,15 @@ Before calling it done:
 
 These are ways to find an idea, not a checklist to fill. Break one when the board is better for it, but keep the claims true. Do not rework finished boards unless the user asks. The "keep it out of the image" rules are only for generated art; the board can have as much as it needs, while it stays readable.
 
+CARD-REQUIRED BOARDS
+Use this look only for services that need a payment card, such as AWS. Check that on the official site first. Link boards/card-required.css and copy the structure of board 15d.
+- A payment card hangs on a dark pegboard: .board is the pegboard, .card sits 20px inside it, .hole is the hook.
+- .stripe: the black magnetic stripe, with the yellow 要カード ("card required") badge and one line on when it starts to bill.
+- .cardrow: gold .chip plus the main free amount as the raised card number (.num), with its unit.
+- .meta: smaller limits on the left. "有効期限 ずっと / VALID THRU: ALWAYS" on the right, only if the free amount does not expire.
+- Everything between the stripe and the number belongs to the idea. Pick colors for the product; the card does not have a house color.
+- For bold boards, put the drawing in .art, on top of .card, so it can fill the card and spill onto the pegboard. Let one or two things cross the edge, never the 要カード badge or the billing line. Put backgrounds inside .card so they stay clipped.
+
 PROMPT TEMPLATE
 A guide, not a requirement:
   TITLE — CHARACTER OR CONCEPT
@@ -78,7 +87,7 @@ PROMPTS AND BOARDS
   sqs_tissue_box.txt                      board 21
   sqs_leave_it_gummy.txt                  board 21c
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
-No prompt needed: boards 15, 15d, 16, 17 (drawn in SVG)
+No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17 (drawn in SVG)
 Prompt not written yet: board 21b
 
 ALTERNATE ART STYLES
