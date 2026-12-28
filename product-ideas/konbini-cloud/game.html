@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konbini Cloud 夜勤レジ / Night Shift</title>
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box}
+:root{--big:clamp(84px,17.5vw,210px);--d:'Dela Gothic One',sans-serif;--z:'Zen Kaku Gothic New',sans-serif;--night:#05171a;--ink:#1f1a10;--amber:#ffcb6b;--amber2:#dfa552;--stamp:#c5321f;--counter:76px}
+body{margin:0;background:var(--night);color:var(--ink);font:500 16px/1.4 var(--z);-webkit-text-size-adjust:100%}
+p,h1,h2,ol{margin:0;padding:0;font-weight:inherit}
+ol{list-style:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:#0000}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:4px solid #7fe9ff;outline-offset:3px}
+.game{min-height:100vh;min-height:100svh;display:grid;grid-template:minmax(270px,1fr) auto/minmax(0,1fr);overflow:hidden}
+.game::after{content:"";grid-area:2/1;z-index:0;background:radial-gradient(60% 70% at 50% 0,#ffb9582b,#0000),linear-gradient(#0d2021,#081517)}
+
+/* the shop, seen from behind the till */
+.stage{position:relative;display:grid;grid-area:1/1;overflow:hidden;background:linear-gradient(#041215,#0a2a2d 70%)}
+.room{position:absolute;left:50%;bottom:var(--counter);width:max(100%,890px);transform:translateX(-50%);display:block;height:auto}
+.dim{position:absolute;inset:0 0 var(--counter);opacity:0;transition:opacity .9s;background:radial-gradient(60% 90% at 50% 100%,#1c5558b8,#062023e8)}
+[data-lit="2"] .dim{opacity:.35}[data-lit="3"] .dim{opacity:.82}
+.counter{position:absolute;left:0;right:0;bottom:0;height:var(--counter);background:linear-gradient(#d7f3e8 0 2px,#4a6d68 2px 5px,#28484a 5px,#17302f 60%,#0d2021);box-shadow:0 -10px 24px #0008}
+.counter::before{content:"";position:absolute;inset:3px 0 0;background:radial-gradient(34% 90% at 50% 0,#bfeee03d,#0000),radial-gradient(46% 120% at 50% 120%,#ffb95855,#0000)}
+.who{position:absolute;left:0;top:0;transition:transform .55s cubic-bezier(.3,1.2,.5,1),filter .8s;filter:brightness(0) drop-shadow(0 0 9px #dcfff466)}
+[data-lit="2"] .who{filter:brightness(.13) saturate(.35) blur(5px) drop-shadow(0 0 8px #bdf2e355)}
+[data-lit="3"] .who{filter:brightness(1) drop-shadow(0 0 16px #ffd79a40)}
+.on .who{z-index:2}
+.body{position:absolute;inset:0;z-index:0}
+.on .body{z-index:2}
+.body.in{animation:in .7s cubic-bezier(.2,.8,.3,1)}
+.body.no{animation:no .45s}.body.yes{animation:yes .55s}
+@keyframes in{from{transform:translateX(-90px);opacity:0}}
+@keyframes no{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@keyframes yes{30%{transform:translateY(-16px)}60%{transform:none}78%{transform:translateY(-5px)}}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(50% 80% at 50% 70%,#ffe9bd,#ffcf7a00)}
+.lit .flash{animation:flash .8s}
+@keyframes flash{0%{opacity:0}12%{opacity:.75}20%{opacity:.2}30%{opacity:.6}100%{opacity:0}}
+.say{position:absolute;z-index:5;max-width:220px;background:#f5f1e2;border-radius:16px;padding:9px 14px;font-weight:900;font-size:15px;line-height:1.35;box-shadow:0 5px 0 #0006}
+.say::after{content:"";position:absolute;right:26px;bottom:-11px;border:solid #0000;border-width:12px 0 0 16px;border-top-color:#f5f1e2}
+.say span{display:block}
+.pop{animation:pop .3s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.pack{position:absolute;z-index:3;display:block;color:var(--ink);text-decoration:none;filter:drop-shadow(0 8px 6px #0009);animation:drop .5s .15s cubic-bezier(.3,1.3,.5,1) backwards}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.pack img{display:block;width:100%;height:auto;border-radius:5px}
+.pack span{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;background:#f5f1e2;border-radius:3px;font-weight:900;font-size:13px;line-height:24px;padding:0 9px}
+.pack:hover span{background:#fff;text-decoration:underline}
+.stripe{position:absolute;z-index:4;left:0;right:0;bottom:4px;height:44px;background:linear-gradient(#2a2a2e,#0c0c0e 18%,#17171a 85%,#000);color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;font-weight:900;font-size:16px;animation:swipe .5s .3s cubic-bezier(.2,.8,.3,1) backwards}
+@keyframes swipe{from{transform:translateX(100%)}}
+.stripe b{font:400 17px/1 var(--d);background:#ffd76a;color:#17171a;border-radius:5px;padding:6px 8px;white-space:nowrap}
+.cat{position:absolute;z-index:3;left:max(24px,calc(50% - 560px));bottom:30px;width:88px}
+.cat .paw{transform-origin:78px 62px}.cat .awake{display:none}
+.happy .awake{display:block}.happy .asleep{display:none}
+.happy .paw{animation:paw .5s 4 alternate ease-in-out}
+@keyframes paw{to{transform:rotate(24deg)}}
+.lamp{position:absolute;z-index:3;right:max(10px,calc(50% - 600px));bottom:0;width:170px;pointer-events:none}
+/* title, as the first silhouette of the night */
+.title{position:absolute;z-index:0;left:0;right:0;bottom:calc(var(--counter) - .1em);text-align:center;font:400 var(--big)/1 var(--d);color:#020a0b;filter:drop-shadow(0 0 12px #dcfff488);white-space:nowrap}
+.title br{display:none}
+.sub{position:absolute;z-index:1;left:0;right:0;bottom:calc(var(--counter) + var(--big) + 2px);text-align:center;font:400 clamp(22px,3vw,34px)/1 var(--d);color:#020a0b}
+
+/* the till */
+.till{position:relative;grid-area:2/1;z-index:6;width:min(1060px,100%);margin:-10px auto 0;filter:drop-shadow(0 -8px 16px #0009)}
+.head{position:relative;margin:0 26px;padding:14px 18px 16px;border-radius:24px 24px 0 0;background:linear-gradient(#fff3cf,#e2d2a8 5%,#bfae86 70%,#8d7e5d);box-shadow:inset 0 2px 0 #fffbe8,inset 12px 0 14px -10px #5b4e34,inset -12px 0 14px -10px #5b4e34}
+.slot{position:absolute;left:50%;top:-1px;width:min(410px,92%);height:9px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#1c160c;box-shadow:0 1px 0 #fff6d8}
+.screen{position:relative;border-radius:12px;background:radial-gradient(120% 140% at 50% 30%,#2a1c08,#140c03 70%);color:var(--amber);padding:9px 20px 11px;box-shadow:inset 0 4px 14px #000,0 0 0 5px #2c2619,0 0 0 6px #fff4cf66,0 0 34px #ffb24a55;overflow:hidden}
+.screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#0000 1px,#140c0347 1.7px) 0 0/3px 3px,linear-gradient(160deg,#ffffff14,#0000 30%)}
+.screen:focus-visible{outline-offset:-4px}
+.bar{display:flex;justify-content:space-between;gap:12px;font-weight:900;font-size:14px;line-height:22px;color:var(--amber2);border-bottom:2px dotted #8a5f22;padding-bottom:4px;margin-bottom:7px;font-variant-numeric:tabular-nums}
+.bar span{white-space:nowrap}
+.body2{min-height:124px;display:grid;align-content:center}
+[data-state=clue] .body2{align-content:start}
+.clues{display:grid;gap:6px;}
+.clues li{display:grid;grid-template-columns:26px 1fr;font-weight:900;font-size:20px;line-height:1.25;color:var(--amber2);min-height:32px;align-items:center}
+.clues i{font:400 14px/1 var(--d);color:inherit}
+.clues .now{color:#ffe0a0;font-size:25px;text-shadow:0 0 12px #ff9d2e99}
+.clues .now.new>span{animation:type .5s steps(18)}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -10px 0 0)}}
+.clues .off{color:#8f6a34}
+.res{display:grid;grid-template-columns:1fr auto;gap:2px 18px;align-items:center}
+.res small{font-size:14px;font-weight:900;color:var(--amber2)}
+.res h2{font:400 32px/1.1 var(--d);color:#ffe0a0;text-shadow:0 0 14px #ff9d2e88}
+.res .nm{font-weight:900;font-size:17px;line-height:1.3}
+.res .why{grid-column:1/-1;font-size:18px;line-height:1.3;color:#ffe0a0}
+.stamps{display:inline-flex;gap:5px;vertical-align:middle}
+.stamps i{display:grid;place-items:center;width:var(--s,24px);height:var(--s,24px);border-radius:50%;border:2px dashed currentColor;opacity:.55;font:400 calc(var(--s,24px)*.52)/1 var(--d)}
+.stamps i.y{border:0;opacity:1;background:var(--stamp);color:#fff3df;box-shadow:inset 0 0 0 2px var(--stamp),inset 0 0 0 3px #fff3df}
+.res .stamps{position:relative;z-index:1;--s:46px;grid-row:1/span 3;grid-column:2}
+.res .stamps i.y{animation:stamp .32s cubic-bezier(.3,1.4,.5,1) backwards}
+.stamps i.y:nth-child(odd){rotate:-9deg}.stamps i.y:nth-child(2){rotate:7deg}
+.res .stamps i:nth-child(1){animation-delay:.3s}.res .stamps i:nth-child(2){animation-delay:.5s}.res .stamps i:nth-child(3){animation-delay:.7s}
+@keyframes stamp{from{transform:scale(2.2);opacity:0}}
+.rules{font-weight:900;font-size:21px;line-height:1.4;text-align:center;text-wrap:balance;color:#ffe0a0}
+.over{text-align:center;font-weight:900;font-size:18px;color:#ffe0a0}
+.over textarea{display:block;width:min(420px,100%);height:60px;margin:6px auto 0;background:#000;color:#ffe0a0;border:2px solid var(--amber2);border-radius:6px;font:900 16px/1.4 var(--z);padding:4px 8px;resize:none;position:relative;z-index:1}
+[data-state=start] .body2,[data-state=end] .body2{min-height:64px}
+
+.deck{position:relative;padding:14px 26px 22px;background:linear-gradient(#6f6146,#b8a77e 7px,#cbbb92 60%,#a99870);border-radius:10px 10px 0 0;box-shadow:inset 0 2px 0 #fff1c888}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.12fr);gap:0 16px;padding:10px 16px 20px;border-radius:12px;background:#2b271d;box-shadow:inset 0 5px 10px #000c,0 1px 0 #fff3cb}
+.key{--cap:#f1e7cc;--side:#a59468;position:relative;min-height:74px;border-radius:11px;padding:8px 10px;background:linear-gradient(#0000 60%,#0000001c),radial-gradient(90% 120% at 50% 20%,#fff9,#fff0 70%),var(--cap);box-shadow:inset 0 2px 0 #fffc,inset 0 -3px 5px #0002,0 11px 0 var(--side),0 13px 0 2px #0f0d08;font-weight:900;font-size:17.5px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .09s,box-shadow .09s,background-color .3s}
+.key kbd{font:400 13px/1 var(--d);display:flex;align-items:center;gap:7px;color:#5d5135}
+.key kbd::before{content:"";width:9px;height:9px;border-radius:50%;background:#7d7355;box-shadow:inset 0 1px 2px #0008}
+.key:hover:not(:disabled){--cap:#fffaea}
+.key:active:not(:disabled),.key.down{transform:translateY(8px);box-shadow:inset 0 2px 0 #fff8,inset 0 -2px 4px #0002,0 3px 0 var(--side),0 5px 0 2px #0f0d08}
+.key:disabled{cursor:default;color:inherit}
+.key.rest{--cap:#a79d83;--side:#776b4c}
+.key.bad{--cap:#8d8168;--side:#5f543a;transform:translateY(8px);box-shadow:inset 0 3px 6px #0005,0 3px 0 var(--side),0 5px 0 2px #0f0d08}
+.key.bad span{text-decoration:line-through 2px}
+.key.bad kbd,.key.rest kbd{color:inherit}
+.key.bad kbd::before{content:"✕";background:none;box-shadow:none;width:auto;height:auto;color:#7a1408;font-size:15px}
+.key.good{--cap:#c9f0a4;--side:#6d9a4c;box-shadow:inset 0 2px 0 #fff,0 11px 0 var(--side),0 13px 0 2px #0f0d08,0 0 30px #c9f7a0aa}
+.key.good kbd{color:#254a10}
+.key.good kbd::before{background:#2f8f1d;box-shadow:0 0 8px #4be02c}
+.key.ask{--cap:#1c6a68;--side:#0e4342;color:#fff;background:linear-gradient(#0000 60%,#0002),radial-gradient(90% 120% at 50% 10%,#ffffff2b,#fff0 70%),var(--cap)}
+.key.ask:hover:not(:disabled){--cap:#227b78}
+.key.ask:disabled{--cap:#3d5452;--side:#263937;color:#d5dedb}
+.key.go{--cap:#ffb545;--side:#ad6a12}
+.key.go:hover:not(:disabled){--cap:#ffc56a}
+.key b{font:400 19px/1.1 var(--d)}
+.key.ask small,.key.go small{font-size:14px;font-weight:900}
+.key em{position:absolute;right:8px;top:7px;font:400 12px/1 var(--d);opacity:.85}
+@media(hover:none){.key em{display:none}}
+[data-state=start] .keys{grid-template-columns:minmax(0,420px);justify-content:center}
+[data-state=end] .keys{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}
+.drawer{display:flex;align-items:center;gap:18px;min-height:38px;padding:5px 26px;background:linear-gradient(#5b4e35,#3c3322 5px,#4b402b);color:#f3e8c9;font-size:12.5px;line-height:1.3;border-top:2px solid #1c160c}
+.drawer strong{font:400 14px/1 var(--d);white-space:nowrap}
+.drawer p{margin-left:auto;text-align:right}
+
+/* the shift report */
+.extras{display:grid;align-items:end}
+.print{position:relative;display:flex;justify-content:center;padding-top:18px;z-index:5}
+.paper{width:min(384px,calc(100% - 32px));background:linear-gradient(#0000 calc(100% - 40px),#5a472a40),#fbf8ec;padding:20px 24px 24px;font-weight:900;clip-path:polygon(0 7px,2.5% 0,5% 7px,7.5% 0,10% 7px,12.5% 0,15% 7px,17.5% 0,20% 7px,22.5% 0,25% 7px,27.5% 0,30% 7px,32.5% 0,35% 7px,37.5% 0,40% 7px,42.5% 0,45% 7px,47.5% 0,50% 7px,52.5% 0,55% 7px,57.5% 0,60% 7px,62.5% 0,65% 7px,67.5% 0,70% 7px,72.5% 0,75% 7px,77.5% 0,80% 7px,82.5% 0,85% 7px,87.5% 0,90% 7px,92.5% 0,95% 7px,97.5% 0,100% 7px,100% 100%,0 100%);animation:print 1.9s steps(17) both}
+@keyframes print{from{transform:translateY(100%)}}
+.paper:focus-visible{outline:0;box-shadow:inset 0 -7px 0 #0a7f95}
+.paper h2{font:400 23px/1.15 var(--d)}
+.paper .no{display:flex;justify-content:space-between;font-size:13px;font-weight:500;border-bottom:3px dashed var(--ink);padding:3px 0 7px;margin-bottom:5px}
+.paper li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;min-height:33px}
+.paper .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:3px dashed var(--ink);margin-top:5px;padding-top:8px;font-size:15px}
+.paper .tot b{font:400 46px/1 var(--d)}.paper .tot b small{font-size:22px}
+.rank{display:inline-block;margin-top:9px;border:4px solid var(--stamp);color:#a92413;border-radius:8px;padding:5px 12px 6px;rotate:-2.5deg;font-size:15px;line-height:1.2;animation:stamp .35s 2s cubic-bezier(.3,1.4,.5,1) backwards}
+.rank b{display:block;font:400 23px/1.15 var(--d)}
+
+@media(max-width:899px){
+ .game{grid-template-rows:minmax(240px,1fr) auto}
+ :root{--counter:52px;--big:min(44vw,20vh)}
+ .title br{display:block}
+ .sub{z-index:2;bottom:19px;font-size:20px;color:#d7f3e8}
+ .cat,.lamp{display:none}
+ .say{max-width:none;white-space:nowrap;font-size:13px;padding:5px 12px;border-radius:12px}.say span{display:inline}
+ .say::after{right:50%}
+ .stripe{height:36px;bottom:12px;font-size:13px;gap:9px}.stripe b{font-size:14px;padding:5px 6px}
+ .pack span{font-size:12px;padding:0 6px}
+ .head{margin:0 6px;padding:13px 11px 12px;border-radius:18px 18px 0 0}
+ .screen{padding:6px 12px 8px}
+ .bar{font-size:13px;line-height:18px;gap:8px;margin-bottom:5px}
+ .body2{min-height:178px}
+ .clues{gap:5px}
+ .clues li{font-size:18px;line-height:1.2;grid-template-columns:20px 1fr;min-height:0}
+ .clues .now{font-size:19px}
+ .res{gap:3px 10px}
+ .res h2{font-size:24px}.res .nm{font-size:15px;grid-column:1/-1}.res .stamps{--s:34px;grid-row:1/span 2}
+ .res .why{font-size:17px}
+ .rules{font-size:18px}
+ .deck{padding:9px 8px 14px}
+ .keys,[data-state=end] .keys{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px;padding:6px 10px 14px}
+ .key{min-height:52px;font-size:16px;gap:3px;padding:5px 6px;box-shadow:inset 0 2px 0 #fffc,inset 0 -3px 5px #0002,0 8px 0 var(--side),0 10px 0 2px #0f0d08}
+ .key.good{box-shadow:inset 0 2px 0 #fff,0 8px 0 var(--side),0 10px 0 2px #0f0d08,0 0 24px #c9f7a0aa}
+ .key:active:not(:disabled),.key.down,.key.bad{transform:translateY(6px);box-shadow:inset 0 2px 4px #0003,0 2px 0 var(--side),0 4px 0 2px #0f0d08}
+ .key.wide{grid-column:1/-1;min-height:46px;flex-direction:row;gap:10px;order:9}
+ [data-state=end] .key{grid-column:auto;flex-direction:column;gap:3px;min-height:58px}
+ .key b{font-size:17px}
+ .drawer{padding:5px 12px;font-size:12px;line-height:1.25}.drawer strong{display:none}.drawer p{margin:auto;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<main class="game" data-state="start" data-lit="0">
+<h1 class="sr">Konbini Cloud: 夜勤レジ / Night Shift</h1>
+<section class="stage" aria-label="Across the counter">
+  <svg class="room" viewBox="0 0 1280 560" aria-hidden="true"></svg>
+  <div class="dim"></div><div class="flash"></div>
+  <div class="title" lang="ja" aria-hidden="true">夜勤<br>レジ</div><div class="sub" aria-hidden="true">Night Shift</div>
+  <div class="body" hidden><canvas class="who" role="img"></canvas></div>
+  <div class="counter"></div>
+  <svg class="cat" viewBox="0 0 110 120" aria-hidden="true">
+    <ellipse cx="52" cy="114" rx="44" ry="6" fill="#0008"/>
+    <g class="paw"><path d="M72 74Q90 66 86 38q-1-10 8-10t9 11q1 34-24 50z" fill="#e9dfc6"/><path d="M88 36q5-5 13 0" stroke="#c5321f" stroke-width="3" fill="none"/></g>
+    <path d="M12 112Q8 74 30 64h42q22 12 18 48z" fill="#e9dfc6"/><path d="M12 112Q8 74 30 64h10q-14 18-10 48z" fill="#b9ad8d"/>
+    <path d="M12 44 14 10 34 22h32L86 10l2 34q0 28-38 28T12 44z" fill="#f4ecd8"/><path d="m18 18 1 16 11-9zM82 18l-1 16-11-9z" fill="#c5321f"/><path d="M62 21h6l18-11 1 24q-14 4-25-13z" fill="#d28a35"/>
+    <path d="M24 66q26 14 52 0v8q-26 14-52 0z" fill="#c5321f"/><circle cx="50" cy="78" r="7" fill="#e8b23c"/><path d="M44 79h12M50 79v5" stroke="#5b3b08" stroke-width="2"/>
+    <g fill="none" stroke="#2b2114" stroke-width="3" stroke-linecap="round"><g class="asleep"><path d="M26 44q7 6 14 0M60 44q7 6 14 0"/></g><g class="awake"><path d="M33 40v7M67 40v7" stroke-width="6"/></g><path d="M45 54q2.500 4 5 0q2.500 4 5 0"/></g>
+    <g class="asleep" font-family="Dela Gothic One" fill="#bfe8dd"><text x="92" y="22" font-size="13">z</text></g>
+  </svg>
+  <svg class="lamp" viewBox="0 0 170 230" aria-hidden="true">
+    <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffcf80" stop-opacity=".6"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></linearGradient></defs>
+    <path d="M38 78 0 230h140L92 98z" fill="url(#cone)"/><path d="M140 230V100Q140 40 96 52" fill="none" stroke="#0b2325" stroke-width="9"/><path d="M140 230V100Q140 40 96 52" fill="none" stroke="#3d6b69" stroke-width="2" transform="translate(-3)"/>
+    <ellipse cx="65" cy="89" rx="31" ry="9" fill="#ffedc0" transform="rotate(20 65 89)"/><ellipse cx="136" cy="222" rx="30" ry="7" fill="#1b5552"/><path d="M34 78Q44 34 84 38q26 12 12 62-28 0-62-22z" fill="#1b5552"/><path d="M42 70q10-28 36-26" fill="none" stroke="#7fc2b4" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div class="extras"></div>
+</section>
+<section class="till" aria-label="Cash register">
+  <div class="head"><div class="slot"></div><div class="screen" tabindex="-1" role="group" aria-label="Till display"><div class="bar"></div><div class="body2"></div></div></div>
+  <div class="deck"><div class="keys"></div></div>
+  <footer class="drawer"><strong>KONBINI CLOUD</strong><p><span lang="ja">架空のお店です。各サービスとは無関係です。</span>/ An imaginary, fan-made shop. Not affiliated with these services.</p></footer>
+</section>
+<div class="sr" aria-live="polite"></div>
+</main>
+
+<script>
+// Customers. art: file in assets/. box: the drawing's edges inside that file. sink: how much of it is
+// behind the counter (hides cut-off waists). on: sits on top of the counter instead.
+// wrong: the only services that are safe to offer as wrong answers. size: the packaging image.
+const CUSTOMERS = {
+  can: { answer: 'Cloudflare Workers', art: 'runner-v2', box: [12, 12, 1030, 1446], sink: .44, board: '05-anime-drink', size: [520, 920], jp: '0ms エナジードリンク', en: 'Cold-Start Energy Drink',
+    clues: ['I need it running before I even sit down.', 'It should run my code close to my visitors.', 'The label just says 0ms.'],
+    why: 'Workers run your code close to visitors and are made for near-instant starts.', wrong: ['Supabase', 'Neon', 'GitHub Actions', 'Cloudflare R2', 'Cloudflare Queues'] },
+  ice: { answer: 'Neon', art: 'twin-soda-ice', box: [48, 116, 1210, 1632], sink: .1, board: '09b-soda-ice', size: [440, 920], jp: 'ぐっすりソーダアイス', en: 'Scale-to-Zero Soda Ice',
+    clues: ['Snap me off a copy. Data included, please.', 'If nobody talks to it for 5 minutes, it nods off.', "There's an elephant inside. Two, if you snap it."],
+    why: 'Neon branches copy your Postgres database, data included, and it sleeps when idle.', wrong: ['Cloudflare D1', 'Amazon DynamoDB', 'Cloudflare R2', 'Groq', 'Cloudflare Workers'] },
+  choco: { answer: 'Vercel', art: 'console-builder', box: [120, 86, 1250, 1358], on: 1, board: '04-anime-chocolate', size: [640, 880], jp: '個人開発チョコ', en: 'Personal Project Chocolate',
+    clues: ["Nobody asked for this. I'm making it anyway.", 'I push it, I get a preview, I ship it.', "I'm on the Hobby plan. It's personal, I'm not selling it."],
+    why: "Vercel's Hobby plan is for personal, non-commercial projects, with a preview for every push.", wrong: ['Neon', 'Amazon SNS', 'GitHub Actions', 'Supabase', 'Gemini API'] },
+  warmer: { answer: 'GitHub Actions', art: 'hand-warmer', box: [30, 144, 1194, 1632], sink: .1, board: '08d-runner-warmer', size: [640, 880], jp: '使い捨てランナーカイロ', en: 'Single-Use Runner Warmer',
+    clues: ["I'll use it once, then throw it away.", 'Every job gets a fresh one.', 'It warms up by running my tests.'],
+    why: 'GitHub Actions gives each job a fresh runner, then removes it.', wrong: ['Vercel', 'Cloudflare D1', 'Amazon SNS', 'Cloudflare Queues', 'Netlify'] },
+  ramen: { answer: 'GitHub Actions', art: 'ramen-taste-test', box: [16, 8, 1075, 1346], on: 1, board: '08b-build-ramen', size: [880, 640], jp: '三分ビルド麺', en: '3-Minute Build Ramen',
+    clues: ['I never serve it without tasting it first.', 'If one step goes wrong, the whole job stops.', 'It starts cooking by itself every time I push.'],
+    why: 'Workflow steps run in order, and by default a failed step stops the job.', wrong: ['Supabase', 'Cloudflare R2', 'AWS Lambda', 'Amazon SQS', 'Neon'] },
+  bento: { answer: 'Supabase', art: 'frog-bouncer', box: [0, 112, 1232, 1632], sink: .07, board: '06-anime-bento', size: [880, 640], jp: '行レベル弁当', en: 'Row-level Bento',
+    clues: ['Somebody keeps looking at my lunch.', "People should only see the rows they're allowed to see.", 'The database itself checks. Mine sends a frog.'],
+    why: 'Supabase uses Row Level Security, so the database decides who sees which rows.', wrong: ['Cloudflare D1', 'Cloudflare R2', 'Vercel', 'Groq', 'Amazon SQS'] },
+  onigiri: { answer: 'Netlify', art: 'folder-onigiri', box: [16, 32, 1402, 1408], sink: .06, board: '07b-drop-onigiri', size: [640, 800], jp: 'ドロップおにぎり', en: 'Netlify Drop Onigiri',
+    clues: ['All I have is a folder. Is that enough?', "I drop it in, and it's a live site.", 'Previews, rollback, forms and functions come wrapped inside.'],
+    why: 'Drop a folder on Netlify and you get a live site with free HTTPS.', wrong: ['AWS Lambda', 'Neon', 'Amazon SNS', 'GitHub Actions', 'Cloudflare D1'] },
+  lamb: { answer: 'AWS Lambda', art: 'lamb-skewer-cook', box: [160, 92, 1214, 1632], sink: .16, card: 1, board: '15b-lambda-skewer', size: [640, 880], jp: 'ラムだ！串', en: 'Lamb-da Skewer',
+    clues: ['Zzz... huh? Did somebody ring?', "Nothing runs, and nothing is billed, until I'm called.", 'My name sounds like a Greek letter. And like dinner.'],
+    why: 'Lambda runs only when something calls it, and you pay nothing while it is idle.', wrong: ['Amazon DynamoDB', 'Cloudflare R2', 'Vercel', 'Supabase', 'GitHub Actions'] },
+  tin: { answer: 'Amazon DynamoDB', art: 'key-keeper', box: [166, 124, 1108, 1564], on: 1, card: 1, board: '16b-dynamodb-key-tin', size: [880, 640], jp: 'ダイナモ缶', en: 'Dynamo Tin',
+    clues: ["I know exactly which one I want. Here's the key.", "The things inside don't have to match each other.", '25 GB of shelf space is free, and the name sounds explosive.'],
+    why: "DynamoDB finds items by key, and items don't need the same attributes.", wrong: ['AWS Lambda', 'Amazon SNS', 'Groq', 'Vercel', 'GitHub Actions'] },
+  popper: { answer: 'Amazon SNS', art: 'party-popper', box: [38, 40, 1168, 1632], sink: .24, card: 1, board: '17b-sns-party-popper', size: [520, 920], jp: '一斉クラッカー', en: 'Fan-Out Popper',
+    clues: ["I have news, and I'm not telling everyone one at a time.", 'I say it once, and every subscriber hears it.', 'Queues, functions, web addresses, inboxes: they all get a streamer.'],
+    why: 'SNS delivers one published message to every subscriber.', wrong: ['Amazon DynamoDB', 'Netlify', 'Neon', 'Cloudflare R2', 'Supabase'] },
+};
+const NEVER_TOGETHER = ['warmer', 'ramen']; // same answer
+const NOPE = [['うーん…', 'Hmm, not that.'], ['ちがいます…', 'Not quite.'], ['それは昨日買いました', 'I bought that yesterday.']];
+const YES = ['それそれ！', "That's the one!"];
+const RANKS = [[15, '店長', 'Store manager'], [11, '夜勤のエース', 'Night shift ace'], [6, 'バイトリーダー', 'Shift leader'], [0, '研修中', 'Trainee']];
+
+const $ = (s) => document.querySelector(s);
+const game = $('.game'), stage = $('.stage'), body = $('.body'), who = $('.who'), extras = $('.extras'), screen = $('.screen'), bar = $('.bar'), panel = $('.body2'), keys = $('.keys'), live = $('[aria-live]');
+const ja = (s) => `<span lang="ja">${s}</span>`;
+const rankFor = (n) => RANKS.find((r) => n >= r[0]);
+
+/* ---- drawing a shift ---- */
+function rng(seed) { // mulberry32
+  let a = seed >>> 0;
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function shuffle(list, rand) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function drawShift(seed) {
+  const rand = rng(seed), ids = [];
+  for (const id of shuffle(Object.keys(CUSTOMERS), rand)) {
+    if (ids.length === 5) break;
+    if (NEVER_TOGETHER.includes(id) && ids.some((x) => NEVER_TOGETHER.includes(x))) continue;
+    ids.push(id);
+  }
+  return ids.map((id) => {
+    const c = CUSTOMERS[id];
+    return { id, options: shuffle([c.answer, ...shuffle(c.wrong, rand).slice(0, 3)], rand), nope: shuffle(NOPE, rand) };
+  });
+}
+
+/* ---- state ---- */
+const asked = new URLSearchParams(location.search).get('seed');
+const seeded = asked !== null && asked.trim() !== '' && Number.isFinite(Number(asked));
+let seed = seeded ? Number(asked) >>> 0 : Math.floor(Math.random() * 1e6);
+let shift, turn, clue, tried, scores = [], state = 'start', current = null;
+let best = null;
+try { const b = localStorage.getItem('konbini-night-shift-best'); if (b !== null && b !== '' && +b >= 0 && +b <= 15) best = +b; } catch {}
+
+function setState(s, lit) { state = game.dataset.state = s; game.dataset.lit = lit; }
+function announce(text) { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 60); }
+function replay(el, name) { el.classList.remove('in', 'no', 'yes', 'lit'); void el.offsetWidth; el.classList.add(name); }
+const sum = () => scores.reduce((a, b) => a + b, 0);
+const clock = (n) => `AM 3:${String(n * 11 % 60).padStart(2, '0')}`;
+function setBar(left, right) { bar.innerHTML = `<span>${left}</span><span>${clock(turn ?? 0)}</span><span>${right}</span>`; }
+
+/* ---- the customer ---- */
+const images = {};
+const load = (id) => images[id] ??= new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `assets/${CUSTOMERS[id].art}.png`; });
+let drawn = '';
+async function place() {
+  if (!current) return;
+  const id = current, c = CUSTOMERS[id], small = innerWidth < 900, W = stage.clientWidth, H = stage.clientHeight;
+  const counter = small ? 52 : 76, foot = c.on ? (small ? 7 : 16) : 0, top = small ? 40 : 22, gap = small ? 12 : 40, side = small ? 8 : 24;
+  const [l, t, r, b] = c.box, ratio = (r - l) / (b - t), shown = 1 - (c.sink || 0), room = Math.min(H - counter - top + foot, 640);
+  const w = Math.min(room / shown * ratio, W - side * 2), h = w / ratio;
+  // At the reveal the customer moves over to make space for the packaging.
+  let x = (W - w) / 2, s = 1;
+  if (state === 'reveal') {
+    const [pw0, ph0] = c.size, inner = small ? W - side * 2 : Math.min(W - side * 2, 860);
+    const ph = Math.min(H - counter - (small ? 74 : 60), 460), pw = Math.min(ph * pw0 / ph0, small ? inner * .4 : 330);
+    s = Math.min(1, (inner - gap - pw) / w);
+    const pair = w * s + gap + pw, left = Math.max((W - pair) / 2, small ? 0 : Math.min(200, W - pair - side)), pack = extras.querySelector('.pack');
+    x = left; // on wide screens the speech bubble needs about 200px on the left
+    if (pack) Object.assign(pack.style, { width: pw + 'px', left: left + w * s + gap + 'px', top: H - counter + (small ? 6 : 14) - pw * ph0 / pw0 + 'px' });
+  }
+  const say = extras.querySelector('.say'), base = H - counter + foot, topY = base - h * shown * s;
+  if (say) {
+    const sw = say.offsetWidth, roomLeft = !small && x - sw - 6 > 8;
+    say.style.left = (roomLeft ? x - sw - 6 : Math.max(6, Math.min(W - sw - 6, x + w * s / 2 - sw / 2))) + 'px';
+    say.style.top = (small ? Math.max(4, Math.min(topY - 42, H)) : Math.max(12, topY + 20)) + 'px';
+  }
+  stage.classList.toggle('on', !!c.on);
+  Object.assign(who.style, { width: w + 'px', height: h + 'px', transformOrigin: `0 ${shown * 100}%`, transform: `translate(${x}px,${base - h * shown}px) scale(${s})` });
+  // Drawn on a canvas so that the file name is not on show, and crisp at any size.
+  const dpr = Math.min(devicePixelRatio || 1, 2), key = [id, Math.round(w * dpr)].join();
+  if (key === drawn) return;
+  const img = await load(id);
+  if (current !== id || !img) return;
+  drawn = key;
+  who.width = Math.round(w * dpr); who.height = Math.round(h * dpr);
+  const g = who.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(img, l, t, r - l, b - t, 0, 0, who.width, who.height);
+}
+new ResizeObserver(place).observe(stage);
+
+function speak([jp, en]) { extras.querySelector('.say')?.remove(); extras.insertAdjacentHTML('beforeend', `<div class="say pop">${ja(jp)} <span>${en}</span></div>`); }
+
+/* ---- screens ---- */
+function showStart() {
+  setState('start', 0);
+  setBar('Konbini Cloud', best === null ? 'Night Shift' : `Best ${best}/15`);
+  panel.innerHTML = '<p class="rules">Work out which cloud service each customer wants, and press its key. Every extra clue or wrong key costs you a stamp.</p>';
+  keys.innerHTML = `<button type="button" class="key go wide" data-do="start"><b lang="ja">出勤する</b><small>Start the shift</small><em>Enter</em></button>`;
+  keys.firstChild.focus({ preventScroll: true });
+}
+function startShift() {
+  shift = drawShift(seed); scores = []; turn = 0;
+  $('.title').hidden = $('.sub').hidden = true;
+  shift.forEach((s) => load(s.id));
+  nextCustomer();
+}
+function nextCustomer() {
+  const { id, options } = shift[turn];
+  extras.innerHTML = ''; stage.classList.remove('happy', 'lit');
+  clue = 1; tried = []; current = id; drawn = ''; who.width = 0;
+  who.style.transition = 'none'; // the last customer must not cross-fade into this one
+  setState('clue', 1);
+  body.hidden = false;
+  keys.innerHTML = options.map((o, i) => `<button type="button" class="key" data-pick="${i}"><kbd>${i + 1}</kbd><span>${o}</span></button>`).join('')
+    + '<button type="button" class="key ask wide" data-do="ask"><b lang="ja">もう一声</b><small>Ask again</small><em>H</em></button>';
+  showClues();
+  place(); void who.offsetWidth; who.style.transition = '';
+  replay(body, 'in');
+  screen.focus({ preventScroll: true });
+  announce(`Customer ${turn + 1} of 5. Clue 1: ${CUSTOMERS[id].clues[0]}`);
+}
+function showClues() {
+  const c = CUSTOMERS[current];
+  setBar(`${ja('お客様')} ${turn + 1}/5`, `Stamps ${sum()}/15`);
+  panel.innerHTML = `<ol class="clues">${c.clues.map((text, i) => i < clue
+    ? `<li class="${i === clue - 1 ? 'now new' : ''}"><i aria-hidden="true">${i + 1}</i><span>${text}</span></li>`
+    : `<li class="off" aria-hidden="true"><i>${i + 1}</i><span>・・・</span></li>`).join('')}</ol>`;
+  who.setAttribute('aria-label', ['A customer, only a black silhouette', 'The customer, dimly lit', 'The customer, fully lit'][clue - 1]);
+}
+function nextClue(prefix = '') {
+  clue++;
+  game.dataset.lit = clue;
+  if (clue === 3) replay(stage, 'lit');
+  showClues();
+  if (clue === 3) $('[data-do=ask]').disabled = true;
+  if (document.activeElement === document.body || document.activeElement.disabled) screen.focus({ preventScroll: true });
+  announce(`${prefix}Clue ${clue}: ${CUSTOMERS[current].clues[clue - 1]}`);
+}
+function ask() { if (state === 'clue' && clue < 3) { extras.innerHTML = ''; nextClue(); } }
+function pick(i) {
+  if (state !== 'clue' || tried.includes(i)) return;
+  const c = CUSTOMERS[current], turnData = shift[turn], name = turnData.options[i], button = keys.children[i];
+  if (name === c.answer) return reveal(4 - clue);
+  const reaction = turnData.nope[tried.length];
+  tried.push(i);
+  button.classList.add('bad'); button.disabled = true; button.setAttribute('aria-label', `${name}, already tried`);
+  if (clue === 3) return reveal(0, reaction);
+  speak(reaction); replay(body, 'no');
+  nextClue(`Not ${name}. `);
+  place();
+}
+const stampRow = (n) => `<span class="stamps" role="img" aria-label="${n} of 3 stamps">${[1, 2, 3].map((k) => k <= n ? '<i class="y">★</i>' : '<i></i>').join('')}</span>`;
+function reveal(points, reaction) {
+  const c = CUSTOMERS[current], wasLit = clue === 3;
+  scores.push(points);
+  setState('reveal', 3);
+  if (!wasLit) replay(stage, 'lit');
+  if (points) stage.classList.add('happy');
+  replay(body, points ? 'yes' : 'no');
+  setBar(`${ja('お客様')} ${turn + 1}/5`, `Stamps ${sum()}/15`);
+  panel.innerHTML = `<div class="res"><small>${points ? `${ja('正解')} / Correct` : `${ja('答え')} / The answer`}</small><h2>${c.answer}</h2><p class="nm">${ja(c.jp)} / ${c.en}</p>${stampRow(points)}<p class="why">${c.why}</p></div>`;
+  who.setAttribute('aria-label', `The customer from the ${c.en} packaging`);
+  extras.innerHTML = `<a class="pack" href="boards/${c.board}.html" target="_blank" rel="noopener"><img src="previews/${c.board}.png" width="${c.size[0]}" height="${c.size[1]}" alt="${c.en} packaging"><span>See the packaging</span></a>`
+    + (c.card ? '<p class="stripe"><b lang="ja">要カード</b>After 6 months: Paid plan, card on file.</p>' : '');
+  speak(points ? YES : reaction);
+  [...keys.querySelectorAll('[data-pick]')].forEach((b, i) => { b.disabled = true; if (shift[turn].options[i] === c.answer) b.classList.add('good'); else if (!tried.includes(i)) b.classList.add('rest'); });
+  const last = turn === 4;
+  $('[data-do=ask]').outerHTML = `<button type="button" class="key go wide" data-do="next"><b lang="ja">${last ? '退勤する' : '次のお客様'}</b><small>${last ? 'End the shift' : 'Next customer'}</small><em>Enter</em></button>`;
+  $('[data-do=next]').focus({ preventScroll: true });
+  place();
+  announce(`${points ? 'Correct' : 'The answer was'}: ${c.answer}. ${c.en}. ${points} of 3 stamps. ${c.why}${c.card ? ' Card required. After 6 months: Paid plan, card on file.' : ''}`);
+}
+function next() { if (state !== 'reveal') return; if (turn < 4) { turn++; nextCustomer(); } else showReport(); }
+function showReport() {
+  const score = sum(), [, jp, en] = rankFor(score), record = best === null || score > best;
+  if (record) { best = score; try { localStorage.setItem('konbini-night-shift-best', score); } catch {} }
+  current = null; body.hidden = true; stage.classList.remove('on', 'lit'); stage.classList.toggle('happy', score > 10);
+  turn = 5; setState('end', 0);
+  setBar(ja('本日の勤務終了'), `Best ${best}/15`);
+  panel.innerHTML = `<p class="over">Shift over. ${record && score ? 'A new best score!' : 'Good work tonight.'}</p>`;
+  extras.innerHTML = `<div class="print"><section class="paper" tabindex="-1" aria-label="Shift report"><h2>${ja('夜勤レポート')}</h2><p class="no"><span>Shift report</span><span>?seed=${seed}</span></p>
+    <ol>${shift.map((s, i) => `<li><span>${CUSTOMERS[s.id].answer}</span>${stampRow(scores[i])}</li>`).join('')}</ol>
+    <p class="tot"><span>${ja('合計')} / Total</span><b>${score}<small>/15</small></b></p><p class="rank"><b lang="ja">${jp}</b>${en}</p></section></div>`;
+  keys.innerHTML = '<button type="button" class="key go" data-do="again"><b lang="ja">もう一回</b><small>Another shift</small></button><button type="button" class="key ask" data-do="copy"><b lang="ja">結果をコピー</b><small>Copy result</small></button>';
+  $('.paper').focus({ preventScroll: true });
+  announce(`Shift over. ${score} of 15 stamps. Rank: ${en}.`);
+}
+const resultText = () => `Konbini Cloud 夜勤レジ ${sum()}/15\n${scores.map((n) => ['⬛', '🟧', '🟨', '🟩'][n]).join('')}`;
+async function copy() {
+  const text = resultText(), done = () => { panel.innerHTML = '<p class="over">Copied. Paste it anywhere.</p>'; announce('Result copied.'); };
+  try { await navigator.clipboard.writeText(text); if (state === 'end') done(); return; } catch {}
+  if (state !== 'end') return;
+  panel.innerHTML = '<div class="over"><label for="result">Copy this text:</label><textarea id="result" readonly></textarea></div>';
+  const box = $('#result');
+  box.value = text; box.focus({ preventScroll: true }); box.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  if (ok) { done(); $('[data-do=copy]').focus({ preventScroll: true }); } else announce('The result is selected. Copy it with your keyboard or menu.');
+}
+function again() { seed = seeded ? (seed + 1) >>> 0 : Math.floor(Math.random() * 1e6); startShift(); }
+
+/* ---- input ---- */
+const actions = { start: startShift, ask, next, again, copy };
+keys.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  if (b.dataset.pick) pick(+b.dataset.pick);
+  else if (!(b.dataset.do === 'ask' && e.detail > 1)) actions[b.dataset.do](); // a double click on "next" must not also ask for a clue
+});
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('textarea')) return;
+  if (e.repeat) { if (e.key === 'Enter' || e.key === ' ') e.preventDefault(); return; } // holding a key down plays one move
+  if (state === 'clue' && /^[1-4]$/.test(e.key)) {
+    const b = keys.children[e.key - 1];
+    if (!b.disabled) { b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 130); }
+    pick(e.key - 1);
+  } else if (state === 'clue' && e.key.toLowerCase() === 'h') ask();
+  else if (e.key === 'Enter' && !e.target.closest('a,button')) { if (state === 'reveal') { e.preventDefault(); next(); } else if (state === 'start') { e.preventDefault(); startShift(); } }
+});
+
+/* ---- the shop behind the customer ---- */
+(() => {
+  const rand = rng(7), n = (a, b) => a + rand() * (b - a);
+  let goods = '', side = '';
+  for (let y = 214; y <= 550; y += 84) {
+    for (let x = 346; x < 930;) {
+      const w = n(17, 27), h = n(42, 60), tone = ['#8fc4ba', '#a4d2c4', '#7db3b0', '#b9d9bd', '#9cc3c6'][Math.floor(rand() * 5)];
+      goods += `<path fill="${tone}" d="M${x} ${y}v${-h * .68}q0-7 ${w * .28}-9v${-h * .22}h${w * .44}v${h * .22}q${w * .28} 2 ${w * .28} 9v${h * .68}z"/>`;
+      x += w + n(3, 7);
+    }
+    goods += `<rect x="334" y="${y}" width="612" height="6" fill="#5e9793"/>`;
+  }
+  for (let y = 232; y <= 540; y += 77) {
+    for (let x = 1000; x < 1270;) { const w = n(20, 44), h = n(24, 50); side += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" rx="3" fill="${['#123a3c', '#17464a', '#0f3336', '#1f4a45'][Math.floor(rand() * 4)]}"/>`; x += w + n(2, 6); }
+    side += `<rect x="985" y="${y}" width="295" height="5" fill="#1d5355"/>`;
+  }
+  $('.room').innerHTML = `<defs><radialGradient id="tube" cx=".5" cy=".5" r=".62"><stop stop-color="#eefff6"/><stop offset=".55" stop-color="#b9e5da"/><stop offset="1" stop-color="#5fa6a2"/></radialGradient>
+    <radialGradient id="spill"><stop stop-color="#a9ecdc" stop-opacity=".42"/><stop offset="1" stop-color="#a9ecdc" stop-opacity="0"/></radialGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#020a12"/><stop offset="1" stop-color="#0b2a3a"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
+    <rect y="60" width="1280" height="500" fill="#0a2528"/><path d="M0 0h1280v60H0z" fill="#061a1d"/><path d="M0 58h1280v4H0z" fill="#164043"/>
+    <path d="M150 14h250l-14 16H120zM880 14h250l30 16H894z" fill="#d9f8ee"/>
+    <g><rect x="40" y="110" width="236" height="450" fill="url(#night)"/><circle cx="214" cy="300" r="6" fill="#ffd9a0"/><circle cx="214" cy="300" r="30" fill="#ffd9a0" opacity=".1"/><path d="M212 306h4v254h-4z" fill="#0a1a22"/><path d="M40 470h60v-34h38v70h44v54H40z" fill="#061620"/><path d="M52 448h8v8h-8zM112 452h8v8h-8z" fill="#e9b566" opacity=".7"/>
+      <g transform="translate(158 372) scale(-1 1)" text-anchor="middle" font-family="Dela Gothic One" fill="#8fd0c2" opacity=".55"><text font-size="34">24時間</text><text y="26" font-size="17">OPEN</text></g>
+      <path d="M40 110h236v450M158 110v450M40 110v450" fill="none" stroke="#1d5355" stroke-width="8"/></g>
+    ${side}<ellipse cx="640" cy="350" rx="560" ry="330" fill="url(#spill)"/>
+    <rect x="318" y="84" width="644" height="476" rx="8" fill="#0b2a2d"/><rect x="330" y="92" width="620" height="28" rx="4" fill="#d5f5ea"/><text x="640" y="113" text-anchor="middle" font-family="Dela Gothic One" font-size="18" fill="#17474a">つめたい  COLD DRINKS</text>
+    <rect x="334" y="130" width="612" height="430" fill="url(#tube)"/><g filter="url(#soft)" opacity=".62">${goods}</g>
+    <path d="M334 130h612v430M538 130v430M742 130v430M334 130v430" fill="none" stroke="#123c3f" stroke-width="9"/><path d="M526 300v90M730 300v90M934 300v90" stroke="#e9fff6" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="m350 560 100-430h40L390 560zM760 560l100-430h16L776 560z" fill="#fff" opacity=".16"/>`;
+})();
+showStart();
+</script>
+</html>
