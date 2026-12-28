@@ -14,6 +14,7 @@ Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlif
 - `game.html`: Night Shift, a game where you guess which service each customer wants; add `?seed=42` to replay or share the same shift
 - `bento.html`: Pack the Bento, a game where you pick the best service for each job in an order, then the box gets shaken; `?seed=` works here too
 - `kitchen.html`: Leftovers Kitchen, a game about the less obvious things each service can do; finds are saved in a secret menu book, and `?seed=` works here too
+- `pairing.html`: Good Pairing, a game where services fix or clash with each other on a tray, and each customer wants something different; `?seed=` works here too
 - `game_ideas.md`: ideas for more games
 - `boards/`: editable HTML, one per board (edit text or colors, then reload)
 - `assets/`: artwork

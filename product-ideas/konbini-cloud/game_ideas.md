@@ -37,3 +37,14 @@ Pack the Bento has one best answer per job. These takes reward creative uses ins
 ### 6. 無茶ぶり定食 / The Impossible Order
 
 - You are dealt an odd service for the job and must make it work by choosing the right tricks. Then you see what it cost you, and whether anyone would really do it.
+
+## Services affect each other
+
+Leftovers Kitchen shows that a service has many uses, but still matches them to jobs one at a time. Here the combination matters, and every strength has a catch.
+
+### 7. 食べ合わせ / Good Pairing (built: `pairing.html`)
+
+- *Tabeawase* is the idea that some foods go well together and others clash. Each service is a dish with good and bad keywords, such as **Holds the rush** or **Echo** (the same order may arrive twice).
+- Dishes change each other on the tray. SQS brings Echo, and any database that **Refuses duplicates** cancels it. D1 answers one query at a time, and a queue in front fixes that.
+- Keywords are plain-text rules, not made-up stats. They move four small meters (Rush, Trust, Speed, Ease; 0 to 3 pips), and every change shows its reason. The pips are the game's own scale.
+- Each customer wants different things, so the best tray for one is wrong for another. Several trays can work, and the result shows what yours gave up. This absorbs idea 5.
