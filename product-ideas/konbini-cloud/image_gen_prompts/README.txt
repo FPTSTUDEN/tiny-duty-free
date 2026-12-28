@@ -89,7 +89,7 @@ PROMPTS AND BOARDS
   sqs_tissue_box.txt                      board 21
   sqs_leave_it_gummy.txt                  board 21c
 No prompt yet: boards 10, 10b, 11, 12, 13, 14
-No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17 (drawn in SVG)
+No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 24 (drawn in SVG)
 Prompt not written yet: board 21b
 
 ALTERNATE ART STYLES

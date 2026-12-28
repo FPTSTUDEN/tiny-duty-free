@@ -2,7 +2,7 @@
 
 Imaginary Japanese convenience store products inspired by cloud services with free tiers, designed as packaging.
 
-Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlify, GitHub Actions, Neon, Gemini API, Groq and AWS (Lambda, DynamoDB, SNS, CloudFront, Cognito, Step Functions, SQS).
+Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlify, GitHub Actions, Neon, Gemini API, Groq and AWS (Lambda, DynamoDB, SNS, CloudFront, Cognito, Step Functions, SQS, CloudWatch, EventBridge Scheduler, X-Ray).
 
 ## What's here
 
@@ -25,6 +25,6 @@ Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues), Supabase, Netlif
 
 A `b` in a board's name means a second take on the same service. It can be a new layout (`07b`, `08b`, `09b`, or `15b` to `17b`, which make room for a character) or a different product (`10` is chocolate, `10b` is a bento). GitHub Actions has two more: `08c` (ramune candy) and `08d` (disposable hand warmer).
 
-Boards `15` to `21` are AWS Always Free services. They look like payment cards on a dark pegboard, with the free quota as the card number, because they need a card: AWS's Free plan ends within 6 months, and staying means a Paid plan that bills past the free limits. The shared look is in `boards/card-required.css`. On `15c` to `15e`, `17c`, `21b` and `21c` the drawing covers the whole card and spills past its edge. To build one, read "Card-required boards" in [`image_gen_prompts/README.txt`](image_gen_prompts/README.txt).
+Boards `15` to `24` are AWS services with free amounts that renew every month. They look like payment cards on a dark pegboard, with the free quota as the card number, because they need a card: AWS's Free plan ends within 6 months, and staying means a Paid plan that bills past the free limits. The shared look is in `boards/card-required.css`. On `15c` to `15e`, `17c`, `18b` and `21b` to `24` the drawing covers the whole card and spills past its edge. To build one, read "Card-required boards" in [`image_gen_prompts/README.txt`](image_gen_prompts/README.txt).
 
 Before designing or changing a board, read "Designing the board" in [`image_gen_prompts/README.txt`](image_gen_prompts/README.txt): the product itself should behave like the service, not sit next to a diagram of it.
