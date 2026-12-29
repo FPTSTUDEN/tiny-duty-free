@@ -4,6 +4,7 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `eb6bed91` | Small nurse on tiptoe, pushing with both palms, seen from the side | 29b Sentry | **Image 2 used** as `assets/tiny-nurse.png` (cropped; shadow by the palms removed) |
 | `dfb49775` | Tiny strict gym coach shouting | 33b Oracle Cloud | **Image 3 used** as `assets/tiny-gym-coach.png` |
 | `4cdf88c6` | Parts collector with a magnifying glass | 31b MongoDB | **Image 3 used** as `assets/parts-collector.png` |
 | `44b64dfd` | Young man squatting over a tiny cardboard shop | dev-bio.html | **Image 3 used** as `assets/konbini-cloud-inventor.png` (stick in his mouth painted out, shop sign recolored and a cloud added) |
