@@ -14,11 +14,11 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 | `8f5b970e` | School nurse holding out a giant plaster | 29 Sentry | **Image 3 used** as `assets/found-it-nurse.png` |
 | `dce41d8a` | Mail carrier at the end of a throw, holding crackers | 28 and 28b Resend | **Image 2 used** as `assets/senbei-mail-carrier.png` |
 | `b613f021` | Walker with headphones turning around | 27 and 27b Firebase | **Image 4 used** as `assets/tapped-shoulder.png` (mirrored; the board covers a stray hand on her back) |
-| `5e2d29e9` | Sleepy waiter in a nightcap | 26 Render | **Image 2 used** as `assets/one-minute-waiter.png` (cropped at the right edge; the cup hides a fake watermark at the waist) |
+| `5e2d29e9` | Sleepy waiter in a nightcap | 26 and 26b Render | **Image 2 used** as `assets/one-minute-waiter.png` (cropped at the right edge; the cup hides a fake watermark at the waist) |
 | `2895c011` | Clerk hugging a stack of mixed containers | 25 and 25b Cloud Run | **Image 4 used** as `assets/heat-it-up-clerk.png` |
 | `8524b929` | Quiz champion diving for the buzzer with a jelly pouch | 14b Groq | **Image 4 used** as `assets/buzzer-champion.png` (the board covers the lettering on the pouch) |
 | `6ef5c654` | Kneeling woman pushing down with both palms | 13b Gemini | **Image 4 used** as `assets/push-all-pen.png` (stray pens removed; the fingertips of one hand are trimmed, so keep something in front of them) |
-| `b7c31be9` | Young man in a lab coat lifting a candy ribbon, tongue out | 20b Step Functions | **Image 2 used** as `assets/candy-procedure.png` |
+| `b7c31be9` | Young man in a lab coat lifting a candy ribbon, tongue out | 20b and 20c Step Functions | **Image 2 used** as `assets/candy-procedure.png` |
 | `0344648b` | Stern older man in a lab coat stirring candy | 20 Step Functions | Rejected: looks like a Western comic. The prompt now opens with "cute young adult anime man" |
 | `50a8435e` | Woman in a bathrobe and sheet mask showing a pass | 19b Cognito | **Image 4 used** as `assets/face-pass-vip.png` (lanyard and hair restored after the cut-out) |
 | `e8ef38aa` | Young man laughing at his phone, mug held out behind him | 22b CloudWatch | **Image 3 used** as `assets/milk-not-looking.png` (steam and sparkles removed, mug recolored yellow) |

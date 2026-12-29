@@ -14,6 +14,7 @@ What to design next. Check every free amount on the official site again before p
 - 30 Cloudflare Turnstile: 選ばないチョコ, a CAPTCHA grid of chocolates with nothing to select.
 - 31b, 32b, 33b (Akihabara electronics): MongoDB ジャンク袋, numbered pouches of parts with different fields, and a query that finds one; Convex みんなのリモコン, a remote whose buttons are functions and change every TV at once; Oracle 腕つきパソコン, a PC whose two arms (Arm cores) lift twelve 1 GB plates, card look.
 - 25b and 27b (2026-12-29, replacing 25 and 27, now in the archive): second takes with the same art but the person small and no yellow circle, so the service is the main picture: a wall of microwaves, an arm crossing sea and mountains. No extra credits.
+- 26b and 20c (2026-12-29, replacing 26 and 20b, now in the archive): Render, code poured into a giant cup with servers floating in it, and a noodle-style stamp for the one-minute wake-up; Step Functions, a candy machine that is the workflow. Both reuse the art with the person small.
 
 Except for 25b and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
 
@@ -47,8 +48,6 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
 Too many boards show one person filling half the board with a yellow circle behind. Still to redo, with the user's yes:
 
 - 29 Sentry: a huge broken app screen, a tiny nurse putting a plaster on line 42. Needs a new small figure.
-- 26 Render: a giant cup, the waiter small and peeking over the rim. Reuse the art.
-- 20b Step Functions: the candy machine fills the board, the scientist small at step 3. Reuse the art.
 - 21c and 13b: swap the yellow circle for something from the product.
 
 ## Waiting on something
