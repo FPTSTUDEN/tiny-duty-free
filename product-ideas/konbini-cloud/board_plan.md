@@ -12,8 +12,9 @@ What to design next. Check every free amount on the official site again before p
 - 28 Resend: とどくせんべい, a letter baked into a cracker and thrown to the inbox.
 - 29 Sentry: ここでしょ？, a plaster that already has the file and line on it.
 - 30 Cloudflare Turnstile: 選ばないチョコ, a CAPTCHA grid of chocolates with nothing to select.
+- 31b, 32b, 33b (Akihabara electronics, drawn in SVG): MongoDB ジャンク袋, a junk-parts bag where each spec sticker has different fields; Convex みんなのリモコン, a remote whose buttons are functions and change every TV at once; Oracle 腕つきパソコン, a PC whose two arms (Arm cores) lift twelve 1 GB plates, card look.
 
-Except for 25, none of these free tiers needs a payment card, so no credit-card look. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
+Except for 25 and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
 
 ## Next
 
@@ -37,10 +38,7 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
   - 31 MongoDB Atlas (`stuff-it-in-champion.png`): half a GB of records that can each have different fields. 512 MB, no card.
   - 32 Convex (`everyones-hotpot-friend.png`, `everyones-hotpot-shrimp.png`): backend functions whose results update for everyone. 1M calls a month, 0.5 GB; its pricing page does not say whether sign-up needs a card.
   - 33 Oracle Cloud (`root-access-gardener.png`): an Arm virtual machine of your own. 2 cores and 12 GB in total; may be reclaimed when idle for 7 days; most new users need a card for an ID check, so card look.
-  - Direction from the user for the new takes: Akihabara electronics shops. First ideas, not approved yet:
-    - 31: a junk-parts grab bag (ジャンク袋) sold as 512 MB of storage; every part has a spec label with different fields.
-    - 32: a remote control for the shop's wall of TVs. Each button is a backend function; one press changes every screen at once.
-    - 33: a boxed build-it-yourself mini PC with two strong arms, and a spec sticker: Arm, 2 cores, 12 GB. The box is empty because the machine is virtual.
+  - Newer takes that show this: 31b, 32b and 33b.
 
 ## Waiting on something
 
