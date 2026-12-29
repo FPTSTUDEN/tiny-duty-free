@@ -18,6 +18,8 @@ LESSONS FROM PAST ROUNDS
 - Describe only what should be in the picture, not where it will be used. "Stands out on a bright yellow package" put a yellow box full of garbled text in all four images.
 - A friendly seller holding the product does not explain the service. Ask what the service does that a normal shop cannot, and make that the joke: the soup auntie only became a CDN once the same auntie stood in every city.
 - A nice picture with a good joke can still miss the service. Boards 31 to 33 went back to drafts because a sack of candy, a hotpot and a potted plant did not say "half a GB of records with different fields", "backend functions for everyone" and "an Arm virtual machine". Say the service in one plain sentence first, then check that the product alone shows every part of it.
+- People do not have to be one cheerful young person from the waist up. Give each board in a group a different job, age, distance and number: 31b has a big face behind a magnifying glass, 32b a thumb and a crowd from behind, 33b one tiny coach. The shop's inventor hides in the 32b crowd.
+- A database board has to show asking, not only storing. 31b looked like a drive until its records sat in a numbered grid and a query found one of them.
 - Check every image for extra hands, garbled lettering and color spill before picking.
 - Check service claims against official docs. Neon has no documented branch merge, Netlify Deploy Previews need a Git repo, and only GitHub's ubuntu-slim runner is a container.
 
@@ -113,10 +115,12 @@ Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 31, 32, 33. Render
   mongodb_stuff_it_in_candy.txt           board 31 (draft)
   convex_everyones_hotpot.txt             board 32 (draft)
   oracle_root_access_plant.txt            board 33 (draft)
+  mongodb_parts_collector.txt             board 31b
+  oracle_gym_coach.txt                    board 33b
   konbini_cloud_inventor_tiny_shop.txt    dev-bio.html (LoRAs: messy art style 0.8, rough 0.7)
   konbini_cloud_inventor.txt              dev-bio.html (first take, not used)
 No prompt yet: boards 10, 10b, 11, 12
-No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24, 31b, 32b, 33b (drawn in SVG)
+No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24, 32b (drawn in SVG)
 Prompt not written yet: board 21b
 
 ALTERNATE ART STYLES

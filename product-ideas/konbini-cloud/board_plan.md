@@ -12,7 +12,7 @@ What to design next. Check every free amount on the official site again before p
 - 28 Resend: とどくせんべい, a letter baked into a cracker and thrown to the inbox.
 - 29 Sentry: ここでしょ？, a plaster that already has the file and line on it.
 - 30 Cloudflare Turnstile: 選ばないチョコ, a CAPTCHA grid of chocolates with nothing to select.
-- 31b, 32b, 33b (Akihabara electronics, drawn in SVG): MongoDB ジャンク袋, a junk-parts bag where each spec sticker has different fields; Convex みんなのリモコン, a remote whose buttons are functions and change every TV at once; Oracle 腕つきパソコン, a PC whose two arms (Arm cores) lift twelve 1 GB plates, card look.
+- 31b, 32b, 33b (Akihabara electronics): MongoDB ジャンク袋, numbered pouches of parts with different fields, and a query that finds one; Convex みんなのリモコン, a remote whose buttons are functions and change every TV at once; Oracle 腕つきパソコン, a PC whose two arms (Arm cores) lift twelve 1 GB plates, card look.
 
 Except for 25 and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
 
