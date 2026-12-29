@@ -113,8 +113,10 @@ Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 31, 32, 33. Render
   mongodb_stuff_it_in_candy.txt           board 31 (draft)
   convex_everyones_hotpot.txt             board 32 (draft)
   oracle_root_access_plant.txt            board 33 (draft)
+  konbini_cloud_inventor_tiny_shop.txt    dev-bio.html (LoRAs: messy art style 0.8, rough 0.7)
+  konbini_cloud_inventor.txt              dev-bio.html (first take, not used)
 No prompt yet: boards 10, 10b, 11, 12
-No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24 (drawn in SVG)
+No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24, 31b, 32b, 33b (drawn in SVG)
 Prompt not written yet: board 21b
 
 ALTERNATE ART STYLES

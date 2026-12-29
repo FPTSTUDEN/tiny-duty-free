@@ -4,6 +4,7 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `44b64dfd` | Young man squatting over a tiny cardboard shop | dev-bio.html | **Image 3 used** as `assets/konbini-cloud-inventor.png` (stick in his mouth painted out, shop sign recolored and a cloud added) |
 | `74146155` | Gardener glaring and hugging a potted plant | 33 Oracle Cloud (draft) | **Image 3 used** as `assets/root-access-gardener.png` |
 | `8969327c` | Man in a padded red jacket dangling a shrimp | 32 Convex (draft) | **Image 1 used** as `assets/everyones-hotpot-friend.png` (fake watermark cropped off, green tint repainted) and `assets/everyones-hotpot-shrimp.png` |
 | `bf502ff7` | Champion pushing a candy heart into a full sack | 31 MongoDB (draft) | **Image 4 used** as `assets/stuff-it-in-champion.png` (blue tint repainted) |
