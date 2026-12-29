@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crowd test / Good Pairing prototype</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="../fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="../fonts/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box}
+:root{--d:'Dela Gothic One',sans-serif;--z:'Zen Kaku Gothic New',sans-serif;--ink:#2b1322;--paper:#fff9ec;--lac:#28407f;--plum:#a51f55;--ok:#1f7a45;--wait:#b86a00;--bad:#c42a14}
+html{background:#e8b980}
+body{margin:0;color:var(--ink);font:500 16px/1.4 var(--z)}
+main{max-width:1240px;margin:auto;padding:14px 16px 24px;display:grid;gap:12px}
+h1,h2,p,ul{margin:0;padding:0;font-size:inherit;font-weight:inherit}ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #0b3cff;outline-offset:2px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center;background:var(--paper);border:4px solid var(--ink);border-radius:14px;padding:12px 18px}
+h1{font:400 21px/1.3 var(--d)}
+.top p{max-width:92ch}
+.times,.who{display:flex;gap:8px}.who{margin-bottom:6px}.who button{min-height:44px;padding:4px 14px;border:3px solid var(--ink);border-radius:999px;background:#fff;font-weight:900;font-size:15px}.who [aria-pressed=true]{background:var(--lac);color:#fff}
+.times button{min-height:58px;min-width:96px;border:3px solid var(--ink);border-radius:10px;background:#fff;line-height:1.2;padding:4px 10px}
+.times b{display:block;font:400 19px/1.2 var(--d)}
+.times [aria-pressed=true]{background:var(--lac);color:#fff}
+.shelf{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.steps{grid-column:1/-1;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}.score.noq{grid-template-columns:repeat(3,1fr)}.noq .q{display:none}
+.steps li{border-top:3px solid var(--ink);padding-top:5px;line-height:1.3}.steps b{font-weight:900}
+.r{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:14px;line-height:1.5}
+.sv .r{font-size:13px;white-space:nowrap}.d{display:flex;gap:2px;flex:none}.d i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--lac)}.d .on{background:var(--lac)}.steps .d i{width:10px;height:10px;border-color:var(--plum)}.steps .d .on{background:var(--plum)}.steps .has i{border-color:var(--lac)}.steps .has .on{background:var(--lac)}
+.ask{display:grid;grid-template-columns:78px 60px 60px 1fr;gap:0 10px;align-items:center;font-size:14px;line-height:1.5}.any{font-size:13px}.up,.dn{font-weight:900}.up{color:var(--ok)}.dn{color:var(--bad)}
+.hard{grid-column:1/-1;font-weight:900;color:var(--bad)}[hidden]{display:none!important}.by{font-size:13px;line-height:1.4;color:#5d4452}.by .bn{grid-column:3/-1;color:var(--lac);font-weight:900}.key .chg{width:auto;height:auto;margin:0 0 0 18px;border-radius:0}.key{font-size:14px;margin-top:3px}.key span{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}.ka{background:var(--plum)}.kt{background:var(--lac);margin-left:18px}.sv.help{border-style:dashed}
+.sv{position:relative;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:7px 8px;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:1px;min-height:124px;font-size:14px;line-height:1.35}
+.sv b{font-weight:900;font-size:17px}.sv em{font-style:normal;font-size:13px;color:#5d4452;margin-bottom:4px}
+.sv[aria-pressed=true]{background:#ffe08a;box-shadow:0 4px 0 var(--ink);transform:translateY(-3px)}
+.sv .card{line-height:1.2;padding-top:3px;margin-top:auto;color:var(--plum);font-weight:900}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.go{min-height:52px;padding:4px 26px;border-radius:12px;background:var(--plum);color:#fff;border:4px solid var(--ink);font:400 18px/1.2 var(--d)}
+.stage{position:relative;background:var(--paper);border:4px solid var(--ink);border-radius:14px;overflow:hidden}
+.floor{position:relative;height:236px}
+canvas{z-index:1;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:absolute;width:124px;height:104px;border:3px solid var(--ink);border-radius:12px;background:#fff;text-align:center;font-size:13px;line-height:1.25;padding-top:5px}
+.node b{display:block;font-weight:900;font-size:15px}
+.node.door{background:#f3dcb4}.node.asleep{background:#d5d3df}.node.stuck{border-color:var(--bad);box-shadow:0 0 0 4px #ffb9a8}
+.score{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr;border-top:4px solid var(--ink)}
+.score div{padding:6px 14px 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.score div+div{border-left:3px solid var(--ink)}
+.score b{font:400 30px/1.1 var(--d);font-variant-numeric:tabular-nums}.score small{font-size:14px}
+.g{color:var(--ok)}.w{color:var(--wait)}.b{color:var(--bad)}
+.q b{font-size:19px}.stage .d2{color:var(--lac)}
+.clock{position:absolute;right:12px;top:8px;font-weight:900;font-size:14px;z-index:2}
+.res{background:var(--paper);border:4px solid var(--ink);border-radius:14px;padding:10px 18px;min-height:86px}
+.res h2{font:400 19px/1.35 var(--d)}.res li{padding-left:16px;position:relative}.res li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:currentColor}
+.res li span{color:var(--ink)}
+.note{font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1240px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.steps,.steps.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.steps,.steps.three{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:repeat(3,1fr)}.score .q{grid-column:1/-1;border-left:0;border-top:3px solid var(--ink)}.steps li{font-size:15px}main{padding:8px 8px 20px;gap:9px}.top{grid-template-columns:minmax(0,1fr);padding:10px 12px}.times button{flex:1;min-width:0}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.sv{min-height:0}.node{width:176px;height:56px}.score div{padding:5px 8px;gap:0 8px}.score b{font-size:25px}.score small{font-size:13px}.res{padding:9px 12px}}
+</style>
+<main>
+  <section class="top">
+    <div><div class="who" role="group" aria-label="Customer"></div><h1></h1><p class="key"><span class="ka"></span>This order asks for<span class="kt"></span>Your tray has<span class="chg"></span></p></div>
+    <div class="times" role="group" aria-label="How many people come"></div>
+    <ol class="steps"></ol>
+    <p class="hard" hidden>Nothing on this shelf can do all of this. What matters more?</p>
+  </section>
+  <div class="shelf" role="group" aria-label="Services: pick up to four"></div>
+  <div class="bar"><button type="button" class="go">Open the shop</button><p class="say"></p></div>
+  <section class="stage" aria-label="What happens"><div class="clock" aria-hidden="true"></div><div class="floor"><canvas aria-hidden="true"></canvas></div>
+    <div class="score"><div class="g"><b id="s0">0</b><small>served</small></div><div class="w"><b id="s1">0</b><small>served late</small></div><div class="b"><b id="s2">0</b><small>lost</small></div><div class="q"><b id="s3">–</b><small id="cq"></small></div></div></section>
+  <section class="res" aria-live="polite"></section>
+  <p class="note"></p>
+</main>
+<script>
+/* Capabilities only. No rule below names a service: the crowd meets these numbers and the result is whatever happens.
+   does: the job · many: how many at once · long: longest job in seconds · wake: seconds to start after a quiet night · hop: seconds before a line hands work on · room: how much work can wait in it · reads: orders it can go through per second to work out a total */
+const SVC = {
+  workers:    { name: 'Workers',    does: 'code',  many: 1000, long: 1,    wake: 0 },
+  lambda:     { name: 'Lambda',     does: 'code',  many: 50,   long: 900,  wake: 1, card: 1 },
+  render:     { name: 'Render',     does: 'code',  many: 5,    long: 9999, wake: 60 },
+  queues:     { name: 'Queues',     does: 'line',  room: 1000, hop: 5 },
+  cloudfront: { name: 'CloudFront', does: 'copy',  many: 1000, wake: 0, card: 1 },
+  d1:         { name: 'D1',         does: 'keep',  many: 1,    wake: 0, reads: 100000 },
+  neon:       { name: 'Neon',       does: 'keep',  many: 20,   wake: 1, reads: 100000 },
+  dynamo:     { name: 'DynamoDB',   does: 'keep',  many: 100,  wake: 0, reads: 10, card: 1 },
+};
+/* The dots, 1 to 5, are worked out from the numbers above. A step's needs go through the same scales, so the two can be compared. */
+const up = (x) => Math.min(5, Math.max(1, Math.ceil(x - 1e-9)));
+const DOTS = { many: (n) => up(1 + Math.log10(n) * 4 / 3), room: (n) => up(1 + Math.log10(n) * 4 / 3), long: (n) => up(1 + Math.log10(n) - .01), wake: (n) => Math.max(1, 5 - Math.round(Math.log10(1 + n) * 2.24)), reads: (n) => up(Math.log10(n)) };
+/* what each step asks for, worked out from the crowd: work that has to fit in about a second */
+/* now: people stand there until the finished thing is ready, so the start has to be quick (two turns of work have to fit). 0 = any speed is fine */
+const needs = (people, o) => { const b = Math.ceil(people / o.buyers); return [{ many: DOTS.many(people * o.page), wake: DOTS.wake(o.patience) }, { long: DOTS.long(o.job), many: DOTS.many(b), wake: o.now ? DOTS.wake(o.prompt - 2 * o.job) : 0 }, { many: DOTS.many(b * o.save) }, ...(o.total ? [{ reads: DOTS.reads(b) }] : [])]; };
+/* what the whole tray manages at each step, on the same scales. Helpers have no points of their own: a line and page copies change these numbers. 0 = nothing on the tray does it */
+function points(tray, o) {
+  const p = measure(tray, o), { front, maker, copy, line, keep } = simulate(tray, 1, o).wiring;
+  [[copy, front], [front && (maker || front), front && line], [front && line, keep], [keep]].forEach((by, i) => p[i].by = by.filter(Boolean)); // who does each step
+  return p;
+}
+const shelf = (o) => Object.keys(SVC).filter((s) => !o.off?.includes(s)); // what this customer can choose from
+const covers = (tray, people, o) => { const has = points(tray, o); return needs(people, o).every((r, i) => Object.entries(r).every(([k, n]) => has[i][k] >= n)); };
+/* can any tray of up to four do everything? */
+function possible(people, o, max = 4) { const K = shelf(o); for (let m = 1; m < 1 << K.length; m++) { const t = K.filter((_, i) => m >> i & 1); if (t.length <= max && covers(t, people, o)) return true; } return false; }
+function measure(tray, o) {
+  const { front, maker, copy, line, keep } = simulate(tray, 1, o).wiring, S = SVC, run = maker || front, dot = (k, n) => n === undefined ? 0 : DOTS[k](n);
+  if (!front) return [{ many: 0, wake: 0 }, { long: 0, many: 0, wake: 0 }, { many: keep ? dot('many', S[keep].many) : 0 }, { reads: dot('reads', S[keep]?.reads) }];
+  const late = !line && S[run].wake > o.patience; // nobody is up yet when the work arrives, and there is no line for it to wait in
+  return [{ many: dot('many', S[copy || front].many), wake: Math.min(dot('wake', S[front].wake), copy ? dot('wake', S[copy].wake) : 5) },
+    { long: dot('long', S[run].long), many: line ? dot('room', S[line].room) : late ? 1 : dot('many', S[run].many), wake: dot('wake', S[run].wake + (line ? S[line].hop : 0)) },
+    { many: !keep ? 0 : line ? dot('room', S[line].room) : dot('many', S[keep].many) }, { reads: dot('reads', S[keep]?.reads) }];
+}
+/* An order is people and work, nothing else. */
+const ORDERS = {
+  shirts: { crowds: [10, 200, 1000], page: .2, take: .2, job: 6, save: .1, buyers: 4, arrive: 1, patience: 10, prompt: 2, total: 1 },
+  booth: { crowds: [5, 40, 100], page: .2, take: .2, job: 2, save: .1, buyers: 1, arrive: 1, patience: 10, prompt: 5, now: 1, total: 1, off: ['neon'] },
+};
+function simulate(tray, people, o) {
+  const has = (d) => tray.filter((s) => SVC[s].does === d), codes = has('code').sort((a, b) => SVC[b].many - SVC[a].many);
+  const front = codes[0], maker = codes.find((s) => SVC[s].long >= o.job), copy = has('copy')[0], line = has('line')[0], keep = has('keep').sort((a, b) => SVC[b].many - SVC[a].many)[0];
+  const q = [], log = [], P = Array.from({ length: people }, (_, i) => ({ i, buys: i % o.buyers === 0, end: null })), N = {};
+  let seq = 0, kept = 0, inLine = 0;
+  const before = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+  const at = (t, f) => { let k = q.push([t, seq++, f]) - 1; while (k && before(q[k], q[k - 1 >> 1])) { const u = k - 1 >> 1; [q[k], q[u]] = [q[u], q[k]]; k = u; } };
+  const pop = () => { const top = q[0], end = q.pop(); if (q.length) { q[0] = end; for (let k = 0; ;) { let m = k; for (const c of [2 * k + 1, 2 * k + 2]) if (c < q.length && before(q[c], q[m])) m = c; if (m === k) break; [q[k], q[m]] = [q[m], q[k]]; k = m; } } return top; };
+  const say = (t, i, where, how, why) => log.push({ t, i, where, how, why });
+  tray.forEach((s) => N[s] = { free: SVC[s].many, up: null, first: [], later: [], peak: 0, crowd: 0 });
+  const finish = (t, p, how, where, why) => { if (p.end) return; p.end = { how, where, why, t }; say(t, p.i, where, how, why); };
+  const spend = (p, s, on, secs) => { if (!p.end && secs > 0) p.part[s + '|' + on] = (p.part[s + '|' + on] || 0) + secs; }; // what this person's time went on
+  function next(t, s) {
+    const n = N[s];
+    if (n.up === null) { n.up = t + SVC[s].wake; if (SVC[s].wake) at(n.up, (u) => next(u, s)); }
+    if (t < n.up) return;
+    while (n.free && (n.first.length || n.later.length)) {
+      const j = (n.first.length ? n.first : n.later).shift();
+      if (j.gone) continue;
+      j.began = 1; n.free--; spend(j.p, s, n.up > j.asked && SVC[s].wake ? 'asleep' : 'full', t - j.asked); if (s === maker && j.secs === o.job) spend(j.p, s, 'work', j.secs);
+      n.peak = Math.max(n.peak, SVC[s].many - n.free);
+      if (j.back && s === maker) inLine--;
+      say(t, j.p.i, s, j.back ? 'making' : 'in');
+      at(t + j.secs, (u) => { n.free++; j.then(u); next(u, s); });
+    }
+  }
+  /* someone, or a piece of work, asks a service for some seconds. A person who waits longer than their patience leaves. */
+  function ask(t, s, p, secs, then, back) {
+    const n = N[s], j = { p, secs, then, back, asked: t }; (back ? n.later : n.first).push(j);
+    say(t, p.i, s, back ? 'queued' : 'wait'); next(t, s);
+    n.crowd = Math.max(n.crowd, n.first.filter((x) => !x.gone).length);
+    if (!back) at(Math.max(t, p.since + o.patience), (u) => { if (!j.began && !p.end) { j.gone = 1; finish(u, p, 'left', s, n.up > u ? 'asleep' : 'full'); } });
+  }
+  const seen = (t, p) => { if (t - p.since >= (p.wait || 0)) { p.wait = t - p.since; p.on = Object.entries(p.part).sort((a, b) => b[1] - a[1])[0]?.[0]; } };
+  const happy = (t, p, s) => { seen(t, p); finish(t, p, p.wait > o.prompt ? 'waited' : 'served', s); };
+  function save(t, p, back) { // the finished work has to be kept somewhere
+    if (!keep) return p.end = null, finish(t, p, 'left', maker, 'unkept');
+    ask(t, keep, p, o.save, (u) => { kept++; if (back) say(u, p.i, keep, 'kept'); if (!back || o.now) happy(u, p, keep); }, back);
+  }
+  function buy(t, p) {
+    p.since = t; p.part = {};
+    if (line) return ask(t, front, p, o.take, (u) => { // the code only takes the order; the work waits in line
+      if (inLine >= SVC[line].room) return finish(u, p, 'left', line, 'noroom');
+      inLine++; say(u, p.i, line, o.now ? 'stands' : 'lined'); if (!o.now) happy(u, p, line);
+      if (!maker) { p.end = null; return finish(u + 1, p, 'left', front, 'toolong'); }
+      if (o.now) at(p.since + o.patience, (v) => { if (!p.end) finish(v, p, 'left', line, 'slow'); });
+      spend(p, line, 'hop', SVC[line].hop); at(u + SVC[line].hop, (h) => ask(h, maker, p, o.job, (v) => save(v, p, 1), 1));
+    });
+    if (!maker) return ask(t, front, p, SVC[front].long, (u) => finish(u, p, 'left', front, 'toolong'));
+    ask(t, maker, p, o.job, (u) => save(u, p));
+  }
+  P.forEach((p) => at(p.i * o.arrive / people, (t) => {
+    p.since = t; p.part = {}; say(t, p.i, 'door', 'come');
+    if (!front) return finish(t + 1, p, 'left', 'door', 'nocode');
+    ask(t, copy || front, p, o.page, (u) => { seen(u, p); p.buys ? buy(u, p) : happy(u, p, copy || front); });
+  }));
+  let t = 0;
+  while (q.length) { const [u, , f] = pop(); t = u; f(u); }
+  const club = { secs: kept ? kept / SVC[keep].reads : 0, kept }; // closing time: the club asks for one total over everything that was kept
+  club.how = !kept ? 'none' : club.secs > o.patience ? 'left' : club.secs > 2 ? 'waited' : 'served';
+  if (!o.total) club.how = 'skip';
+  if (kept && o.total) { say(t + 1, 'club', keep, 'ask'); t += 1 + Math.min(club.secs, o.patience); say(t, 'club', keep, 'told'); }
+  log.sort((a, b) => a.t - b.t);
+  const count = (h) => P.filter((p) => p.end?.how === h).length, why = {};
+  P.forEach((p) => { if (p.end.how === 'left') { const k = p.end.where + '|' + p.end.why; why[k] = (why[k] || 0) + 1; } });
+  return { served: count('served'), waited: count('waited'), left: count('left'), club, why, log, N, end: t, P, wiring: { front, maker, copy, line, keep } };
+}
+const $ = (s) => document.querySelector(s), MAX = 4, still = matchMedia('(prefers-reduced-motion:reduce)'), fmt = (n) => n.toLocaleString('en');
+const JOB = { code: 'Runs your code', line: 'Helper: holds work', copy: 'Helper: copies pages', keep: 'Keeps data' };
+const TIMES = ['Morning', 'Noon', 'Evening'];
+const WORDS = { // only words: what happens comes from ORDERS
+  shirts: { who: 'Art club', title: 'The art club sells T-shirts with your drawing on them', steps: ['One in four orders a shirt to pick up later', 'Every order is kept', 'At closing, we ask: “Which size sold most?”'], ask: 'which size sold most?', things: 'orders', done: 'printed', work: 'Printing', while: 'while the shirt was printed' },
+  booth: { who: 'Photo booth', title: 'The photo booth puts stickers and frames on your picture', steps: ['Everyone takes a photo and stands there until it’s ready', 'Every photo is kept', 'At closing, we ask: “Which frame was used most?”'], ask: 'which frame was used most?', things: 'photos', done: 'made', work: 'Making one', while: 'while the photo was made' },
+};
+let cust = 'shirts'; const O = () => ORDERS[cust], X = () => WORDS[cust];
+/* one row of dots: the same scale on a card and in the order */
+const LABEL = { many: 'Multitask', long: 'Heavy work', wake: 'Speed', reads: 'Totals' };
+const dots = (n) => `<span class="d" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span>`;
+/* one line of the order: what it asks for, what the tray has, and what the last change to the tray did to it */
+const ask = (k, n, has, was) => { const d = was === undefined ? 0 : has - was; return `<div class="ask"><span>${LABEL[k]}</span><span><span class="sr">asks for ${n || 'any'}</span>${n ? dots(n) : '<span class="any" aria-hidden="true">any</span>'}</span><span class="has"><span class="sr">, your tray has ${has}</span>${dots(has)}</span><span class="${d > 0 ? 'up' : 'dn'}">${d ? (d > 0 ? '+' : '−') + Math.abs(d) : ''}</span></div>`; };
+const row = (k, n) => `<span class="r"><span>${LABEL[k]}<span class="sr">: ${n} of 5</span></span><span class="d" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= n ? ' class="on"' : ''}></i>`).join('')}</span></span>`;
+let tray = [], when = 0, run = null, last = {}, raf = 0;
+$('.who').innerHTML = Object.entries(WORDS).map(([k, w]) => `<button type="button" data-c="${k}">${w.who}</button>`).join('');
+$('.times').innerHTML = TIMES.map((n, i) => `<button type="button" data-t="${i}">${n}<b></b></button>`).join('');
+$('.shelf').innerHTML = Object.entries(SVC).map(([k, s]) => `<button type="button" class="sv${s.does === 'line' || s.does === 'copy' ? ' help' : ''}" data-s="${k}"><b>${s.name}</b><em>${JOB[s.does]}</em>${s.does === 'line' || s.does === 'copy' ? [['many', 1], ...(s.hop ? [['wake', 0]] : [])].map(([d, u]) => `<span class="r"><span>${LABEL[d]}</span><span class="${u ? 'up' : 'dn'}"><span aria-hidden="true">${u ? '▲' : '▼'}</span><span class="sr">${u ? 'goes up' : 'goes down'}</span></span></span>`).join('') : Object.keys(LABEL).filter((d) => s[d] !== undefined).map((d) => row(d, DOTS[d](s[d]))).join('')}${s.card ? '<span class="card"><span lang="ja">要カード</span> Card</span>' : ''}</button>`).join('');
+const people = () => O().crowds[when];
+const STORY = () => [`After a quiet night, ${fmt(people())} people come to the shop`, ...X().steps];
+let was = null, did = ''; // the points before the last change to the tray
+function order() { const has = points(tray, O()); $('.chg').textContent = was && did ? `+ and − show what ${did} did` : ''; $('h1').textContent = X().title; $('#cq').textContent = `Closing: ${X().ask}`; $('.hard').hidden = possible(people(), O());
+  document.querySelectorAll('.sv').forEach((b) => b.hidden = !shelf(O()).includes(b.dataset.s)); $('.shelf').style.setProperty('--n', shelf(O()).length);
+  document.querySelectorAll('.times b').forEach((b, i) => b.textContent = fmt(O().crowds[i])); $('.steps').classList.toggle('three', !O().total); $('.score').classList.toggle('noq', !O().total);
+  $('.note').textContent = `Prototype. The dots are simplified for the game, not real limits. ${O().total ? 'A real DynamoDB reads far more than ${fmt(O().crowds[2] / O().buyers)} ${X().things} before a total gets slow. ' : ''}People leave after ${O().patience} seconds, and over ${O().prompt} seconds is late.`;
+  $('.steps').innerHTML = STORY().map((t, i) => `<li><b>${i + 1}</b> ${t}<div class="ask by"><span></span><span>asks</span><span class="bn">${has[i].by.map((s) => SVC[s].name).join(' + ') || 'nobody yet'}</span></div>${Object.entries(needs(people(), O())[i]).map(([k, n]) => ask(k, n, has[i][k], was?.[i][k])).join('')}</li>`).join(''); }
+let nodes = {}, tall = false, W = 0, H = 0;
+/* the floor: only what the tray holds, in the order people meet it */
+function wiring() { return simulate(tray, 1, O()).wiring; }
+function layout() {
+  const w = wiring(), row = ['door', w.copy, w.front, w.line, w.maker !== w.front && (w.line || w.maker) ? w.maker : 0, w.keep].filter((x, i, a) => x && a.indexOf(x) === i);
+  const floor = $('.floor'); tall = floor.clientWidth < 720;
+  const bw = tall ? 176 : 124, bh = tall ? 56 : 104, gap = tall ? 46 : 0;
+  floor.style.height = tall ? row.length * (bh + gap) + 12 + 'px' : '236px'; W = floor.clientWidth; H = floor.clientHeight;
+  floor.querySelectorAll('.node').forEach((n) => n.remove()); nodes = {};
+  const step = Math.min(270, (W - 28 - bw) / Math.max(row.length - 1, 1));
+  row.forEach((s, i) => {
+    const x = tall ? (W - bw) / 2 : 14 + i * step, y = tall ? 8 + i * (bh + gap) : (H - bh) / 2;
+    const el = document.createElement('div'); el.className = 'node' + (s === 'door' ? ' door' : ''); el.style.cssText = `left:${x}px;top:${y}px`;
+    el.innerHTML = s === 'door' ? '<b>Shop door</b>' : `<b>${SVC[s].name}</b><span></span>`; floor.append(el);
+    nodes[s] = { el, x, y, w: bw, h: bh, in: tall ? [x + 8, y + bh - 17, bw - 16, 13] : [x + 8, y + 46, bw - 16, bh - 56],
+      pile: s === 'door' ? [x + 8, y + (tall ? 30 : 46), bw - 16, tall ? 20 : 50] : tall ? [14, y - gap + 3, W - 28, gap - 7] : [x - (step - bw) + 5, 20, step - bw - 12, H - 40] };
+  });
+  const c = $('canvas'), d = devicePixelRatio || 1; c.width = W * d; c.height = H * d; c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); c.getContext('2d').clearRect(0, 0, W, H);
+  Object.keys(nodes).forEach((s) => label(s, 0, null));
+}
+function label(s, busy, t) {
+  if (s === 'door') return;
+  const n = nodes[s], up = run?.r.N[s]?.up, asleep = SVC[s].wake > 0 && (t === null || up === null || up === undefined || t < up), text = asleep ? (t === null || up == null || t < up - SVC[s].wake ? 'Asleep' : 'Waking up…') : SVC[s].room ? `${fmt(busy)} waiting` : SVC[s].many === 1 ? 'One at a time' : `${fmt(busy)} of ${fmt(SVC[s].many)}`;
+  if (n.text !== text) n.el.lastChild.textContent = n.text = text;
+  n.el.classList.toggle('asleep', asleep);
+}
+function paint() {
+  document.querySelectorAll('.sv').forEach((b) => b.setAttribute('aria-pressed', tray.includes(b.dataset.s)));
+  document.querySelectorAll('.who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === cust));
+  document.querySelectorAll('.times button').forEach((b, i) => b.setAttribute('aria-pressed', i === when));
+}
+const say = (m) => $('.say').textContent = m, room = () => say(tray.length ? `${tray.length} of ${MAX} on the tray` : `Pick up to ${MAX} services, then open the shop.`);
+function reset() { order(); $('#s3').textContent = '–'; $('#s3').parentNode.className = 'q'; cancelAnimationFrame(raf); run = null; $('.go').textContent = 'Open the shop'; $('.clock').textContent = ''; [0, 1, 2].forEach((i) => $('#s' + i).textContent = '0'); $('.res').innerHTML = ''; layout(); paint(); room(); }
+/* why, in words built from the same numbers the crowd met */
+const REASON = {
+  full: (s, n) => `${n} gave up at ${SVC[s].name}. It handles ${SVC[s].many === 1 ? 'one' : fmt(SVC[s].many)} at a time.`,
+  asleep: (s, n) => `${n} gave up at ${SVC[s].name}. It was asleep and needs ${SVC[s].wake} seconds to wake.`,
+  toolong: (s, n) => `${n} ${X().things} stopped at ${SVC[s].name}. ${X().work} takes ${O().job} seconds, and it can only do short jobs.`,
+  unkept: (s, n) => `${n} ${X().things} were ${X().done}, then forgotten. Nothing on the tray keeps data.`,
+  slow: (s, n) => `${n} gave up while their ${X().things.slice(0, -1)} was still behind ${SVC[s].name}. They were standing there, so waiting in line didn’t help.`,
+  noroom: (s, n) => `${n} ${X().things} were turned away at ${SVC[s].name}. Only ${fmt(SVC[s].room)} can wait in it.`,
+  nocode: (s, n) => `${n} left at the door. Nothing on the tray runs the shop.`,
+};
+const LATE = {
+  work: (s, n) => `${n} had to stand and wait ${X().while}.`,
+  hop: (s, n) => `${n} stood and waited for ${SVC[s].name} to pass their ${X().things.slice(0, -1)} on. It takes about ${SVC[s].hop} seconds.`,
+  full: (s, n) => `${n} waited in line at ${SVC[s].name}. It handles ${SVC[s].many === 1 ? 'one' : fmt(SVC[s].many)} at a time.`,
+  asleep: (s, n) => `${n} waited at ${SVC[s].name}. It had to wake up first.`,
+};
+function result() {
+  const { r } = run, c = r.club, n = people(), w = r.wiring, li = [], late = r.P.filter((p) => p.end.how === 'waited'), one = (s, k) => k === 1 ? s.replace(/^1 (order|photo)s were/, '1 $1 was').replace(/^1 (order|photo)s/, '1 $1') : s, slow = {};
+  late.forEach((p) => slow[p.on] = (slow[p.on] || 0) + 1);
+  Object.entries(r.why).sort((a, b) => b[1] - a[1]).forEach(([k, c]) => { const [s, y] = k.split('|'); li.push(`<li class="b"><span>${one(REASON[y](s, fmt(c)), c)}</span></li>`); nodes[s]?.el.classList.add('stuck'); });
+  Object.entries(slow).sort((a, b) => b[1] - a[1]).forEach(([k, c]) => { const [s, y] = k.split('|'); li.push(`<li class="w"><span>${LATE[y](s, fmt(c))}</span></li>`); });
+  const k = w.keep;
+  if (c.how === 'none') answer();
+  if (c.how === 'waited' || c.how === 'left') { li.push(`<li class="${c.how === 'left' ? 'b' : 'w'}"><span>${c.how === 'left' ? 'We gave up on the total' : `The total took ${secs(c.secs)}`}. ${SVC[k].name} can’t add up, so our code read all ${fmt(c.kept)} ${X().things} one by one.</span></li>`); if (c.how === 'left') nodes[k].el.classList.add('stuck'); }
+  if (c.how === 'served' && (r.left || r.waited)) li.push(`<li class="g"><span>Closing went well. ${SVC[k].name} added up the ${X().things} right away.</span></li>`);
+  const used = new Set([w.copy, w.front, w.line, w.maker, w.keep]), idle = tray.filter((s) => !used.has(s)).map((s) => SVC[s].name), before = last[cust + when];
+  if (idle.length) li.push(`<li><span>Nobody needed ${idle.join(' or ')}.</span></li>`);
+  const head = r.left ? `${fmt(r.served + r.waited)} of ${fmt(n)} got what they came for` : r.waited ? `Everyone was served, ${fmt(r.waited)} of them late` : c.how === 'skip' ? 'Everyone was served on time' : c.how === 'served' ? 'Everyone was served on time, and closing went well' : 'Everyone was served on time, but closing went badly';
+  $('.res').innerHTML = `<h2>${head}</h2>${before && before.key !== tray.join() ? `<p>Your last tray served ${fmt(before.ok)}${before.late ? `, ${fmt(before.late)} of them late` : ''}.</p>` : ''}<ul>${li.join('')}</ul>`;
+  last[cust + when] = { key: tray.join(), ok: r.served + r.waited, late: r.waited }; $('.go').textContent = 'Run it again';
+  $('.res').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+}
+/* the replay: every dot is one person (round) or one shirt being printed (square), moved by the simulation's own log */
+function open() {
+  if (run && !run.done) { run.skip = 1; return; }
+  if (!tray.length) return say('The tray is empty. Pick a service first.');
+  reset(); $('.go').textContent = 'Skip to the end';
+  const r = simulate(tray, people(), O()), ends = r.P.reduce((m, p) => Math.max(m, p.end.t), 0);
+  run = { r, t: 0, k: 0, tok: new Map(), done: false, skip: still.matches, ends };
+  if (innerWidth < 761) $('.stage').scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+  let was = performance.now();
+  (function frame(now) {
+    const dt = Math.min(.05, Math.max(0, (now - was) / 1000)); was = now;
+    run.t = run.skip ? r.end + 1 : run.t + dt * (run.t < ends ? 1.6 : Math.max(1.6, (r.end - ends) / 4));
+    while (run.k < r.log.length && r.log[run.k].t <= run.t) step(r.log[run.k++]);
+    const moving = draw(run.skip ? 1 : 1 - Math.exp(-dt * 9)); score();
+    $('.clock').textContent = `${Math.min(Math.round(run.t), Math.ceil(r.end))} s`;
+    if (run.k >= r.log.length && (!moving || run.skip)) { run.done = true; return result(); }
+    raf = requestAnimationFrame(frame);
+  })(was);
+}
+function step(e) {
+  const T = run.tok, id = 'p' + e.i, job = 'j' + e.i, pt = (k) => T.get(k), put = (k, at, st) => { let o = T.get(k); if (!o) T.set(k, o = { x: null }); o.at = at; o.st = st; };
+  if (e.how === 'come') put(id, 'door', 'pile');
+  else if (e.how === 'wait') put(id, e.where, 'pile');
+  else if (e.how === 'ask') { put(id, e.where, 'in'); Object.assign(pt(id), { big: 1 }); $('#s3').textContent = 'Counting…'; }
+  else if (e.how === 'told') { pt(id).out = 1; answer(); }
+  else if (e.how === 'in') put(id, e.where, 'in');
+  else if (e.how === 'stands') { const p = pt(id); put(job, e.where, 'in'); Object.assign(pt(job), { x: p.x, y: p.y, sq: 1 }); put(id, e.where, 'pile'); }
+  else if (e.how === 'lined') { const p = pt(id); put(job, e.where, 'in'); Object.assign(pt(job), { x: p.x, y: p.y, sq: 1 }); }
+  else if (e.how === 'queued') { if (pt(job)) put(job, SVC[e.where].does === 'keep' ? e.where : run.r.wiring.line, SVC[e.where].does === 'keep' ? 'pile' : 'in'); }
+  else if (e.how === 'making') put(job, e.where, 'in');
+  else if (e.how === 'kept') pt(job).out = 1;
+  else { const p = pt(id); p.how = { served: 0, waited: 1, left: 2 }[e.how]; p.at = 'out'; if (p.how === 2 && pt(job)) pt(job).out = 1; }
+}
+const secs = (n) => n < 1 ? 'Right away' : `${fmt(Math.round(n))} seconds`;
+function answer() { const c = run.r.club; $('#s3').textContent = { served: secs(c.secs), waited: secs(c.secs), left: 'Gave up', none: 'Nothing to count' }[c.how]; $('#s3').parentNode.className = 'q ' + { served: 'g', waited: 'w', left: 'b', none: 'b' }[c.how]; }
+function score() { const c = [0, 0, 0]; run.tok.forEach((o) => o.how !== undefined && c[o.how]++); c.forEach((n, i) => { const el = $('#s' + i), t = fmt(n); if (el.textContent !== t) el.textContent = t; }); }
+const COL = ['#1f7a45', '#d98a12', '#c42a14'];
+function draw(f) {
+  const g = $('canvas').getContext('2d'), groups = {}; let moving = false; g.clearRect(0, 0, W, H);
+  run.tok.forEach((o) => { if (!o.gone && o.at !== 'out' && !o.out) (groups[o.at + '|' + o.st] ??= []).push(o); });
+  const busy = {};
+  for (const [k, list] of Object.entries(groups)) {
+    const [s, st] = k.split('|'), [x, y, w, h] = nodes[s][st === 'in' ? 'in' : 'pile'], pitch = Math.max(2, Math.min(11, Math.sqrt(w * h / list.length) * .93)), side = st === 'pile' && !tall && s !== 'door', rows = Math.max(1, Math.floor(h / pitch)), cols = Math.max(1, Math.floor(w / pitch));
+    if (st === 'in') busy[s] = list.length;
+    list.forEach((o, i) => { // piles grow back from the service, so a long line looks long
+      if (side) { const c = Math.floor(i / rows), r = i % rows, tall1 = Math.min(rows, list.length); o.tx = x + w - (c + .5) * pitch; o.ty = y + h / 2 + (r - (tall1 - 1) / 2) * pitch; }
+      else { const r = Math.floor(i / cols), n = Math.min(cols, list.length - r * cols); o.tx = x + w / 2 + (i % cols - (n - 1) / 2) * pitch; o.ty = y + (st === 'pile' ? h - (r + .5) * pitch : (r + .5) * pitch); }
+      o.s = o.big ? 9 : Math.max(1.4, Math.min(4.2, pitch * .43));
+    });
+  }
+  run.tok.forEach((o) => {
+    if (o.gone) return;
+    if (o.at === 'out') { o.tx = W * (o.how * 2 + 1) / 6; o.ty = H + 12; }
+    if (o.out) { o.gone = 1; return; }
+    if (o.x === null) { o.x = o.tx; o.y = o.ty; }
+    o.x += (o.tx - o.x) * f; o.y += (o.ty - o.y) * f;
+    if (o.at === 'out') { if (o.y > H - 3) { o.gone = 1; return; } moving = true; }
+    g.fillStyle = o.at === 'out' ? COL[o.how] : o.sq ? '#28407f' : '#a51f55'; g.beginPath();
+    if (o.sq) g.rect(o.x - o.s, o.y - o.s, o.s * 2, o.s * 2); else g.arc(o.x, o.y, o.s, 0, 7); g.fill();
+  });
+  Object.keys(nodes).forEach((s) => label(s, s === run.r.wiring.line ? (busy[s] || 0) : Math.min(SVC[s]?.many ?? 0, busy[s] || 0), run.t));
+  return moving;
+}
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('[data-s]')?.dataset.s, t = e.target.closest('[data-t]')?.dataset.t;
+  if (s) { if (!tray.includes(s) && tray.length === MAX) return say('The tray is full. Take something off first.'); was = points(tray, O()); did = `${tray.includes(s) ? 'taking off' : 'adding'} ${SVC[s].name}`; tray = tray.includes(s) ? tray.filter((x) => x !== s) : [...tray, s]; reset(); }
+  else if (t) { when = +t; was = null; reset(); }
+  else if (e.target.closest('[data-c]')) { cust = e.target.closest('[data-c]').dataset.c; was = null; const gone = tray.filter((s) => !shelf(O()).includes(s)); tray = tray.filter((s) => !gone.includes(s)); reset(); if (gone.length) say(`${gone.map((s) => SVC[s].name).join(' and ')} isn’t on this shelf. ${$('.say').textContent}`); }
+  else if (e.target.closest('.go')) open();
+});
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; reset(); });
+const q = new URLSearchParams(location.hash.slice(1)); if (q.get('tray')) tray = q.get('tray').split(',').filter((s) => SVC[s]).slice(0, MAX); if (WORDS[q.get('c')]) cust = q.get('c'); tray = tray.filter((s) => shelf(O()).includes(s)); if (q.get('t')) when = Math.min(2, Math.max(0, +q.get('t') || 0));
+reset();
+</script>
+</html>

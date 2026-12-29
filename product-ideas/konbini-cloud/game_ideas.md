@@ -100,3 +100,79 @@ Seeds to open as `pairing.html?seed=N#omakase`. The rules changed, so every seed
 Good first orders for showing one fix: **92** or **145** (timer fires twice), **43** or **48** (club reminder with SNS), **198** (message repeats), **11** or **22** (trip is saved).
 
 Still open: orders with "even if the timer fires twice" now come only from the plant shop, and only as two-wish orders.
+
+## Playtest and next steps (2026-12-29)
+
+An AI played all five modes from screenshots, as someone who has built a simple website. It knows these services, so real beginners would need more tries. It couldn't judge animation or feel.
+
+| Mode | Fun | Clear | What decided it |
+|---|---|---|---|
+| First day | 4 | 4.5 | Two photo prints came out, and it understood why |
+| Apprentice | 4 | 3.5 | The **?** box showed what was missing |
+| おまかせ | 3.5 | 3.5 | Good orders, but no goal or streak |
+| Full shift | 2.5 | 2 | It filled meters instead of thinking |
+| お好み | 2.5 | 2.5 | "463 trays" meant nothing; making an impossible order was fun |
+
+- **Steps beat wish lists.** Clients tell what people do and see, never what the system does. A failed tray stops the story at the step that broke.
+- **The failure feedback was the best part:** no popup, the fact that caused it glows, and nothing names the missing service.
+- **Stats** are only things the game can count (services, wait, payment card). They never decide who passes, and show only where two trays differ.
+
+Fixed: 要カード is explained in English, hints ask about what actually went wrong, "Not sure" is never marked as better, and DynamoDB stays out of "find every video of…" orders.
+
+Still open:
+
+- Full shift has no exit button, no second try, and a green tick under "What was missing".
+- "Cold start", "container" and "NoSQL" are never explained.
+- First day ends without pointing to Apprentice.
+- お好み's grey wishes say why only when clicked.
+
+### Services to add
+
+Each service is one row of abilities in `SVC`, and rules ask for abilities, never names. A new service also needs card art, two facts and a place in the diagram.
+
+- **Vercel** (compute, page cache and timer in one): on Hobby the timer runs at most once a day, at any point in its hour, may be missed or fire twice, and isn't retried.
+- **Netlify** (forms without code, background jobs): jobs stop at 15 minutes and are retried twice. A form collects answers but probably can't stop two people taking one seat (check).
+- **Workers** stays the quick, light specialist. It has its own timer too (check the docs), so built-in timers should count for every service that has one.
+- **CloudFront** needs a wish where an old copy hurts: "The parade moved! Nobody sees the old map".
+- **Cognito and Turnstile** together, since both guard the door. Then **Resend**, for one email per fan.
+- Seeds will deal different orders once services join, so the table above needs redoing.
+
+### Full shift, rebuilt: one shop, one busy day (decided 2026-12-29)
+
+Apprentice asks which services fit. Full shift asks **what you change when things change**.
+
+- Three customers a shift, three chapters each. Every chapter adds a step, earlier steps must still work, and **the tray carries over**.
+- Example: a cake shop runs on Workers + D1. The Christmas rush overloads D1, and a queue would delay "order confirmed", so D1 becomes DynamoDB. Then SNS tells the fans about a new cake.
+- A small hint says what is coming, so planning ahead feels clever, not lucky.
+- No meters. The same ✗, glowing fact and retry as Apprentice. When a new chapter breaks a tray, say that it worked before.
+- Days come from the same rules as おまかせ. Built as a trial: **繁忙日 / Busy day**, `pairing.html#busy`. The meters mode stays until this one tests better.
+
+### Busy day felt like "just add one more service" (tried 2026-12-29)
+
+Each new step had its own fix, adding was free, and most routes ended at the same tray. The stats table informed but never helped anyone decide. Every wish also had its own rule, so results felt hardcoded.
+
+### Crowd points: run the tray instead of judging it (prototype: `mockups/pairing-crowd.html`)
+
+An order is only **people and work**: how many come, how long the job takes, whether they stand and wait. The simulation sends them through the tray and counts who was **served, late or lost**. No rule names a service.
+
+- **Points are 1 to 5 dots worked out from real numbers:** Multitask (how many at once), Heavy work (longest job), Speed (time to start), Totals (adding up saved data).
+- **The order and the tray use the same scale.** Each step shows what it asks for, what the tray has, and which service that comes from.
+- **Helpers have no points.** They change the tray's: Queues gives Multitask + and Speed −. CloudFront gives Multitask +, and later Freshness −.
+- **A minus lands on a point, never on the score.** The customer decides whether it matters.
+- **Words only for what dots can't say:** 要カード, retries, "never makes two".
+- Never add the dots up. Give points to services, not to "SQL" or "NoSQL".
+
+Two customers show it: the art club (a shirt to pick up later) needs Queues for everyone to be on time, and the photo booth (people stand there) is never on time with it. Swapping D1 for DynamoDB fixes the art club's crowd but spoils "Which size sold most?" at closing.
+
+**No perfect answer (being tried):** the photo booth now asks "Which frame was used most?" at closing, and Neon is off its shelf. From noon on, D1 falls short in the crowd and DynamoDB at closing, so the player picks what matters more. The page works out that no tray can do everything and says so first.
+
+Checked on all 780 mixes of customer, tray of up to four, and crowd: when a dot falls short, someone is lost or late. One gap: without Queues, art club buyers stand through 6 seconds of printing, and the dots don't warn about it.
+
+Still open:
+
+- The limits are rounded game numbers. DynamoDB's slow totals are exaggerated. Queues' 5 seconds is Cloudflare's default batch wait.
+- **Neon is too easy** wherever it is on the shelf. Leave it off some, or try a **Free amount** point (how much the free plan lasts; check the limits first).
+- Only Lambda can make the photos in time. Cloud Run would give it a rival.
+- The dots may solve the puzzle before the replay. If so, hide the tray's dots until the first run.
+- Phones scroll a lot.
+- Not decided: whether this replaces the rules in `pairing.html`, and whether Busy day stays.
