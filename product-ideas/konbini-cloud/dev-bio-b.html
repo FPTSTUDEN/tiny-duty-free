@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nori Hayama, developer</title>
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css">
+<link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css">
+<link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<script>
+/* ------------------------------------------------------------------
+   EDIT ME. Everything on the page comes from here. All of it is made up.
+   can.art: umbrella, train, fridge, receipt, cats, soldout
+   ------------------------------------------------------------------ */
+const BIO = {
+  nameJa: '葉山のり',
+  name: 'Nori Hayama',
+  role: 'Web developer, Osaka',
+  about: 'I make small web things that open fast and do one job. Most of them started as a problem I had on the way home.',
+  speech: { ja: 'もうすぐ補充！', en: 'Restocking soon!' },
+  email: 'nori@example.com',
+  links: [
+    { label: 'GitHub', url: 'https://example.com/github' },
+    { label: 'Blog', url: 'https://example.com/blog' },
+  ],
+  ingredients: ['TypeScript', 'React', 'Hono', 'SQLite', 'Postgres', 'Go', 'CSS (extra)', 'canned coffee'],
+  allergy: 'Made in a room that also handles semicolons.',
+  facts: [
+    { ja: '保存方法', en: 'Storage', text: 'Keep near a window. Do not stack meetings.' },
+    { ja: '賞味期限', en: 'Best before', text: 'lunch' },
+  ],
+  shelves: [
+    { temp: 'hot', ja: 'あったか〜い', en: 'still working on it', cans: [
+      { ja: '雨やどり', en: 'Rain Check', art: 'umbrella', color: '#ff5c8a', text: 'Tells you which minute the rain will stop, so you know whether to wait in the shop or run.', made: 'TypeScript, Hono', url: 'https://example.com/rain' },
+      { ja: '終電前', en: 'Last Train', art: 'train', color: '#4b2a86', text: 'Knows your last train and how slowly you say goodbye. Messages you in time for both.', made: 'Go, Postgres', url: 'https://example.com/train' },
+      { ja: '準備中', en: 'Next one', art: 'soldout', color: '#fff4dc', text: 'Not in the machine yet. It is on the floor, made of cardboard, and already has opening hours.', made: 'cardboard, tape', url: '' },
+    ]},
+    { temp: 'cold', ja: 'つめたい', en: 'finished', cans: [
+      { ja: '冷蔵庫番', en: 'Fridge Watch', art: 'fridge', color: '#2f7fe0', text: 'A list of what is in the fridge, sorted by what will go off first. The tofu is always first.', made: 'React, SQLite', url: 'https://example.com/fridge' },
+      { ja: '一枚請求', en: 'One-Page Invoice', art: 'receipt', color: '#ff8a2a', text: 'Fill in one page, get one PDF, go to bed. No account and no dashboard.', made: 'TypeScript, CSS', url: 'https://example.com/invoice' },
+      { ja: 'ねこ差分', en: 'Cat Diff', art: 'cats', color: '#ffd04a', text: 'Compares two photos of your cat and highlights what changed. Usually it is the angle of one ear.', made: 'React, Go', url: 'https://example.com/catdiff' },
+    ]},
+  ],
+  log: [
+    { when: '2024 to now', what: 'Developer at Tanuki Transit', note: 'Timetables, and the page that says sorry when they are wrong.' },
+    { when: '2021 to 2024', what: 'Front-end at Studio Yuzu', note: 'Shop sites for bakeries, bathhouses and one very serious umbrella maker.' },
+    { when: '2019 to 2021', what: 'Night shift, corner konbini', note: 'Learned queues, restocking and staying polite at 4 a.m.' },
+  ],
+};
+</script>
+<style>
+:root{--ink:#17153a;--wall:#c8ef52;--tile:#b5e035;--till:#3049e8;--deep:#2234b4;--pink:#ff86b8;--red:#ff5a43;--redtop:#ff8a6b;--screen:#dff5ff;
+  --t:min(410px,32vw);--r:min(430px,35vw);--n:min(294px,23vw);--g:28px;--L:calc((100vw - var(--t) - var(--r) - var(--n) - var(--g)*2)/2)}
+*{box-sizing:border-box}
+html{scroll-padding:40px 0 230px}
+body{margin:0;background:var(--wall);color:var(--ink);font:500 16px/1.5 'Zen Kaku Gothic New',sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+.d{font-family:'Dela Gothic One',sans-serif;font-weight:400;line-height:1.15}
+b{font-weight:900}a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:4px solid var(--red);outline-offset:3px;border-radius:6px}
+
+/* the shop: stays put while the receipt prints */
+.wall{position:fixed;inset:0;z-index:0;background:linear-gradient(var(--tile) 4px,transparent 4px) 0 0/100% 96px,linear-gradient(90deg,var(--tile) 4px,transparent 4px) 0 0/96px 96px}
+.counter{position:fixed;left:0;right:0;bottom:0;height:92px;z-index:2;background:var(--red);border-top:5px solid var(--ink)}
+.counter:before{content:"";display:block;height:38px;background:var(--redtop);border-bottom:5px solid var(--ink)}
+.intro{position:fixed;z-index:1;left:var(--L);top:26px;width:var(--t)}
+.intro h1{font-size:min(76px,5.9vw);line-height:.98}
+.intro .role{font-size:20px;font-weight:900;margin:18px 0 2px;line-height:1.3}
+.intro .about{font-size:17px;line-height:1.42;max-width:40ch}
+
+.till{position:fixed;z-index:3;left:var(--L);bottom:56px;width:var(--t)}
+.screen{position:relative;z-index:1;background:var(--screen);border:5px solid var(--ink);border-radius:18px;padding:14px 16px;height:228px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 6px #fff}
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-bottom:8px}
+.top svg{width:62px;height:62px;display:block;border:4px solid var(--ink);border-radius:10px}
+.top h2{font-size:22px}.top h2 span{display:block;font:900 16px/1.3 'Zen Kaku Gothic New',sans-serif}
+.price{font-size:30px}
+.screen .txt{line-height:1.42}
+.foot{margin-top:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:15px;line-height:1.25}
+.go{flex:none;background:var(--ink);color:#fff;font-weight:900;border-radius:8px;padding:7px 14px;text-decoration:none}
+.go:hover{background:var(--till)}
+.idle{margin:auto 0;padding:0 6px}.idle .d{font-size:30px}.idle b{display:block;font-size:18px;margin-bottom:8px}
+.body{background:var(--till);border:5px solid var(--ink);border-radius:6px 6px 14px 14px;margin:-12px -7px 0;padding:25px 14px 0}
+.keys{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:9px}
+.keys>*{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;background:#fff;border:4px solid var(--ink);border-radius:10px;min-height:44px;font-weight:900;font-size:15px;line-height:1.2;text-decoration:none;box-shadow:0 5px 0 var(--ink);padding:3px 6px}
+.keys>:hover{background:var(--wall)}
+.keys>:active{transform:translateY(5px);box-shadow:none}
+.keys .mail{grid-area:1/3/3/4;background:var(--pink);flex-direction:column;gap:2px}
+.keys .mail .d{font-size:23px}.keys :focus-visible,.keys>:focus-visible,.go:focus-visible{outline-color:var(--wall);outline-width:5px}
+.drawer{position:relative;margin:17px -14px 0;height:44px;border-top:5px solid var(--ink);background:var(--deep);border-radius:0 0 8px 8px;color:#fff;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.drawer i{width:74px;height:14px;border:4px solid var(--ink);background:var(--wall);border-radius:9px}
+
+.maker{position:fixed;z-index:3;left:calc(var(--L) + var(--t) + var(--r) + var(--g)*2);bottom:32px;width:var(--n)}
+.maker img{display:block;width:100%;height:auto}
+.say{position:relative;width:max-content;max-width:100%;margin:0 auto 18px;background:#fff;border:4px solid var(--ink);border-radius:14px;padding:8px 16px;line-height:1.3}
+.say b{display:block;font-size:20px}
+.say:after{content:"";position:absolute;top:100%;left:46%;border:9px solid transparent;border-top:15px solid var(--ink)}
+.hang{position:fixed;z-index:0;left:calc(var(--L) + var(--t) + var(--r) + var(--g)*2 + var(--n)/2 - 100px);top:0;width:200px}
+.hang svg{display:block;width:100%}
+
+.printer{position:fixed;z-index:3;left:calc(var(--L) + var(--t) + var(--g) - 14px);width:calc(var(--r) + 28px);bottom:44px;height:86px;background:var(--pink);border:5px solid var(--ink);border-radius:16px 16px 10px 10px;display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0;font-weight:900;font-size:15px}
+.printer:before{content:"";position:absolute;left:4px;right:4px;top:-5px;height:16px;background:var(--ink);border-radius:0 0 8px 8px}
+.printer i{width:16px;height:16px;border-radius:4px;background:var(--wall);border:3px solid var(--ink);margin-right:8px}
+.printer span{display:flex;align-items:center}
+
+/* the paper */
+.receipt{position:relative;z-index:2;margin:52px 0 0 calc(var(--L) + var(--t) + var(--g));width:var(--r);background:#fff;border:solid var(--ink);border-width:0 5px;padding:20px 24px 24px}
+.receipt:before,.receipt:after{content:"";position:absolute;left:-5px;right:-5px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16'%3E%3Cpath d='M0 16 10 4 20 16z' fill='%23fff'/%3E%3Cpath d='M-2 18.400 10 4 22 18.400' fill='none' stroke='%2317153a' stroke-width='5'/%3E%3C/svg%3E") 0 0/20px 16px round}
+.receipt:before{bottom:calc(100% - 1px)}.receipt:after{top:calc(100% - 1px);transform:scaleY(-1)}
+main{position:relative;padding-bottom:158px}
+.shop{text-align:center;padding-bottom:16px}
+.shop .ja{font-size:min(68px,5.5vw);line-height:1.1}
+.shop p{font-weight:900}
+.sec{border-top:4px dashed var(--ink);padding:16px 0 18px}
+.sec>h2{font-size:22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.sec h2 [lang],.sec h3 [lang]{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:16px}
+.sec h3{font-size:16px;font-weight:900;margin:12px 0 4px;display:flex;justify-content:space-between}
+.tap{font-size:15px}
+.line{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:0 12px;align-items:center;width:calc(100% + 20px);margin:0 -10px;padding:8px 10px;border-radius:8px}
+.line svg{width:38px;height:38px;grid-row:1/3}
+.line b{font-size:18px;line-height:1.3}.line .n{font-weight:900;font-size:18px;white-space:nowrap}
+.line small{font-size:15px;line-height:1.35;grid-column:2/4}
+.line:hover{background:#eef9c9}
+.line[aria-pressed=true]{background:var(--wall)}
+.line .n:after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-2px;border:3px solid var(--ink);border-radius:4px;background:#fff}
+.line.rung .n:after{background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2 8 4 5L14 3' fill='none' stroke='%2317153a' stroke-width='3.500'/%3E%3C/svg%3E")}
+.row{display:flex;align-items:baseline;gap:8px;padding:2px 0}
+.row i{flex:1;border-bottom:3px dotted var(--ink);transform:translateY(-4px);min-width:14px}
+.row span:last-child{font-weight:900;text-align:right}
+.facts{margin-top:12px;padding:10px 14px;border:4px solid var(--ink)}
+.facts dt{font-weight:900}.facts dd{margin-bottom:6px}.facts p{border-top:2px solid var(--ink);padding-top:6px}
+.shift{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 14px;padding:9px 0}
+.shift+.shift{border-top:2px solid var(--ink)}
+.punch{font-weight:900;line-height:1.35}.punch span{display:flex;justify-content:space-between}.punch em{font-style:normal;font-weight:500}
+.shift b{font-size:18px;line-height:1.35;display:block}
+.sum .row{font-size:17px}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;margin:8px -24px 10px;padding:8px 24px 10px}
+.total span{font-size:24px}.total span [lang]{font:900 17px 'Zen Kaku Gothic New',sans-serif;display:block}.total strong{font-size:58px;font-weight:400}
+.coupon{display:block;border:5px dashed var(--ink);background:var(--pink);margin:0 -6px;padding:16px 18px;text-decoration:none;text-align:center;border-radius:6px}
+.coupon:hover{background:var(--wall)}
+.coupon .d{font-size:30px;display:block}.coupon b{display:block}
+.coupon svg{display:block;width:100%;height:64px;background:#fff;margin:12px 0 6px}
+.coupon .addr{font-weight:900;font-size:20px;text-decoration:underline;text-underline-offset:3px}
+.cut{display:flex;align-items:center;gap:10px;font-weight:900;margin-bottom:10px}.cut svg{width:34px}
+.more{display:flex;gap:10px;margin-top:16px}
+.more a{flex:1;text-align:center;font-weight:900;border:4px solid var(--ink);border-radius:8px;padding:7px;text-decoration:none}
+.more a:hover{background:var(--wall)}
+.bye{text-align:center;padding-top:18px}.bye b{display:block;font-size:20px}
+
+@media(prefers-reduced-motion:no-preference){
+  .receipt{animation:print 1.5s steps(16) both}
+  @keyframes print{from{transform:translateY(62vh)}}
+  .ding .top svg{animation:ding .35s}
+  @keyframes ding{0%{transform:scale(.4) rotate(-14deg)}65%{transform:scale(1.12) rotate(4deg)}}
+  .kaching .drawer{animation:kaching .45s}
+  @keyframes kaching{40%{transform:translateY(12px) scaleX(1.05)}}
+}
+
+/* lower desktop windows */
+@media(min-width:1080px) and (max-height:770px){.intro{top:20px}.intro h1{font-size:min(52px,4.1vw)}.intro .role{margin-top:6px}.hang{display:none}.maker{width:min(var(--n),42vh)}}
+@media(min-width:1080px) and (max-height:660px){.intro .about{display:none}}
+@media(min-width:1080px) and (max-height:570px){.till{position:absolute;bottom:auto;top:130px}}
+
+/* tablet and phone: the till docks at the bottom, Nori sits on the paper */
+@media(max-width:1079px){
+  html{scroll-padding:20px 0 340px}
+  .counter,.printer,.hang{display:none}
+  main{padding-bottom:300px}
+  .intro{position:relative;left:auto;top:auto;width:min(640px,100% - 32px);margin:0 auto;height:356px;padding:34px 250px 0 0}
+  .intro h1{font-size:68px}
+  .maker{position:absolute;left:auto;right:max(16px,calc(50vw - 330px));bottom:auto;top:20px;width:240px}
+  .say{position:absolute;right:calc(100% - 14px);top:262px;margin:0}
+  .say:after{top:14px;left:100%;border:9px solid transparent;border-left:15px solid var(--ink)}
+  .receipt{margin:0 auto;width:min(600px,100% - 32px)}
+  .shop .ja{font-size:min(92px,17.5vw)}
+  .till{left:0;right:0;bottom:0;width:auto;background:var(--till);border-top:5px solid var(--ink);padding:24px max(16px,calc(50vw - 330px)) 14px}
+  .till:before{content:"";position:absolute;left:max(6px,calc(50vw - 316px));right:max(6px,calc(50vw - 316px));top:-5px;height:16px;background:var(--ink);border-radius:0 0 8px 8px}
+  .screen{height:auto;padding:12px 14px;border-radius:12px;box-shadow:none}
+  .foot{margin-top:8px}
+  .idle .d{font-size:22px}.idle b{display:inline;font-size:16px}
+  .body{background:none;border:0;margin:12px 0 0;padding:0}
+  .keys{display:flex;gap:8px}.keys>*{flex:1 1 auto;box-shadow:0 4px 0 var(--ink)}
+  .keys .mail{flex-grow:3}.keys .ml{display:none}.keys .mail .d{font-size:18px}
+  .keys .w{display:none}.drawer{display:none}
+}
+@media(max-width:640px){
+  .intro{height:auto;min-height:252px;padding:22px 172px 24px 0}
+  .intro h1{font-size:41px}.intro .role{font-size:16px;line-height:1.3;margin-top:10px}
+  .intro .about{font-size:15px;line-height:1.45}
+  .maker{width:176px;right:8px;top:auto;margin-top:-252px}
+  .say{display:none}
+  .receipt{padding:20px 18px}.total{margin:8px -18px 10px;padding:8px 18px 10px}
+  .top svg{width:46px;height:46px}.top h2{font-size:19px}.price{font-size:24px}.screen .txt{font-size:15px}
+  .top{margin-bottom:4px}.sec>h2{font-size:20px}
+}
+@media(max-width:1079px) and (max-height:560px){.till{position:relative}main{padding-bottom:40px}}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+<main>
+  <header class="intro"><h1 class="d" id="name"></h1><p class="role" id="role"></p><p class="about" id="about"></p></header>
+  <div class="hang" aria-hidden="true"><svg viewBox="0 0 200 112"><path d="M40 0v40M160 0v40" stroke="#17153a" stroke-width="6"/><rect x="5" y="36" width="190" height="70" rx="12" fill="#ff5a43" stroke="#17153a" stroke-width="6"/><text x="100" y="72" text-anchor="middle" font-family="Dela Gothic One" font-size="32" fill="#fff">レジ</text><text x="100" y="94" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="16" fill="#17153a">Pay here (¥0)</text></svg></div>
+  <div class="maker"><p class="say"><b lang="ja" id="sayja"></b><span id="sayen"></span></p><img src="assets/konbini-cloud-inventor-patches.png" width="1027" height="1457" alt="A young developer in an orange and white shop uniform squats over a tiny cardboard convenience store he built, with a network cable around his neck"></div>
+
+  <article class="receipt" aria-label="Receipt">
+    <div class="shop"><p class="d ja" lang="ja" id="ja"></p><p>Receipt <span lang="ja">レシート</span></p></div>
+    <section class="sec"><h2 class="d">Projects <span lang="ja">お買い上げ</span></h2><p class="tap">Tap a line to ring it up on the till.</p><div id="items"></div></section>
+    <section class="sec"><h2 class="d">Skills <span lang="ja">内訳</span></h2><ul id="skills"></ul><div class="facts"><dl id="facts"></dl><p id="allergy"></p></div></section>
+    <section class="sec"><h2 class="d">Work shifts <span lang="ja">勤務時間</span></h2><ol id="log"></ol></section>
+    <section class="sec sum" aria-label="Total">
+      <p class="row"><span>Rung up so far</span><i></i><span id="count"></span></p>
+      <p class="total d"><span>Total <span lang="ja">合計</span></span><strong>¥0</strong></p>
+      <p class="row"><span><span lang="ja">お預り</span> You give</span><i></i><span>1 idea</span></p>
+      <p class="row"><span><span lang="ja">お釣り</span> Your change</span><i></i><span>1 small web thing</span></p>
+    </section>
+    <section class="sec"><h2 class="d">Contact <span lang="ja">お問い合わせ</span></h2><p class="cut"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M14 9 38 22M14 19 38 6" stroke="#17153a" stroke-width="4" stroke-linecap="round"/><circle cx="8" cy="7" r="5" fill="none" stroke="#17153a" stroke-width="4"/><circle cx="8" cy="21" r="5" fill="none" stroke="#17153a" stroke-width="4"/></svg>Cut here and keep</p>
+      <a class="coupon" id="coupon"><span class="d">Good for one hello</span><b lang="ja">ごあいさつ券</b><span id="bars"></span><span class="addr"></span></a>
+      <div class="more" id="more"></div>
+      <p class="bye"><b lang="ja">ありがとうございました</b>Thank you. Please come again.</p>
+    </section>
+  </article>
+
+  <section class="till" id="till" aria-label="Till">
+    <div class="screen" id="screen" aria-live="polite"><div class="idle"><span class="d">Welcome!</span> <b lang="ja">いらっしゃいませ</b><p>Pick a project on the receipt and I will ring it up here.</p></div></div>
+    <div class="body"><div class="keys" id="keys">
+      <button id="prev" aria-label="Previous project"><span aria-hidden="true">▲</span><span class="w">Previous</span></button><button id="next" aria-label="Next project"><span aria-hidden="true">▼</span><span class="w">Next</span></button>
+      <a class="mail" id="mail"><span class="d">Email me</span><span lang="ja" class="ml">メール</span></a></div>
+      <div class="drawer" aria-hidden="true"><span>¥0 only</span><i></i><span lang="ja">おつり</span></div></div>
+  </section>
+</main>
+<div class="counter" aria-hidden="true"></div>
+<div class="printer" aria-hidden="true"><span><i></i><span id="printing">Printing</span></span><span id="feed">Scroll for more ▼</span></div>
+<script>
+const $ = (id) => document.getElementById(id), INK = '#17153a', CREAM = '#fff';
+const s = `stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"`;
+const cat = (y, ear) => `<g transform="translate(50 ${y}) scale(.82)"><path d="M-20 13V-9l${ear}L-6-9H6L16-18 20-9V13Q0 23-20 13z" fill="#fff" ${s}/><path d="M-8 1v3M8 1v3M-3 8q3 3 6 0" fill="none" ${s}/></g>`;
+const ART = {
+  umbrella: `<path d="M20 74a30 30 0 0 1 60 0q-10-8-20 0-10-8-20 0-10-8-20 0z" fill="${CREAM}" ${s}/><path d="M50 71v26q0 8 8 8t8-8" fill="none" ${s}/><path d="M28 87v9M38 95v9M76 86v9" fill="none" ${s}/>`,
+  train: `<path d="M27 100V66q0-15 15-15h16q15 0 15 15v34z" fill="${CREAM}" ${s}/><path d="M35 63h30v15H35z" fill="#c8ef52" ${s}/><circle cx="37" cy="90" r="4" fill="${INK}"/><circle cx="63" cy="90" r="4" fill="${INK}"/><path d="M33 101l-7 8M67 101l7 8" ${s}/>`,
+  fridge: `<rect x="29" y="42" width="42" height="68" rx="6" fill="${CREAM}" ${s}/><path d="M29 64h42M37 50v7M37 72v13" fill="none" ${s}/><path d="M49 76l15 2-2 15-15-2z" fill="#ffd04a" ${s}/>`,
+  receipt: `<path d="M27 42h46v66l-8-6-7 6-8-6-8 6-7-6-8 6z" fill="#fff" ${s}/><path d="M36 54h28M36 65h28M36 76h28M36 88h12" fill="none" ${s}/>`,
+  cats: cat(58, '4-9') + cat(98, '-8 7'),
+  soldout: `<rect x="24" y="50" width="52" height="54" fill="${CREAM}" ${s} stroke-dasharray="7 6"/><path d="M50 65v24M38 77h24" ${s}/>`,
+};
+const icon = (c, ink) => `<svg viewBox="10 36 80 80" aria-hidden="true">${ink ? '' : `<rect x="0" y="30" width="100" height="100" fill="${c.color}"/>`}${ink ? ART[c.art].replace(/fill="#(?!17153a)\w+"/g, 'fill="#fff"') : ART[c.art].replace(/<path d="M(28 87|33 101)[^>]+>/g, (m) => c.art === 'train' ? m.replace(INK, '#fff') : m)}</svg>`;
+const ALL = BIO.shelves.flatMap((r) => r.cans), rung = new Set();
+let now = -1;
+
+document.title = `${BIO.name}, developer`;
+$('name').innerHTML = BIO.name.split(' ').join('<br>'); $('role').textContent = BIO.role; $('about').textContent = BIO.about; $('ja').textContent = BIO.nameJa;
+$('sayja').textContent = BIO.speech.ja; $('sayen').textContent = BIO.speech.en;
+$('mail').href = $('coupon').href = `mailto:${BIO.email}`; $('coupon').querySelector('.addr').textContent = BIO.email;
+const links = BIO.links.map((l) => `<a href="${l.url}">${l.label}</a>`).join('');
+const feed = () => { const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 24; $('printing').textContent = end ? 'Printed' : 'Printing'; $('feed').textContent = end ? 'Please take it ▲' : 'Scroll for more ▼'; };
+addEventListener('scroll', feed, { passive: true }); addEventListener('resize', feed);
+$('keys').insertAdjacentHTML('beforeend', links); $('more').innerHTML = links;
+$('items').innerHTML = BIO.shelves.map((r) => `<h3><span>${r.en[0].toUpperCase() + r.en.slice(1)}</span><span lang="ja">${r.ja}</span></h3>` + r.cans.map((c) =>
+  `<button class="line" data-i="${ALL.indexOf(c)}" aria-pressed="false">${icon(c, true)}<b>${c.en}</b><span class="n">${c.url ? '1 × ¥0' : '0 × ¥0'}</span><small><span lang="ja">${c.ja}</span> · ${c.made}</small></button>`).join('')).join('');
+// Quantity = how many of the projects above list this skill
+const uses = (k) => ALL.filter((c) => c.made.split(', ').includes(k.replace(/ \(.*/, ''))).length;
+$('skills').innerHTML = BIO.ingredients.map((k) => { const n = uses(k); return `<li class="row"><span>${k}</span><i></i><span>${n ? `in ${n} project${n > 1 ? 's' : ''}` : 'free refills'}</span></li>`; }).join('');
+$('facts').innerHTML = BIO.facts.map((f) => `<dt><span lang="ja">${f.ja}</span> ${f.en}</dt><dd>${f.text}</dd>`).join(''); $('allergy').textContent = BIO.allergy;
+$('log').innerHTML = BIO.log.map((l) => { const [a, z] = l.when.split(' to '); return `<li class="shift"><p class="punch"><span><em>In</em> ${a}</span>${z ? `<span><em>Out</em> ${z === 'now' ? 'not yet' : z}</span>` : ''}</p><div><b>${l.what}</b>${l.note}</div></li>`; }).join('');
+let x = 14, bars = ''; for (const ch of BIO.email) for (let k = 0; k < 4; k++) { const w = 1 + ((ch.charCodeAt(0) >> k * 2) & 3); bars += `<rect x="${x}" y="8" width="${w}" height="48"/>`; x += w + 2; }
+$('bars').innerHTML = `<svg viewBox="0 0 ${x + 12} 64" preserveAspectRatio="none" aria-hidden="true" fill="${INK}">${bars}</svg>`;
+const count = () => { $('count').textContent = `${rung.size} of ${ALL.length}`; }; count();
+
+function ring(i) {
+  const c = ALL[now = (i + ALL.length) % ALL.length]; rung.add(now); count();
+  document.querySelectorAll('.line').forEach((b, k) => { b.setAttribute('aria-pressed', k === now); b.classList.toggle('rung', rung.has(k)); });
+  $('screen').innerHTML = `<div class="top">${icon(c)}<h2 class="d">${c.en}<span lang="ja">${c.ja}</span></h2><span class="d price">¥0</span></div><p class="txt">${c.text}</p><div class="foot"><span><b>Made with</b> ${c.made}</span>${c.url ? `<a class="go" href="${c.url}" aria-label="Open ${c.en}">Open</a>` : '<b>Not for sale yet</b>'}</div>`;
+  const t = $('till'); t.classList.remove('ding', 'kaching'); void t.offsetWidth; t.classList.add('ding', 'kaching');
+  document.querySelectorAll('.line')[now].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+}
+document.querySelectorAll('.line').forEach((b, i) => b.addEventListener('click', () => ring(i)));
+$('next').addEventListener('click', () => ring(now + 1)); $('prev').addEventListener('click', () => ring(now < 0 ? -1 : now - 1));
+</script>
+</body>
+</html>
