@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1027" height="1457" viewBox="0 0 1027 1457">
-<!-- Tech stack patches for the inventor. Each group is one decoration: move, edit or delete it, then run: node image_gen_browser/render-patches.cjs -->
+<!-- Tech stack patches for the inventor. Each group is one decoration: move, edit or delete it, then run: node image_gen_browser/render-patches.cjs
+     The gopher charm is redrawn from the Go gopher by Renee French, CC BY 4.0 (https://go.dev/blog/gopher). Credit her wherever this picture is used. -->
 <defs><filter id="hand" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
 <image href="konbini-cloud-inventor.png" width="1027" height="1457"/>
 <g filter="url(#hand)" fill="none" stroke-linecap="round" stroke-linejoin="round">

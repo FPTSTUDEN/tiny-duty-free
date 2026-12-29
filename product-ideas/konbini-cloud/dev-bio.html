@@ -117,6 +117,7 @@ header h1{font-size:clamp(60px,11.4vw,132px);line-height:1;white-space:nowrap}
 .in h2{font-size:26px;margin-bottom:18px}.in h2 span{font:900 16px 'Zen Kaku Gothic New',sans-serif}
 .log{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.log li{padding-top:12px;border-top:4px solid var(--pink)}
 .log b{display:block;font-size:18px}.log .when{color:var(--sun);font-weight:900}
+.credit{margin-top:36px;font-size:15px}
 .yen{position:absolute;right:24px;top:-86px;z-index:3;width:44px;height:44px;border-radius:50%}
 .yen svg{display:block;width:44px}.yen[hidden]{display:none}
 
@@ -163,6 +164,7 @@ header h1{font-size:clamp(60px,11.4vw,132px);line-height:1;white-space:nowrap}
 <footer class="ground"><div class="in">
   <button class="yen" id="lost" aria-label="Pick up the 10 yen coin under the machine"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#d9813a" stroke="#fff4dc" stroke-width="3"/><text x="22" y="29" text-anchor="middle" font-family="Dela Gothic One" font-size="18" fill="#3d0b2c">10</text></svg></button>
   <h2 class="d"><b class="d" lang="ja">補充の記録</b> <span>Restock log</span></h2><ol class="log" id="log"></ol>
+  <p class="credit">Gopher charm redrawn from the <a href="https://go.dev/blog/gopher">Go gopher</a> by Renee French, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </div></footer>
 <script>
 const $ = (id) => document.getElementById(id), INK = '#3d0b2c', CREAM = '#fff4dc';
