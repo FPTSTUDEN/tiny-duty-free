@@ -64,7 +64,7 @@ If you edit a prompt that is still in the form, `generate.cjs` stops with "No ta
 
 Seen in December 2026. The page may have changed, so check before relying on these.
 
-- **Usual settings:** Tsubaki 3.5 Flash, 4 images, XL, Low Priority, with the LoRAs "whimsical style" (0.5) and "knx ART STYLE 007" (0.7). That cost 2,200 credits. High Priority adds 1,000. Low Priority estimates were 16 to 20 minutes.
+- **Usual settings:** Tsubaki 3.5 Flash, 4 images, XL, Low Priority, with the LoRAs "whimsical style" (0.5) and "knx | Moché" (0.7; called "knx ART STYLE 007" before its author renamed it, model id 2090897838719789581). That cost 2,200 credits. High Priority adds 1,000. Low Priority estimates were 16 to 20 minutes.
 - **Choosing a LoRA:** open its page and read "Reviews" and "Uses", then scroll to "Artwork made with ...". Judge by those images, not the cover: IBITSU_color has a sketchy cover but mostly glossy results. "Related Recipes" shows other people's unrelated images. For a hand-drawn look, "messy art style" (0.8) with "rough" (0.7) worked on Tsubaki 3.5 Flash.
 - **Copy settings:** "Reuse parameters" under a finished set loads its prompt, LoRAs and settings without generating. In a new tab, click the set's sidebar thumbnail first.
 - **Prompt box:** it is a `contenteditable` that also holds the LoRA chips. Select and replace only the prompt text, or the LoRAs are lost.

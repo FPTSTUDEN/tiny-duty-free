@@ -111,6 +111,7 @@ Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 31, 32, 33. Render
   firebase_shoulder_tap.txt               board 27
   resend_letter_senbei.txt                board 28
   sentry_found_it_plaster.txt             board 29
+  sentry_tiny_nurse.txt                   board 29b (planned)
   turnstile_no_pick_chocolate.txt         board 30
   mongodb_stuff_it_in_candy.txt           board 31 (draft)
   convex_everyones_hotpot.txt             board 32 (draft)

@@ -9,7 +9,7 @@ const path = require('node:path');
 const { tabs, attach, sleep } = require('./page.cjs');
 
 const MODEL = '2088487252071792482'; // Tsubaki 3.5 Flash
-const LORAS = ['whimsical style', 'ART STYLE — 007'];
+const LORAS = ['whimsical style', 'knx | ꒰ 𝗠𝗼𝗰𝗵é ꒱']; // the second was called "knx ART STYLE — 007" until late December 2026
 const RATIOS = ['3:5', '1:1', '9:16', '3:4'];
 const [file, ratio, ...flags] = process.argv.slice(2);
 const go = flags.includes('--go');

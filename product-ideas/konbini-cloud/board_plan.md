@@ -47,8 +47,7 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
 
 Too many boards show one person filling half the board with a yellow circle behind. Still to redo, with the user's yes:
 
-- 29 Sentry: a huge broken app screen, a tiny nurse putting a plaster on line 42. Needs a new small figure.
-- 21c and 13b: swap the yellow circle for something from the product.
+- 29 Sentry: a huge broken app screen, a tiny nurse putting a plaster on line 42. Needs a new small figure; prompt ready in `sentry_tiny_nurse.txt`.
 
 ## Waiting on something
 
