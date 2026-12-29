@@ -17,8 +17,9 @@ What to design next. Check every free amount on the official site again before p
 - 26b and 20c (2026-12-29, replacing 26 and 20b, now in the archive): Render, code poured into a giant cup with servers floating in it, and a noodle-style stamp for the one-minute wake-up; Step Functions, a candy machine that is the workflow. Both reuse the art with the person small.
 - 29b (2026-12-29, replacing 29, now in the archive): Sentry, a wall of code whose line 42 has popped out, and a small nurse pushing it back under a plaster.
 - 13b and 21c: the yellow circle became a five-color ribbon and a giant gummy. Avoid one big person with a yellow circle behind on new boards; about 13 boards had it.
+- 11b (2026-12-29, replacing the 11 oden draft, now in the archive): R2 出口無料ロッカー, station lockers full of files that walk out through a ¥0 gate. Card look. Checked that day: 10 GB Standard storage, about 1M writes and 10M reads a month; egress is always free, but reads past the free amount are billed. Cloudflare's pages disagree on the card: the pricing page says none is needed, the changelog and landing page ask for payment details.
 
-Except for 25b and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
+Except for 11b, 25b and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
 
 ## Next
 
@@ -34,7 +35,6 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
 
 ## Drafts to finish
 
-- 11 R2 oden: the only file storage on the shelf, so do this one first
 - 10 or 10b for D1: pick one, archive the other
 - 12 Queues dango
 - 08c GitHub Actions ramune robot
