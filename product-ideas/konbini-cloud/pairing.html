@@ -390,7 +390,7 @@ dialog.card::backdrop{background:#2b1322a6}
 .mkc:hover{box-shadow:0 0 0 3px #ffe9a8}.mkc[aria-pressed=true]{background:#c9e7c9;box-shadow:0 0 0 3px var(--leaf)}
 .mkw{background:var(--paper);border:4px solid var(--ink);border-radius:10px;padding:9px 10px 11px;display:grid;gap:8px}
 .chips{display:grid;gap:6px}.chip{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:center;text-align:left;min-height:44px;background:#fff;border:3px solid var(--ink);border-radius:9px;padding:4px 9px 5px;font-weight:900;font-size:14.5px;line-height:1.25}.chip .wm svg{width:20px;display:block}
-.chip:hover{background:#ffeccb}.chip[aria-pressed=true]{background:#c9e7c9}.chip[aria-disabled=true]{background:#e6dccb;border-style:dashed;color:#5b4650}
+.star{color:var(--shu)}.chip:hover{background:#ffeccb}.chip[aria-pressed=true]{background:#c9e7c9}.chip[aria-disabled=true]{background:#e6dccb;border-style:dashed;color:#5b4650}
 .mkt{background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 18px),repeating-linear-gradient(90deg,#ffffff14 0 1px,#0000 1px 18px),var(--lac);border:4px solid var(--ink);border-radius:10px;box-shadow:inset 0 0 0 3px var(--rim),4px 5px 0 var(--shade);padding:12px 14px 13px;display:grid;gap:9px;align-content:start;color:#fff}
 .mkr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-weight:900;font-size:14px;line-height:1.3;align-items:end}.mkr b{font:400 21px/1 var(--d)}.mkr i{grid-area:2/1/3/3;height:13px;border:2.5px solid var(--ink);border-radius:7px;background:linear-gradient(#ffd23d,#ffd23d) 0/calc(var(--w)*100%) 100% no-repeat #ffffff2e}.mkr.zero b{color:#ffb3a1}
 .mk .ago p.bad{background:#ffd9d0;border-color:var(--shu)}.mk .btn:disabled{opacity:1;background:#d9cdbb;color:#5b4650;cursor:default}
@@ -1333,7 +1333,7 @@ const JOBS2 = {
   plants: ['Our plant shop sends watering reminders.', ['lambda', 'run', 'dynamo', 'sns', 'sched'], [
     ['Starts by itself every Sunday', 'Nobody opens a page on Sunday. What starts the work?', (t) => t.includes('sched') ? yes('walk', ['sched'], 'Scheduler started the work on Sunday.') : no('walk', [], cook(t) ? 'Sunday came, but nothing started the code.' : 'Sunday came, but nothing started.', 'start')],
     ['Reaches every customer', 'The customers are not on your site. What can send them a message?', (t) => t.includes('sns') ? yes('line', ['sns'], 'One message to SNS, and every subscriber got it.') : cook(t) ? no('walk', [cook(t)], 'The code ran, but nobody was notified.', 'out') : no('walk', ['sched'], 'Scheduler ran, but nothing sent a message.', 'code')],
-    ['Never sends a reminder twice', 'If the same job arrives twice, how would your code know?', (t) => !cook(t) ? no('double', ['sns'], 'The job arrived twice, and no code was there to check.', 'code') : t.includes('dynamo') ? yes('refuse', ['dynamo'], 'The job arrived twice. DynamoDB already had this Sunday.') : no('double', [cook(t)], 'The job arrived twice, so two reminders went out.', 'out')],
+    ['Only one reminder, even if the timer fires twice', 'If the same job arrives twice, how would your code know?', (t) => !cook(t) ? no('double', ['sns'], 'The job arrived twice, and no code was there to check.', 'code') : t.includes('dynamo') ? yes('refuse', ['dynamo'], 'The job arrived twice. DynamoDB already had this Sunday.') : no('double', [cook(t)], 'The job arrived twice, so two reminders went out.', 'out')],
   ]],
   video: ['Our club trims videos with its own program.', ['workers', 'run', 'render', 'queues', 'r2'], [
     ['Runs our own video program', 'Trimming is heavy work. Which compute can run a whole container?', (t) => any(t, 'run', 'render') ? yes('walk', [any(t, 'run', 'render')], `${plain(any(t, 'run', 'render'))} ran the program in a container.`) : no('slow', ['workers'], 'Workers hit its 10 ms CPU limit. Nothing was trimmed.')],
@@ -1560,48 +1560,52 @@ const MAKER = ((name, no, yes) => {
     find: { q: 'File storage looks up a file by its name. Where would you note what is in it?', unsure: ['supabase'], do: (t) => { const b = has(t, BOOKS); return b ? yes('walk', [b], `${name(b)} listed which files match.`) : no('walk', [t.includes('r2') ? 'r2' : cook(t)], t.includes('r2') ? 'R2 only knew the file names, not what is in them.' : 'Nothing noted what is in each file.', 'out'); } },
     ontime: { q: 'Nobody visited all night. What is still asleep?', unsure: ['supabase'], do: (t) => cook(t) === 'render' ? no('slow', ['render'], 'Render had slept all night. It took about a minute to wake.', '') : has([cook(t)], ['run', 'lambda']) ? yes('walk', [cook(t)], `${name(cook(t))} had a cold start, usually just seconds.`) : yes('walk', [cook(t)], 'Workers had nothing to start up.') },
     timer: { q: 'Nobody opens a page then. What starts the work?', unsure: ['supabase', 'render'], do: (t) => t.includes('sched') ? yes('walk', ['sched'], 'Scheduler started the work on time.') : no('walk', [], 'The time came, but nothing started the work.', 'start') },
+    remind: { q: 'Nobody opens a page then. What starts the work, and what sends the message?', unsure: ['supabase', 'render'], do: (t) => !t.includes('sched') ? no('walk', [], 'The time came, but nothing started the work.', 'start') : t.includes('sns') ? yes('line', ['sns'], 'Scheduler started on time, and SNS reached every subscriber.') : cook(t) ? no('walk', [cook(t)], 'The code ran on time, but nothing sent the message.', 'out') : no('walk', ['sched'], 'Scheduler ran, but nothing sent a message.', 'code') },
     once: { q: 'If the same job arrives twice, how would your code know?', do: (t) => { const b = has(t, ['dynamo', ...BOOKS]); return !cook(t) ? no('double', [t.includes('sns') ? 'sns' : 'sched'], 'The job arrived twice, and no code was there to check.', 'code') : b ? yes('refuse', [b], `The job arrived twice. ${name(b)} already had that ID.`) : no('double', [cook(t)], 'The job arrived twice, so it ran twice.', 'out'); } },
     own: { q: 'This is heavy work. Which compute can run a whole container?', unsure: ['lambda', 'supabase'], do: (t) => { const c = has(t, ['run', 'render']); return c ? yes('walk', [c], `${name(c)} ran the program in a container.`) : no('slow', ['workers'], 'Workers hit its 10 ms CPU limit. The program never finished.', ''); } },
     parallel: { q: 'If there is only one server, where do the other jobs wait?', do: (t) => t.includes('run') ? yes('line', ['run'], 'Cloud Run started more containers.') : t.includes('queues') ? yes('line', ['queues'], 'The other jobs waited in the queue for Render.') : no('crush', ['render'], 'Render has one server on Free. It got overloaded.', '') },
   };
   /* services that only make sense for some wishes; the board can't draw them honestly in other orders */
-  const ONLY = { cloudfront: ['load'], r2: ['files', 'find'], sched: ['timer'] };
-  const ALWAYS = { plants: 'timer', video: 'own' }; // the story is about this wish
-  const NEEDS = { once: 'timer', parallel: 'own' };
+  const ONLY = { cloudfront: ['load'], r2: ['files', 'find'], sched: ['timer', 'remind'] };
+  const clock = (ws) => ws.includes('timer') || ws.includes('remind');
+  /* what each story can't do without: every order has at least one of these */
+  const CORE = { bakery: ['store', 'report'], band: ['unique', 'report'], zine: ['long', 'files', 'store'], trip: ['store', 'unique', 'report'], festival: ['load'], alumni: ['idle', 'report'], club: ['store', 'unique', 'report'], points: ['store', 'report'], photos: ['files'], news: ['load', 'report'], plants: ['remind'], video: ['own'] };
+  const whole = (story, ws) => ws.some((w) => CORE[story].includes(w));
+  const NEEDS = { once: 'remind', parallel: 'own' };
   /* wishes that describe different kinds of traffic, so they can't share an order */
-  const GROUPS = [['idle', 'quick'], ['load', 'ontime'], ['spike', 'reply', 'unique', 'retry', 'dedupe', 'undo', 'long', 'own', 'parallel'], ['timer', 'once']], groupOf = (w) => GROUPS.findIndex((g) => g.includes(w));
-  const PAIRS = [['long', 'reply', 'Nobody waits on a page for 20 minutes.'], ['store', 'idle', ''], ['store', 'report', ''], ['store', 'load', ''], ['store', 'unique', ''], ['store', 'once', ''], ['store', 'find', ''], ['report', 'find', ''], ['long', 'own', ''], ['files', 'nocard', 'R2 has free storage, but we could not confirm that it never asks for a card.']]; // '' = one already covers the other
+  const GROUPS = [['idle', 'quick'], ['load', 'ontime'], ['spike', 'reply', 'unique', 'retry', 'dedupe', 'undo', 'long', 'own', 'parallel'], ['timer', 'remind', 'once']], groupOf = (w) => GROUPS.findIndex((g) => g.includes(w));
+  const PAIRS = [['long', 'reply', 'Nobody waits on a page for 20 minutes.'], ['store', 'idle', ''], ['store', 'report', ''], ['store', 'load', ''], ['store', 'unique', ''], ['store', 'once', ''], ['remind', 'notify', ''], ['store', 'find', ''], ['report', 'find', ''], ['long', 'own', ''], ['files', 'nocard', 'R2 has free storage, but we could not confirm that it never asks for a card.']]; // '' = one already covers the other
   function clash(a, b) {
     const p = PAIRS.find((x) => x.includes(a) && x.includes(b)), g = [groupOf(a), groupOf(b)];
     if (p) return p[2] || 'One of these already covers the other.';
     return g[0] >= 0 && g[1] >= 0 && g[0] !== g[1] ? (g.includes(3) ? 'One starts by itself, the other starts with a visitor.' : g.includes(0) ? 'One is a quiet page, the other is a busy app.' : 'One is about reading a page, the other about sending work in.') : '';
   }
   const S = {
-    bakery: ['ramen-taste-test', 'Cake shop', 'My bakery takes cake orders online.', { reply: 'Buyers see “order confirmed” right away', report: '“How many strawberry cakes in May?”', store: 'Show each buyer their past orders', spike: 'Survives the Christmas cake rush', retry: 'If the kitchen printer jams, it tries again', dedupe: 'The kitchen never gets one order twice', notify: 'Tell every fan when a new cake is out', timer: 'Sends the new menu every Monday', once: 'Never sends the menu twice', nocard: 'No payment card to run it' }],
-    band: ['party-popper', 'Ticket site', 'Our band sells its own tickets.', { spike: 'Handles every fan at the same moment', unique: 'Never sells a seat twice', reply: 'Fans know at once if they got a seat', report: '“Which city bought the most?”', notify: 'Tell every fan about the next show', retry: 'If sending a ticket fails, it tries again', dedupe: 'Nobody is sent the same ticket twice', nocard: 'No payment card to run it' }],
-    zine: ['folder-onigiri', 'Photo book', 'We turn photos into a PDF book.', { long: 'One book takes 20 minutes to make', retry: 'If it crashes, it tries again', dedupe: 'It makes only one PDF', notify: 'Tell the whole club when it’s ready', store: 'Show which books are finished', report: '“How many pages did we make this year?”', files: 'Keeps every full-size photo', find: 'Finds every photo of the beach' }],
-    trip: ['runner-v2', 'Travel app', 'My app books a bus, then a hotel.', { undo: 'If the hotel fails, cancel the bus', store: 'Show my trip again next week', retry: 'If the bus site is down, it tries again', dedupe: 'A resend never books it twice', unique: 'Never gives one room to two people', report: '“How much did I spend in June?”', notify: 'Tell the whole group when it’s booked' }],
+    bakery: ['ramen-taste-test', 'Cake shop', 'My bakery takes cake orders online.', { reply: 'Buyers see “order confirmed” right away', report: '“How many strawberry cakes in May?”', store: 'Show each buyer their past orders', spike: 'Survives the Christmas cake rush', retry: 'If the kitchen printer jams, it tries again', dedupe: 'Bakes each order once, even if a message repeats', notify: 'Tell every fan when a new cake is out', remind: 'Sends fans the menu every Monday', once: 'Only one menu each, even if the timer fires twice', nocard: 'No payment card to run it' }],
+    band: ['party-popper', 'Ticket site', 'Our band sells its own tickets.', { spike: 'Handles every fan at the same moment', unique: 'Never sells a seat twice', reply: 'Fans know at once if they got a seat', report: '“Which city bought the most?”', notify: 'Tell every fan about the next show', retry: 'If saving a ticket fails, it tries again', dedupe: 'One ticket each, even if a message repeats', nocard: 'No payment card to run it' }],
+    zine: ['folder-onigiri', 'Photo book', 'We turn photos into a PDF book.', { long: 'One book takes 20 minutes to make', retry: 'If it crashes, it tries again', dedupe: 'Only one PDF, even if a message repeats', notify: 'Tell the whole club when it’s ready', store: 'Show which books are finished', report: '“How many pages did we make this year?”', files: 'Keeps every full-size photo', find: 'Finds every photo of the beach' }],
+    trip: ['runner-v2', 'Travel app', 'My app books a bus, then a hotel.', { undo: 'If the hotel fails, cancel the bus', store: 'Show my trip again next week', retry: 'If the bus site is down, it tries again', dedupe: 'Books once, even if a message repeats', unique: 'Never gives one room to two people', report: '“How much did I spend in June?”', notify: 'Tell the whole group when it’s booked' }],
     festival: ['twin-soda-ice', 'Festival map', 'A live map for the town festival.', { load: 'Whole town loads it, no waiting', notify: 'The parade moved! Notify everyone', report: '“Which food stall is open the longest?”', nocard: 'No payment card to run it' }],
     alumni: ['hand-warmer', 'Class site', 'Our class website. We visit twice a year.', { idle: 'Still online after six quiet months', quick: 'The first visit loads fast', report: '“Who moved to Osaka?”', notify: 'Tell everyone the party date', nocard: 'No payment card to run it' }],
-    club: ['console-builder', 'Club sign-up', 'A sign-up sheet for our game club.', { store: 'Keep the list for next week', unique: 'One player per console', reply: 'Players see “you’re in” right away', report: '“How many signed up each month?”', spike: 'The whole school signs up at lunch', notify: 'Tell everyone when a game is cancelled', timer: 'Reminds players every Friday', once: 'Never sends a reminder twice', nocard: 'No payment card to run it' }],
-    points: ['key-keeper', 'Points card', 'My shop gives points for each visit.', { reply: 'Shoppers see their new points right away', store: 'Remember the points until next time', dedupe: 'A resend never adds points twice', retry: 'If adding points fails, it tries again', spike: 'Half-price day: everyone comes at once', report: '“Who are my top ten shoppers?”', nocard: 'No payment card to run it' }],
+    club: ['console-builder', 'Club sign-up', 'A sign-up sheet for our game club.', { store: 'Keep the list for next week', unique: 'One player per console', reply: 'Players see “you’re in” right away', report: '“How many signed up each month?”', spike: 'The whole school signs up at lunch', notify: 'Tell everyone when a game is cancelled', remind: 'Reminds players every Friday', once: 'Only one reminder, even if the timer fires twice', nocard: 'No payment card to run it' }],
+    points: ['key-keeper', 'Points card', 'My shop gives points for each visit.', { reply: 'Shoppers see their new points right away', store: 'Remember the points until next time', dedupe: 'Adds points once, even if a message repeats', retry: 'If adding points fails, it tries again', spike: 'Half-price day: everyone comes at once', report: '“Who are my top ten shoppers?”', nocard: 'No payment card to run it' }],
     photos: ['milk-not-looking', 'Photo club', 'Our photo club shares 2,000 photos.', { files: 'Keeps every full-size photo', find: 'Finds every photo of Aki', load: 'The whole school looks after sports day', quick: 'The first visit loads fast', report: '“How many photos did each member take?”', notify: 'Tell everyone when new photos are up' }],
     news: ['tapped-shoulder', 'School news', 'We post the school news at 8:00.', { load: 'The whole school opens it at once', ontime: 'It opens at 8:00, not at 8:01', report: '“What did we write about most?”', notify: 'Tell every parent when school is closed', files: 'Keeps every photo and poster', nocard: 'No payment card to run it' }],
-    plants: ['frog-bouncer', 'Plant shop', 'Our plant shop sends watering reminders.', { timer: 'Starts by itself every Sunday', notify: 'Reaches every customer', once: 'Never sends a reminder twice', report: '“Which plant sells best?”', store: 'Remembers what it sent last week' }],
+    plants: ['frog-bouncer', 'Plant shop', 'Our plant shop sends watering reminders.', { remind: 'Reminds customers every Sunday', once: 'Only one reminder, even if the timer fires twice', report: '“Which plant sells best?”', store: 'Remembers what it sent last week' }],
     video: ['buzzer-champion', 'Video club', 'Our club trims videos with its own program.', { own: 'Runs our own video program', parallel: 'Ten members can send videos at once', files: 'Trimmed videos are still there next week', find: 'Finds every video of the school trip', notify: 'Tell the club when a video is ready' }],
   };
   const bits = (m) => { const out = []; for (let b = 1; b < 1 << m.length; b++) { const t = m.filter((_, i) => b >> i & 1); if (t.length <= 4) out.push(t); } return out; };
   const NOCODE = no('walk', [], 'Requests came in, but no code was running.', 'code');
   function judge(t, wishes) {
-    if (!cook(t) && !wishes.includes('timer')) return { ok: false, at: -1, out: [NOCODE] };
+    if (!cook(t) && !clock(wishes)) return { ok: false, at: -1, out: [NOCODE] };
     const out = [];
     for (const w of wishes) { out.push(W[w].do(t)); if (!out.at(-1)[0]) return { ok: false, at: out.length - 1, out }; }
     return { ok: true, at: -2, out };
   }
-  const runs = (t, ws) => !!cook(t) || ws.includes('timer'), works = (t, ws) => runs(t, ws) && ws.every((w) => W[w].do(t)[0]), sub = (a, b) => a.length < b.length && a.every((x) => b.includes(x));
+  const runs = (t, ws) => !!cook(t) || clock(ws), works = (t, ws) => runs(t, ws) && ws.every((w) => W[w].do(t)[0]), sub = (a, b) => a.length < b.length && a.every((x) => b.includes(x));
   const leanest = (l) => l.filter((t) => !l.some((u) => sub(u, t)));
   const READS = (ws) => ws.some((w) => groupOf(w) === 0);
-  const stock = (ws) => ALLDISH.filter((s) => !ws.some((w) => W[w].unsure?.includes(s)) && !((READS(ws) || ws.includes('timer')) && (LINES.includes(s) || s === 'steps')) && !(ONLY[s] && !ws.some((w) => ONLY[s].includes(w)))); // a quiet page has no work to queue
+  const stock = (ws) => ALLDISH.filter((s) => !ws.some((w) => W[w].unsure?.includes(s)) && !((READS(ws) || clock(ws)) && (LINES.includes(s) || s === 'steps')) && !(ONLY[s] && !ws.some((w) => ONLY[s].includes(w)))); // a quiet page has no work to queue
   const survivors = (ws) => { const all = bits(stock(ws)); return { all: all.length, ok: all.filter((t) => works(t, ws)) }; };
   /* a menu is a puzzle when two different trays work, and every wish turns away a tray that passes all the others */
   const menusOf = (() => { const seen = new Map(); return (ws) => {
@@ -1625,16 +1629,16 @@ const MAKER = ((name, no, yes) => {
   const rng = (n) => () => { n = n + 0x6D2B79F5 | 0; let x = Math.imul(n ^ n >>> 15, 1 | n); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
   const KEEPS = ['store', 'report', 'unique']; // a rush only makes sense if something has to be saved
   const sensible = (ws) => (!ws.includes('spike') || ws.some((w) => KEEPS.includes(w))) && ws.every((w) => !NEEDS[w] || ws.includes(NEEDS[w]));
-  const inOrder = (ws) => [...ws].sort((a, b) => (b === 'timer') - (a === 'timer') || (b === 'once') - (a === 'once')); // what starts the work comes first
+  const inOrder = (ws) => [...ws].sort((a, b) => (b === 'remind') - (a === 'remind') || (b === 'once') - (a === 'once')); // what starts the work comes first
   const sets = (story, n) => { const k = inOrder(Object.keys(S[story][3])), out = []; const rec = (i, a) => { if (a.length === n) return out.push(a); for (let j = i; j < k.length; j++) if (!a.some((x) => clash(x, k[j]))) rec(j + 1, [...a, k[j]]); }; rec(0, []); return out; };
   /* the game's own ramp: two wishes, then three */
   const levelOf = (n) => n < 3 ? 2 : 3;
   const tasty = (m) => { const best = Math.max(...m.map((x) => x.roles)); return m.filter((x) => x.roles >= best - 1); };
   function deal(seed, n, used = []) { // the same seed and number always give the same order
     const r = rng(Math.imul(seed + 1, 7919) + n * 104729), mix = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const last = used.slice(-3).map((u) => u.story), had = new Set(used.map((u) => u.story + u.wishes.join()));
+    const last = used.slice(-3).map((u) => u.story), had = new Set(used.map((u) => u.story + u.wishes.join())), lately = new Set(used.slice(-5).map((u) => u.wishes.join())); // the same wishes in other clothes are the same puzzle
     for (let want = levelOf(n); want > 1; want--) for (const story of mix(Object.keys(S).filter((s) => !last.includes(s)))) for (const wishes of mix(sets(story, want))) {
-      if (!sensible(wishes) || ALWAYS[story] && !wishes.includes(ALWAYS[story]) || had.has(story + wishes.join())) continue;
+      if (!sensible(wishes) || !whole(story, wishes) || had.has(story + wishes.join()) || lately.has(wishes.join())) continue;
       const m = fair(wishes);
       if (m.length) return { story, wishes, ...mix(tasty(m))[0] };
     }
@@ -1645,7 +1649,7 @@ const MAKER = ((name, no, yes) => {
     const l = good.length ? tasty(good) : all.filter((m) => m.bite * 9 + Math.min(m.lean.length, 3) === most);
     return l.length ? l[Math.floor(rng(seed)() * l.length)] : null;
   }
-  return { W, S, NEEDS, inOrder, judge, works, runs, bits, clash, survivors, menusOf, fair, sets, sensible, deal, custom, stock };
+  return { W, S, CORE, whole, clock, NEEDS, inOrder, judge, works, runs, bits, clash, survivors, menusOf, fair, sets, sensible, deal, custom, stock };
 })(plain, (kind, dishes, words, gap) => [0, kind, dishes, words, gap], (kind, dishes, words) => [1, kind, dishes, words, '']);
 
 /* ---- おまかせ and お好み: both turn an order into a one-customer Apprentice shift ---- */
@@ -1654,7 +1658,7 @@ const cur = () => mk ? 'order' : APS[ap];
 function loadOrder({ story, wishes, menu }) {
   const [who, , line, words] = MAKER.S[story], is = (w) => wishes.includes(w);
   JOBS2.order = [line, menu, wishes.map((w) => [words[w], MAKER.W[w].q, MAKER.W[w].do])];
-  JOB.order = { clock: is('timer'), twin: is('idle') || is('quick'), runs: is('long') ? ['lambda'] : is('own') ? ['run', 'render'] : [], loop: is('undo') ? 'undo' : 'retry' };
+  JOB.order = { clock: MAKER.clock(wishes), twin: is('idle') || is('quick'), runs: is('long') ? ['lambda'] : is('own') ? ['run', 'render'] : [], loop: is('undo') ? 'undo' : 'retry' };
   NEW.order = who;
   showAp();
 }
@@ -1722,14 +1726,15 @@ function drawBuild(say) {
   $('.mkw .fq').textContent = `“${line}”`;
   const at = $(`[data-story=${kept.story}]`), row = at.parentElement; if (row.scrollWidth > row.clientWidth) row.scrollLeft = at.offsetLeft - row.offsetLeft - (row.clientWidth - at.offsetWidth) / 2;
   const had = document.activeElement?.dataset?.chip;
-  $('.chips').innerHTML = Object.entries(words).map(([w, text]) => { const on = ws.includes(w), no = blockOf(w); return `<button type="button" class="chip" data-chip="${w}" aria-pressed="${on}"${no ? ' aria-disabled="true"' : ''}><i class="wm">${on ? YES : TODO}</i><span>${text}</span></button>`; }).join('');
+  $('.chips').innerHTML = Object.entries(words).map(([w, text]) => { const on = ws.includes(w), no = blockOf(w); return `<button type="button" class="chip" data-chip="${w}" aria-pressed="${on}"${no ? ' aria-disabled="true"' : ''}><i class="wm">${on ? YES : TODO}</i><span>${text}${MAKER.CORE[kept.story].includes(w) ? ' <b class="star" aria-label="needed">★</b>' : ''}</span></button>`; }).join('');
   if (had) $(`[data-chip=${had}]`)?.focus({ preventScroll: true });
   const pool = MAKER.bits(MAKER.stock(ws)).filter((t) => MAKER.runs(t, ws)), rows = [['Any tray that can run', pool.length]];
-  ws.forEach((w, i) => rows.push([words[w], pool.filter((t) => MAKER.works(t, ws.slice(0, i + 1).concat(ws.includes('timer') ? 'timer' : []))).length]));
+  ws.forEach((w, i) => rows.push([words[w], pool.filter((t) => MAKER.works(t, ws.slice(0, i + 1).concat(ws.includes('remind') ? 'remind' : []))).length]));
   $('.mkt').innerHTML = rows.map(([t, n], i) => `<div class="mkr${n ? '' : ' zero'}"><span>${i ? '+ ' : ''}${t}</span><i style="--w:${pool.length ? n / pool.length : 0}"></i><b>${n}</b></div>`).join('');
   const left = rows.at(-1)[1], none = left ? null : whyNone(ws);
-  const text = !ws.length ? 'Pick a wish to start.' : left ? `${left} ${left === 1 ? 'tray is' : 'trays are'} left.` : none ? ws.length > 2 ? `0 trays left. ${none[2]}` : `No tray can do both. ${none[2]}` : 'No tray can do all of these together.';
-  mk.order = ws.length && left ? MAKER.custom(ws, left) : null;
+  const whole = MAKER.whole(kept.story, ws);
+  const text = !ws.length || left && !whole ? 'Pick at least one ★ wish. This customer can’t do without it.' : left ? `${left} ${left === 1 ? 'tray is' : 'trays are'} left.` : none ? ws.length > 2 ? `0 trays left. ${none[2]}` : `No tray can do both. ${none[2]}` : 'No tray can do all of these together.';
+  mk.order = whole && left ? MAKER.custom(ws, left) : null;
   const p = $('.mk .ago p'); p.textContent = say || text; p.classList.toggle('bad', !left && !say);
   $('[data-do=playmk]').disabled = !mk.order;
   history.replaceState(null, '', `#okonomi=${[kept.story, ...ws].join('.')}`);

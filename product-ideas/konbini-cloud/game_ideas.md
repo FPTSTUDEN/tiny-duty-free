@@ -61,3 +61,42 @@ Leftovers Kitchen shows that a service has many uses, but still matches them to 
 - The handmade Apprentice customers stay first, because their order teaches step by step. They are also the test: the rules must agree with every handmade answer.
 - Menus that would need a doubtful link, such as Supabase reading a queue, are never dealt.
 - When the honest answer is "it depends", that service stays off the menu.
+
+## What confused a player (2026-12-28)
+
+### Full shift: the result explains one mistake in ten places (not fixed yet)
+
+Example: Cake orders, with DynamoDB on the tray. All it had to say was "She wants monthly totals. DynamoDB is bad at those. Swap it for D1."
+
+- The request is a riddle: "I add everything up monthly" secretly means "SQL queries". **Fix:** short wishes as in Apprentice, with the nice-to-have marked as a bonus.
+- A full Scale meter looks like success, but she never asked for Scale. **Fix:** show only the meters this customer cares about, with the sums behind a tap.
+- The checklist and the meters both decide the result, and nothing says which one failed. **Fix:** the player's own tray as the flow diagram, one ✗ and one sentence.
+- The "perfect tray" is a different answer, not a repair. **Fix:** one swap, "DynamoDB → D1".
+- There is no second try. **Fix:** one more try, for fewer points.
+- Keep: which trays work, all 10 services, and balancing the bonus wish. It should feel like Apprentice getting harder, not like a new system.
+
+### おまかせ: "Never sends a reminder twice" (fixed)
+
+The player looked for SQS, because "twice" sounds like a queue's job. The repeat came from Scheduler, and the database is what remembers.
+
+- **The wish names the cause:** "Only one reminder, even if the timer fires twice". Queue wishes say "even if a message repeats". The handmade plant shop in Apprentice now says it the same way.
+- **A promised message needs SNS.** "Reminds players" used to pass with nothing that sends.
+- **The same wishes don't come back within five orders**, even with another customer.
+- **Every story has wishes it can't do without** (`CORE` in the code, ★ in お好み). A travel app always has to save something about the trip.
+
+In 500 shifts of 8 orders, 821 faults became 0: 609 orders missed what the story is about, 177 promised a message without SNS, and 35 repeated a puzzle.
+
+Seeds to open as `pairing.html?seed=N#omakase`. The rules changed, so every seed deals different orders than before.
+
+| Seed | Order | Before | Now |
+|---|---|---|---|
+| 269826 | 1 | Club: reminds every Friday + never twice; won without SNS | Club: keep the list + tell everyone when a game is cancelled |
+| 269826 | 2 | Cake shop: the same puzzle again | Cake shop: sends the menu every Monday (needs SNS) + cakes sold in May |
+| 34 | 1 | Plant shop: starts every Sunday + never twice; won without SNS | Plant shop: reminds every Sunday (needs SNS) + remembers what it sent |
+| 10 | 1 | Travel app: undo + never twice; won without saving the trip | Travel app: money spent in June + tell the group |
+| 6 | 2 | Cake shop: never twice + tell fans; won without saving an order | Cake shop: past orders + try again |
+| 385 | 2 | Festival map: the same puzzle again | Festival map: whole town loads it + notify everyone |
+
+Good first orders for showing one fix: **92** or **145** (timer fires twice), **43** or **48** (club reminder with SNS), **198** (message repeats), **11** or **22** (trip is saved).
+
+Still open: orders with "even if the timer fires twice" now come only from the plant shop, and only as two-wish orders.
