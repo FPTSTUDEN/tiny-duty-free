@@ -19,12 +19,9 @@ Except for 25, none of these free tiers needs a payment card, so no credit-card 
 
 | Order | Category | Service | Free amount | Product idea |
 |---|---|---|---|---|
-| 1 | Flexible database | MongoDB Atlas | 512 MB, no card | All-you-can-stuff candy bag: any shape goes in until it is full |
-| 2 | Live updates | Convex | 1M function calls a month, 0.5 GB | Shared hotpot: someone adds an egg and it appears in every pot |
-| 3 | Your own server | Oracle Cloud | 2 Arm cores and 12 GB in total | Plant kit: yours to look after; ignore it for a week and the shop may take it back |
-| 4 | Cache | Upstash Redis | 500K commands a month, about 250 MB | Hot snack case by the till: ready now, thrown out when its timer ends |
-| 5 | Feature flags | PostHog | 1M flag requests a month, no card | Mystery-flavor gum; 10% of packs get the new flavor |
-| 6 | Search | Algolia | 10K searches a month, 50K records | Furikake: type "sal" and salmon jumps out |
+| 1 | Cache | Upstash Redis | 500K commands a month, about 250 MB | Hot snack case by the till: ready now, thrown out when its timer ends |
+| 2 | Feature flags | PostHog | 1M flag requests a month, no card | Mystery-flavor gum; 10% of packs get the new flavor |
+| 3 | Search | Algolia | 10K searches a month, 50K records | Furikake: type "sal" and salmon jumps out |
 
 Check whether the others need a card before choosing the look. Skipped: Deno Deploy, whose site says it shuts down in April 2027.
 
@@ -36,6 +33,14 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
 - 10 or 10b for D1: pick one, archive the other
 - 12 Queues dango
 - 08c GitHub Actions ramune robot
+- 31, 32 and 33 (2026-12-29): the user likes the art but the boards do not clearly say what the service is. The art may be reused later, here or for another service. A new take has to show:
+  - 31 MongoDB Atlas (`stuff-it-in-champion.png`): half a GB of records that can each have different fields. 512 MB, no card.
+  - 32 Convex (`everyones-hotpot-friend.png`, `everyones-hotpot-shrimp.png`): backend functions whose results update for everyone. 1M calls a month, 0.5 GB; its pricing page does not say whether sign-up needs a card.
+  - 33 Oracle Cloud (`root-access-gardener.png`): an Arm virtual machine of your own. 2 cores and 12 GB in total; may be reclaimed when idle for 7 days; most new users need a card for an ID check, so card look.
+  - Direction from the user for the new takes: Akihabara electronics shops. First ideas, not approved yet:
+    - 31: a junk-parts grab bag (ジャンク袋) sold as 512 MB of storage; every part has a spec label with different fields.
+    - 32: a remote control for the shop's wall of TVs. Each button is a backend function; one press changes every screen at once.
+    - 33: a boxed build-it-yourself mini PC with two strong arms, and a spec sticker: Arm, 2 cores, 12 GB. The box is empty because the machine is virtual.
 
 ## Waiting on something
 

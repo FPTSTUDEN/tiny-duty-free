@@ -1,9 +1,12 @@
 # PixAI image map
 
-Which board each PixAI set belongs to, so later sessions only need to check new images. IDs are the first 8 characters of the set's first thumbnail. Last checked 2026-12-28, newest first.
+Which board each PixAI set belongs to, so later sessions only need to check new images. IDs are the first 8 characters of the set's first thumbnail. Last checked 2026-12-29, newest first.
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| `74146155` | Gardener glaring and hugging a potted plant | 33 Oracle Cloud (draft) | **Image 3 used** as `assets/root-access-gardener.png` |
+| `8969327c` | Man in a padded red jacket dangling a shrimp | 32 Convex (draft) | **Image 1 used** as `assets/everyones-hotpot-friend.png` (fake watermark cropped off, green tint repainted) and `assets/everyones-hotpot-shrimp.png` |
+| `bf502ff7` | Champion pushing a candy heart into a full sack | 31 MongoDB (draft) | **Image 4 used** as `assets/stuff-it-in-champion.png` (blue tint repainted) |
 | `d7bd651c` | Office worker lounging and eating a square of chocolate | 30 Turnstile | **Image 3 used** as `assets/no-pick-lounger.png` |
 | `8f5b970e` | School nurse holding out a giant plaster | 29 Sentry | **Image 3 used** as `assets/found-it-nurse.png` |
 | `dce41d8a` | Mail carrier at the end of a throw, holding crackers | 28 Resend | **Image 2 used** as `assets/senbei-mail-carrier.png` |

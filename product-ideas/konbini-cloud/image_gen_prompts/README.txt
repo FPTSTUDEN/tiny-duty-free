@@ -17,6 +17,7 @@ LESSONS FROM PAST ROUNDS
 - Do not rely on the generated image for exact logic. One object turning into another came out as two objects, and a guard stood in the wrong place. Draw the logic on the board as a small SVG scene, with labels only as captions.
 - Describe only what should be in the picture, not where it will be used. "Stands out on a bright yellow package" put a yellow box full of garbled text in all four images.
 - A friendly seller holding the product does not explain the service. Ask what the service does that a normal shop cannot, and make that the joke: the soup auntie only became a CDN once the same auntie stood in every city.
+- A nice picture with a good joke can still miss the service. Boards 31 to 33 went back to drafts because a sack of candy, a hotpot and a potted plant did not say "half a GB of records with different fields", "backend functions for everyone" and "an Arm virtual machine". Say the service in one plain sentence first, then check that the product alone shows every part of it.
 - Check every image for extra hands, garbled lettering and color spill before picking.
 - Check service claims against official docs. Neon has no documented branch merge, Netlify Deploy Previews need a Git repo, and only GitHub's ubuntu-slim runner is a container.
 
@@ -74,7 +75,7 @@ A guide, not a requirement:
 
 PROMPTS AND BOARDS
 Replaced boards are in boards/archive: 07, 08, 09, 13, 14, 15, 15c, 15d, 16, 17, 18, 19, 20, 21, 21b, 22, 24.
-Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12. Render them with the folder, such as "node render-board.cjs drafts/08c-one-job-robo".
+Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 31, 32, 33. Render them with the folder, such as "node render-board.cjs drafts/08c-one-job-robo".
   vercel_personal_project_chocolate.txt   boards 01, 04
   vercel_personal_project_it_works.txt    board 04 (alternate take)
   vercel_personal_project_building.txt    board 04 (alternate take)
@@ -109,6 +110,9 @@ Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12. Render them with t
   resend_letter_senbei.txt                board 28
   sentry_found_it_plaster.txt             board 29
   turnstile_no_pick_chocolate.txt         board 30
+  mongodb_stuff_it_in_candy.txt           board 31 (draft)
+  convex_everyones_hotpot.txt             board 32 (draft)
+  oracle_root_access_plant.txt            board 33 (draft)
 No prompt yet: boards 10, 10b, 11, 12
 No prompt needed: boards 15, 15d, 15e (reuses the 15b art), 16, 17, 22, 23, 23b, 24 (drawn in SVG)
 Prompt not written yet: board 21b
