@@ -13,8 +13,9 @@ What to design next. Check every free amount on the official site again before p
 - 29 Sentry: ここでしょ？, a plaster that already has the file and line on it.
 - 30 Cloudflare Turnstile: 選ばないチョコ, a CAPTCHA grid of chocolates with nothing to select.
 - 31b, 32b, 33b (Akihabara electronics): MongoDB ジャンク袋, numbered pouches of parts with different fields, and a query that finds one; Convex みんなのリモコン, a remote whose buttons are functions and change every TV at once; Oracle 腕つきパソコン, a PC whose two arms (Arm cores) lift twelve 1 GB plates, card look.
+- 25b and 27b (2026-12-29, replacing 25 and 27, now in the archive): second takes with the same art but the person small and no yellow circle, so the service is the main picture: a wall of microwaves, an arm crossing sea and mountains. No extra credits.
 
-Except for 25 and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
+Except for 25b and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
 
 ## Next
 
@@ -34,11 +35,21 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
 - 10 or 10b for D1: pick one, archive the other
 - 12 Queues dango
 - 08c GitHub Actions ramune robot
+- 28b Resend: a giant letter cracker with a small carrier. The user kept 28 on the shelf and moved this one here.
 - 31, 32 and 33 (2026-12-29): the user likes the art but the boards do not clearly say what the service is. The art may be reused later, here or for another service. A new take has to show:
   - 31 MongoDB Atlas (`stuff-it-in-champion.png`): half a GB of records that can each have different fields. 512 MB, no card.
   - 32 Convex (`everyones-hotpot-friend.png`, `everyones-hotpot-shrimp.png`): backend functions whose results update for everyone. 1M calls a month, 0.5 GB; its pricing page does not say whether sign-up needs a card.
   - 33 Oracle Cloud (`root-access-gardener.png`): an Arm virtual machine of your own. 2 cores and 12 GB in total; may be reclaimed when idle for 7 days; most new users need a card for an ID check, so card look.
   - Newer takes that show this: 31b, 32b and 33b.
+
+## People to make smaller
+
+Too many boards show one person filling half the board with a yellow circle behind. Still to redo, with the user's yes:
+
+- 29 Sentry: a huge broken app screen, a tiny nurse putting a plaster on line 42. Needs a new small figure.
+- 26 Render: a giant cup, the waiter small and peeking over the rim. Reuse the art.
+- 20b Step Functions: the candy machine fills the board, the scientist small at step 3. Reuse the art.
+- 21c and 13b: swap the yellow circle for something from the product.
 
 ## Waiting on something
 
