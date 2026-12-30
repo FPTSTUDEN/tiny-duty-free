@@ -18,6 +18,7 @@ What to design next. Check every free amount on the official site again before p
 - 29b (2026-12-29, replacing 29, now in the archive): Sentry, a wall of code whose line 42 has popped out, and a small nurse pushing it back under a plaster.
 - 13b and 21c: the yellow circle became a five-color ribbon and a giant gummy. Avoid one big person with a yellow circle behind on new boards; about 13 boards had it.
 - 11b (2026-12-29, replacing the 11 oden draft, now in the archive): R2 出口無料ロッカー, station lockers full of files that walk out through a ¥0 gate. Card look. Checked that day: 10 GB Standard storage, about 1M writes and 10M reads a month; egress is always free, but reads past the free amount are billed. Cloudflare's pages disagree on the card: the pricing page says none is needed, the changelog and landing page ask for payment details.
+- 13d, 14d, 16d (2026-12-30, replacing the b and c versions, now in the archive): the service is the main picture and the person is small. Gemini, five real inputs piped into one pen; Groq, a wall of exactly 1,000 tiles that is one second of tokens and draws Mt. Fuji; DynamoDB, a wall of keyed tins holding app records. Checked 2026-12-29: DynamoDB 25 GB, 25 WCU and 25 RCU per Region; GPT-OSS 20B listed at 1,000 tokens a second; Gemini 3.8 Flash takes text, image, video, audio and PDF.
 
 Except for 11b, 25b and 33b, none of these free tiers needs a payment card, so no credit-card look. Convex's need for a card is unconfirmed, so 32b makes no claim. Spare ideas with prompts written: the everything parfait (`gemini_everything_parfait.txt`) and the conveyor sushi (`groq_sonic_sushi.txt`).
 
@@ -47,5 +48,6 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
 
 ## Waiting on something
 
+- Not found on the official pages (2026-12-29): Groq's free plan and card terms (14d), Gemini's data-use exception for the EEA, UK and Switzerland (13d).
 - 18b: `assets/soup-auntie-v2.png` is ready, but the user wants to hold it.
 - Not confirmed yet: SNS free amounts (17b, 17c), CloudFront 1 TB and 10M requests (18b), whether the SQS free tier covers FIFO (21b, archived).
