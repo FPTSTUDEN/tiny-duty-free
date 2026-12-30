@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#17272f;--k:1}
-html{scroll-behavior:smooth;scroll-padding-top:128px}
-body{margin:0;background:#fff1cf;color:var(--ink);font:500 16px/1.45 'Zen Kaku Gothic New',sans-serif;padding-bottom:92px}
+:root{--ink:#17272f;--k:1;--cw:420px;--ch:104px;--grow:1.64}
+html{scroll-behavior:smooth;scroll-padding:128px 0 calc(var(--ch) + 16px)}
+body{margin:0;background:#fff1cf;color:var(--ink);font:500 16px/1.45 'Zen Kaku Gothic New',sans-serif;padding-bottom:calc(var(--ch) + 24px)}
 h1,h2,h3{font-family:'Dela Gothic One',sans-serif;font-weight:400;margin:0;line-height:1.2} p{margin:0} b{font-weight:900} img{display:block} [hidden]{display:none!important}
 button,.btn{font:900 16px/1.2 'Zen Kaku Gothic New',sans-serif;color:var(--ink);cursor:pointer;touch-action:manipulation}
 .e{display:block;font-weight:500;font-size:13px;line-height:1.35}
@@ -27,7 +27,7 @@ nav.sec a{flex:none;background:var(--s);color:var(--t);border:3px solid var(--in
 .needs{max-width:1320px;margin:12px auto 0;padding:0 20px}.needs h2{font-size:21px;margin-bottom:9px}.needs h2 .e{display:inline;font:500 16px 'Zen Kaku Gothic New';margin-left:10px}.picks{display:flex;flex-wrap:wrap;gap:8px}
 .picks button{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:3px 13px 3px 5px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-size:15px;white-space:nowrap}.picks button:hover{background:#fff4c9}.picks button[aria-pressed=true]{background:var(--ink);color:#fff}
 .cell .it,.cell .tag{transition:opacity .2s}.need .cell:not(.hit) .it,.need .cell:not(.hit) .tag{opacity:.2}.need .cell:not(.hit) .it:hover,.need .cell:not(.hit) .it:focus-visible{opacity:.75}.need .hit .tag{box-shadow:0 0 0 4px #ffe14d,0 0 0 7px var(--ink)}
-.finder{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:90px;width:max-content;max-width:calc(100vw - 16px);display:flex;align-items:center;gap:12px;background:#ffe14d;border:4px solid var(--ink);border-radius:14px;padding:6px 8px 6px 10px;box-shadow:0 4px 0 var(--ink)}.finder p{font-weight:900;line-height:1.25;min-width:0}.finder button{flex:none;min-width:46px;min-height:44px;border:3px solid var(--ink);border-radius:10px;background:#fff;padding:2px 12px}.finder button[disabled]{opacity:.4;cursor:default}.need{padding-bottom:170px}
+.finder{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(var(--ch) + 12px);width:max-content;max-width:calc(100vw - 16px);display:flex;align-items:center;gap:12px;background:#ffe14d;border:4px solid var(--ink);border-radius:14px;padding:6px 8px 6px 10px;box-shadow:0 4px 0 var(--ink)}.finder p{font-weight:900;line-height:1.25;min-width:0}.finder button{flex:none;min-width:46px;min-height:44px;border:3px solid var(--ink);border-radius:10px;background:#fff;padding:2px 12px}.finder button[disabled]{opacity:.4;cursor:default}.need{padding-bottom:calc(var(--ch) + 100px)}.drag .finder{bottom:calc(var(--ch)*var(--grow) + 12px)}.drag{padding-bottom:calc(var(--ch)*var(--grow) + 24px)}.drag.need{padding-bottom:calc(var(--ch)*var(--grow) + 100px)}
 .ask{display:none}.nocard .cell.unk:not(.took) .ask{display:block;position:absolute;z-index:3;right:-6px;bottom:14px;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:2px 8px;font-weight:900;font-size:13px;line-height:1.2;transform:rotate(5deg);text-align:center}.ask .e{font-size:12px}
 /* fixtures: the ledge belongs to each cell, so rows can wrap at any width */
 .fix{max-width:1320px;margin:26px auto 0;padding:0 14px}
@@ -67,8 +67,25 @@ nav.sec a{flex:none;background:var(--s);color:var(--t);border:3px solid var(--in
 
 .till{max-width:1320px;margin:34px auto 0;padding:0 14px;display:flex;align-items:flex-end;justify-content:center}.till img{height:270px;margin-right:-22px}.till>div{background:#d92d4a;color:#fff;border:6px solid var(--ink);border-radius:14px;padding:20px 26px;display:grid;gap:12px;max-width:560px}.till h2{font-size:28px}
 .fine{max-width:900px;margin:20px auto 0;padding:0 20px;font-size:14px;text-align:center}
-.bar{position:fixed;inset:auto 0 0;z-index:5;background:#fff;border-top:5px solid var(--ink);display:flex;align-items:center;gap:14px;padding:8px 20px 12px}
-.bar .n{font-weight:900;white-space:nowrap}.thumbs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;height:54px;align-items:center;scrollbar-width:none}.thumbs img{height:52px;width:auto;border:2px solid var(--ink);border-radius:4px;flex:none}
+.bar{position:fixed;inset:auto 0 0;z-index:5;height:var(--ch);display:flex;align-items:flex-end;gap:16px;padding:0 20px 0 14px;pointer-events:none}.bar>*{pointer-events:auto}
+.bar::before{content:"";position:absolute;inset:auto 0 0;height:82px;background:#fff;border-top:5px solid var(--ink)}
+.bar .pays{position:relative;flex:none;margin-bottom:15px}
+/* the cart: drawn by drawCart(), the packs stand between its back and its wire front */
+.cart{position:relative;z-index:1;flex:none;width:var(--cw);height:var(--ch);cursor:pointer;transform-origin:0 100%;transition:transform .18s;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.drag .cart{transform:scale(var(--grow))}
+.cart svg{position:absolute;inset:0;pointer-events:none;overflow:visible}.cart .bed{fill:#dfe9ec}.drag .cart .bed{fill:#ffe14d}.drag .cart.over .bed{fill:#ff8a2a}
+.open{position:absolute;inset:0;width:100%;border:0;border-radius:12px;background:none}.open:focus-visible{outline:0}.cart:has(.open:focus-visible){outline:5px solid #0067ff;outline-offset:-5px;border-radius:12px}
+.thumbs img{position:absolute;width:auto;border:2px solid var(--ink);border-radius:4px;background:#fff}.thumbs img:hover{translate:0 -5px}.thumbs .lift{visibility:hidden}
+.cart .n,.cart .sign{position:absolute;z-index:2;background:#fff;border:3px solid var(--ink);border-radius:6px;font-weight:900;white-space:nowrap;pointer-events:none}
+.cart .n{right:26px;bottom:30px;padding:0 7px;font-size:14px;line-height:1.3}.cart .n .e{display:inline;margin-left:5px}.cart .sign{display:none;left:53%;bottom:36%;transform:translateX(-50%);border-width:2px;padding:1px 6px;font-size:calc(19px/var(--grow));line-height:1.15;text-align:center}.cart .sign .e{font-size:calc(14px/var(--grow));font-weight:900}
+.drag .cart .n,.drag .sign.in.off,.drag .sign.out.off{display:none}.drag .sign:not(.off){display:block}
+@keyframes bump{20%{transform:translate(5px,5px) rotate(1deg)}45%{transform:translate(16px,-9px) rotate(-2deg)}70%{transform:translate(12px,2px)}}.bump{animation:bump .55s ease-out}
+.what{position:relative;flex:1;min-width:0;height:77px;display:flex;align-items:center;justify-content:space-between;gap:18px;border:0;background:none;padding:0 4px;text-align:left;line-height:1.2}.what:focus-visible{outline-width:3px;outline-offset:-3px}.what:hover .en{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}.drag .what{visibility:hidden}
+.what .jp{display:block;font:400 20px/1.25 'Dela Gothic One'}.what .en{display:block;font-size:17px}.what .term{display:block;font-weight:500;font-size:14px}.what .maybe{flex:none;background:#ffe14d;border:3px solid var(--ink);border-radius:8px;padding:5px 11px;font-size:15px;transform:rotate(-2deg)}
+/* a pack in the air */
+.it,.thumbs img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ghost{position:fixed;left:0;top:0;z-index:9;pointer-events:none;--k:.46}.ghost .pk{margin:0!important;filter:drop-shadow(0 9px 0 #0005)}.drag,.drag *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.cell.lift .pk,.cell.lift .nope,.cell.lift .ask{visibility:hidden}.cell.lift .it::after{content:"";position:absolute;inset:14px 0 8px;border:4px dashed var(--g);border-radius:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* in your hand */
 dialog{border:0;padding:0;background:none;color:var(--ink);max-width:none;max-height:none;width:100vw;height:100dvh;overflow:hidden}dialog::backdrop{background:#0c181ee0}
@@ -86,7 +103,13 @@ dialog[open]{display:grid}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px 18px}.acts .btn{box-shadow:0 4px 0 #000}
 .paper{background:#fff;padding:22px 20px}.pay{background:#00a37a;border:6px solid var(--ink);border-radius:20px;margin:auto;width:min(620px,calc(100vw - 16px));max-height:calc(100dvh - 24px);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}.scroll{overflow:auto;padding:18px}.paper h2,.paper .c{text-align:center}.paper hr{border:0;border-top:3px dashed var(--ink);margin:12px 0}.paper li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:14px}.paper ul{list-style:none;margin:0;padding:0}.paper li img{width:52px;height:auto;border:2px solid var(--ink);border-radius:4px}.paper li button{min-height:44px;border:3px solid var(--ink);border-radius:9px;background:#fff;padding:2px 9px;font-size:14px}.paper .made{margin:6px 0 10px}.paper .tot{display:flex;justify-content:space-between;font:400 32px/1.2 'Dela Gothic One'}
 .pay .acts{background:#fff;border-top:5px solid var(--ink);padding:12px 10px 16px}
-@media(max-width:760px){.needs{padding:0}.needs h2{padding:0 12px;font-size:18px}.picks{flex-wrap:nowrap;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:thin}.finder{bottom:84px;gap:8px;width:calc(100vw - 16px)}.finder p{flex:1;font-size:15px}.finder button{padding:2px 9px}.nocard .cell.unk:not(.took) .ask{font-size:12px;right:-3px}:root{--k:.72}html{scroll-padding-top:112px}header{padding:18px 12px 7px;gap:6px 12px}h1{font-size:20px}header .sub{display:none}header a.lnk{font-size:14px}h1{margin-right:auto}.fix{padding:0 6px}.fix>h2{font-size:21px;margin-left:8px;padding:6px 14px}.cell{padding:20px 5px 0}.hello{padding:16px 12px 0}.hello .btn{flex:1 1 150px;padding-inline:8px}.tag{font-size:13px;padding:2px 5px;gap:5px}.stand .cell::after{height:64px}.tag .kind{width:28px;height:28px}.tag .k{font-size:12px;gap:5px}.tag i{font-size:14px}.till{flex-direction:column;align-items:center}.till img{height:200px;margin:0 0 -6px}.bar{padding:7px 12px 10px;gap:10px}.acts{gap:8px;padding-inline:8px}.acts .btn{padding-inline:11px;font-size:15px}.label{padding:12px;font-size:15px}.label dl div{grid-template-columns:78px minmax(0,1fr)}.face .pk{width:min(100%,calc((100dvh - 200px)*var(--w)/var(--hh)))}.nocard .cell.card:not(.took) .nope{font-size:16px}}
+/* the cart panel */
+.mine{background:#ff8a2a;width:min(680px,calc(100vw - 16px))}.mine .paper{border:4px solid var(--ink);border-radius:12px;padding:18px 20px}.mine .paper h2{font-size:32px;text-align:left}.mine .paper h2 .e{font:900 23px/1.2 'Zen Kaku Gothic New';margin-top:4px}.mine h2:focus{outline:0}.mine h2:focus-visible{outline:5px solid #0067ff}.mine .term{display:inline-block;background:var(--ink);color:#fff;border-radius:6px;padding:2px 11px;margin-top:9px;font-weight:900;font-size:15px}.mine .paper p{margin-top:11px;font-weight:900}.mine .e{font-size:15px}.mine .paper p.fineprint{border-top:3px dashed var(--ink);padding-top:9px;font-size:14px}.mine .fineprint .e{font-size:14px}
+.ask1{background:#ffe14d;border:4px solid var(--ink);border-radius:12px;padding:14px 18px 18px;margin:14px 0}.ask1>div{display:flex;gap:14px;align-items:center}.ask1 p{font-weight:900;font-size:18px;line-height:1.35}.ask1 .e{font-size:16px;font-weight:900}.ask1 .kind{flex:none}.ask1 .warn{font-size:15px;margin-top:8px}.ask1 .warn .e{font-size:14px;font-weight:500}.ask1 .two{flex-wrap:wrap;gap:10px;margin-top:12px}.ask1 .btn{min-width:130px}
+.mine li:last-child{margin-bottom:0}.mine li{align-items:center}
+@media(max-width:1099px){.what .maybe{display:none}.what .jp{font-size:17px}.what .en{font-size:15px;line-height:1.15}.what .term{font-size:13px}}
+@media(max-width:760px){.bar{gap:8px;padding:0 8px 0 4px}.bar::before{height:78px}.bar .pays{padding:4px 9px;margin-bottom:13px}.cart .n{right:15px;bottom:23px;padding:0 4px}.cart .n .e{display:none}.what{height:73px;padding:0 2px}.what .jp{font-size:14px;white-space:nowrap}.what .en{font-size:14px;line-height:1.15}.what .term{display:none}.ghost{--k:.4}.mine .scroll{padding:10px}.mine .paper{padding:14px}.mine .paper h2{font-size:26px}.mine .paper h2 .e{font-size:20px}}
+@media(max-width:760px){.needs{padding:0}.needs h2{padding:0 12px;font-size:18px}.picks{flex-wrap:nowrap;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:thin}.finder{gap:8px;width:calc(100vw - 16px)}.finder p{flex:1;font-size:15px}.finder button{padding:2px 9px}.nocard .cell.unk:not(.took) .ask{font-size:12px;right:-3px}:root{--k:.72}html{scroll-padding-top:112px}header{padding:18px 12px 7px;gap:6px 12px}h1{font-size:20px}header .sub{display:none}header a.lnk{font-size:14px}h1{margin-right:auto}.fix{padding:0 6px}.fix>h2{font-size:21px;margin-left:8px;padding:6px 14px}.cell{padding:20px 5px 0}.hello{padding:16px 12px 0}.hello .btn{flex:1 1 150px;padding-inline:8px}.tag{font-size:13px;padding:2px 5px;gap:5px}.stand .cell::after{height:64px}.tag .kind{width:28px;height:28px}.tag .k{font-size:12px;gap:5px}.tag i{font-size:14px}.till{flex-direction:column;align-items:center}.till img{height:200px;margin:0 0 -6px}.acts{gap:8px;padding-inline:8px}.acts .btn{padding-inline:11px;font-size:15px}.label{padding:12px;font-size:15px}.label dl div{grid-template-columns:78px minmax(0,1fr)}.face .pk{width:min(100%,calc((100dvh - 200px)*var(--w)/var(--hh)))}.nocard .cell.card:not(.took) .nope{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <header><h1>コンビニクラウド</h1><p class="sub"><b>全商品</b> <span lang="en">Konbini Cloud: every pack, on the shelf</span></p><a class="lnk" href="store.html" lang="en">Try-it store</a><a class="lnk" href="index.html" lang="en">Gallery</a><nav class="sec" id="sec" aria-label="Shop sections"></nav></header>
@@ -97,7 +120,8 @@ dialog[open]{display:grid}
 <section class="till"><img src="assets/heat-it-up-clerk.png" alt=""><div><h2>袋、いりますか？</h2><p lang="en"><b>Do you need a bag?</b> It’s ¥0, like everything else. The receipt lists the free limits, so you can keep the useful part.</p><button class="btn go pays">レジへ<span class="e" lang="en">Checkout</span></button></div></section>
 <p class="fine" lang="en">A pretend shop. Nothing is for sale, and service names belong to their owners, who aren’t involved. Limits are as printed on the packs. For Workers, Turnstile, Vercel, Supabase, Netlify, Neon and GitHub Actions, they come from each company’s own site, checked on 30 December 2026. Free plans change, so check before you build.</p>
 <div class="finder" id="finder" hidden></div>
-<div class="bar"><span class="n" id="n" role="status"></span><div class="thumbs" id="thumbs"></div><button class="btn red pays">レジへ<span class="e" lang="en">Checkout</span></button></div>
+<div class="bar"><div class="cart" id="cart"><button class="open" id="open"></button><div class="roll"><svg id="back" aria-hidden="true"></svg><div class="thumbs" id="thumbs"></div><svg id="front" aria-hidden="true"></svg><span class="n" id="n"></span><span class="sign in" aria-hidden="true">ここへ！<span class="e" lang="en">Drop it here</span></span><span class="sign out" aria-hidden="true">外で放すと棚へ<span class="e" lang="en">Drop outside: put back</span></span></div></div><button class="what" id="what"></button><button class="btn red pays">レジへ<span class="e" lang="en">Checkout</span></button></div>
+<p class="sr" id="say" role="status" lang="en"></p>
 <dialog id="dlg" aria-label="In your hand"></dialog>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -234,12 +258,72 @@ function shape(kinds) {
 }
 const built = () => shape([...new Set(cart.map((b) => ALL[b].s))].map((s) => KIND[s]));
 
+/* ---------- the cart ---------- */
+const trolley = $('#cart'), roll = $('.roll', trolley); let floor = 0, span = [0, 0], tall = 0;
+function drawCart() { // size depends on the window; the packs' places depend on the size
+  const v = document.documentElement.clientWidth, big = v > 760, w = v > 1099 ? 420 : big ? 300 : v > 379 ? 136 : 116, h = big ? 104 : 86, r = big ? 8 : 6.5, top = big ? 42 : 36, bot = h - r * 2 - 9;
+  const x = (t, y) => { const q = (y - top) / (bot - top), l = 22 + 12 * q; return l + (w - 5 - 13 * q - l) * t; }, L = (a, b, c, d, s) => `<path d="M${a} ${b}L${c} ${d}" stroke-width="${s}"/>`, bars = Math.round(w / 15);
+  Object.entries({ '--cw': `${w}px`, '--ch': `${h}px`, '--grow': big ? 1.64 : 1.98 }).forEach((a) => document.documentElement.style.setProperty(...a));
+  $$('svg', roll).forEach((s) => { s.setAttribute('width', w); s.setAttribute('height', h); s.setAttribute('viewBox', `0 0 ${w} ${h}`); });
+  $('#back').innerHTML = `<path class="bed" d="M${x(0, top)} ${top}L${x(1, top)} ${top}L${x(1, bot)} ${bot}L${x(0, bot)} ${bot}Z"/>`;
+  $('#front').innerHTML = `<g fill="none" stroke="#17272f" stroke-linecap="round" stroke-linejoin="round">${Array.from({ length: bars - 1 }, (_, i) => L(x((i + 1) / bars, top), top, x((i + 1) / bars, bot), bot, 1.8)).join('')}${[1 / 3, 2 / 3].map((q) => top + (bot - top) * q).map((y) => L(x(0, y), y, x(1, y), y, 1.8)).join('')}
+    <path d="M${x(0, top)} ${top}L${x(1, top)} ${top}L${x(1, bot)} ${bot}L${x(0, bot)} ${bot}Z" stroke-width="4.5"/><path d="M16 ${top - 11}L${x(0, top)} ${top}M${x(0, bot)} ${bot}l-3 7H${w - 24}" stroke-width="4.5"/>${L(7, top - 11, 21, top - 11, 11)}<path d="M7 ${top - 11}H21" stroke="#d92d4a" stroke-width="5.5"/></g>
+    ${[46, w - 34].map((cx) => `<circle cx="${cx}" cy="${h - r - 1.5}" r="${r - 1}" fill="#fff" stroke="#17272f" stroke-width="4"/>`).join('')}`;
+  floor = h - bot + 2; tall = bot - 7; span = [x(0, bot) + 3, x(1, bot) - 3]; stand();
+}
+function stand() { // side by side while they fit, then overlapping like cards in a hand
+  const im = $$('img', $('#thumbs')), [l, r] = span, size = im.map((i) => { const p = ALL[i.dataset.b], h = p.w > p.hh ? tall * .82 : tall * (.82 + .18 * (p.h - 235) / 115); return [h * p.w / p.hh, h]; });
+  const fits = size.reduce((a, [w]) => a + w + 5, -5) <= r - l; let x = l;
+  im.forEach((i, j) => { const [w, h] = size[j], at = fits ? x : Math.min(l + (r - l - size.at(-1)[0]) * j / (im.length - 1 || 1), r - w); x += w + 5;
+    i.style.cssText = `height:${h.toFixed(1)}px;left:${Math.max(l, at).toFixed(1)}px;bottom:${floor}px;rotate:${fits ? 0 : [-3, 2, -1, 3][j % 4]}deg`; });
+}
+const bump = () => { roll.classList.remove('bump'); void roll.offsetWidth; roll.classList.add('bump'); };
+const kindName = (k) => KINDS[k][1].replace(/ \(.*/, '');
 function sync() {
+  const it = built(), n = cart.length; nth = 0;
   $$('.cell').forEach((c) => c.classList.toggle('took', cart.includes(c.dataset.b)));
-  $('#n').innerHTML = cart.length ? T(`かご ${cart.length}点`, `${cart.length} in basket`) : T('かごは空', 'basket empty');
-  $('#thumbs').innerHTML = cart.map((b) => `<img src="previews/${b}.png" alt="${ALL[b].en}">`).join('');
+  $('#n').innerHTML = T(`${n}点`, `${n} in cart`); $('#n').hidden = !n;
+  $('#thumbs').innerHTML = cart.map((b) => `<img src="previews/${b}.png" alt="${ALL[b].en}" data-b="${b}" draggable="false">`).join(''); stand();
+  $('#open').setAttribute('aria-label', `Cart, ${n} pack${n === 1 ? '' : 's'}. See what’s inside.`);
+  $('#what').innerHTML = `<span><span class="jp">${it.jp}</span><span class="en" lang="en">${n ? it.en : matchMedia('(pointer:coarse)').matches ? 'Hold a pack, then drag it in' : it.en}</span>${it.term ? `<span class="term">${it.term[0]} <span lang="en">${it.term[1]}</span></span>` : ''}</span>${n && it.next[0] ? `<span class="maybe">${T(`${KINDS[it.next[0].k][0]}も？`, `${kindName(it.next[0].k)} too?`)}</span>` : ''}`;
   save();
 }
+/* Every add and put-back goes through here, so it is announced once. A modal dialog silences the page behind it, so the live region moves in with it. */
+const sayer = $('#say'); let saying = 0;
+const say = (t) => { clearTimeout(saying); sayer.textContent = ''; saying = setTimeout(() => { (dlg.open ? dlg : document.body).append(sayer); saying = setTimeout(() => { sayer.textContent = t; }, 80); }, 40); };
+function change(b, on) {
+  if (cart.includes(b) === on) return; cart = on ? [...cart, b] : cart.filter((x) => x !== b); sync();
+  say(`${S[ALL[b].s][0]} ${on ? 'added' : 'put back'}. ${cart.length ? built().en : 'The cart is empty'}.`);
+}
+
+/* The panel: what you built, one missing piece, and everything in the cart */
+let nth = 0;
+const allCard = (k) => Object.values(ALL).filter((p) => KIND[p.s] === k).every((p) => S[p.s][5]);
+function askHtml() {
+  const { next } = built(), a = next[nth % next.length];
+  if (!a) return `<p>${T('全部そろった。もう買わなくていい。', 'You have everything. Stop shopping.')}</p>`;
+  return `<div>${icon(a.k, 58)}<div><p>${T(...a.ask)}</p>${document.body.classList.contains('nocard') && allCard(a.k) ? `<p class="warn">${T('ただし、この棚のは全部カードがいる。', 'You forgot your card, though, and every pack of this kind needs one.')}</p>` : ''}</div></div>
+    <div class="two"><button class="btn" data-show="${a.k}">${T('見せて', 'Show me')}</button>${next.length > 1 ? `<button class="btn" data-else>${T('ほかには？', 'Something else')}</button>` : ''}</div>`;
+}
+function panel() {
+  const it = built(), was = $('.mine .scroll', dlg)?.scrollTop || 0; dlg.setAttribute('aria-label', 'Your cart');
+  dlg.innerHTML = `<div class="pay mine"><div class="scroll"><div class="paper"><h2 tabindex="-1">${cart.length ? T(it.jp, it.en) : T('かごは空', 'Nothing in the cart')}</h2>${it.term ? `<span class="term">${it.term[0]} <span lang="en">${it.term[1]}</span></span>` : ''}<p>${T(...it.say)}</p>
+    ${it.extras.length ? `<p>${T(`${it.id === 'parts' ? '動けば' : 'さらに'}：${it.extras.map((k) => EXTRAS[k][0]).join('、')}`, `${it.id === 'parts' ? 'Once something runs them' : 'Also'}: ${it.extras.map((k) => EXTRAS[k][1]).join(', ')}.`)}</p>` : ''}
+    ${it.twice.length ? `<p>${T(`同じ役目がいくつか：${it.twice.map(([k, n]) => `${KINDS[k][0]}${n}つ`).join('、')}。ひとつで足りることが多い。`, `More than one doing the same job: ${it.twice.map(([k, n]) => `${kindName(k)} (${n})`).join(', ')}. One is usually enough.`)}</p>` : ''}
+    ${cart.length ? `<p class="fineprint">${T('だいたいの形です。決めるのは、コードの書き方。', 'A likely shape, not proof. How you write the code decides.')}</p>` : ''}</div>
+    <div class="ask1">${askHtml()}</div>
+    ${cart.length ? `<div class="paper"><ul>${cart.map((b) => { const p = ALL[b]; return `<li><img src="previews/${b}.png" alt=""><div><b>${p.jp}</b><span class="e" lang="en"><b>${S[p.s][0]}</b><br>${KINDS[KIND[p.s]][1]}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'Put back')}</button></li>`; }).join('')}</ul></div>` : ''}</div>
+    <div class="acts">${cart.length ? `<button class="btn red" data-till>${T('レジへ', 'Checkout')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
+  $('[data-x]', dlg).onclick = () => dlg.close(); const t = $('[data-till]', dlg); if (t) t.onclick = till;
+  $$('[data-b]', dlg).forEach((x, i) => x.onclick = () => { change(x.dataset.b, false); panel(); const l = $$('[data-b]', dlg); (l[Math.min(i, l.length - 1)] || $('[data-x]', dlg)).focus(); });
+  $('.ask1', dlg).onclick = (e) => { const s = e.target.closest('[data-show]'); if (s) show(s.dataset.show); else if (e.target.closest('[data-else]')) { nth++; $('.ask1', dlg).innerHTML = askHtml(); $('[data-else]', dlg).focus(); say($('.ask1 .e', dlg).textContent); } };
+  if (!dlg.open) { dlg.showModal(); $('h2', dlg).focus(); } $('.scroll', dlg).scrollTop = was;
+}
+function show(k) { // the filter hides packs that need a card, so point at the first one even when it is filtered out
+  need = k; find(); const c = lit()[0] || $$('.cell').find((x) => KIND[ALL[x.dataset.b].s] === k); from = $('.it', c); dlg.close(); if (lit().length) step(); else hop(c);
+}
+trolley.onclick = () => { from = $('#open'); panel(); }; $('#what').onclick = () => { from = $('#what'); panel(); };
+addEventListener('resize', drawCart);
 
 /* ---------- in your hand ---------- */
 const dlg = $('#dlg'); let from = null;
@@ -258,22 +342,21 @@ function hold(b) {
   const show = () => { flip.style.setProperty('--f', turned ? '180deg' : '0deg'); faces[0].inert = turned; faces[1].inert = !turned; tb.innerHTML = turned ? T('表を見る', 'See the front') : T('裏を見る', 'Turn it over'); };
   const turn = () => { turned = !turned; air.classList.remove('live'); flip.style.removeProperty('--rx'); flip.style.removeProperty('--ry'); show(); };
   show(); tb.onclick = turn; $('[data-x]', dlg).onclick = () => dlg.close();
-  $('[data-take]', dlg).onclick = () => { cart = in_ ? cart.filter((x) => x !== b) : [...cart, b]; sync(); dlg.close(); };
+  $('[data-take]', dlg).onclick = () => { change(b, !in_); dlg.close(); if (!in_) bump(); };
   air.onclick = (e) => { if (e.target.closest('.pk')) turn(); else if (!e.target.closest('.label')) dlg.close(); };
   air.onpointermove = (e) => { if (calm() || turned || e.pointerType === 'touch') return; const r = air.getBoundingClientRect(); air.classList.add('live'); flip.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 34}deg`); flip.style.setProperty('--rx', `${(.5 - (e.clientY - r.top) / r.height) * 16}deg`); };
   air.onpointerleave = () => { air.classList.remove('live'); flip.style.removeProperty('--rx'); flip.style.removeProperty('--ry'); };
   if (!dlg.open) dlg.showModal(); tb.focus({ preventScroll: true });
 }
 $('#shop').onclick = (e) => { const it = e.target.closest('.it'); if (!it) return; from = it; hold(it.parentNode.dataset.b); };
-dlg.addEventListener('close', () => { if (dlg.open) return; dlg.innerHTML = ''; from?.focus({ preventScroll: true }); });
+dlg.addEventListener('close', () => { if (dlg.open) return; document.body.append(sayer); dlg.innerHTML = ''; from?.focus({ preventScroll: true }); });
 
 /* ---------- switches ---------- */
 $('#nocard').onclick = (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); document.body.classList.toggle('nocard', on); find(); };
 /* ---------- what do you need? One kind at a time; works together with "I forgot my card" ---------- */
 let need = '', at = -1;
-const short = (k) => KINDS[k][1].replace(/ \(.*/, '');
 const lit = () => { const off = document.body.classList.contains('nocard'); return $$('.cell').filter((c) => (!need || KIND[ALL[c.dataset.b].s] === need) && !(off && c.classList.contains('card'))); };
-$('#picks').innerHTML = Object.keys(KINDS).map((k) => `<button data-k="${k}" aria-pressed="false" aria-label="${KINDS[k][1]}">${icon(k, 34)}<span lang="en">${short(k)}</span></button>`).join('');
+$('#picks').innerHTML = Object.keys(KINDS).map((k) => `<button data-k="${k}" aria-pressed="false" aria-label="${KINDS[k][1]}">${icon(k, 34)}<span lang="en">${kindName(k)}</span></button>`).join('');
 const packs = (n) => `${n} pack${n === 1 ? '' : 's'}`;
 function count(l, all) {
   if (!l.length) return all === 1 ? 'the only pack here needs a card.' : `${all === 2 ? "both" : `all ${all}`} packs need a card.`;
@@ -284,9 +367,10 @@ function find() {
   const f = $('#finder'), l = lit(), all = $$('.cell').filter((c) => KIND[ALL[c.dataset.b].s] === need).length; at = -1;
   document.body.classList.toggle('need', !!need); $$('.cell').forEach((c) => c.classList.toggle('hit', !!need && l.includes(c)));
   $$('#picks button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === need)); f.hidden = !need; if (!need) { f.innerHTML = ''; return; }
-  f.innerHTML = `${icon(need, 40)}<p role="status">${T(KINDS[need][0], `<b>${short(need)}:</b> ${count(l, all)}`)}</p><button data-next ${l.length ? '' : 'disabled'}>${T('次へ', 'Next')}</button><button data-clear aria-label="Show everything again">✕</button>`;
+  f.innerHTML = `${icon(need, 40)}<p role="status">${T(KINDS[need][0], `<b>${kindName(need)}:</b> ${count(l, all)}`)}</p><button data-next ${l.length ? '' : 'disabled'}>${T('次へ', 'Next')}</button><button data-clear aria-label="Show everything again">✕</button>`;
 }
-const step = () => { const l = lit(); if (!l.length) return; at = (at + 1) % l.length; const c = l[at]; $$('.pickme').forEach((x) => x.classList.remove('pickme')); c.scrollIntoView({ block: 'center' }); void c.offsetWidth; c.classList.add('pickme'); };
+const hop = (c) => { $$('.pickme').forEach((x) => x.classList.remove('pickme')); c.scrollIntoView({ block: 'center' }); void c.offsetWidth; c.classList.add('pickme'); };
+const step = () => { const l = lit(); if (!l.length) return; at = (at + 1) % l.length; hop(l[at]); };
 $('#picks').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; need = need === b.dataset.k ? '' : b.dataset.k; find(); };
 $('#finder').onclick = (e) => { if (e.target.closest('[data-next]')) step(); else if (e.target.closest('[data-clear]')) { const b = $(`[data-k="${need}"]`); need = ''; find(); b.focus({ preventScroll: true }); } };
 let last = '';
@@ -300,7 +384,7 @@ function till() {
   dlg.setAttribute('aria-label', 'Receipt');
   dlg.innerHTML = `<div class="pay"><div class="scroll" tabindex="0" aria-label="Receipt"><div class="paper"><h2>コンビニクラウド</h2><p class="c" lang="en">Konbini Cloud, the whole shop</p><hr><ul>${cart.map((b) => { const p = ALL[b], s = S[p.s]; return `<li><img src="previews/${b}.png" alt=""><div><b>${p.jp}　¥0</b><span class="e" lang="en"><b>${s[0]}</b><br>${s[4]}<br>${cardLine(s)}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'put back')}</button></li>`; }).join('') || `<li style="display:block;text-align:center"><b>${T('何も入ってません。', 'There’s nothing in here yet.')}</b></li>`}</ul><hr><div class="tot"><span>合計</span><span>¥0</span></div>${cart.length ? `<p class="made"><b>${T(`できたもの：${built().jp}`, madeEn())}</b></p>` : ''}<p lang="en"><b>${sum()}</b></p></div></div>
   <div class="acts">${cart.length ? `<button class="btn go" data-save>${T('レシートを保存', 'Save receipt (PNG)')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
-  $$('[data-b]', dlg).forEach((x) => x.onclick = () => { cart = cart.filter((b) => b !== x.dataset.b); sync(); till(); $('[data-x]', dlg).focus(); });
+  $$('[data-b]', dlg).forEach((x) => x.onclick = () => { change(x.dataset.b, false); till(); $('[data-x]', dlg).focus(); });
   $('[data-x]', dlg).onclick = () => dlg.close(); const sv = $('[data-save]', dlg); if (sv) sv.onclick = () => png();
   if (!dlg.open) dlg.showModal(); (sv || $('[data-x]', dlg)).focus();
 }
@@ -316,6 +400,6 @@ async function png() { // text only: a canvas holding local images cannot be sav
   c.width = W; c.height = draw(false); g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height); g.fillStyle = g.strokeStyle = '#17272f'; draw(true);
   c.toBlob((bl) => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'konbini-cloud-receipt.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
 }
-sync();
+sync(); drawCart();
 </script>
 </html>
