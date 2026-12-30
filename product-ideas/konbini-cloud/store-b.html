@@ -23,6 +23,12 @@ nav.sec a{flex:none;background:var(--s);color:var(--t);border:3px solid var(--in
 .hello{max-width:1320px;margin:auto;padding:22px 20px 6px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}.hello>p{flex:1 1 300px;font-size:19px;font-weight:900}.hello .e{font-size:15px}
 .sw{white-space:nowrap;display:flex;align-items:center;gap:12px;flex-direction:row;text-align:left}.sw i{flex:none;width:46px;height:26px;border:4px solid var(--ink);border-radius:99px;background:#fff;position:relative}.sw i::after{content:"";position:absolute;left:1px;top:1px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:left .15s}.sw[aria-pressed=true]{background:#ffe14d}.sw[aria-pressed=true] i::after{left:21px}
 
+/* what do you need? */
+.needs{max-width:1320px;margin:12px auto 0;padding:0 20px}.needs h2{font-size:21px;margin-bottom:9px}.needs h2 .e{display:inline;font:500 16px 'Zen Kaku Gothic New';margin-left:10px}.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:3px 13px 3px 5px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-size:15px;white-space:nowrap}.picks button:hover{background:#fff4c9}.picks button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cell .it,.cell .tag{transition:opacity .2s}.need .cell:not(.hit) .it,.need .cell:not(.hit) .tag{opacity:.2}.need .cell:not(.hit) .it:hover,.need .cell:not(.hit) .it:focus-visible{opacity:.75}.need .hit .tag{box-shadow:0 0 0 4px #ffe14d,0 0 0 7px var(--ink)}
+.finder{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:90px;width:max-content;max-width:calc(100vw - 16px);display:flex;align-items:center;gap:12px;background:#ffe14d;border:4px solid var(--ink);border-radius:14px;padding:6px 8px 6px 10px;box-shadow:0 4px 0 var(--ink)}.finder p{font-weight:900;line-height:1.25;min-width:0}.finder button{flex:none;min-width:46px;min-height:44px;border:3px solid var(--ink);border-radius:10px;background:#fff;padding:2px 12px}.finder button[disabled]{opacity:.4;cursor:default}.need{padding-bottom:170px}
+.ask{display:none}.nocard .cell.unk:not(.took) .ask{display:block;position:absolute;z-index:3;right:-6px;bottom:14px;background:#fff;border:3px solid var(--ink);border-radius:8px;padding:2px 8px;font-weight:900;font-size:13px;line-height:1.2;transform:rotate(5deg);text-align:center}.ask .e{font-size:12px}
 /* fixtures: the ledge belongs to each cell, so rows can wrap at any width */
 .fix{max-width:1320px;margin:26px auto 0;padding:0 14px}
 .fix>h2{display:inline-flex;align-items:baseline;gap:12px;background:var(--s);color:var(--t);border:5px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;padding:8px 22px;font-size:27px;margin-left:16px}.fix>h2 .e{font-family:'Zen Kaku Gothic New';font-size:16px}
@@ -80,15 +86,17 @@ dialog[open]{display:grid}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px 18px}.acts .btn{box-shadow:0 4px 0 #000}
 .paper{background:#fff;padding:22px 20px}.pay{background:#00a37a;border:6px solid var(--ink);border-radius:20px;margin:auto;width:min(620px,calc(100vw - 16px));max-height:calc(100dvh - 24px);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}.scroll{overflow:auto;padding:18px}.paper h2,.paper .c{text-align:center}.paper hr{border:0;border-top:3px dashed var(--ink);margin:12px 0}.paper li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:14px}.paper ul{list-style:none;margin:0;padding:0}.paper li img{width:52px;height:auto;border:2px solid var(--ink);border-radius:4px}.paper li button{min-height:44px;border:3px solid var(--ink);border-radius:9px;background:#fff;padding:2px 9px;font-size:14px}.paper .tot{display:flex;justify-content:space-between;font:400 32px/1.2 'Dela Gothic One'}
 .pay .acts{background:#fff;border-top:5px solid var(--ink);padding:12px 10px 16px}
-@media(max-width:760px){:root{--k:.72}html{scroll-padding-top:112px}header{padding:18px 12px 7px;gap:6px 12px}h1{font-size:20px}header .sub{display:none}header a.lnk{font-size:14px}h1{margin-right:auto}.fix{padding:0 6px}.fix>h2{font-size:21px;margin-left:8px;padding:6px 14px}.cell{padding:20px 5px 0}.hello{padding:16px 12px 0}.hello .btn{flex:1 1 150px;padding-inline:8px}.tag{font-size:13px;padding:2px 5px;gap:5px}.stand .cell::after{height:64px}.tag .kind{width:28px;height:28px}.tag .k{font-size:12px;gap:5px}.tag i{font-size:14px}.till{flex-direction:column;align-items:center}.till img{height:200px;margin:0 0 -6px}.bar{padding:7px 12px 10px;gap:10px}.acts{gap:8px;padding-inline:8px}.acts .btn{padding-inline:11px;font-size:15px}.label{padding:12px;font-size:15px}.label dl div{grid-template-columns:78px minmax(0,1fr)}.face .pk{width:min(100%,calc((100dvh - 200px)*var(--w)/var(--hh)))}.nocard .cell.card:not(.took) .nope{font-size:16px}}
+@media(max-width:760px){.needs{padding:0}.needs h2{padding:0 12px;font-size:18px}.picks{flex-wrap:nowrap;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:thin}.finder{bottom:84px;gap:8px;width:calc(100vw - 16px)}.finder p{flex:1;font-size:15px}.finder button{padding:2px 9px}.nocard .cell.unk:not(.took) .ask{font-size:12px;right:-3px}:root{--k:.72}html{scroll-padding-top:112px}header{padding:18px 12px 7px;gap:6px 12px}h1{font-size:20px}header .sub{display:none}header a.lnk{font-size:14px}h1{margin-right:auto}.fix{padding:0 6px}.fix>h2{font-size:21px;margin-left:8px;padding:6px 14px}.cell{padding:20px 5px 0}.hello{padding:16px 12px 0}.hello .btn{flex:1 1 150px;padding-inline:8px}.tag{font-size:13px;padding:2px 5px;gap:5px}.stand .cell::after{height:64px}.tag .kind{width:28px;height:28px}.tag .k{font-size:12px;gap:5px}.tag i{font-size:14px}.till{flex-direction:column;align-items:center}.till img{height:200px;margin:0 0 -6px}.bar{padding:7px 12px 10px;gap:10px}.acts{gap:8px;padding-inline:8px}.acts .btn{padding-inline:11px;font-size:15px}.label{padding:12px;font-size:15px}.label dl div{grid-template-columns:78px minmax(0,1fr)}.face .pk{width:min(100%,calc((100dvh - 200px)*var(--w)/var(--hh)))}.nocard .cell.card:not(.took) .nope{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <header><h1>コンビニクラウド</h1><p class="sub"><b>全商品</b> <span lang="en">Konbini Cloud: every pack, on the shelf</span></p><a class="lnk" href="store.html" lang="en">Try-it store</a><a class="lnk" href="index.html" lang="en">Gallery</a><nav class="sec" id="sec" aria-label="Shop sections"></nav></header>
 <div class="hello"><p>手に取って、裏まで読む店。<span class="e" lang="en">Pick anything up, tilt it, then turn it over. The useful part is on the back.</span></p>
 <button class="btn sw" id="nocard" aria-pressed="false"><i aria-hidden="true"></i><span>カード忘れた<span class="e" lang="en">I forgot my card</span></span></button><button class="btn go" id="lucky">おまかせ<span class="e" lang="en">Pick one for me</span></button></div>
+<section class="needs" aria-label="What do you need?"><h2>何が必要？<span class="e" lang="en">What do you need?</span></h2><div class="picks" id="picks"></div></section>
 <main id="shop"></main>
 <section class="till"><img src="assets/heat-it-up-clerk.png" alt=""><div><h2>袋、いりますか？</h2><p lang="en"><b>Do you need a bag?</b> It’s ¥0, like everything else. The receipt lists the free limits, so you can keep the useful part.</p><button class="btn go pays">レジへ<span class="e" lang="en">Checkout</span></button></div></section>
 <p class="fine" lang="en">A pretend shop. Nothing is for sale, and service names belong to their owners, who aren’t involved. Limits are as printed on the packs, plus Cloudflare’s docs for Workers and Turnstile. Free plans change, so check before you build.</p>
+<div class="finder" id="finder" hidden></div>
 <div class="bar"><span class="n" id="n" role="status"></span><div class="thumbs" id="thumbs"></div><button class="btn red pays">レジへ<span class="e" lang="en">Checkout</span></button></div>
 <dialog id="dlg" aria-label="In your hand"></dialog>
 <script>
@@ -181,7 +189,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } ca
 
 $('#sec').innerHTML = SHOP.map((f) => `<a href="#${f.id}" style="--s:${f.s};--t:${f.t}">${f.jp}<span class="e" lang="en">${f.en}</span></a>`).join('');
 $('#shop').innerHTML = SHOP.map((f) => `<section class="fix" id="${f.id}" style="--s:${f.s};--t:${f.t};--b:${f.b};--l:${f.l};--p:${f.p}"><h2>${f.jp}<span class="e" lang="en">${f.en}</span></h2><div class="case">${f.rows.map((r) => { const peg = r[0].k === 'hang';
-  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s][5] ? ' card' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s][0]}">${pack(p)}<span class="nope">要カード</span><span class="gone">かごの中<span class="e" lang="en">in your basket</span></span></button><span class="tag">${icon(KIND[p.s], 40)}<span><b>${S[p.s][0]}</b><span class="k" lang="en">${KINDS[KIND[p.s]][1].replace(/ \(.*/, '')}<i>¥0</i></span></span></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
+  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s][5] ? ' card' : S[p.s][5] === null ? ' unk' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s][0]}">${pack(p)}<span class="nope">要カード</span><span class="ask">カード？<span class="e" lang="en">pack doesn’t say</span></span><span class="gone">かごの中<span class="e" lang="en">in your basket</span></span></button><span class="tag">${icon(KIND[p.s], 40)}<span><b>${S[p.s][0]}</b><span class="k" lang="en">${KINDS[KIND[p.s]][1].replace(/ \(.*/, '')}<i>¥0</i></span></span></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
 
 function sync() {
   $$('.cell').forEach((c) => c.classList.toggle('took', cart.includes(c.dataset.b)));
@@ -217,9 +225,29 @@ $('#shop').onclick = (e) => { const it = e.target.closest('.it'); if (!it) retur
 dlg.addEventListener('close', () => { if (dlg.open) return; dlg.innerHTML = ''; from?.focus({ preventScroll: true }); });
 
 /* ---------- switches ---------- */
-$('#nocard').onclick = (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); document.body.classList.toggle('nocard', on); };
+$('#nocard').onclick = (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); document.body.classList.toggle('nocard', on); find(); };
+/* ---------- what do you need? One kind at a time; works together with "I forgot my card" ---------- */
+let need = '', at = -1;
+const short = (k) => KINDS[k][1].replace(/ \(.*/, '');
+const lit = () => { const off = document.body.classList.contains('nocard'); return $$('.cell').filter((c) => (!need || KIND[ALL[c.dataset.b].s] === need) && !(off && c.classList.contains('card'))); };
+$('#picks').innerHTML = Object.keys(KINDS).map((k) => `<button data-k="${k}" aria-pressed="false" aria-label="${KINDS[k][1]}">${icon(k, 34)}<span lang="en">${short(k)}</span></button>`).join('');
+const packs = (n) => `${n} pack${n === 1 ? '' : 's'}`;
+function count(l, all) {
+  if (!l.length) return all === 1 ? 'the only pack here needs a card.' : `${all === 2 ? "both" : `all ${all}`} packs need a card.`;
+  const gone = all - l.length, maybe = document.body.classList.contains('nocard') ? l.filter((c) => c.classList.contains('unk')).length : 0;
+  return `${packs(l.length)}${gone ? `, ${gone} more need${gone === 1 ? 's' : ''} a card` : ''}${maybe ? `. ${maybe} ${maybe === 1 ? 'doesn’t' : 'don’t'} say about cards` : ''}`;
+}
+function find() {
+  const f = $('#finder'), l = lit(), all = $$('.cell').filter((c) => KIND[ALL[c.dataset.b].s] === need).length; at = -1;
+  document.body.classList.toggle('need', !!need); $$('.cell').forEach((c) => c.classList.toggle('hit', !!need && l.includes(c)));
+  $$('#picks button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === need)); f.hidden = !need; if (!need) { f.innerHTML = ''; return; }
+  f.innerHTML = `${icon(need, 40)}<p role="status">${T(KINDS[need][0], `<b>${short(need)}:</b> ${count(l, all)}`)}</p><button data-next ${l.length ? '' : 'disabled'}>${T('次へ', 'Next')}</button><button data-clear aria-label="Show everything again">✕</button>`;
+}
+const step = () => { const l = lit(); if (!l.length) return; at = (at + 1) % l.length; const c = l[at]; $$('.pickme').forEach((x) => x.classList.remove('pickme')); c.scrollIntoView({ block: 'center' }); void c.offsetWidth; c.classList.add('pickme'); };
+$('#picks').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; need = need === b.dataset.k ? '' : b.dataset.k; find(); };
+$('#finder').onclick = (e) => { if (e.target.closest('[data-next]')) step(); else if (e.target.closest('[data-clear]')) { const b = $(`[data-k="${need}"]`); need = ''; find(); b.focus({ preventScroll: true }); } };
 let last = '';
-$('#lucky').onclick = () => { const off = document.body.classList.contains('nocard'); const c = $$('.cell:not(.took)').filter((x) => x.dataset.b !== last && !(off && x.classList.contains('card'))); if (!c.length) return; const x = c[Math.floor(Math.random() * c.length)]; last = x.dataset.b; $$('.pickme').forEach((y) => y.classList.remove('pickme')); x.scrollIntoView({ block: 'center' }); x.classList.add('pickme'); const it = $('.it', x); setTimeout(() => { if (dlg.open) return; from = it; hold(last); x.classList.remove('pickme'); }, calm() ? 0 : 1700); };
+$('#lucky').onclick = () => { let c = lit().filter((x) => !x.classList.contains('took')); if (c.length > 1) c = c.filter((x) => x.dataset.b !== last); if (!c.length) return; const x = c[Math.floor(Math.random() * c.length)]; last = x.dataset.b; $$('.pickme').forEach((y) => y.classList.remove('pickme')); x.scrollIntoView({ block: 'center' }); x.classList.add('pickme'); const it = $('.it', x); setTimeout(() => { if (dlg.open) return; from = it; hold(last); x.classList.remove('pickme'); }, calm() ? 0 : 1700); };
 
 /* ---------- receipt ---------- */
 const cardLine = (s) => s[5] ? `Card needed. ${s[6]}` : s[5] === 0 ? 'No card needed.' : s[6] || 'Card: the pack doesn’t say.';
