@@ -325,6 +325,46 @@ function show(k) { // the filter hides packs that need a card, so point at the f
 trolley.onclick = () => { from = $('#open'); panel(); }; $('#what').onclick = () => { from = $('#what'); panel(); };
 addEventListener('resize', drawCart);
 
+/* ---------- dragging: mouse and pen after 8px, touch after a still press ---------- */
+let press = null, drag = null, mute = false, settling = 0;
+const inCart = (e) => { const r = trolley.getBoundingClientRect(); return e.clientX > r.left - 12 && e.clientX < r.right + 12 && e.clientY > r.top - 12; };
+const letGo = () => { clearTimeout(press?.t); press = null; };
+function follow(e) {
+  const g = drag.ghost; g.style.transform = `translate(${e.clientX - g.offsetWidth / 2}px,${e.clientY - g.offsetHeight * (drag.touch ? .8 : .5)}px) rotate(-4deg)`; trolley.classList.toggle('over', inCart(e));
+}
+function lift(e) {
+  drag = press; letGo(); clearTimeout(settling); mute = true; const p = ALL[drag.b], g = drag.ghost = document.createElement('div');
+  g.className = `ghost ${p.k}`; g.innerHTML = pack(p, '', 0); document.body.append(g); drag.gap.classList.add('lift'); document.body.classList.add('drag');
+  $('.sign.in').classList.toggle('off', !drag.shelf); $('.sign.out').classList.toggle('off', drag.shelf); try { drag.el.setPointerCapture(drag.id); } catch {}
+  follow(e); if (!calm()) g.firstChild.animate([{ scale: .8 }, { scale: 1.12 }, { scale: 1 }], 180);
+}
+function drop(e) { // no event: called off, so it goes back where it came from
+  const { b, ghost, gap, shelf, el, id } = drag, on = e ? inCart(e) : !shelf; drag = null; try { el.releasePointerCapture(id); } catch {}
+  trolley.classList.remove('over'); const news = on !== cart.includes(b); if (news) change(b, on);
+  const to = on ? $(`#thumbs [data-b="${b}"]`) : $(`.cell[data-b="${b}"] .pk`), hide = on ? to : to.closest('.cell'); if (hide !== gap) gap.classList.remove('lift');
+  const land = () => { ghost.remove(); if (drag?.gap !== hide) hide.classList.remove('lift'); if (on && news) bump(); }, end = () => { if (!drag) document.body.classList.remove('drag'); };
+  if (calm()) { land(); end(); return; }
+  hide.classList.add('lift'); const a = to.getBoundingClientRect(), k = a.height / ghost.offsetHeight;
+  ghost.style.transformOrigin = '0 0'; ghost.animate([{}, { transform: `translate(${a.left}px,${a.top}px) scale(${k})` }], { duration: 220, easing: 'ease-in', fill: 'forwards' }); setTimeout(land, 220); if (on) settling = setTimeout(end, 260); else end();
+}
+document.addEventListener('pointerdown', (e) => {
+  if (drag || !e.isPrimary || e.button) return; mute = false; letGo(); const shelf = e.target.closest('.it'), el = shelf || e.target.closest('#thumbs img'); if (!el) return;
+  const gap = shelf ? shelf.parentNode : el, b = gap.dataset.b; if (shelf && cart.includes(b)) return;
+  press = { b, el, gap, shelf: !!shelf, id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch', pen: e.pointerType === 'pen' }; if (press.touch) press.t = setTimeout(() => lift(e), 350);
+});
+document.addEventListener('pointermove', (e) => {
+  if (drag) { if (e.pointerId !== drag.id) return; if (!e.buttons) drop(); else follow(e); return; }
+  if (!press || e.pointerId !== press.id || Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8) return;
+  if (press.touch || !e.buttons) letGo(); else lift(e);
+});
+document.addEventListener('pointerup', (e) => { if (drag && e.pointerId !== drag.id) return; letGo(); if (drag) drop(e); setTimeout(() => { if (!drag) mute = false; }, 80); });
+document.addEventListener('pointercancel', (e) => { if (drag && e.pointerId !== drag.id) return; letGo(); if (drag) drop(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && drag) { e.preventDefault(); drop(); } });
+document.addEventListener('click', (e) => { if (mute && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true); // the click that ends a drag; keyboard clicks have no detail
+document.addEventListener('touchmove', (e) => { if (drag || press?.pen) e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', (e) => { if (drag || press?.touch) e.preventDefault(); });
+document.addEventListener('dragstart', (e) => { if (e.target.closest?.('.it,.cart')) e.preventDefault(); });
+
 /* ---------- in your hand ---------- */
 const dlg = $('#dlg'); let from = null;
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -374,7 +414,7 @@ const step = () => { const l = lit(); if (!l.length) return; at = (at + 1) % l.l
 $('#picks').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; need = need === b.dataset.k ? '' : b.dataset.k; find(); };
 $('#finder').onclick = (e) => { if (e.target.closest('[data-next]')) step(); else if (e.target.closest('[data-clear]')) { const b = $(`[data-k="${need}"]`); need = ''; find(); b.focus({ preventScroll: true }); } };
 let last = '';
-$('#lucky').onclick = () => { let c = lit().filter((x) => !x.classList.contains('took')); if (c.length > 1) c = c.filter((x) => x.dataset.b !== last); if (!c.length) return; const x = c[Math.floor(Math.random() * c.length)]; last = x.dataset.b; $$('.pickme').forEach((y) => y.classList.remove('pickme')); x.scrollIntoView({ block: 'center' }); x.classList.add('pickme'); const it = $('.it', x); setTimeout(() => { if (dlg.open) return; from = it; hold(last); x.classList.remove('pickme'); }, calm() ? 0 : 1700); };
+$('#lucky').onclick = () => { let c = lit().filter((x) => !x.classList.contains('took')); if (c.length > 1) c = c.filter((x) => x.dataset.b !== last); if (!c.length) return; const x = c[Math.floor(Math.random() * c.length)]; last = x.dataset.b; $$('.pickme').forEach((y) => y.classList.remove('pickme')); x.scrollIntoView({ block: 'center' }); x.classList.add('pickme'); const it = $('.it', x); setTimeout(() => { if (dlg.open || drag) return; from = it; hold(last); x.classList.remove('pickme'); }, calm() ? 0 : 1700); };
 
 /* ---------- receipt ---------- */
 const cardLine = (s) => s[5] ? `Card needed. ${s[6]}` : s[5] === 0 ? 'No card needed.' : s[6] || 'Card: the pack doesn’t say.';
