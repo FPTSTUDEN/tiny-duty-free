@@ -51,3 +51,10 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
 - Not found on the official pages (2026-12-29): Groq's free plan and card terms (14d), Gemini's data-use exception for the EEA, UK and Switzerland (13d).
 - 18b: `assets/soup-auntie-v2.png` is ready, but the user wants to hold it.
 - Not confirmed yet: SNS free amounts (17b, 17c), CloudFront 1 TB and 10M requests (18b), whether the SQS free tier covers FIFO (21b, archived).
+
+## Store ideas for later
+
+- Shopping cart you drag packs into (user's idea, 2026-12-30), for `store-b.html`. The cart looks at what is inside and suggests a stack: what the parts make together, what is missing, and which kind of pack would fill the gap. Keep the current buttons too, for phones and keyboards.
+  - Name the shape in plain words first, then the proper term. Examples: "a site that remembers things" (stateful: website or server + database), "a site that remembers nothing" (stateless), "small parts that pass each other notes" (event-driven or microservices: serverless + queue or notifications), "one big box" (monolith: one server + database).
+  - Work from the 17 kinds in `KINDS`, not from brands, so any database fits the database slot.
+  - Check each suggested pairing against official docs before printing it.

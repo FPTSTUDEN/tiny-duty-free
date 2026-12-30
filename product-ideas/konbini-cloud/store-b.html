@@ -95,22 +95,23 @@ dialog[open]{display:grid}
 <section class="needs" aria-label="What do you need?"><h2>何が必要？<span class="e" lang="en">What do you need?</span></h2><div class="picks" id="picks"></div></section>
 <main id="shop"></main>
 <section class="till"><img src="assets/heat-it-up-clerk.png" alt=""><div><h2>袋、いりますか？</h2><p lang="en"><b>Do you need a bag?</b> It’s ¥0, like everything else. The receipt lists the free limits, so you can keep the useful part.</p><button class="btn go pays">レジへ<span class="e" lang="en">Checkout</span></button></div></section>
-<p class="fine" lang="en">A pretend shop. Nothing is for sale, and service names belong to their owners, who aren’t involved. Limits are as printed on the packs, plus Cloudflare’s docs for Workers and Turnstile. Free plans change, so check before you build.</p>
+<p class="fine" lang="en">A pretend shop. Nothing is for sale, and service names belong to their owners, who aren’t involved. Limits are as printed on the packs. For Workers, Turnstile, Vercel, Supabase, Netlify, Neon and GitHub Actions, they come from each company’s own site, checked on 30 December 2026. Free plans change, so check before you build.</p>
 <div class="finder" id="finder" hidden></div>
 <div class="bar"><span class="n" id="n" role="status"></span><div class="thumbs" id="thumbs"></div><button class="btn red pays">レジへ<span class="e" lang="en">Checkout</span></button></div>
 <dialog id="dlg" aria-label="In your hand"></dialog>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /* Services: [name, what jp, what en, free jp, free en, card (1 yes, 0 no, null = pack doesn't say), card note, small print].
-   From the boards. Workers and Turnstile limits: developers.cloudflare.com, checked 2026-12-30. */
+   From the boards. Checked on the owners' own sites, 2026-12-30: Workers, Turnstile, Vercel, Supabase, Netlify, Neon, GitHub Actions.
+   GitHub Actions: $12 of included use at $0.006 a minute on standard Linux is the 2,000 minutes on its pricing page. */
 const AWS = 'After 6 months: Paid plan, card on file.', CF = 'Cloudflare’s plan pages don’t mention a card.';
 const S = {
-  vercel: ['Vercel', '作ったものを、公開する。', 'Push your project and it goes live.', '¥0・非商用', 'Hobby plan, for non-commercial projects.', null, '', 'Every push can get its own preview.'],
+  vercel: ['Vercel', '作ったものを、公開する。', 'Push your project and it goes live.', '月100 GB', '100 GB of traffic and 1M function calls a month.', null, 'Vercel’s sign-up page doesn’t mention a card.', 'Hobby plan: personal, non-commercial use only. Go over and it can be paused.'],
   workers: ['Cloudflare Workers', '世界の街で、コードをすぐ動かす。', 'Runs your code in cities around the world, right away.', '1日10万回', '100,000 requests a day, 10 ms of CPU time each.', null, CF, 'The daily count resets at midnight UTC.'],
-  supabase: ['Supabase', '自分の行だけ見えるデータベース。', 'A database that shows people only their own rows.', '記載なし', 'No amount printed on the pack.', null, '', 'Pauses after 7 idle days.'],
-  netlify: ['Netlify', 'フォルダを落とすと、サイトになる。', 'Drop in a folder, get a live site.', '記載なし', 'No amount printed on the pack.', null, '', 'Preview links need a connected Git repo.'],
-  actions: ['GitHub Actions', 'テストと公開を、自動で。', 'Tests and ships your code by itself.', '記載なし', 'No amount printed on the pack.', null, '', 'On ubuntu-slim, a job lasts up to 15 minutes.'],
-  neon: ['Neon', '使わない間は眠るデータベース。', 'A database that sleeps when idle and copies like a branch.', '記載なし', 'No amount printed on the pack.', null, '', 'Sleeps after 5 idle minutes. Wakes in under a second.'],
+  supabase: ['Supabase', '自分の行だけ見えるデータベース。', 'A database that shows people only their own rows.', '500 MB', '500 MB database, 5 GB out and 50,000 monthly users.', null, 'Supabase’s pricing page doesn’t say if you need a card.', 'Two free projects. They pause after a week idle.'],
+  netlify: ['Netlify', 'フォルダを落とすと、サイトになる。', 'Drop in a folder, get a live site.', '月300クレジット', '300 credits a month. Each production deploy uses 15.', null, 'Netlify’s pricing page doesn’t say if you need a card.', 'Out of credits? All your sites pause until the next billing cycle.'],
+  actions: ['GitHub Actions', 'テストと公開を、自動で。', 'Tests and ships your code by itself.', '月2,000分', '2,000 Linux minutes a month for private repos. Public repos are free.', 0, '', 'Without a card, it stops when the minutes run out. On ubuntu-slim, a job lasts up to 15 minutes.'],
+  neon: ['Neon', '使わない間は眠るデータベース。', 'A database that sleeps when idle and copies like a branch.', '1 GB', 'Per project: 1 GB, plus 5 GB out and 100 compute hours (CU-hours) a month.', 0, '', 'Sleeps after 5 idle minutes. Wakes in under a second.'],
   r2: ['Cloudflare R2', 'ファイル置き場。出すのはタダ。', 'Keeps your files. Taking them out is free.', '月10 GB', '10 GB, about 1M writes and 10M reads a month.', 1, 'Payment details needed to start.', 'Extra use is billed.'],
   gemini: ['Gemini API', '何でもまとめて聞けるAI。', 'One AI you can ask with text, photos, voice, video and files.', '無料枠あり', 'Free tier. No amount printed on the pack.', 0, '', 'Free-tier input is used to improve products, except in the EEA, UK and Switzerland.'],
   groq: ['Groq API', 'オープンなAIを、爆速で。', 'Runs open AI models for your app, very fast.', '無料枠あり', 'Free tier. No amount printed on the pack.', 0, '', 'About 1,000 tokens a second with GPT-OSS 20B.'],
@@ -189,7 +190,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } ca
 
 $('#sec').innerHTML = SHOP.map((f) => `<a href="#${f.id}" style="--s:${f.s};--t:${f.t}">${f.jp}<span class="e" lang="en">${f.en}</span></a>`).join('');
 $('#shop').innerHTML = SHOP.map((f) => `<section class="fix" id="${f.id}" style="--s:${f.s};--t:${f.t};--b:${f.b};--l:${f.l};--p:${f.p}"><h2>${f.jp}<span class="e" lang="en">${f.en}</span></h2><div class="case">${f.rows.map((r) => { const peg = r[0].k === 'hang';
-  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s][5] ? ' card' : S[p.s][5] === null ? ' unk' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s][0]}">${pack(p)}<span class="nope">要カード</span><span class="ask">カード？<span class="e" lang="en">pack doesn’t say</span></span><span class="gone">かごの中<span class="e" lang="en">in your basket</span></span></button><span class="tag">${icon(KIND[p.s], 40)}<span><b>${S[p.s][0]}</b><span class="k" lang="en">${KINDS[KIND[p.s]][1].replace(/ \(.*/, '')}<i>¥0</i></span></span></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
+  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s][5] ? ' card' : S[p.s][5] === null ? ' unk' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s][0]}">${pack(p)}<span class="nope">要カード</span><span class="ask">カード？<span class="e" lang="en">not stated</span></span><span class="gone">かごの中<span class="e" lang="en">in your basket</span></span></button><span class="tag">${icon(KIND[p.s], 40)}<span><b>${S[p.s][0]}</b><span class="k" lang="en">${KINDS[KIND[p.s]][1].replace(/ \(.*/, '')}<i>¥0</i></span></span></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
 
 function sync() {
   $$('.cell').forEach((c) => c.classList.toggle('took', cart.includes(c.dataset.b)));
