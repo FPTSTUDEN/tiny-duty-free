@@ -1,0 +1,8 @@
+const L=require('./lib.cjs');const U=process.env.PG||'file:///'+__dirname.replace(/\\/g,'/')+'/crowd.html';
+(async()=>{await Promise.all([['desk',{viewport:{width:1366,height:768}}],['phone',{viewport:{width:360,height:740},hasTouch:true,isMobile:true}]].map(async([n,o])=>{const p=await L.open(o),tap=q=>o.hasTouch?p.tap(q):p.click(q),T=q=>p.textContent(q),out=[];
+await p.goto(U+'#c=shirts');await tap('.bar .go');out.push(await T('.say'));
+for(const s of ['lambda','d1'])await tap(`[data-s=${s}]`);await tap('[data-t="1"]');await tap('.bar .go');await p.waitForTimeout(1500);await tap('[data-s=d1]');out.push('changed mid-run: '+await T('.go')+' '+await p.evaluate(()=>run===null));
+await tap('[data-s=d1]');const t0=Date.now();await tap('.bar .go');await p.waitForFunction(()=>run?.done,null,{timeout:40000});out.push('full replay '+((Date.now()-t0)/1000).toFixed(1)+'s: '+await T('.res h2'));
+await tap('[data-s=d1]');await tap('[data-s=dynamo]');await tap('.bar .go');await tap('.bar .go');await p.waitForFunction(()=>run?.done);out.push(await T('.res h2')+' | '+await T('.res p'));
+await tap('[data-s=queues]');await tap('[data-s=workers]');await tap('[data-s=render]');out.push(await T('.say'));await tap('[data-t="2"]');const t1=Date.now();await tap('.bar .go');await p.waitForFunction(()=>run?.done,null,{timeout:40000});out.push('evening replay '+((Date.now()-t1)/1000).toFixed(1)+'s: '+await T('.res h2'));
+await p.waitForTimeout(500);await p.screenshot({path:'click-'+n+'.png'});console.log(n,p.errs,out,await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth))}));await L.end()})();
