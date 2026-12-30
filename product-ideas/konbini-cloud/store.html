@@ -40,8 +40,9 @@ header .btn{min-height:44px;padding:2px 14px;border-width:3px;box-shadow:none;fl
 .prod{width:420px;height:510px;top:158px}
 .prod .hero{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}
 .prod:hover .hero,.prod:focus-visible .hero{transform:translateY(-8px) rotate(-1.5deg)}
-.tag{position:absolute;left:20px;right:20px;bottom:10px;height:76px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:4px 14px;background:#fff;border:4px solid var(--ink);border-radius:8px}
-.tag b{font:400 23px/1.2 'Dela Gothic One',sans-serif;white-space:nowrap}.tag .e{font-size:15px;white-space:nowrap}.tag i{font:400 32px/1 'Dela Gothic One',sans-serif;color:#d92d4a}
+.tag{position:absolute;left:20px;right:20px;bottom:10px;height:76px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:4px 14px;background:#fff;border:4px solid var(--ink);border-radius:8px}
+.kind{flex:none}.kindrow{display:flex;align-items:center;gap:12px}.tag .e b{font:900 15px/1.2 'Zen Kaku Gothic New',sans-serif}
+.tag>span>b{font:400 21px/1.15 'Dela Gothic One',sans-serif;white-space:nowrap}.tag .e{font-size:14px;line-height:1.2;white-space:nowrap}.tag i{font:400 32px/1 'Dela Gothic One',sans-serif;color:#d92d4a}
 .prod.in .tag{background:#ffe14d}
 .prod .got{display:none;position:absolute;right:-6px;bottom:76px;background:#00a37a;color:#fff;border:4px solid var(--ink);border-radius:99px;padding:3px 14px;font-size:16px;transform:rotate(-5deg)}.prod.in .got{display:block}
 .bubble{position:absolute;background:#fff;border:4px solid var(--ink);border-radius:18px;padding:8px 14px;font-weight:900;font-size:18px;line-height:1.3;pointer-events:none}
@@ -183,6 +184,28 @@ const ITEMS = {
     what: ['パズルなしで、人間か確かめるサービス。', 'Checks that visitors are human, without the puzzles.'],
     limit: ['何回でも、20個まで', 'Unlimited checks. Up to 20 widgets, 10 hostnames each.'], card: false, cardText: ['カードの記載なし', 'Cloudflare’s plan pages don’t mention a card.'] },
 };
+/* What kind of thing each service is: icon file: [jp, en, plain words jp, plain words en]. Generic icons of our own, no brand art. */
+const KINDS = {
+  site: ['サイト公開', 'Website hosting', 'サイトを置くと、みんなが見られる。', 'Puts your site online.'],
+  serverless: ['サーバーレス', 'Serverless', '呼ばれた時だけ、コードが動く。', 'Your code runs only when called. No server to look after.'],
+  server: ['サーバー', 'Server', 'コードを動かす、借りたコンピューター。', 'A rented computer that runs your code.'],
+  backend: ['バックエンド', 'App backend', 'アプリの裏方。関数とデータを預かる。', 'The behind-the-scenes half of an app: functions and data.'],
+  database: ['データベース', 'Database', '記録をしまって、すぐ探せる。', 'Keeps records and finds them again.'],
+  files: ['ファイル置き場', 'File storage', '写真や動画を、丸ごと預かる。', 'Keeps whole files, like photos and videos.'],
+  ai: ['AI API', 'AI API', 'アプリから、AIに聞ける。', 'Lets your app ask an AI.'],
+  cdn: ['近くから配信', 'Fast delivery (CDN)', '見る人の近くに、写しを置く。', 'Keeps copies near visitors, so pages load fast.'],
+  login: ['ログイン', 'Sign-in', '誰なのか、確かめる。', 'Checks who someone is.'],
+  bots: ['ロボット対策', 'Bot check', '人かロボットか、見分ける。', 'Tells people and robots apart.'],
+  notify: ['お知らせ', 'Notifications', '相手に、すぐ知らせる。', 'Tells people or programs that something happened.'],
+  email: ['メール送信', 'Email', 'アプリから、メールを送る。', 'Sends email from your app.'],
+  queue: ['順番待ち', 'Queue', '仕事を並ばせて、ひとつずつ。', 'Lines work up so nothing gets lost.'],
+  steps: ['段取り', 'Workflow', '決めた順番で、進める。', 'Runs steps in the right order.'],
+  clock: ['時間予約', 'Scheduler', '決めた時刻に、動かす。', 'Starts things at a set time.'],
+  ci: ['テストと公開', 'Test and ship (CI/CD)', 'コードを確かめて、送り出す。', 'Checks your code, then sends it out.'],
+  watch: ['見張り', 'Monitoring', 'おかしい時に、気づける。', 'Notices when something goes wrong.'],
+};
+const icon = (k, px) => `<img class="kind" src="assets/icons/${k}.svg" alt="" width="${px}" height="${px}" draggable="false">`;
+const KIND = { workers: 'serverless', groq: 'ai', dynamo: 'database', render: 'server', r2: 'files', turnstile: 'bots' };
 const IDS = Object.keys(ITEMS);
 const RUN = { jp: '動かす場所', en: 'Somewhere to run the code', any: ['workers', 'render'] };
 const GOALS = [
@@ -286,7 +309,7 @@ const FIX = {
   r2: `<rect x="4" y="4" width="412" height="500" rx="12" fill="#c9501a" stroke="#1c2250" stroke-width="8"/><rect x="16" y="14" width="388" height="44" rx="6" fill="#1c2250"/><text class="dg" x="28" y="45" font-size="25" fill="#ffe14d">出口無料</text><text x="392" y="43" font-size="20" text-anchor="end" fill="#fff">10GBまで ¥0</text>${['写真', 1, '音声', '控え', '素材', '書類', 0, 'ログ', 2, '動画', '配布物', 3].map((n, i) => `<g ${n === 0 ? 'class="hero"' : ''}><g transform="translate(${20 + (i % 4) * 97} ${66 + Math.floor(i / 4) * 114}) scale(.95)">${typeof n === 'number' ? locker('', 'full', n) : locker(n)}</g></g>`).join('')}`,
   turnstile: `${plinth('#ff9d45')}<rect x="10" y="4" width="400" height="410" fill="#ffd0dc" stroke="${I}" stroke-width="7"/><path d="M14 60H406M14 120H406M14 180H406M14 240H406M14 300H406M14 360H406" stroke="#ff9d45" stroke-width="8"/><g class="hero">${tr(50, 50, 1, chocBox())}</g>`,
 };
-const prod = (id) => `<button class="thing prod" data-id="${id}" style="left:${XS[id]}px" aria-label="${ITEMS[id].en}, ${ITEMS[id].by}. Pick up."><svg width="420" height="510" viewBox="0 0 420 510" aria-hidden="true">${FIX[id]}</svg><span class="tag"><span><b>${ITEMS[id].jp}</b><span class="e">${ITEMS[id].by}</span></span><i>¥0</i></span><span class="got">かごの中</span></button>`;
+const prod = (id) => `<button class="thing prod" data-id="${id}" style="left:${XS[id]}px" aria-label="${ITEMS[id].en}, ${ITEMS[id].by}. Pick up."><svg width="420" height="510" viewBox="0 0 420 510" aria-hidden="true">${FIX[id]}</svg><span class="tag">${icon(KIND[id], 56)}<span><b>${ITEMS[id].jp}</b><span class="e"><b>${KINDS[KIND[id]][1]}</b><br>${ITEMS[id].by}</span></span><i>¥0</i></span><span class="got">かごの中</span></button>`;
 const halo = 'style="filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)"';
 world.innerHTML = `<svg width="${W}" height="720" viewBox="0 0 ${W} 720" aria-hidden="true">${room()}${door}
 ${poster(745, 220, 166, 150, '#ffe14d', lines(83, 6, [['店員募集', 27, '#d92d4a', 'dg'], ['24時間・仮眠あり', 17], ['Night staff wanted.', 16, I, 'l'], ['Naps after 15 min.', 16, I, 'l']]))}
@@ -487,7 +510,7 @@ const TINS = { 'user#1': { name: 'Admin', password: 'no comment' }, 'order#7': {
 
 const openItem = (id) => {
   const it = ITEMS[id], j = JOKES[id];
-  show(`<div class="up"><section class="stage ${j.cls}" data-n="${it.by}" style="--bg:${it.bg};--fg:${it.fg}" aria-label="Try it">${j.html()}</section><section class="info"><div><h2 id="dt">${it.jp}</h2><p><b lang="en">${it.en}</b><span class="e" lang="en">${it.by}</span></p></div>
+  show(`<div class="up"><section class="stage ${j.cls}" data-n="${it.by}" style="--bg:${it.bg};--fg:${it.fg}" aria-label="Try it">${j.html()}</section><section class="info"><div><h2 id="dt">${it.jp}</h2><p><b lang="en">${it.en}</b><span class="e" lang="en">${it.by}</span></p></div><div class="kindrow">${icon(KIND[id], 54)}<p><b>${KINDS[KIND[id]][0]}</b><span class="e" lang="en"><b>${KINDS[KIND[id]][1]}.</b> ${KINDS[KIND[id]][3]}</span></p></div>
 <p>${T(`<b>${it.what[0]}</b>`, it.what[1])}</p><div class="fact"><b>無料枠 ${it.limit[0]}</b><span class="e" lang="en">${it.limit[1]}</span></div><div class="fact"><span class="pill ${it.card ? '' : 'no'}">${it.cardText[0]}</span><span class="e" lang="en" style="margin-top:4px">${it.cardText[1]}</span></div>
 <div class="stamped" role="status"></div><a class="pack" href="boards/${it.board}.html"><img src="previews/${it.board}.png" alt=""><span lang="en">See the packaging</span></a>
 <div class="acts"><button class="btn go" data-take>${S.basket.includes(id) ? T('かごから出す', 'Take out') : T('かごに入れる', 'Put in basket')}</button><button class="btn" data-x>${T('棚に戻す', 'Put it back')}</button></div></section></div>`, '', j.focus);

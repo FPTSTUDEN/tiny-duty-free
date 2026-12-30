@@ -30,7 +30,7 @@ nav.sec a{flex:none;background:var(--s);color:var(--t);border:3px solid var(--in
 .row{display:flex;flex-wrap:wrap;padding-top:0}
 .row.peg{background:var(--p) radial-gradient(circle,#0005 3px,#0000 3.5px) 0 0/22px 22px}
 .cell{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:26px 12px 0;position:relative;min-width:0}
-.stand .cell::after{content:"";position:absolute;inset:auto 0 0;height:52px;background:var(--l);border-top:5px solid var(--ink)}
+.stand .cell::after{content:"";position:absolute;inset:auto 0 0;height:72px;background:var(--l);border-top:5px solid var(--ink)}
 .it{border:0;padding:0;background:none;position:relative;border-radius:8px;display:block}
 .pk{position:relative;display:block;height:calc(var(--h)*1px*var(--k));aspect-ratio:var(--w)/var(--hh);transition:transform .25s,filter .25s}
 .pk img{width:100%;height:100%;object-fit:fill}
@@ -52,6 +52,7 @@ nav.sec a{flex:none;background:var(--s);color:var(--t);border:3px solid var(--in
 .hang .it:hover .pk{animation:swing .9s ease-in-out}
 .tag{position:relative;z-index:2;display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:6px;padding:2px 9px;margin:14px 0 9px;font-weight:900;font-size:14px;line-height:1.25;max-width:100%}.tag i{font:400 17px/1 'Dela Gothic One';color:#d92d4a}
 .peg .tag{margin:10px 0 18px}
+.kind{flex:none}.tag .k{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500;font-size:13px}.label dd.kd{display:flex;align-items:center;gap:10px}
 .cell .gone{display:none}
 .cell.took .pk{visibility:hidden}.cell.took .gone{display:grid;place-content:center;text-align:center;position:absolute;inset:14px 0 8px;border:4px dashed var(--g);border-radius:12px;color:var(--g);font-weight:900;font-size:16px;padding:6px;z-index:3}.cell.took .it::before{z-index:0}.cell.took .tag{background:#ffe14d}
 .cell .nope{display:none}
@@ -79,7 +80,7 @@ dialog[open]{display:grid}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px 18px}.acts .btn{box-shadow:0 4px 0 #000}
 .paper{background:#fff;padding:22px 20px}.pay{background:#00a37a;border:6px solid var(--ink);border-radius:20px;margin:auto;width:min(620px,calc(100vw - 16px));max-height:calc(100dvh - 24px);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}.scroll{overflow:auto;padding:18px}.paper h2,.paper .c{text-align:center}.paper hr{border:0;border-top:3px dashed var(--ink);margin:12px 0}.paper li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:14px}.paper ul{list-style:none;margin:0;padding:0}.paper li img{width:52px;height:auto;border:2px solid var(--ink);border-radius:4px}.paper li button{min-height:44px;border:3px solid var(--ink);border-radius:9px;background:#fff;padding:2px 9px;font-size:14px}.paper .tot{display:flex;justify-content:space-between;font:400 32px/1.2 'Dela Gothic One'}
 .pay .acts{background:#fff;border-top:5px solid var(--ink);padding:12px 10px 16px}
-@media(max-width:760px){:root{--k:.72}html{scroll-padding-top:112px}header{padding:18px 12px 7px;gap:6px 12px}h1{font-size:20px}header .sub{display:none}header a.lnk{font-size:14px}h1{margin-right:auto}.fix{padding:0 6px}.fix>h2{font-size:21px;margin-left:8px;padding:6px 14px}.cell{padding:20px 5px 0}.hello{padding:16px 12px 0}.hello .btn{flex:1 1 150px;padding-inline:8px}.tag{font-size:13px;padding:2px 6px;gap:5px}.till{flex-direction:column;align-items:center}.till img{height:200px;margin:0 0 -6px}.bar{padding:7px 12px 10px;gap:10px}.acts{gap:8px;padding-inline:8px}.acts .btn{padding-inline:11px;font-size:15px}.label{padding:12px;font-size:15px}.label dl div{grid-template-columns:78px minmax(0,1fr)}.face .pk{width:min(100%,calc((100dvh - 200px)*var(--w)/var(--hh)))}.nocard .cell.card:not(.took) .nope{font-size:16px}}
+@media(max-width:760px){:root{--k:.72}html{scroll-padding-top:112px}header{padding:18px 12px 7px;gap:6px 12px}h1{font-size:20px}header .sub{display:none}header a.lnk{font-size:14px}h1{margin-right:auto}.fix{padding:0 6px}.fix>h2{font-size:21px;margin-left:8px;padding:6px 14px}.cell{padding:20px 5px 0}.hello{padding:16px 12px 0}.hello .btn{flex:1 1 150px;padding-inline:8px}.tag{font-size:13px;padding:2px 5px;gap:5px}.stand .cell::after{height:64px}.tag .kind{width:28px;height:28px}.tag .k{font-size:12px;gap:5px}.tag i{font-size:14px}.till{flex-direction:column;align-items:center}.till img{height:200px;margin:0 0 -6px}.bar{padding:7px 12px 10px;gap:10px}.acts{gap:8px;padding-inline:8px}.acts .btn{padding-inline:11px;font-size:15px}.label{padding:12px;font-size:15px}.label dl div{grid-template-columns:78px minmax(0,1fr)}.face .pk{width:min(100%,calc((100dvh - 200px)*var(--w)/var(--hh)))}.nocard .cell.card:not(.took) .nope{font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <header><h1>コンビニクラウド</h1><p class="sub"><b>全商品</b> <span lang="en">Konbini Cloud: every pack, on the shelf</span></p><a class="lnk" href="store.html" lang="en">Try-it store</a><a class="lnk" href="index.html" lang="en">Gallery</a><nav class="sec" id="sec" aria-label="Shop sections"></nav></header>
@@ -87,7 +88,7 @@ dialog[open]{display:grid}
 <button class="btn sw" id="nocard" aria-pressed="false"><i aria-hidden="true"></i><span>カード忘れた<span class="e" lang="en">I forgot my card</span></span></button><button class="btn go" id="lucky">おまかせ<span class="e" lang="en">Pick one for me</span></button></div>
 <main id="shop"></main>
 <section class="till"><img src="assets/heat-it-up-clerk.png" alt=""><div><h2>袋、いりますか？</h2><p lang="en"><b>Do you need a bag?</b> It’s ¥0, like everything else. The receipt lists the free limits, so you can keep the useful part.</p><button class="btn go pays">レジへ<span class="e" lang="en">Checkout</span></button></div></section>
-<p class="fine" lang="en">A pretend shop. Nothing is for sale. Limits are as printed on the packs, plus Cloudflare’s docs for Workers and Turnstile. Free plans change, so check before you build.</p>
+<p class="fine" lang="en">A pretend shop. Nothing is for sale, and service names belong to their owners, who aren’t involved. Limits are as printed on the packs, plus Cloudflare’s docs for Workers and Turnstile. Free plans change, so check before you build.</p>
 <div class="bar"><span class="n" id="n" role="status"></span><div class="thumbs" id="thumbs"></div><button class="btn red pays">レジへ<span class="e" lang="en">Checkout</span></button></div>
 <dialog id="dlg" aria-label="In your hand"></dialog>
 <script>
@@ -125,6 +126,30 @@ const S = {
   convex: ['Convex', 'ひとつ呼べば、全員に届く。', 'Backend functions. Call one, and everyone’s screen updates.', '月100万回', '1M function calls a month and a 0.5 GB database.', null, '', 'Each button is a function you wrote.'],
   oracle: ['Oracle Cloud', '雲の上の、自分のサーバー。', 'A whole Arm server of your own, in the cloud.', '2コア+12 GB', '2 Arm cores and 12 GB of memory.', 1, 'ID check only. No charge unless you upgrade.', 'Idle for 7 days? It may be taken back.'],
 };
+/* What kind of thing each service is: icon file: [jp, en, plain words jp, plain words en]. Generic icons of our own, no brand art. */
+const KINDS = {
+  site: ['サイト公開', 'Website hosting', 'サイトを置くと、みんなが見られる。', 'Puts your site online.'],
+  serverless: ['サーバーレス', 'Serverless', '呼ばれた時だけ、コードが動く。', 'Your code runs only when called. No server to look after.'],
+  server: ['サーバー', 'Server', 'コードを動かす、借りたコンピューター。', 'A rented computer that runs your code.'],
+  backend: ['バックエンド', 'App backend', 'アプリの裏方。関数とデータを預かる。', 'The behind-the-scenes half of an app: functions and data.'],
+  database: ['データベース', 'Database', '記録をしまって、すぐ探せる。', 'Keeps records and finds them again.'],
+  files: ['ファイル置き場', 'File storage', '写真や動画を、丸ごと預かる。', 'Keeps whole files, like photos and videos.'],
+  ai: ['AI API', 'AI API', 'アプリから、AIに聞ける。', 'Lets your app ask an AI.'],
+  cdn: ['近くから配信', 'Fast delivery (CDN)', '見る人の近くに、写しを置く。', 'Keeps copies near visitors, so pages load fast.'],
+  login: ['ログイン', 'Sign-in', '誰なのか、確かめる。', 'Checks who someone is.'],
+  bots: ['ロボット対策', 'Bot check', '人かロボットか、見分ける。', 'Tells people and robots apart.'],
+  notify: ['お知らせ', 'Notifications', '相手に、すぐ知らせる。', 'Tells people or programs that something happened.'],
+  email: ['メール送信', 'Email', 'アプリから、メールを送る。', 'Sends email from your app.'],
+  queue: ['順番待ち', 'Queue', '仕事を並ばせて、ひとつずつ。', 'Lines work up so nothing gets lost.'],
+  steps: ['段取り', 'Workflow', '決めた順番で、進める。', 'Runs steps in the right order.'],
+  clock: ['時間予約', 'Scheduler', '決めた時刻に、動かす。', 'Starts things at a set time.'],
+  ci: ['テストと公開', 'Test and ship (CI/CD)', 'コードを確かめて、送り出す。', 'Checks your code, then sends it out.'],
+  watch: ['見張り', 'Monitoring', 'おかしい時に、気づける。', 'Notices when something goes wrong.'],
+};
+const icon = (k, px) => `<img class="kind" src="assets/icons/${k}.svg" alt="" width="${px}" height="${px}" draggable="false">`;
+const KIND = { vercel: 'site', netlify: 'site', workers: 'serverless', lambda: 'serverless', run: 'serverless', render: 'server', oracle: 'server', convex: 'backend',
+  supabase: 'database', neon: 'database', dynamo: 'database', mongo: 'database', r2: 'files', gemini: 'ai', groq: 'ai', cloudfront: 'cdn', cognito: 'login', turnstile: 'bots',
+  sns: 'notify', fcm: 'notify', resend: 'email', sqs: 'queue', step: 'steps', sched: 'clock', actions: 'ci', watch: 'watch', xray: 'watch', sentry: 'watch' };
 /* Packs: board, service, shape, shelf height, colour, name jp, name en, board width, board height */
 const P = (b, s, k, h, c, jp, en, w = 680, hh = 1056) => ({ b, s, k, h, c, jp, en, w, hh });
 const SHOP = [
@@ -156,7 +181,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } ca
 
 $('#sec').innerHTML = SHOP.map((f) => `<a href="#${f.id}" style="--s:${f.s};--t:${f.t}">${f.jp}<span class="e" lang="en">${f.en}</span></a>`).join('');
 $('#shop').innerHTML = SHOP.map((f) => `<section class="fix" id="${f.id}" style="--s:${f.s};--t:${f.t};--b:${f.b};--l:${f.l};--p:${f.p}"><h2>${f.jp}<span class="e" lang="en">${f.en}</span></h2><div class="case">${f.rows.map((r) => { const peg = r[0].k === 'hang';
-  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s][5] ? ' card' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s][0]}">${pack(p)}<span class="nope">要カード</span><span class="gone">かごの中<span class="e" lang="en">in your basket</span></span></button><span class="tag"><span>${S[p.s][0]}</span><i>¥0</i></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
+  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s][5] ? ' card' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s][0]}">${pack(p)}<span class="nope">要カード</span><span class="gone">かごの中<span class="e" lang="en">in your basket</span></span></button><span class="tag">${icon(KIND[p.s], 40)}<span><b>${S[p.s][0]}</b><span class="k" lang="en">${KINDS[KIND[p.s]][1].replace(/ \(.*/, '')}<i>¥0</i></span></span></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
 
 function sync() {
   $$('.cell').forEach((c) => c.classList.toggle('took', cart.includes(c.dataset.b)));
@@ -175,7 +200,7 @@ function hold(b) {
   dlg.setAttribute('aria-label', `${p.en}, in your hand`);
   dlg.innerHTML = `<div class="hand"><div class="air"><div class="flip"><div class="face ${p.k}">${pack(p, `${p.en}: the front of the pack`, 0)}</div>
     <div class="face back" inert><div class="label" tabindex="0" style="--c:${p.c}"><h2>${p.jp}</h2><p><b lang="en">${p.en}</b></p><dl>
-    <div><dt>${T('名称', 'made by')}</dt><dd lang="en">${s[0]}</dd></div><div><dt>${T('用途', 'what it does')}</dt><dd>${T(s[1], s[2])}</dd></div><div><dt>${T('内容量', 'free amount')}</dt><dd>${T(s[3], s[4])}</dd></div><div><dt>${T('カード', 'card')}</dt><dd>${cardHtml(s)}</dd></div><div><dt>${T('注意', 'small print')}</dt><dd><span class="e" lang="en">${s[7]}</span></dd></div></dl>
+    <div><dt>${T('種類', 'kind')}</dt><dd class="kd">${icon(KIND[p.s], 46)}<span>${T(KINDS[KIND[p.s]][0], KINDS[KIND[p.s]][1])}</span></dd></div><div><dt>${T('名称', 'service')}</dt><dd lang="en">${s[0]}</dd></div><div><dt>${T('用途', 'what it does')}</dt><dd>${T(s[1], s[2])}</dd></div><div><dt>${T('内容量', 'free amount')}</dt><dd>${T(s[3], s[4])}</dd></div><div><dt>${T('カード', 'card')}</dt><dd>${cardHtml(s)}</dd></div><div><dt>${T('注意', 'small print')}</dt><dd><span class="e" lang="en">${s[7]}</span></dd></div></dl>
     <div class="code">${bars(p.b)}<a href="boards/${p.b}.html" target="_blank" rel="noopener" lang="en"><b>Open the packaging</b></a></div></div></div></div></div>
     <div class="acts"><button class="btn" data-turn></button><button class="btn go" data-take>${in_ ? T('棚に戻す', 'Take out of basket') : T('かごに入れる', 'Put in basket')}</button><button class="btn" data-x>${T('とじる', 'Close')}</button></div></div>`;
   const air = $('.air', dlg), flip = $('.flip', dlg), tb = $('[data-turn]', dlg), faces = $$('.face', dlg);
