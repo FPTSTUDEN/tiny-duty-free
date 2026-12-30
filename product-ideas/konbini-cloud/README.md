@@ -8,6 +8,7 @@ Services covered: Vercel, Cloudflare (Workers, D1, R2, Queues, Turnstile), Supab
 
 - `index.html`: preview of all boards
 - `store.html`: a walk-in shop with six products to try, a basket and a ¥0 receipt
+- `store-b.html`: all 35 finished packs on shelves and hooks; pick one up, turn it over for its free limits, and save a ¥0 receipt
 - `shelf.html`: store shelf; pick a product for a closer look
 - `flyer.html`: store ad; choose 1 to 3 products as the big deals, then print or share the link
 - `social.html`: receipt posts for social media, one per product, in 4:5, 1:1 and 9:16, with captions and alt text

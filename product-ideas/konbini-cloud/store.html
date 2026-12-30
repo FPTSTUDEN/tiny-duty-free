@@ -142,14 +142,14 @@ dialog.till{width:min(820px,calc(100vw - 24px))}
 @media(max-width:1000px){.toast{bottom:auto;top:82px}.stage::before{content:attr(data-n);position:absolute;left:22px;top:17px;font:400 22px/1.2 'Dela Gothic One',sans-serif}.x .gate{min-height:270px}.up{display:block;height:auto;max-height:calc(100dvh - 44px);overflow:auto}.stage{overflow:visible;border-right:0;border-bottom:6px solid var(--ink);padding-top:62px;min-height:min(620px,72dvh)}.info{overflow:visible;padding-top:16px}.close{position:fixed;right:28px;top:26px}
 .scene{flex-basis:320px}}
 @media(max-width:1000px) and (min-width:641px){header .hint{display:none}.bar{grid-template-columns:auto 96px auto minmax(0,1fr) auto}.carry{gap:10px;padding-inline:10px}.carry .g .e{display:none}.carry .g{white-space:nowrap;flex:none}.thumbs svg{width:26px;height:36px}}
-@media(max-width:640px){header{padding:17px 12px 5px;gap:8px}h1{font-size:19px}header p{display:none}header .btn{padding-inline:9px;font-size:14px}header .btn .e{display:none}header .gal{margin-left:auto}
+@media(max-width:640px){.g2{display:none!important}header{padding:17px 12px 5px;gap:8px}h1{font-size:19px}header p{display:none}header .btn{padding-inline:9px;font-size:14px}header .btn .e{display:none}header .gal{margin-left:auto}
 .bar{grid-template-columns:auto 1fr auto;padding:7px 10px 10px;gap:8px}.carry{grid-column:1/3;padding:4px 9px;gap:8px;min-width:0}.carry .g .e{display:none}.carry .g{font-size:15px}.thumbs svg{width:22px;height:30px}.thumbs{gap:0}.pays{padding-inline:12px}
 .ticks i{width:18px;height:18px;font-size:13px}.stage{padding:60px 12px 14px}.info{padding-inline:14px}dialog,dialog.slim,dialog.till{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);border-width:5px;border-radius:16px}.up,.sheet,.pay{max-height:calc(100dvh - 22px)}.sheet{padding:18px 14px}.close{right:14px;top:14px}
 .pay{display:flex;flex-direction:column;height:calc(100dvh - 22px)}.pay .paperbox{padding:14px 10px;flex:1;border-right:0;border-bottom:5px solid var(--ink)}.pay .side{padding:10px 12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}.pay .side p{display:none}.pay .side .btn:first-of-type{grid-column:1/-1}.paper{padding-inline:16px}
 .race{grid-template-columns:104px 1fr 48px}.d .out{gap:8px}.d .rec{font-size:14px;padding:6px 8px}.d .cmd{font-size:14px;padding-inline:7px}.x .lk{grid-template-columns:repeat(3,1fr)}.x .lk svg{height:86px}.x .gates{gap:8px}.x .top{flex-wrap:wrap;padding:7px 8px}.x .top strong{font-size:32px}.say{font-size:18px}.toast{left:12px;top:74px}.stage::before{left:14px}.g .chip{padding-inline:12px}.g .q{grid-template-columns:minmax(0,1fr)}.g .in input,.g .ghost{font-size:15px;letter-spacing:-.01em}.t .hd{font-size:18px;padding-right:12px}.w .late{right:3%}.carry .g{white-space:nowrap;flex:none}.thumbs svg+svg{margin-left:-5px}.thumbs{min-width:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.x .walk{left:calc(50% - 58px)!important}.zz text{opacity:1}}
 </style>
-<header><h1>コンビニクラウド</h1><p><b>第1通路</b> <span lang="en">Konbini Cloud, aisle one. Everything is ¥0.</span></p><a class="btn gal" href="index.html" lang="en">Gallery</a><button class="btn go" id="stampBtn"></button></header>
+<header><h1>コンビニクラウド</h1><p><b>第1通路</b> <span lang="en">Konbini Cloud, aisle one. Everything is ¥0.</span></p><a class="btn gal" href="store-b.html" lang="en">All packs</a><a class="btn g2" href="index.html" lang="en">Gallery</a><button class="btn go" id="stampBtn"></button></header>
 <main class="aisle open" id="aisle" aria-label="Shop aisle. Left and right arrow keys walk between products."><div class="size"><div class="world" id="world"></div></div></main>
 <nav class="bar" aria-label="Basket and walking">
 <button class="btn arrow" id="prev" aria-label="Previous product">←</button><div class="where" id="where"></div><button class="btn arrow" id="next" aria-label="Next product">→</button>
@@ -162,11 +162,11 @@ const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 const T = (jp, en) => `${jp}<span class="e" lang="en">${en}</span>`;
 const dlg = $('#dlg'), aisle = $('#aisle'), world = $('#world');
 
-/* ---------- facts: only what is printed on the six boards ---------- */
+/* ---------- facts: printed on the six boards; Workers and Turnstile limits from developers.cloudflare.com, checked 2026-12-30 ---------- */
 const ITEMS = {
   workers: { board: '05-anime-drink', jp: '0ms ドリンク', en: 'Cold-Start Energy Drink', by: 'Cloudflare Workers', bg: '#14123a', fg: '#fff', where: ['飲みもの', 'Drinks'],
     what: ['世界の街で、コードをすぐ動かすサービス。', 'Runs your code in cities around the world, and it starts right away.'],
-    limit: ['缶に記載なし', 'No amount is printed on this can.'], card: false, cardText: ['要カードの帯なし', 'No “card required” stripe on the pack.'] },
+    limit: ['1日10万回', '100,000 requests a day, 10 ms of CPU time each. Resets at midnight UTC.'], card: false, cardText: ['カードの記載なし', 'Cloudflare’s plan pages don’t mention a card.'] },
   groq: { board: '14d-groq-one-second-wall', jp: '早押しゼリー', en: 'Buzz-In Jelly', by: 'Groq API', bg: '#ffdf2b', fg: '#15151a', where: ['ゼリー', 'Jelly'],
     what: ['オープンなAIモデルを、爆速で動かすAPI。', 'Runs open AI models for your app, very fast.'],
     limit: ['あり', 'Free tier. No amount is printed on the pouch.'], card: false, cardText: ['カード不要', 'No card needed.'] },
@@ -181,7 +181,7 @@ const ITEMS = {
     limit: ['10 GB／月、転送料 いつも¥0', '10 GB Standard storage a month, about 1M writes and 10M reads a month. Egress always free.'], card: true, cardText: ['要カード', 'Payment details needed to start. Extra use is billed.'] },
   turnstile: { board: '30-turnstile-no-pick-chocolate', jp: '選ばないチョコ', en: 'No-Pick Chocolate', by: 'Cloudflare Turnstile', bg: '#ff9d45', fg: '#33180c', where: ['お菓子', 'Sweets'],
     what: ['パズルなしで、人間か確かめるサービス。', 'Checks that visitors are human, without the puzzles.'],
-    limit: ['何回でも、20個まで', 'Free, unlimited checks. 20 widgets, any website.'], card: false, cardText: ['要カードの帯なし', 'No “card required” stripe on the pack.'] },
+    limit: ['何回でも、20個まで', 'Unlimited checks. Up to 20 widgets, 10 hostnames each.'], card: false, cardText: ['カードの記載なし', 'Cloudflare’s plan pages don’t mention a card.'] },
 };
 const IDS = Object.keys(ITEMS);
 const RUN = { jp: '動かす場所', en: 'Somewhere to run the code', any: ['workers', 'render'] };
@@ -539,7 +539,7 @@ const openPay = () => {
   if (!S.basket.length) { show(`<div class="sheet"><h2 id="dt">かごが、空です。</h2><p lang="en">Your basket is empty. That also comes to ¥0, but the receipt would be very short.</p><div class="ctl"><button class="btn go" data-x>${T('棚を見る', 'Back to the shelves')}</button><button class="btn" data-l>${T('買い物リスト', 'Shopping list')}</button></div></div>`, 'slim', '.btn'); $('[data-l]', dlg).onclick = () => openList(); return; }
   if (complete() && !S.done.includes(S.goal)) { S.done.push(S.goal); save(); }
   R = receipt();
-  show(`<div class="pay"><div class="paperbox" tabindex="0" role="region" aria-label="Receipt"><div class="paper"><div class="c"><h2 id="dt">コンビニクラウド</h2><p lang="en">Konbini Cloud, aisle one</p><p>${R.when}</p></div><hr>${R.items.map((x) => `<div class="it"><div class="rw"><span>${x.jp}</span><span>¥0</span></div><small lang="en">${x.by}</small><small lang="en"><b>Free:</b> ${x.limit[1]}</small><small lang="en"><b>${x.card ? '要カード Card:' : 'Card:'}</b> ${x.cardText[1]}</small></div>`).join('')}<div class="rw"><span>レジ袋 <span lang="en">Bag (imaginary)</span></span><span>¥0</span></div><hr><div class="rw tot"><span>合計</span><span>¥0</span></div><hr><p><b>この中身で、作れるもの</b><span class="e" lang="en">What this basket could build:</span></p><p lang="en"><b>${R.build}</b></p>${R.list ? `<p style="margin-top:8px"><span class="pill">リスト完了</span> <span lang="en">${R.list.en}</span></p>` : ''}<hr><p class="c e" lang="en">A pretend shop. Nothing was sold. Limits are as printed on the packaging, so check each service before you build.</p></div></div>
+  show(`<div class="pay"><div class="paperbox" tabindex="0" role="region" aria-label="Receipt"><div class="paper"><div class="c"><h2 id="dt">コンビニクラウド</h2><p lang="en">Konbini Cloud, aisle one</p><p>${R.when}</p></div><hr>${R.items.map((x) => `<div class="it"><div class="rw"><span>${x.jp}</span><span>¥0</span></div><small lang="en">${x.by}</small><small lang="en"><b>Free:</b> ${x.limit[1]}</small><small lang="en"><b>${x.card ? '要カード Card:' : 'Card:'}</b> ${x.cardText[1]}</small></div>`).join('')}<div class="rw"><span>レジ袋 <span lang="en">Bag (imaginary)</span></span><span>¥0</span></div><hr><div class="rw tot"><span>合計</span><span>¥0</span></div><hr><p><b>この中身で、作れるもの</b><span class="e" lang="en">What this basket could build:</span></p><p lang="en"><b>${R.build}</b></p>${R.list ? `<p style="margin-top:8px"><span class="pill">リスト完了</span> <span lang="en">${R.list.en}</span></p>` : ''}<hr><p class="c e" lang="en">A pretend shop. Nothing was sold. Limits come from the packaging and Cloudflare’s docs, so check each service before you build.</p></div></div>
 <div class="side"><p>${T('<b>ありがとうございました！</b>', R.list ? 'List complete. You came for nothing and got it.' : 'Your change is ¥0.')}</p><button class="btn go" data-save>${T('レシートを保存', 'Save receipt (PNG)')}</button><button class="btn" data-new>${T('次のお買い物', 'Empty basket, next list')}</button><button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button><div role="status" class="e saved"></div></div></div>`, 'till', '[data-save]');
   $('[data-save]', dlg).onclick = saveReceipt;
   $('[data-new]', dlg).onclick = () => { S.basket = []; const g = GOALS.find((x) => !S.done.includes(x.id)); if (g) S.goal = g.id; save(); refresh(); walk(0); openList(); };
@@ -561,7 +561,7 @@ const drawReceipt = async () => {
     R.items.forEach((x) => { text(x.jp, 26, { w: 900, r: '¥0' }); text(x.by, 20); text('Free: ' + x.limit[1], 20); text((x.card ? '要カード Card: ' : 'Card: ') + x.cardText[1], 20, { w: x.card ? 900 : 500, c: x.card ? '#a5142f' : I }); y += 14; });
     text('レジ袋 Bag (imaginary)', 22, { w: 900, r: '¥0' }); rule(); text('合計', 48, { f: D, w: 400, r: '¥0' }); rule();
     text('この中身で、作れるもの', 24, { w: 900 }); text('What this basket could build:', 20); text(R.build, 24, { w: 900 }); if (R.list) { y += 6; text('リスト完了: ' + R.list.en, 20, { w: 900, c: '#00674d' }); } rule();
-    text('A pretend shop. Nothing was sold. Limits are as printed on the packaging, so check each service before you build.', 18, { a: 'center' }); y += 14;
+    text('A pretend shop. Nothing was sold. Limits come from the packaging and Cloudflare’s docs, so check each service before you build.', 18, { a: 'center' }); y += 14;
     if (paint) { g.fillStyle = I; for (let x = 170, i = 0; x < w - 170; i++) { const b = 2 + (i * 7 % 5); g.fillRect(x, y, b, 54); x += b + 3 + (i * 5 % 4); } } return y + 54 + 56; };
   const h = pass(false, 0); c.width = w * 2; c.height = h * 2; g.scale(2, 2); pass(true, h); return c;
 };
