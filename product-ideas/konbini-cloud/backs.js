@@ -51,6 +51,51 @@ const BACKS = {
   how: ['工場は遠いから、仕入れはたまに。|Far away, so she restocks only now and then.', 'She keeps copies close by: サンパウロ, ロンドン, 東京, ムンバイ, シドニー.', 'A visitor gets theirs from the nearest one.', '工場まで 9,000km。おばちゃんまで、30歩。|Factory: 9,000 km. Auntie: 30 steps.'],
   more: ['転送／月 無料|data out to the internet', '＋1,000万リクエスト／月|10M requests, pay-as-you-go plan', '有効期限 ずっと|VALID THRU: ALWAYS'],
   fun: ['なぜか、どの街にもいる。|Somehow, in every town.', 'はい、いつもの。|Your usual, dear.', '一人じゃないの？|Wait, how many of you?'] },
+'06-anime-bento': {
+  what: '「そのお弁当、あなたの行？」|“Is that lunch in your row?” Each dish is a row in a table, and each row has an owner.',
+  how: ['Your lunches go in one shared table.', 'ポリシー：食べる人.id = おかず.owner_id|Policy: you see only your own dishes.', 'RLS有効|RLS on. RLS means row level security.', 'Reach for someone else’s dish and it stays hidden.'],
+  art: '<table><tr><th>id<th>おかず<th>持ち主<tr><td>1<td>鮭の塩焼き <span lang="en">salmon</span><td>あなた<tr><td>2<td>玉子焼き <span lang="en">omelette</span><td>あなた<tr><td>3<td>唐揚げ <span lang="en">chicken</span><td>あなた<tr><td>4<td>▒▒▒▒<td>閲覧不可 <span lang="en">hidden</span></table>',
+  warn: ['7日放置で一時停止|idle 7 days: paused'],
+  fun: ['行がちがう！|Not your row!', '4 閲覧不可|hidden'] },
+'03-bento': {
+  what: 'A regular lunch box that is really a table: one dish per row, and you may only eat your own.',
+  how: ['Your lunches go in one shared table.', 'ポリシー：食べる人.id = おかず.owner_id|eat only what you own', 'RLS 有効|RLS on. RLS means row level security.'],
+  art: '<table><tr><th>id<th>おかず<th>持ち主<tr><td>1<td>鮭の塩焼き <span lang="en">salmon</span><td>あなたの行 <span lang="en">your row</span><tr><td>2<td>玉子焼き <span lang="en">omelette</span><td>あなたの行<tr><td>3<td>唐揚げ <span lang="en">fried chicken</span><td>あなたの行<tr><td>4<td>▒▒▒▒▒<td>他の人の行（閲覧不可） <span lang="en">hidden</span></table>',
+  warn: ['7日間放置すると一時停止します|pauses after 7 idle days'],
+  fun: ['自分の行だけ、お召し上がりください。|Enjoy only your row.'] },
+'08b-build-ramen': {
+  what: 'Three-minute ramen that runs your checks: it tastes the soup before serving, and ships only when the test passes.',
+  how: ['GitHub Actions 特製 · on: お腹が空いたら|Pick what starts it. Here: when you get hungry.', 'お湯を注ぐ|checkout · 0:05', '麺をほぐす|install · 1:10', '味見する|test · 2:30', 'できあがり！|deploy · 3:00'],
+  fun: ['テスト、合格！|Test passed!', '赤くなったら、もう一杯！|Build turned red? Have another cup.', 'free-tier soy sauce', '三分ビルド：3:00|3-Minute Build'] },
+'07b-drop-onigiri': {
+  what: 'A rice ball that turns the folder you drop on it into a live website.',
+  how: ['Open app.netlify.com/drop', 'ここにドロップ！|drop your folder here', 'すぐ、にぎりたて。|out comes a live site: ✓ 公開！ your-onigiri.netlify.app'],
+  art: '<p>具だくさん。<span class="e" lang="en">There’s more inside than drag and drop.</span></p><ul><li>ひとくち試食<span class="e" lang="en">Deploy Previews: a taster link for every PR*</span></li><li>前の味に戻す<span class="e" lang="en">Instant rollback: back to an earlier deploy</span></li><li>注文票つき<span class="e" lang="en">Forms: collect replies, no backend</span></li><li>厨房おまかせ<span class="e" lang="en">Functions: server code, no server</span></li><li>自動で包装<span class="e" lang="en">Free HTTPS: certificate made for you</span></li><li>世界中へ配達<span class="e" lang="en">Global CDN: served close to visitors</span></li></ul>',
+  warn: ['*試食は Git 連携が必要|*Deploy Previews need a connected Git repo.', '*needs a connected Git repo'] },
+'26b-render-giant-cup': {
+  what: 'コードを注ぐだけ。|Just add code. A giant cup that turns your code into a running server.',
+  how: ['コードを注ぐ|git push your code', '待つ|wait', '給仕、参上|your server, live'],
+  art: '<pre>app.get(\'/\', "hi")</pre>',
+  more: ['Node味 · Python味 · Ruby味|Go味 · Rust味 · Docker味: six flavors and more'],
+  warn: ['15分ヒマだと、寝ます。|Naps after 15 quiet minutes.', '寝起き 約1分|Wakes in about 1 min.', '寝る前のことは、忘れます。|Files don’t survive a nap.'],
+  fun: ['…いらっしゃい、ませ…|W-welcome… in…', 'your code', '750 free hours a month · no card カード不要'] },
+'23b-eventbridge-scheduler-ekiben': {
+  what: 'A boxed-lunch train that leaves by the timetable. You write the times, and it starts your jobs.',
+  how: ['Write a time: once, or on repeat.', 'Choose where it goes, such as Lambda or SQS.', '発車ボタンは、誰も押しません。|Nobody presses the button.'],
+  art: '<table><tr><th>発車<br>Departs<th>種別<br>Type<th>行先<br>For<th>備考<br>Notes<tr><td>9:00<td>毎日 daily<td>Lambda<td>定刻 on time<tr><td>5分ごと<td>環状 every 5 min<td>SQS<td>まわり続けます round and round<tr><td>12/31 23:59<td>臨時 one time only<td>SNS<td>一度きりの運転 runs just once<tr><td>9:00 NY<td>現地時刻 New York time<td>Step Functions<td>夏時間も対応 handles DST<tr><td>15:00ごろ<td>ゆったり flexible<td>Lambda<td>15分以内に発車 within 15 min</table>',
+  more: ['14,000,000 回／月 無料|invocations a month', '毎月 改正|A NEW TIMETABLE MONTHLY'],
+  warn: ['届かなければ、もう一度走ります。|Not delivered? It runs again.', '使わなかった分は、くりこせません|unused trips do not roll over'],
+  fun: ['ご本人は、寝ていて大丈夫です。|You can stay in bed.'] },
+'15b-lambda-skewer': {
+  what: 'A lamb skewer stall with one grill per call. It stays cold when nobody calls.',
+  how: ['待機 ¥0|Waiting costs ¥0.', '1回呼ぶ|Call once and one grill lights.', '同時に3回呼ぶ → 3台で焼く|Call three times at once and three grills cook together.', '呼ばれるまで、寝てます。|It sleeps until called.'],
+  more: ['1,000,000 回／月 無料|requests a month', '＋400,000 GB秒／月 · 最長30分|plus GB-seconds; up to 30 minutes per run', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  fun: ['ハイッ、ラムだ！|Yes! Lamb! (was asleep)', 'ラムだ！串|Lamb-da Skewer: one grill per call, cold when nobody calls'] },
+'15e-lambda-counting-sheep': {
+  what: 'Counting sheep, backwards: every count wakes one more lamb.',
+  how: ['Count one (call your code once) and one lamb wakes.', '数えた分だけ、同時に起きる。|Every count wakes one, all at once.', '数えなければ ¥0|asleep costs nothing'],
+  more: ['1,000,000 匹（回）／月 無料|requests a month', '＋400,000 GB秒／月 · 最長30分|plus GB-seconds; up to 30 minutes per run', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  fun: ['羊が一串、羊が二串、羊が三串…|One sheep skewer, two sheep skewers, three…', '数えました？|Did you count me?'] },
 };
 
 /* One layout for every back. */
