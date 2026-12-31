@@ -97,8 +97,9 @@ dialog[open]{display:grid}
 .face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;pointer-events:none}
 .face .pk{height:auto;width:min(100%,calc((100dvh - 138px)*var(--w)/var(--hh)),760px);filter:none;margin:0;pointer-events:auto}.face.hang .pk{margin:0}
 .back{transform:rotateY(180deg)}
-.label{pointer-events:auto;background:#fff;border:7px solid var(--c);outline:4px solid var(--ink);border-radius:16px;width:min(100%,460px);max-height:100%;overflow:auto;padding:16px 18px;text-align:left;font-size:16px;line-height:1.4;font-weight:500}
-.label h2{font-size:25px}.label dl{margin:10px 0 0;border:3px solid var(--ink)}.label dl div{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:2px solid var(--ink)}.label dl div:first-child{border:0}.label dt{background:#e9f0ea;padding:7px 8px;font-weight:900;font-size:15px;border-right:2px solid var(--ink)}.label dd{margin:0;padding:7px 10px;font-weight:900}.label dd .e,.label dt .e{font-size:13.5px}.label .code{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;gap:12px}.label svg{height:46px;width:170px}
+.label{pointer-events:auto;background:color-mix(in srgb,var(--c) 9%,#fff);border:7px solid var(--c);outline:4px solid var(--ink);border-radius:16px;width:min(100%,460px);max-height:100%;overflow:auto;padding:16px 18px;text-align:left;font-size:16px;line-height:1.4;font-weight:500}
+.label h2{font-size:25px}.label dl{margin:10px 0 0;border:3px solid var(--ink)}.label dl div{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:2px solid var(--ink)}.label dl div:first-child{border:0}.label dt{background:color-mix(in srgb,var(--c) 22%,#fff);padding:7px 8px;font-weight:900;font-size:15px;border-right:2px solid var(--ink)}.label dd{margin:0;padding:7px 10px;font-weight:900;background:#fff}.label .e{font-size:14px}
+.label h3{font-size:16px;margin:14px 0 5px;border-bottom:3px solid var(--c)}.label ol,.label ul{margin:6px 0 0;padding-left:20px}.label li{margin-bottom:5px}.label .what{margin-top:8px}.label pre{margin:6px 0;padding:8px 10px;background:var(--ink);color:#fff;border-radius:8px;font:700 14px/1.45 Consolas,monospace;white-space:pre-wrap}.label table{width:100%;margin-top:8px;border-collapse:collapse;background:#fff;font-size:14px;text-align:center}.label th,.label td{border:2px solid var(--ink);padding:3px 2px;overflow-wrap:anywhere}.label dd li{font-weight:500;font-size:15px}.label .code{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;gap:12px}.label svg{height:46px;width:170px}
 .pill{display:inline-block;background:var(--ink);color:#ffd76a;border-radius:6px;padding:0 9px}.pill.no{background:#d8f3ea;color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px 18px}.acts .btn{box-shadow:0 4px 0 #000}
 .paper{background:#fff;padding:22px 20px}.pay{background:#00a37a;border:6px solid var(--ink);border-radius:20px;margin:auto;width:min(620px,calc(100vw - 16px));max-height:calc(100dvh - 24px);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}.scroll{overflow:auto;padding:18px}.paper h2,.paper .c{text-align:center}.paper hr{border:0;border-top:3px dashed var(--ink);margin:12px 0}.paper li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:14px}.paper ul{list-style:none;margin:0;padding:0}.paper li img{width:52px;height:auto;border:2px solid var(--ink);border-radius:4px}.paper li button{min-height:44px;border:3px solid var(--ink);border-radius:9px;background:#fff;padding:2px 9px;font-size:14px}.paper .made{margin:6px 0 10px}.paper .tot{display:flex;justify-content:space-between;font:400 32px/1.2 'Dela Gothic One'}
@@ -123,6 +124,7 @@ dialog[open]{display:grid}
 <div class="bar"><div class="cart" id="cart"><button class="open" id="open"></button><div class="roll"><svg id="back" aria-hidden="true"></svg><div class="thumbs" id="thumbs"></div><svg id="front" aria-hidden="true"></svg><span class="n" id="n"></span><span class="sign in" aria-hidden="true">ここへ！<span class="e" lang="en">Drop it here</span></span><span class="sign out" aria-hidden="true">外で放すと棚へ<span class="e" lang="en">Drop outside: put back</span></span></div></div><button class="what" id="what"></button><button class="btn red pays">レジへ<span class="e" lang="en">Checkout</span></button></div>
 <p class="sr" id="say" role="status" lang="en"></p>
 <dialog id="dlg" aria-label="In your hand"></dialog>
+<script src="backs.js"></script>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 /* Services: [name, what jp, what en, free jp, free en, card (1 yes, 0 no, null = pack doesn't say), card note, small print].
@@ -205,7 +207,7 @@ const SHOP = [
 const ALL = Object.fromEntries(SHOP.flatMap((f) => f.rows.flat()).map((p) => [p.b, p]));
 const T = (jp, en) => `${jp}<span class="e" lang="en">${en}</span>`;
 const vars = (p) => `--w:${p.w};--hh:${p.hh};--h:${p.h};--c:${p.c}`;
-const pack = (p, alt = '', lazy = 1) => `<span class="pk" style="${vars(p)}"><img src="previews/${p.b}.png" alt="${alt}"${lazy ? ' loading="lazy"' : ''} width="${p.w}" height="${p.hh}" draggable="false"></span>`;
+const pack = (p, alt = '', lazy = 1) => `<span class="pk" style="${vars(p)}"><img src="previews/front/${p.b}.png" onerror="this.onerror=null;this.src='previews/${p.b}.png'" alt="${alt}"${lazy ? ' loading="lazy"' : ''} width="${p.w}" height="${p.hh}" draggable="false"></span>`;
 
 const KEY = 'konbini-cloud-store-b';
 let cart = [];
@@ -283,7 +285,7 @@ function sync() {
   const it = built(), n = cart.length; nth = 0;
   $$('.cell').forEach((c) => c.classList.toggle('took', cart.includes(c.dataset.b)));
   $('#n').innerHTML = T(`${n}点`, `${n} in cart`); $('#n').hidden = !n;
-  $('#thumbs').innerHTML = cart.map((b) => `<img src="previews/${b}.png" alt="${ALL[b].en}" data-b="${b}" draggable="false">`).join(''); stand();
+  $('#thumbs').innerHTML = cart.map((b) => `<img src="previews/front/${b}.png" onerror="this.onerror=null;this.src='previews/${b}.png'" alt="${ALL[b].en}" data-b="${b}" draggable="false">`).join(''); stand();
   $('#open').setAttribute('aria-label', `Cart, ${n} pack${n === 1 ? '' : 's'}. See what’s inside.`);
   $('#what').innerHTML = `<span><span class="jp">${it.jp}</span><span class="en" lang="en">${n ? it.en : matchMedia('(pointer:coarse)').matches ? 'Hold a pack, then drag it in' : it.en}</span>${it.term ? `<span class="term">${it.term[0]} <span lang="en">${it.term[1]}</span></span>` : ''}</span>${n && it.next[0] ? `<span class="maybe">${T(`${KINDS[it.next[0].k][0]}も？`, `${kindName(it.next[0].k)} too?`)}</span>` : ''}`;
   save();
@@ -312,7 +314,7 @@ function panel() {
     ${it.twice.length ? `<p>${T(`同じ役目がいくつか：${it.twice.map(([k, n]) => `${KINDS[k][0]}${n}つ`).join('、')}。ひとつで足りることが多い。`, `More than one doing the same job: ${it.twice.map(([k, n]) => `${kindName(k)} (${n})`).join(', ')}. One is usually enough.`)}</p>` : ''}
     ${cart.length ? `<p class="fineprint">${T('だいたいの形です。決めるのは、コードの書き方。', 'A likely shape, not proof. How you write the code decides.')}</p>` : ''}</div>
     <div class="ask1">${askHtml()}</div>
-    ${cart.length ? `<div class="paper"><ul>${cart.map((b) => { const p = ALL[b]; return `<li><img src="previews/${b}.png" alt=""><div><b>${p.jp}</b><span class="e" lang="en"><b>${S[p.s][0]}</b><br>${KINDS[KIND[p.s]][1]}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'Put back')}</button></li>`; }).join('')}</ul></div>` : ''}</div>
+    ${cart.length ? `<div class="paper"><ul>${cart.map((b) => { const p = ALL[b]; return `<li><img src="previews/front/${b}.png" onerror="this.onerror=null;this.src='previews/${b}.png'" alt=""><div><b>${p.jp}</b><span class="e" lang="en"><b>${S[p.s][0]}</b><br>${KINDS[KIND[p.s]][1]}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'Put back')}</button></li>`; }).join('')}</ul></div>` : ''}</div>
     <div class="acts">${cart.length ? `<button class="btn red" data-till>${T('レジへ', 'Checkout')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
   $('[data-x]', dlg).onclick = () => dlg.close(); const t = $('[data-till]', dlg); if (t) t.onclick = till;
   $$('[data-b]', dlg).forEach((x, i) => x.onclick = () => { change(x.dataset.b, false); panel(); const l = $$('[data-b]', dlg); (l[Math.min(i, l.length - 1)] || $('[data-x]', dlg)).focus(); });
@@ -371,11 +373,11 @@ const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 function bars(s) { let x = 0, h = 7, o = ''; for (let i = 0; x < 164; i++) { h = (h * 31 + s.charCodeAt(i % s.length)) % 997; const w = 1 + h % 4; if (i % 2 === 0) o += `<path d="M${x + w / 2} 0V46" stroke="#17272f" stroke-width="${w}"/>`; x += w + 1; } return `<svg viewBox="0 0 170 46" aria-hidden="true">${o}</svg>`; }
 const cardHtml = (s) => s[5] ? `<span class="pill">要カード</span><span class="e" lang="en">Card needed. ${s[6]}</span>` : s[5] === 0 ? '<span class="pill no">カード不要</span><span class="e" lang="en">No card needed.</span>' : `記載なし<span class="e" lang="en">${s[6] || 'The pack doesn’t say.'}</span>`;
 function hold(b) {
-  const p = ALL[b], s = S[p.s], in_ = cart.includes(b); let turned = false;
+  const p = ALL[b], s = S[p.s], in_ = cart.includes(b), back = BACKS[b] || { how: [], what: s[2] }; let turned = false;
   dlg.setAttribute('aria-label', `${p.en}, in your hand`);
   dlg.innerHTML = `<div class="hand"><div class="air"><div class="flip"><div class="face ${p.k}">${pack(p, `${p.en}: the front of the pack`, 0)}</div>
-    <div class="face back" inert><div class="label" tabindex="0" style="--c:${p.c}"><h2>${p.jp}</h2><p><b lang="en">${p.en}</b></p><dl>
-    <div><dt>${T('種類', 'kind')}</dt><dd class="kd">${icon(KIND[p.s], 46)}<span>${T(KINDS[KIND[p.s]][0], KINDS[KIND[p.s]][1])}</span></dd></div><div><dt>${T('名称', 'service')}</dt><dd lang="en">${s[0]}</dd></div><div><dt>${T('用途', 'what it does')}</dt><dd>${T(s[1], s[2])}</dd></div><div><dt>${T('内容量', 'free amount')}</dt><dd>${T(s[3], s[4])}</dd></div><div><dt>${T('カード', 'card')}</dt><dd>${cardHtml(s)}</dd></div><div><dt>${T('注意', 'small print')}</dt><dd><span class="e" lang="en">${s[7]}</span></dd></div></dl>
+    <div class="face back" inert><div class="label" tabindex="0" style="--c:${p.c}"><h2>${p.jp}</h2><p><b lang="en">${p.en}</b></p>${backTop(back)}<dl>
+    <div><dt>${T('種類', 'kind')}</dt><dd class="kd">${icon(KIND[p.s], 46)}<span>${T(KINDS[KIND[p.s]][0], KINDS[KIND[p.s]][1])}</span></dd></div><div><dt>${T('名称', 'service')}</dt><dd lang="en">${s[0]}</dd></div><div><dt>${T('用途', 'what it does')}</dt><dd>${T(s[1], s[2])}</dd></div><div><dt>${T('内容量', 'free amount')}</dt><dd>${T(s[3], s[4])}${backMore(back)}</dd></div><div><dt>${T('カード', 'card')}</dt><dd>${cardHtml(s)}</dd></div><div><dt>${T('注意', 'small print')}</dt><dd><span class="e" lang="en">${s[7]}</span></dd></div></dl>${backEnd(back)}
     <div class="code">${bars(p.b)}<a href="boards/${p.b}.html" target="_blank" rel="noopener" lang="en"><b>Open the packaging</b></a></div></div></div></div></div>
     <div class="acts"><button class="btn" data-turn></button><button class="btn go" data-take>${in_ ? T('棚に戻す', 'Take out of basket') : T('かごに入れる', 'Put in basket')}</button><button class="btn" data-x>${T('とじる', 'Close')}</button></div></div>`;
   const air = $('.air', dlg), flip = $('.flip', dlg), tb = $('[data-turn]', dlg), faces = $$('.face', dlg);
@@ -422,7 +424,7 @@ const sum = () => { const need = [...new Set(cart.filter((b) => S[ALL[b].s][5]).
 const madeEn = () => { const { en, term } = built(); return `You built: ${en}${term ? ` (${term[1]})` : ''}.`; };
 function till() {
   dlg.setAttribute('aria-label', 'Receipt');
-  dlg.innerHTML = `<div class="pay"><div class="scroll" tabindex="0" aria-label="Receipt"><div class="paper"><h2>コンビニクラウド</h2><p class="c" lang="en">Konbini Cloud, the whole shop</p><hr><ul>${cart.map((b) => { const p = ALL[b], s = S[p.s]; return `<li><img src="previews/${b}.png" alt=""><div><b>${p.jp}　¥0</b><span class="e" lang="en"><b>${s[0]}</b><br>${s[4]}<br>${cardLine(s)}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'put back')}</button></li>`; }).join('') || `<li style="display:block;text-align:center"><b>${T('何も入ってません。', 'There’s nothing in here yet.')}</b></li>`}</ul><hr><div class="tot"><span>合計</span><span>¥0</span></div>${cart.length ? `<p class="made"><b>${T(`できたもの：${built().jp}`, madeEn())}</b></p>` : ''}<p lang="en"><b>${sum()}</b></p></div></div>
+  dlg.innerHTML = `<div class="pay"><div class="scroll" tabindex="0" aria-label="Receipt"><div class="paper"><h2>コンビニクラウド</h2><p class="c" lang="en">Konbini Cloud, the whole shop</p><hr><ul>${cart.map((b) => { const p = ALL[b], s = S[p.s]; return `<li><img src="previews/front/${b}.png" onerror="this.onerror=null;this.src='previews/${b}.png'" alt=""><div><b>${p.jp}　¥0</b><span class="e" lang="en"><b>${s[0]}</b><br>${s[4]}<br>${cardLine(s)}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'put back')}</button></li>`; }).join('') || `<li style="display:block;text-align:center"><b>${T('何も入ってません。', 'There’s nothing in here yet.')}</b></li>`}</ul><hr><div class="tot"><span>合計</span><span>¥0</span></div>${cart.length ? `<p class="made"><b>${T(`できたもの：${built().jp}`, madeEn())}</b></p>` : ''}<p lang="en"><b>${sum()}</b></p></div></div>
   <div class="acts">${cart.length ? `<button class="btn go" data-save>${T('レシートを保存', 'Save receipt (PNG)')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
   $$('[data-b]', dlg).forEach((x) => x.onclick = () => { change(x.dataset.b, false); till(); $('[data-x]', dlg).focus(); });
   $('[data-x]', dlg).onclick = () => dlg.close(); const sv = $('[data-save]', dlg); if (sv) sv.onclick = () => png();

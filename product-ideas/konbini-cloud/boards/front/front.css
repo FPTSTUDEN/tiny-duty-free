@@ -1,0 +1,7 @@
+/* Shared look for the simple shelf fronts: one short line, and the free amount on card packs. */
+.ln{box-sizing:border-box;line-height:1.2;text-align:center;font-weight:900;left:0;right:0;padding:8px 6px}
+.ln span{display:block;font-weight:700}
+.foot .cardrow{top:0;height:132px;gap:14px;left:24px;right:12px}
+.foot .chip{width:56px;height:43px}
+.foot .u{font-size:32px;line-height:1.15;white-space:nowrap}
+.foot .u span{display:block;font-weight:700}
