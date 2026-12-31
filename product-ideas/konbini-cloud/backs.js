@@ -131,6 +131,46 @@ const BACKS = {
   art: '<ul><li>毎朝9時<span class="e" lang="en">every day at 9:00</span></li><li>5分ごと（丁番が限界）<span class="e" lang="en">every 5 min (poor hinges)</span></li><li>大晦日 23:59、1回だけ<span class="e" lang="en">one time only</span></li><li>9時は、その街の9時<span class="e" lang="en">9:00 in Tokyo, 9:00 in New York</span></li><li>だいたい15分以内に<span class="e" lang="en">within 15 minutes, roughly</span></li><li>留守なら、また来ます<span class="e" lang="en">no answer? It tries again</span></li></ul>',
   more: ['14,000,000 回／月 無料|invocations a month', '毎月 新しい暦|A NEW CALENDAR MONTHLY'],
   warn: ['使わなかった分は、くりこせません|unused doors do not roll over'] },
+'08d-runner-warmer': {
+  what: 'テストを回した熱で、ぽかぽか。|Single-Use Runner Warmer: heated by running your tests.',
+  how: ['push|10℃: you press it.', 'build|38℃: warming up.', 'test|52℃, toasty. テスト中…あと3分！ Running tests… 3 minutes left!', '処分|さよなら: runner removed.'],
+  more: ['runs-on: ubuntu-slim'],
+  warn: ['持続：最大15分。次の job は新しい一個。|Lasts up to 15 minutes. Every job gets a new one.'],
+  fun: ['1個 = 1 job', '使い捨てランナーカイロ|Single-Use Runner Warmer'] },
+'13d-gemini-five-ink-pen': {
+  what: '文字も写真も声も動画も、まとめて聞けるAI。|A five-color pen: one AI that takes five kinds of input.',
+  how: ['Give it 文字 (text), 写真 (a photo), 声 (voice), 動画 (video) or 書類 (a file).', '全部押しても、詰まらない。|Push them all. It won’t jam.', 'どれか一色でも、書けます。|One color at a time works too.'],
+  art: '<p>これ、作れる？<span class="e" lang="en">With a note: みそ汁, いりこ 5匹 (miso soup, five dried sardines).</span></p><p>AIの答え<span class="e" lang="en">underlines show which input each part came from</span></p><p>作れます！ <u>豆腐とねぎ</u>に、<u>いりこ5匹</u>。<u>弱火で</u>、<u>混ぜすぎない</u>。<span class="e" lang="en">“You can! Tofu and green onion, five dried sardines, low heat, and don’t over-stir.”</span></p>',
+  warn: ['無料分の入力は製品改善に使われます*|*not in EEA, UK, CH'],
+  fun: ['無料枠あり・カード不要|Free tier, no card'] },
+'29b-sentry-push-it-back': {
+  what: 'エラーの痛いところに、ぴたっ。|It hurts right here, doesn’t it? Plasters that find the bug.',
+  how: ['Your app breaks while someone is using it.', 'Sentry collects the stack trace and points to the line: 42行目, cart.js : line 42.', '見つけたら、メールします。|Emails you when it finds one.'],
+  art: '<pre>38  function total(cart) {\n39    let sum = 0\n40    for (const item\n41        of cart.items) {\n42      sum += item    ← null? undefined\n43    }\n44    return sum\n45  }</pre><p>診断書<span class="e" lang="en">the stack trace</span></p><pre>app.js:7\ncheckout.js:18\ncart.js:42\nTypeError</pre>',
+  more: ['月5,000エラー、無料。|5,000 errors a month, free', 'おひとり様用 カード不要|one user, no card'],
+  warn: ['同じ痛みは、ひとつのカルテに。|Same error again? One chart, not fifty.'],
+  fun: ['なんか、動かない…|It’s just… not working…', 'ぎゅっ'] },
+'19b-cognito-face-pass': {
+  what: '一回貼ったら、どの扉も顔パス。|A sheet mask. Put it on once. Every door knows you.',
+  how: ['メール、SNS、会社。どれを貼っても同じ人。|Email, social or work: pick any, still you.', 'Walk through the アプリ (App) door, then the API door.', '二枚で二段階|two-factor: a second mask.'],
+  more: ['10,000 人／月 無料|monthly active users', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  warn: ['1時間で乾く|The token dries out after 1 hour.', '美容液で復活|A refresh token brings it back, for 30 days.', 'token: 1 hour · refresh: 30 days', '会社ログインは50人まで · SMSは別料金|50 users via SAML/OIDC. Lite and Essentials. SMS is extra.'],
+  fun: ['あ、どうも〜|Oh, hello.', 'どうぞ、どうぞ。|After you.'] },
+'11b-r2-free-exit-lockers': {
+  what: 'ファイルを預ける。出すときは、タダ。|Keep your files here. Taking them out is free.',
+  how: ['ファイル預かり所|leave your files here: 写真, 音声, 控え, ログ, 配布物, 素材, 書類, 動画.', 'Take them out by the 出口 (exit): いくら出しても ¥0, however much you take.', 'よくある出口|The usual exit: 出すたび、お会計。 ¥¥¥ pay per exit.'],
+  more: ['10GBまで ¥0|Standard storage a month', '＋書き込み100万回 · 読み出し1,000万回／月|about 1M writes and 10M reads a month', '転送料 いつも¥0|EGRESS: ALWAYS FREE'],
+  warn: ['転送料はタダ。数えるのは回数だけ。|Only reads are counted.'] },
+'17b-sns-party-popper': {
+  what: '一人ずつ言うの、めんどくさい。|Fan-Out Popper: why tell everyone one at a time?',
+  how: ['聞いて聞いてー！|Everyone, listen!', 'Pull the string once: publish one message.', 'Every subscriber gets it: Lambda runs code, SQS waits in line, HTTP/S, メール.'],
+  more: ['1,000,000 回／月 無料|publishes', 'HTTP/S 10万件／月', 'メール 1,000通／月', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  warn: ['超えた分は、請求。|Past the free amount, you are billed.', 'SMSは別料金|SMS billed separately'] },
+'17c-sns-party-popper': {
+  what: '一人ずつ言うの、めんどくさい。|The party size: why tell everyone one at a time?',
+  how: ['聞いて聞いてー！|Everyone, listen!', 'One pull sends the same news, できた！, to everyone subscribed.', 'Lambda 起きた！|awake!', 'SQS 並んどくね|I’ll queue', 'HTTP/S 届いたよ|got it', 'メール 読んだ〜|read it'],
+  more: ['1,000,000 回／月 無料|publishes a month', 'HTTP/S 10万件 · メール 1,000通／月 · SMSは別料金|free deliveries a month; SMS costs extra', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  fun: ['Fan-Out Popper: why tell everyone one at a time?'] },
 };
 
 /* One layout for every back. */
