@@ -171,6 +171,36 @@ const BACKS = {
   how: ['聞いて聞いてー！|Everyone, listen!', 'One pull sends the same news, できた！, to everyone subscribed.', 'Lambda 起きた！|awake!', 'SQS 並んどくね|I’ll queue', 'HTTP/S 届いたよ|got it', 'メール 読んだ〜|read it'],
   more: ['1,000,000 回／月 無料|publishes a month', 'HTTP/S 10万件 · メール 1,000通／月 · SMSは別料金|free deliveries a month; SMS costs extra', '有効期限 ずっと|VALID THRU: ALWAYS'],
   fun: ['Fan-Out Popper: why tell everyone one at a time?'] },
+'31b-mongodb-junk-bag': {
+  what: '項目がバラバラでも、探せるデータベース。|A junk-parts bag as a database: every record can have different fields.',
+  how: ['1袋＝データ1件。|One pouch is one record.', '項目は、袋ごとに自由。|Each has whatever fields it needs.', '端が2つあるのは？|Which has 2 ends? parts.find({ ends: 2 })', '→ 1件、見つかりました。|1 record found', '項目は、あとから足してOK|add fields any time'],
+  art: '<p>コレクション「parts」<span class="e" lang="en">one collection, 6 records</span></p><pre>_id: 1  name: "ファン", rpm: 1200\n_id: 2  label: "卒論", year: 1998, sad: true\n_id: 3  buttons: 4\n_id: 4  type: "真空管", glows: true\n_id: 5  length: "3m", ends: 2, color: "橙"\n_id: 6  ???: "動くかも"</pre>',
+  more: ['データベース 512MB|half a GB', '512MB、ずっと無料。|512 MB, free forever. One free cluster per project.'],
+  fun: ['満タン', 'カード不要|no card'] },
+'32b-convex-everyones-remote': {
+  what: '関数をひとつ呼べば、全員の画面が変わる。|Backend functions for your app. Call one, and everyone’s screen updates.',
+  how: ['ボタン＝あなたの関数|each button is a function you wrote', 'ピッ！|click: you call one.', '更新、押してないのに。|Nobody hit refresh: every screen already shows GOAL!! 3 - 2.'],
+  art: '<ul><li>addGoal()<span class="e">1点入れる</span></li><li>sendCheer()<span class="e">応援する</span></li><li>startGame()<span class="e">試合を始める</span></li><li>undoGoal()<span class="e">やっぱりなし</span></li></ul>',
+  more: ['関数、月100万回無料。|1 million function calls a month, free', 'データベース 0.5GBつき|0.5 GB database included'],
+  fun: ['おおーっ！|Ooooh!'] },
+'27b-firebase-far-away-tap': {
+  what: 'どこにいても、肩をトントン。|A tap on the shoulder, from anywhere.',
+  how: ['Your server sends a message.', 'A very long magic hand reaches over sea and mountains: トン、トン.', 'スマホにも、ブラウザにも。|Android, iPhone and web.', '一人だけでも、みんなまとめても。|One person, or everyone following a topic.'],
+  more: ['送信無料・カード不要|Free to send, no card', '¥0'],
+  warn: ['寝てても、待ちます。最長4週間。|Device offline? It waits up to four weeks by default, then taps.'],
+  fun: ['おにぎり、落としますよ。|You’re about to drop your rice ball.', 'え？|Oh?'] },
+'33b-oracle-armed-pc': {
+  what: 'Armのサーバーを、まるごと1台。|A PC with arms: a whole Arm server of your own, in the cloud.',
+  how: ['Sign up and pass an ID check.', 'Log in: $ ssh あなた@雲', 'You get a 仮想マシン: a virtual machine, all yours.', '箱は空です。本体は雲の上。|The box is empty. The machine is in the cloud.'],
+  art: '<table><tr><th>CPU<td>Arm 2コア<br><span lang="en">2 Arm cores</span> (コア1, コア2)<tr><th>メモリ<td>12GB <span lang="en">memory</span><br>1GB × 12枚！<tr><th>本体<td>仮想マシン<br><span lang="en">a virtual machine, all yours</span></table>',
+  more: ['2コア+12GB 無料|Arm cores + memory', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  warn: ['カードは本人確認だけ。有料に変えるまで、請求なし。|ID check only. No charge unless you upgrade.', '7日さぼると、回収されるかも。|Idle for 7 days? It may be taken back.'],
+  fun: ['サボるな！|No slacking!'] },
+'25b-cloud-run-microwave-wall': {
+  what: 'どんな容器でも、そのままどうぞ。|Shall I heat it up? Any container is fine.',
+  how: ['Hand over your container: Java, Node, Go, Python, なんでも (anything).', '並んだ分だけ、動きます。|As many run as the queue needs.', 'The other microwaves sleep: z z z.', 'お客ゼロなら、0台。最初の人は少し待つ。|No one? All off. The first one waits a bit.'],
+  more: ['2,000,000 回／月 無料|requests a month', '＋18万 vCPU秒 · 36万 GiB秒|180,000 vCPU-s and 360,000 GiB-s, request-based billing', '毎月リセット|RESETS MONTHLY'],
+  fun: ['いらっしゃいませ！|Next, please!'] },
 };
 
 /* One layout for every back. */

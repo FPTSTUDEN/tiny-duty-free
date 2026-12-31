@@ -207,7 +207,7 @@ const SHOP = [
 const ALL = Object.fromEntries(SHOP.flatMap((f) => f.rows.flat()).map((p) => [p.b, p]));
 const T = (jp, en) => `${jp}<span class="e" lang="en">${en}</span>`;
 const vars = (p) => `--w:${p.w};--hh:${p.hh};--h:${p.h};--c:${p.c}`;
-const pack = (p, alt = '', lazy = 1) => `<span class="pk" style="${vars(p)}"><img src="previews/front/${p.b}.png" onerror="this.onerror=null;this.src='previews/${p.b}.png'" alt="${alt}"${lazy ? ' loading="lazy"' : ''} width="${p.w}" height="${p.hh}" draggable="false"></span>`;
+const pack = (p, alt = '', lazy = 1) => `<span class="pk" style="${vars(p)}"><img src="previews/front/${p.b}.png" alt="${alt}"${lazy ? ' loading="lazy"' : ''} width="${p.w}" height="${p.hh}" draggable="false"></span>`;
 
 const KEY = 'konbini-cloud-store-b';
 let cart = [];
@@ -285,7 +285,7 @@ function sync() {
   const it = built(), n = cart.length; nth = 0;
   $$('.cell').forEach((c) => c.classList.toggle('took', cart.includes(c.dataset.b)));
   $('#n').innerHTML = T(`${n}点`, `${n} in cart`); $('#n').hidden = !n;
-  $('#thumbs').innerHTML = cart.map((b) => `<img src="previews/front/${b}.png" onerror="this.onerror=null;this.src='previews/${b}.png'" alt="${ALL[b].en}" data-b="${b}" draggable="false">`).join(''); stand();
+  $('#thumbs').innerHTML = cart.map((b) => `<img src="previews/front/${b}.png" alt="${ALL[b].en}" data-b="${b}" draggable="false">`).join(''); stand();
   $('#open').setAttribute('aria-label', `Cart, ${n} pack${n === 1 ? '' : 's'}. See what’s inside.`);
   $('#what').innerHTML = `<span><span class="jp">${it.jp}</span><span class="en" lang="en">${n ? it.en : matchMedia('(pointer:coarse)').matches ? 'Hold a pack, then drag it in' : it.en}</span>${it.term ? `<span class="term">${it.term[0]} <span lang="en">${it.term[1]}</span></span>` : ''}</span>${n && it.next[0] ? `<span class="maybe">${T(`${KINDS[it.next[0].k][0]}も？`, `${kindName(it.next[0].k)} too?`)}</span>` : ''}`;
   save();
@@ -314,7 +314,7 @@ function panel() {
     ${it.twice.length ? `<p>${T(`同じ役目がいくつか：${it.twice.map(([k, n]) => `${KINDS[k][0]}${n}つ`).join('、')}。ひとつで足りることが多い。`, `More than one doing the same job: ${it.twice.map(([k, n]) => `${kindName(k)} (${n})`).join(', ')}. One is usually enough.`)}</p>` : ''}
     ${cart.length ? `<p class="fineprint">${T('だいたいの形です。決めるのは、コードの書き方。', 'A likely shape, not proof. How you write the code decides.')}</p>` : ''}</div>
     <div class="ask1">${askHtml()}</div>
-    ${cart.length ? `<div class="paper"><ul>${cart.map((b) => { const p = ALL[b]; return `<li><img src="previews/front/${b}.png" onerror="this.onerror=null;this.src='previews/${b}.png'" alt=""><div><b>${p.jp}</b><span class="e" lang="en"><b>${S[p.s][0]}</b><br>${KINDS[KIND[p.s]][1]}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'Put back')}</button></li>`; }).join('')}</ul></div>` : ''}</div>
+    ${cart.length ? `<div class="paper"><ul>${cart.map((b) => { const p = ALL[b]; return `<li><img src="previews/front/${b}.png" alt=""><div><b>${p.jp}</b><span class="e" lang="en"><b>${S[p.s][0]}</b><br>${KINDS[KIND[p.s]][1]}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'Put back')}</button></li>`; }).join('')}</ul></div>` : ''}</div>
     <div class="acts">${cart.length ? `<button class="btn red" data-till>${T('レジへ', 'Checkout')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
   $('[data-x]', dlg).onclick = () => dlg.close(); const t = $('[data-till]', dlg); if (t) t.onclick = till;
   $$('[data-b]', dlg).forEach((x, i) => x.onclick = () => { change(x.dataset.b, false); panel(); const l = $$('[data-b]', dlg); (l[Math.min(i, l.length - 1)] || $('[data-x]', dlg)).focus(); });
@@ -373,7 +373,7 @@ const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 function bars(s) { let x = 0, h = 7, o = ''; for (let i = 0; x < 164; i++) { h = (h * 31 + s.charCodeAt(i % s.length)) % 997; const w = 1 + h % 4; if (i % 2 === 0) o += `<path d="M${x + w / 2} 0V46" stroke="#17272f" stroke-width="${w}"/>`; x += w + 1; } return `<svg viewBox="0 0 170 46" aria-hidden="true">${o}</svg>`; }
 const cardHtml = (s) => s[5] ? `<span class="pill">要カード</span><span class="e" lang="en">Card needed. ${s[6]}</span>` : s[5] === 0 ? '<span class="pill no">カード不要</span><span class="e" lang="en">No card needed.</span>' : `記載なし<span class="e" lang="en">${s[6] || 'The pack doesn’t say.'}</span>`;
 function hold(b) {
-  const p = ALL[b], s = S[p.s], in_ = cart.includes(b), back = BACKS[b] || { how: [], what: s[2] }; let turned = false;
+  const p = ALL[b], s = S[p.s], in_ = cart.includes(b), back = BACKS[b]; let turned = false;
   dlg.setAttribute('aria-label', `${p.en}, in your hand`);
   dlg.innerHTML = `<div class="hand"><div class="air"><div class="flip"><div class="face ${p.k}">${pack(p, `${p.en}: the front of the pack`, 0)}</div>
     <div class="face back" inert><div class="label" tabindex="0" style="--c:${p.c}"><h2>${p.jp}</h2><p><b lang="en">${p.en}</b></p>${backTop(back)}<dl>
@@ -424,7 +424,7 @@ const sum = () => { const need = [...new Set(cart.filter((b) => S[ALL[b].s][5]).
 const madeEn = () => { const { en, term } = built(); return `You built: ${en}${term ? ` (${term[1]})` : ''}.`; };
 function till() {
   dlg.setAttribute('aria-label', 'Receipt');
-  dlg.innerHTML = `<div class="pay"><div class="scroll" tabindex="0" aria-label="Receipt"><div class="paper"><h2>コンビニクラウド</h2><p class="c" lang="en">Konbini Cloud, the whole shop</p><hr><ul>${cart.map((b) => { const p = ALL[b], s = S[p.s]; return `<li><img src="previews/front/${b}.png" onerror="this.onerror=null;this.src='previews/${b}.png'" alt=""><div><b>${p.jp}　¥0</b><span class="e" lang="en"><b>${s[0]}</b><br>${s[4]}<br>${cardLine(s)}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'put back')}</button></li>`; }).join('') || `<li style="display:block;text-align:center"><b>${T('何も入ってません。', 'There’s nothing in here yet.')}</b></li>`}</ul><hr><div class="tot"><span>合計</span><span>¥0</span></div>${cart.length ? `<p class="made"><b>${T(`できたもの：${built().jp}`, madeEn())}</b></p>` : ''}<p lang="en"><b>${sum()}</b></p></div></div>
+  dlg.innerHTML = `<div class="pay"><div class="scroll" tabindex="0" aria-label="Receipt"><div class="paper"><h2>コンビニクラウド</h2><p class="c" lang="en">Konbini Cloud, the whole shop</p><hr><ul>${cart.map((b) => { const p = ALL[b], s = S[p.s]; return `<li><img src="previews/front/${b}.png" alt=""><div><b>${p.jp}　¥0</b><span class="e" lang="en"><b>${s[0]}</b><br>${s[4]}<br>${cardLine(s)}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'put back')}</button></li>`; }).join('') || `<li style="display:block;text-align:center"><b>${T('何も入ってません。', 'There’s nothing in here yet.')}</b></li>`}</ul><hr><div class="tot"><span>合計</span><span>¥0</span></div>${cart.length ? `<p class="made"><b>${T(`できたもの：${built().jp}`, madeEn())}</b></p>` : ''}<p lang="en"><b>${sum()}</b></p></div></div>
   <div class="acts">${cart.length ? `<button class="btn go" data-save>${T('レシートを保存', 'Save receipt (PNG)')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
   $$('[data-b]', dlg).forEach((x) => x.onclick = () => { change(x.dataset.b, false); till(); $('[data-x]', dlg).focus(); });
   $('[data-x]', dlg).onclick = () => dlg.close(); const sv = $('[data-save]', dlg); if (sv) sv.onclick = () => png();
