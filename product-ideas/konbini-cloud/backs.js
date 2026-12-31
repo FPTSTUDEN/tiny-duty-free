@@ -96,6 +96,41 @@ const BACKS = {
   how: ['Count one (call your code once) and one lamb wakes.', '数えた分だけ、同時に起きる。|Every count wakes one, all at once.', '数えなければ ¥0|asleep costs nothing'],
   more: ['1,000,000 匹（回）／月 無料|requests a month', '＋400,000 GB秒／月 · 最長30分|plus GB-seconds; up to 30 minutes per run', '有効期限 ずっと|VALID THRU: ALWAYS'],
   fun: ['羊が一串、羊が二串、羊が三串…|One sheep skewer, two sheep skewers, three…', '数えました？|Did you count me?'] },
+'04-anime-chocolate': {
+  what: '誰にも頼まれてないけど、作った。|Nobody asked. I made it anyway. Chocolate for your own side project.',
+  how: ['push ✓|Push your project.', 'build ✓|It gets built.', 'preview ✓|You get a preview.', '公開！見て見て！|look what I made'],
+  more: ['Hobby edition'],
+  warn: ['非商用・¥0|non-commercial'],
+  fun: ['あと1個で完成！|One more button!', 'はい、次！|Next one!', '作りたかった夜の記録|nights I felt like making', '今夜で3日連続|3-day streak', '深夜のいちご味|midnight strawberry'] },
+'01-chocolate': {
+  what: 'A bitter bar for a personal project. Each square of chocolate is a day on your commit graph.',
+  how: ['Make something.', 'Push your project.', 'It goes live.'],
+  more: ['Hobby edition'],
+  warn: ['非商用です|non-commercial', '週末限定|weekends only'],
+  fun: ['Vercel風味 ビター|bitter', '毎日コミットする予定でした。|I meant to commit daily.', '内容量：28マス中6マス|6 of 28 squares', '¥0'] },
+'30-turnstile-no-pick-chocolate': {
+  what: 'A box of chocolate shaped like a picture puzzle, except there is nothing to pick.',
+  how: ['信号機の画像をすべて選択|Select all the traffic lights: crossed out.', 'パズルなし。どうぞ、そのまま。|No puzzles. Just come in and have a chocolate.', '人間ですね。|You’re human. That was the whole test.', '怪しいときだけ、チェックひとつ。|A checkbox, only if unsure.'],
+  more: ['無料・何回でも|Free, unlimited checks', '20個まで · どのサイトでも|20 widgets, any website'],
+  fun: ['ワタシモ、人間デス。|I am also human.', 'あ、結構です。|Oh, no thanks.'] },
+'20c-step-functions-candy-machine': {
+  what: '順番どおり。失敗しても、手は打ってある。|Every step in order, with a plan for failure.',
+  how: ['1. 粉|powder', '2. 水|water', '3. 練る|mix. 失敗したら、もう一回 ×3: Failed? Loop back and try again.', '4. 完成|done'],
+  more: ['4,000 ステップ／月 無料|state transitions a month', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  warn: ['1年待っても、固まりません。|A step can wait up to a year.', 'やり直しも1回に数えます|Retries count too. Standard Workflows.'],
+  fun: ['三回目です。|Attempt three.', 'だめなら、飴ちゃん。|Still failed? Have a sweet.', '失敗したら、もう一回。|Failed? Loop back and try again.'] },
+'21c-sqs-leave-it-gummy': {
+  what: '急ぎの用も、グミになれば待ってくれる。|Leave-It-There Gummy: work can wait its turn.',
+  how: ['New work, such as 注文 (an order), 写真 (a photo) or メール (mail), sticks on the end of the line.', 'Your program takes one from the other end, at its own pace.', 'ただいま もぐもぐ中|chewing now', '飲み込むまで、消えません|not gone until swallowed: a job stays until it is finished.'],
+  more: ['1,000,000 回／月 無料|requests a month', '有効期限 ずっと|VALID THRU: ALWAYS'],
+  warn: ['だいたい順番どおり|mostly in order', '賞味期限 4日（最長14日）|best within 4 days, 14 at most'],
+  fun: ['もぐもぐ…そこ、置いといて。|Mm, just leave it there.', '置いといてグミ|Leave-It-There Gummy'] },
+'23-eventbridge-scheduler-calendar': {
+  what: '扉が、約束を守ります。|The doors keep your appointments. A chocolate house where each door is a schedule.',
+  how: ['Give each job a time.', 'The door opens by itself when the time comes.', '本人は、寝ています。|The owner is asleep.'],
+  art: '<ul><li>毎朝9時<span class="e" lang="en">every day at 9:00</span></li><li>5分ごと（丁番が限界）<span class="e" lang="en">every 5 min (poor hinges)</span></li><li>大晦日 23:59、1回だけ<span class="e" lang="en">one time only</span></li><li>9時は、その街の9時<span class="e" lang="en">9:00 in Tokyo, 9:00 in New York</span></li><li>だいたい15分以内に<span class="e" lang="en">within 15 minutes, roughly</span></li><li>留守なら、また来ます<span class="e" lang="en">no answer? It tries again</span></li></ul>',
+  more: ['14,000,000 回／月 無料|invocations a month', '毎月 新しい暦|A NEW CALENDAR MONTHLY'],
+  warn: ['使わなかった分は、くりこせません|unused doors do not roll over'] },
 };
 
 /* One layout for every back. */
