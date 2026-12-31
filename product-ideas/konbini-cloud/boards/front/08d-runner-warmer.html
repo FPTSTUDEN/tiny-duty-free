@@ -1,20 +1,20 @@
 <!doctype html><meta charset="utf-8"><title>8d Runner warmer</title><link rel="stylesheet" href="../../fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="../../fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="../../fonts/zen-kaku-gothic-new/900.css">
-<link rel="stylesheet" href="front.css"><style>
+<style>
 body{margin:0}
-.box{position:relative;width:640px;height:880px;box-sizing:border-box;overflow:hidden;padding:20px 34px 22px;display:flex;flex-direction:column;justify-content:space-between;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;background:#f04e1a;color:#fff}
+.box{position:relative;width:640px;height:880px;box-sizing:border-box;overflow:hidden;padding:16px 34px;display:flex;flex-direction:column;justify-content:space-between;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;background:#f04e1a;color:#fff}
 .box>*{position:relative}
 .d{font-family:'Dela Gothic One',sans-serif;line-height:1.1;margin:0;font-weight:400}
-.e{display:block;font-size:29px;font-weight:500;line-height:1.35}
+.e{display:block;font-size:14px;font-weight:500;line-height:1.35}
 .row{display:flex;justify-content:space-between;align-items:center}
-.pill{background:#fff;color:#c93408;border-radius:99px;padding:5px 16px;font-size:34px}
+.pill{background:#fff;color:#c93408;border-radius:99px;padding:5px 16px;font-size:18px}
 .slot{width:372px;height:496px;box-sizing:border-box;border:6px solid #fff;border-radius:22px;position:relative;overflow:hidden;background:#7cc0e2;color:#3a1206}
 .fx{position:absolute;inset:0;width:360px;height:484px}
 .art{position:absolute;left:44px;bottom:0;height:424px}
-.say{position:absolute;left:10px;top:12px;background:#fff;border-radius:16px;padding:7px 14px;font-size:30px;line-height:1.3}
+.say{position:absolute;left:10px;top:12px;background:#fff;border-radius:16px;padding:7px 14px;font-size:20px;line-height:1.3}
 .badge{position:absolute;left:34px;top:262px;display:flex;align-items:center;gap:6px;background:#3a1206;color:#fff;border-radius:99px;padding:4px 12px;font-size:16px}
 .badge i{width:11px;height:11px;border-radius:50%;background:#ff8a2a}
 .title{height:496px;display:flex;flex-direction:column;gap:10px;writing-mode:vertical-rl;white-space:nowrap}
-.steps{background:#fff;color:#3a1206;border-radius:18px;padding:12px 8px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.steps{background:#fff;color:#3a1206;border-radius:18px;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
 .steps>div{position:relative}
 .steps>div+div::before{content:"";position:absolute;right:calc(50% + 21px);top:15px;width:calc(100% - 42px);height:4px;background:#f6c3ab}
 .steps i{display:flex;width:34px;height:34px;margin:0 auto;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:19px}
@@ -23,17 +23,17 @@ body{margin:0}
 </style>
 <div class="box">
 <svg style="position:absolute;inset:0" width="640" height="880" aria-hidden="true"><g fill="#ff7a2f"><path d="M410 390L-60 60V180ZM410 390L-60 330V450ZM410 390L-60 620V760ZM410 390L60 940H220ZM410 390L380 940H520ZM410 390L700 760V620ZM410 390L700 420V300ZM410 390L700 140V20ZM410 390L520 -60H380ZM410 390L230 -60H80Z"/></g></svg>
-<div class="row"><span class="pill">GitHub Actions</span></div>
+<div class="row"><span class="pill">GitHub Actions</span><span class="pill" style="background:#3a1206;color:#fff">runs-on: ubuntu-slim</span></div>
 <div class="row"><div class="title"><span class="d" style="font-size:38px;color:#ffe08a">使い捨て</span><span class="d" style="font-size:69px">ランナーカイロ</span></div><div data-picture-slot="" class="slot">
 <!-- cold morning and steam behind her -->
 <svg class="fx" viewBox="0 0 360 484" aria-hidden="true"><circle cx="205" cy="225" r="150" fill="#d9f0fa"/><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M72 236c-22-22 18-36-2-62s14-34 2-54"/><path d="M98 222c-16-18 14-30 0-50"/><path d="M44 262c-18-16 10-30-6-50"/></g></svg>
 <img class="art" src="../../assets/hand-warmer.png" alt="寒い朝、小さなロボットのカイロを頬に当てる人">
 <!-- the robot is mid-job -->
 <svg class="fx" viewBox="0 0 360 484" aria-hidden="true"><g fill="#2da44e"><circle cx="32" cy="196" r="12"/><circle cx="74" cy="152" r="10"/></g><g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 196l5 5 8-9"/><path d="M69 152l4 4 7-8"/></g><path d="M60 60L88 60L96 112Z" fill="#fff"/></svg>
-<div class="say">テスト中…あと3分！</div>
-
+<div class="say">テスト中…あと3分！<span class="e">Running tests… 3 minutes left!</span></div>
+<div class="badge"><i></i>test</div>
 </div></div>
-
-
-
-<div style="text-align:center;font-size:32px;line-height:1.25">テストと公開を、自動で。<span lang="en" style="display:block;font-weight:700">Tests and ships your code by itself.</span></div><div class="d" style="text-align:center;font-size:40px;background:#3a1206;border-radius:99px;padding:6px">月2,000分 無料</div></div>
+<div class="row" style="align-items:flex-end"><div><div class="d" style="font-size:41px;white-space:nowrap">テストを回した熱で、ぽかぽか。</div><span class="e" style="font-size:32px;font-weight:900;line-height:1.12">Single-Use Runner Warmer:<br>heated by running your tests.</span></div></div>
+<div class="steps"><div><i style="background:#2da44e">✓</i><b>push</b><span class="e">you press it</span><small>10℃</small></div><div><i style="background:#2da44e">✓</i><b>build</b><span class="e">warming up</span><small>38℃</small></div><div><i style="background:#f04e1a">●</i><b>test</b><span class="e">toasty</span><small>52℃</small></div><div><i style="background:#8a6a5e">×</i><b>処分</b><span class="e">runner removed</span><small>さよなら</small></div></div>
+<div class="row" style="font-size:19px"><span>持続：最大15分。次の job は新しい一個。<span class="e">Lasts up to 15 minutes. Every job gets a new one.</span></span><span class="pill">1個 = 1 job</span></div>
+</div>
