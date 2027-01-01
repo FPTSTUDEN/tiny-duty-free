@@ -21,6 +21,7 @@ header a.lnk{color:#0050b8;font-weight:900;text-underline-offset:3px;white-space
 nav.sec{flex-basis:100%;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 nav.sec a{flex:none;background:var(--s);color:var(--t);border:3px solid var(--ink);border-radius:8px;padding:3px 14px;font-weight:900;text-decoration:none;font-size:15px}nav.sec a .e{display:inline;margin-left:7px}
 .hello{max-width:1320px;margin:auto;padding:22px 20px 6px;display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}.hello>p{flex:1 1 300px;font-size:19px;font-weight:900}.hello .e{font-size:15px}
+@media(max-width:940px){.hello>p{flex-basis:100%}}
 .sw{white-space:nowrap;display:flex;align-items:center;gap:12px;flex-direction:row;text-align:left}.sw i{flex:none;width:46px;height:26px;border:4px solid var(--ink);border-radius:99px;background:#fff;position:relative}.sw i::after{content:"";position:absolute;left:1px;top:1px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:left .15s}.sw[aria-pressed=true]{background:#ffe14d}.sw[aria-pressed=true] i::after{left:21px}
 
 /* what do you need? */
@@ -111,11 +112,18 @@ dialog[open]{display:grid}
 @media(max-width:1099px){.what .maybe{display:none}.what .jp{font-size:17px}.what .en{font-size:15px;line-height:1.15}.what .term{font-size:13px}}
 @media(max-width:760px){.bar{gap:8px;padding:0 8px 0 4px}.bar::before{height:78px}.bar .pays{padding:4px 9px;margin-bottom:13px}.cart .n{right:15px;bottom:23px;padding:0 4px}.cart .n .e{display:none}.what{height:73px;padding:0 2px}.what .jp{font-size:14px;white-space:nowrap}.what .en{font-size:14px;line-height:1.15}.what .term{display:none}.ghost{--k:.4}.mine .scroll{padding:10px}.mine .paper{padding:14px}.mine .paper h2{font-size:26px}.mine .paper h2 .e{font-size:20px}}
 @media(max-width:760px){.needs{padding:0}.needs h2{padding:0 12px;font-size:18px}.picks{flex-wrap:nowrap;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:thin}.finder{gap:8px;width:calc(100vw - 16px)}.finder p{flex:1;font-size:15px}.finder button{padding:2px 9px}.nocard .cell.unk:not(.took) .ask{font-size:12px;right:-3px}:root{--k:.72}html{scroll-padding-top:112px}header{padding:18px 12px 7px;gap:6px 12px}h1{font-size:20px}header .sub{display:none}header a.lnk{font-size:14px}h1{margin-right:auto}.fix{padding:0 6px}.fix>h2{font-size:21px;margin-left:8px;padding:6px 14px}.cell{padding:20px 5px 0}.hello{padding:16px 12px 0}.hello .btn{flex:1 1 150px;padding-inline:8px}.tag{font-size:13px;padding:2px 5px;gap:5px}.stand .cell::after{height:64px}.tag .kind{width:28px;height:28px}.tag .k{font-size:12px;gap:5px}.tag i{font-size:14px}.till{flex-direction:column;align-items:center}.till img{height:200px;margin:0 0 -6px}.acts{gap:8px;padding-inline:8px}.acts .btn{padding-inline:11px;font-size:15px}.label{padding:12px;font-size:15px}.label dl div{grid-template-columns:78px minmax(0,1fr)}.face .pk{width:min(100%,calc((100dvh - 200px)*var(--w)/var(--hh)))}.nocard .cell.card:not(.took) .nope{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+html.still{scroll-behavior:auto}.still *,.still *::before,.still *::after,.still .pickme .pk{animation:none!important;transition:none!important}.still .pickme:not(.took) .it{box-shadow:0 0 0 5px #ffe14d,0 0 0 10px var(--ink)}
 </style>
+<script>
+/* animations: the visitor's choice wins; until there is one, the system's reduced-motion setting. Here, so it applies before anything is drawn. */
+const MOTION = 'konbini-cloud-store-b-motion', less = matchMedia('(prefers-reduced-motion:reduce)');
+let motion = null; try { motion = localStorage.getItem(MOTION); } catch {}
+const stilled = () => document.documentElement.classList.toggle('still', motion === 'off' || (motion !== 'on' && less.matches));
+stilled();
+</script>
 <header><h1>コンビニクラウド</h1><p class="sub"><b>全商品</b> <span lang="en">Konbini Cloud: every pack, on the shelf</span></p><a class="lnk" href="store.html" lang="en">Try-it store</a><a class="lnk" href="index.html" lang="en">Gallery</a><nav class="sec" id="sec" aria-label="Shop sections"></nav></header>
 <div class="hello"><p>手に取って、裏まで読む店。<span class="e" lang="en">Pick anything up, tilt it, then turn it over. The useful part is on the back.</span></p>
-<button class="btn sw" id="nocard" aria-pressed="false"><i aria-hidden="true"></i><span>カード忘れた<span class="e" lang="en">I forgot my card</span></span></button><button class="btn go" id="lucky">おまかせ<span class="e" lang="en">Pick one for me</span></button></div>
+<button class="btn sw" id="nocard" aria-pressed="false"><i aria-hidden="true"></i><span>カード忘れた<span class="e" lang="en">I forgot my card</span></span></button><button class="btn sw" id="motion" aria-pressed="true"><i aria-hidden="true"></i><span>動き<span class="e" lang="en">Animations</span></span></button><button class="btn go" id="lucky">おまかせ<span class="e" lang="en">Pick one for me</span></button></div>
 <section class="needs" aria-label="What do you need?"><h2>何が必要？<span class="e" lang="en">What do you need?</span></h2><div class="picks" id="picks"></div></section>
 <main id="shop"></main>
 <section class="till"><img src="assets/heat-it-up-clerk.png" alt=""><div><h2>袋、いりますか？</h2><p lang="en"><b>Do you need a bag?</b> It’s ¥0, like everything else. The receipt lists the free limits, so you can keep the useful part.</p><button class="btn go pays">レジへ<span class="e" lang="en">Checkout</span></button></div></section>
@@ -369,7 +377,7 @@ document.addEventListener('dragstart', (e) => { if (e.target.closest?.('.it,.car
 
 /* ---------- in your hand ---------- */
 const dlg = $('#dlg'); let from = null;
-const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const calm = () => document.documentElement.classList.contains('still');
 function bars(s) { let x = 0, h = 7, o = ''; for (let i = 0; x < 164; i++) { h = (h * 31 + s.charCodeAt(i % s.length)) % 997; const w = 1 + h % 4; if (i % 2 === 0) o += `<path d="M${x + w / 2} 0V46" stroke="#17272f" stroke-width="${w}"/>`; x += w + 1; } return `<svg viewBox="0 0 170 46" aria-hidden="true">${o}</svg>`; }
 const cardHtml = (s) => s[5] ? `<span class="pill">要カード</span><span class="e" lang="en">Card needed. ${s[6]}</span>` : s[5] === 0 ? '<span class="pill no">カード不要</span><span class="e" lang="en">No card needed.</span>' : `記載なし<span class="e" lang="en">${s[6] || 'The pack doesn’t say.'}</span>`;
 function hold(b) {
@@ -395,6 +403,13 @@ dlg.addEventListener('close', () => { if (dlg.open) return; document.body.append
 
 /* ---------- switches ---------- */
 $('#nocard').onclick = (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); document.body.classList.toggle('nocard', on); find(); };
+const moved = () => {
+  const was = calm(); stilled(); $('#motion').setAttribute('aria-pressed', !calm()); if (was === calm()) return;
+  $$('.pickme,.bump').forEach((x) => x.classList.remove('pickme', 'bump')); // left on, they would play again when animations come back
+  if (calm()) { document.getAnimations().forEach((a) => a.finish()); ['--rx', '--ry'].forEach((v) => $('.flip', dlg)?.style.removeProperty(v)); }
+};
+$('#motion').onclick = () => { motion = calm() ? 'on' : 'off'; try { localStorage.setItem(MOTION, motion); } catch {} moved(); };
+less.addEventListener('change', moved); $('#motion').setAttribute('aria-pressed', !calm());
 /* ---------- what do you need? One kind at a time; works together with "I forgot my card" ---------- */
 let need = '', at = -1;
 const lit = () => { const off = document.body.classList.contains('nocard'); return $$('.cell').filter((c) => (!need || KIND[ALL[c.dataset.b].s] === need) && !(off && c.classList.contains('card'))); };
