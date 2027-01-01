@@ -1,0 +1,28 @@
+/* Shared by all ten posters. One poster unit = 1/800 of the poster's width; every poster is 800 x 1200 units. */
+@font-face{font-family:Shrikhand;src:url(../fonts/shrikhand.woff2)}
+@font-face{font-family:Bagel;src:url(../fonts/bagel-fat-one.woff2)}
+@font-face{font-family:Dela;src:url(../fonts/dela-gothic-one.woff2)}
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2)}
+@font-face{font-family:Fredoka;src:url(../fonts/fredoka-700.woff2)}
+@font-face{font-family:League;src:url(../fonts/league-gothic.woff2)}
+@font-face{font-family:Unbounded;src:url(../fonts/unbounded-800.woff2)}
+@font-face{font-family:Blackletter;src:url(../fonts/blackletter.woff2)}
+@font-face{font-family:Deco;src:url(../fonts/deco.woff2)}
+@font-face{font-family:Syne;src:url(../fonts/syne-700.woff2)}
+
+html,body{margin:0;height:100%;background:#14131a;overflow:hidden}
+.poster{position:absolute;inset:0;margin:auto;width:min(100vw,66.6667vh);height:min(150vw,100vh);overflow:hidden;container-type:size}
+.layer{position:absolute;inset:0;width:100%;height:100%;--u:.125cqw}
+svg{display:block}
+text{font-family:Syne,sans-serif}
+
+/* The picture box. Each poster sets these five in its own :root. */
+.pic{position:absolute;
+  left:calc(var(--pic-x)*var(--u));top:calc(var(--pic-y)*var(--u));
+  width:calc(var(--pic-w)*var(--u));height:calc(var(--pic-h)*var(--u));
+  transform:rotate(var(--pic-turn,0deg))}
+.pic>*{position:absolute;inset:0;width:100%;height:100%}
+.pic svg{overflow:visible}
+.pic img{object-fit:contain;visibility:hidden}
+.has-pic .pic img{visibility:visible}
+.has-pic .pic svg{visibility:hidden}
