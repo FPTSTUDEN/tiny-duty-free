@@ -34,6 +34,7 @@
     if (e.key === 'ArrowRight') show(at + 1);
   });
   viewer.addEventListener('close', () => {
+    if (viewer.open) return; // opened again before this event arrived
     document.documentElement.classList.remove('viewing');
     stage.firstElementChild.removeAttribute('src');
     posters[at].focus();
