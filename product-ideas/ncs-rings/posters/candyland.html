@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candyland by Tobu</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+/* Where the picture goes, in poster units (the poster is 800 x 1200). */
+:root{--pic-x:110;--pic-y:470;--pic-w:585;--pic-h:780;--pic-turn:0deg}
+.title{font-family:Bagel;font-size:166px}
+</style>
+</head>
+<body>
+<div class="poster" data-bpm="128">
+<svg class="layer background" viewBox="0 0 800 1200" aria-hidden="true">
+<defs><linearGradient id="n" x2="0" y2="1"><stop stop-color="#1a0845"/><stop offset=".5" stop-color="#5b1690"/><stop offset=".85" stop-color="#e0408f"/></linearGradient>
+<pattern id="aw" width="60" height="40" patternUnits="userSpaceOnUse"><path fill="#fff4e6" d="M0 0h60v40H0z"/><path fill="#ff4f7b" d="M0 0h30v40H0z"/></pattern>
+<pattern id="aw2" width="60" height="40" patternUnits="userSpaceOnUse"><path fill="#fff4e6" d="M0 0h60v40H0z"/><path fill="#20bfb0" d="M0 0h30v40H0z"/></pattern>
+<g id="lan"><path stroke="#1a0845" stroke-width="4" d="M0-34v10"/><ellipse rx="25" ry="28" fill="#ff8a3c"/><ellipse rx="12" ry="28" fill="#ffd36b"/><path fill="#1a0845" d="M-12-30h24v7h-24zM-12 23h24v7h-24z"/></g></defs>
+<path fill="url(#n)" d="M0 0H800V1200H0Z"/>
+<g fill="#ffd9f2"><circle cx="70" cy="260" r="4"/><circle cx="140" cy="340" r="3"/><circle cx="720" cy="250" r="5"/><circle cx="660" cy="330" r="3"/><circle cx="40" cy="440" r="3"/><circle cx="750" cy="430" r="3"/></g>
+<path fill="none" stroke="#2c0f63" stroke-width="22" d="M400 430L250 900M400 430L550 900"/>
+<!-- stalls -->
+<g><path fill="#ffcf7a" d="M-10 800H190V1000H-10z"/><path fill="url(#aw)" d="M-20 720H200l14 76q-30 24-60 0-30 24-60 0-30 24-60 0-30 24-60 0z"/><path fill="#8a2d12" d="M-10 900H190V1200H-10z"/><path fill="#fff4e6" d="M20 826h34v70H20zM74 826h34v70H74z"/><circle cx="37" cy="820" r="26" fill="#9be7ff"/><circle cx="91" cy="820" r="26" fill="#ffb1d8"/></g>
+<g><path fill="#ffe39a" d="M610 790H810V1000H610z"/><path fill="url(#aw2)" d="M600 712H820v76q-30 24-58 0-30 24-60 0-30 24-60 0-26 20-56 0z"/><path fill="#0d5f63" d="M610 890H810V1200H610z"/>
+<!-- the octopus runs the octopus stall -->
+<path fill="#ff5a3c" d="M676 890q-10-90 44-92 56 2 46 92z"/><circle cx="704" cy="846" r="9" fill="#fff"/><circle cx="738" cy="846" r="9" fill="#fff"/><circle cx="704" cy="849" r="5"/><circle cx="738" cy="849" r="5"/><path fill="#fff" d="M688 806h66l-8-20h-50z"/><circle cx="721" cy="872" r="8" fill="#7a1a10"/></g>
+<path fill="#3a0f5c" d="M0 1060q200-30 400-20t400 10v150H0z"/>
+<path fill="none" stroke="#1a0845" stroke-width="5" d="M-10 560q90 100 190 60M810 540q-90 110-200 76"/>
+<use href="#lan" x="50" y="658"/><use href="#lan" x="132" y="668"/><use href="#lan" x="748" y="648"/><use href="#lan" x="672" y="668"/>
+</svg>
+<svg class="layer ring" viewBox="0 0 800 1200" aria-hidden="true"><g transform="translate(0 22)">
+<path data-ring="400 430 232 78 72 bars" stroke="#ffe14d" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle cx="400" cy="430" r="200" fill="#2c0f63" opacity=".5"/>
+<g stroke="#ff9ad2" stroke-width="6" fill="none"><path d="M400 232V628M202 430H598M260 290L540 570M540 290L260 570M324 247L476 613M476 247L324 613M217 354L583 506M583 354L217 506"/><circle cx="400" cy="430" r="120" stroke-width="4"/></g>
+<g fill="none"><circle cx="400" cy="430" r="200" stroke="#fff4e6" stroke-width="18"/><circle cx="400" cy="430" r="200" stroke="#ff4f7b" stroke-width="18" stroke-dasharray="26.18 26.18"/></g>
+<circle cx="400" cy="430" r="34" fill="#ffe14d"/><path fill="#ff4f7b" d="M400 444l-15-15q-4-14 9-13l6 5 6-5q13-1 9 13z"/>
+<defs><g id="sw"><path d="M-20 0l-22-15v30zM20 0l22-15v30z"/><circle r="23"/><path d="M-12-12q14 10 2 26M6-18q14 14 6 30" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/></g></defs>
+<use href="#sw" x="400" y="222" fill="#20bfb0"/><use href="#sw" x="547" y="283" fill="#ff8a3c"/><use href="#sw" x="608" y="430" fill="#4fa8ff"/><use href="#sw" x="547" y="577" fill="#b6e03a"/><use href="#sw" x="253" y="577" fill="#ff8a3c"/><use href="#sw" x="192" y="430" fill="#ff4f7b"/><use href="#sw" x="253" y="283" fill="#b6e03a"/>
+</g>
+</svg>
+<div class="layer character"><div class="pic">
+<img src="../assets/candyland.png" alt="">
+<svg viewBox="110 470 585 780" aria-hidden="true">
+<defs><g id="lol"><path stroke="#fff4e6" stroke-width="10" d="M0 0v110"/><circle r="44"/><path fill="none" stroke="#fff" stroke-width="9" d="M0 0q16-12 18 6t-24 18-28-26 32-32 40 34"/></g><g id="app"><path stroke="#d9a766" stroke-width="11" d="M0 30V-70"/><circle r="40" fill="#d81e3a"/><path stroke="#ff9aa8" stroke-width="9" stroke-linecap="round" fill="none" d="M-22-8q4-16 18-18"/></g></defs>
+<path fill="#27348f" d="M170 1260q-20-250 120-320h230q130 70 110 320z"/>
+<g fill="#ff6a3c"><path d="M210 1130q30-24 56 0l20-16v36l-20-14q-30 20-56-6zM540 1150q26-24 52 0l20-16v36l-20-14q-28 20-52-6z"/></g>
+<path fill="#eef" d="M340 920l60 90 66-90z"/>
+<circle cx="400" cy="660" r="48" fill="#d9d3e6"/><use href="#lol" transform="translate(482 600) rotate(50) scale(.62)" fill="#ff8a3c"/>
+<path fill="#d9d3e6" d="M288 800q-10-122 112-124t112 124q-10 40-30 50H318q-22-14-30-50z"/>
+<path fill="#f6c9a2" d="M302 800q4-84 98-88 94 4 98 88 24 20 14 62-20 52-112 54-92-2-112-54-10-42 14-62z"/>
+<path fill="#d9d3e6" d="M300 798q16-76 100-90 84 14 100 90-50-50-100-54-50 4-100 54z"/>
+<g fill="#ff3f7f" stroke="#fff" stroke-width="6"><path d="M352 846q-50-34-38-62 20-20 38 4 20-24 40-4 10 28-40 62zM448 846q-50-34-38-62 20-20 40 4 18-24 38-4 10 28-40 62z"/></g>
+<g fill="#f08a78" opacity=".75"><circle cx="318" cy="866" r="20"/><circle cx="482" cy="866" r="20"/></g>
+<path fill="none" stroke="#8a3b2c" stroke-width="7" stroke-linecap="round" d="M378 878q22 16 44 0"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M416 882l52 26"/>
+<!-- far too many -->
+<g><path stroke="#fff4e6" stroke-width="12" d="M212 1060L196 760"/><path fill="#ffa6d6" d="M130 700q-20-50 30-70 10-56 60-44 54-4 56 46 40 30 14 74-10 54-68 48-76 8-92-54z"/><path fill="#ffd0ea" d="M160 690q-4-36 30-44 8-24 40-16-30 20-20 46-30-10-50 14z"/></g>
+<g><path stroke="#fff4e6" stroke-width="12" d="M590 1060L612 800"/><path fill="#8fe3ff" d="M540 740q-10-50 34-62 20-44 66-22 46 6 42 54 24 50-26 72-36 30-76 4-40-8-40-46z"/></g>
+<use href="#lol" transform="translate(208 930) rotate(-16)" fill="#ff4f7b"/><use href="#lol" transform="translate(606 940) rotate(18)" fill="#ff8a3c"/><use href="#app" x="405" y="985"/><use href="#lol" x="270" y="890" fill="#4fa8ff"/><use href="#lol" transform="translate(545 890) rotate(10)" fill="#ffb81f"/><use href="#app" x="330" y="1000"/><use href="#app" x="480" y="990"/>
+<path fill="#e8a04a" d="M150 1030q60-60 130-10l40-26v90l-40-26q-70 40-130-28z"/><circle cx="186" cy="1024" r="6"/><path fill="none" stroke="#a5641f" stroke-width="5" d="M214 1008q14 20 0 44M240 1004q14 24 0 50"/>
+<g transform="translate(408 1040)"><circle r="58" fill="#ff8ac4"/><circle r="20" fill="#c97a36"/><g stroke-width="7" stroke-linecap="round"><path stroke="#fff" d="M-36-20l10 8M30 22l8 10M36-18l-10 6"/><path stroke="#4fa8ff" d="M-28 30l8-8M-4-44v11"/></g></g>
+<g transform="translate(540 1050) rotate(-20)"><path stroke="#d9a766" stroke-width="9" d="M-90 0H100"/><circle cx="-44" r="28" fill="#ff9ec4"/><circle r="28" fill="#fff4e6"/><circle cx="44" r="28" fill="#ffb26b"/></g>
+<path fill="#4a5bd0" d="M150 1010q-40 90 10 160 120 60 260 20l-10-70q-120 30-190-10-20-30 0-70zM650 1010q40 90-10 160-110 70-250 30l10-70q110 20 180-20 20-30 0-70z"/>
+<path fill="#f6c9a2" d="M396 1116q40-16 60 6 14 40-14 60-50 14-66-16-4-34 20-50z"/>
+</svg></div></div>
+<svg class="layer front" viewBox="0 0 800 1200" aria-hidden="true">
+<!-- a fox-masked small thief at the bottom corner -->
+<g><path fill="#ffcf3f" d="M640 1210q0-70 72-74 74 4 76 74z"/><path fill="none" stroke="#ffe0c2" stroke-width="22" stroke-linecap="round" d="M664 1180l-54-70"/><path fill="#3b1a10" d="M656 1100q0-70 60-70t60 70q0 50-60 52-60-2-60-52z"/><path fill="#fff" d="M658 1060l8-54 34 24h34l34-24 8 54q0 70-58 86-60-16-60-86z"/><path fill="#ff4f7b" d="M670 1020l20 14-16 12zM764 1020l-20 14 16 12zM710 1118h14l-7 9z"/><path fill="none" stroke="#3b1a10" stroke-width="7" stroke-linecap="round" d="M676 1082q14-14 28 2M730 1084q14-16 28-2"/></g>
+</svg>
+<svg class="layer lettering" viewBox="0 0 800 1200" role="img" aria-label="Candyland, Tobu">
+<defs><pattern id="stripe" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path fill="#fff6ec" d="M0 0h44v44H0z"/><path fill="#ff6fa5" d="M0 0h15v44H0z"/></pattern></defs>
+<text class="title" x="400" y="154" text-anchor="middle" textLength="740" lengthAdjust="spacingAndGlyphs" fill="#1a0845" stroke="#1a0845" stroke-width="34" stroke-linejoin="round">Candyland</text>
+<text class="title" x="400" y="148" text-anchor="middle" textLength="740" lengthAdjust="spacingAndGlyphs" fill="url(#stripe)" stroke="#fff6ec" stroke-width="5">Candyland</text>
+<g transform="rotate(-6 100 1120)"><path fill="#ffe14d" d="M22 1076h166v24a14 14 0 0 0 0 28v24H22v-24a14 14 0 0 0 0-28z"/><text x="105" y="1131" text-anchor="middle" font-size="44" fill="#5b1690">Tobu</text></g>
+</svg>
+</div>
+<script src="poster.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky High by Elektronomia</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+/* Where the picture goes, in poster units (the poster is 800 x 1200). */
+:root{--pic-x:140;--pic-y:380;--pic-w:645;--pic-h:430;--pic-turn:0deg}
+.title{font-family:Shrikhand;font-size:176px}
+</style>
+</head>
+<body>
+<div class="poster" data-bpm="128">
+<svg class="layer background" viewBox="0 0 800 1200" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0a84e8"/><stop offset=".5" stop-color="#4cc3fb"/><stop offset=".8" stop-color="#d5f6ff"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H800V1200H0Z"/>
+<g fill="#fff"><path opacity=".55" d="M520 190q10-46 60-40 20-44 72-30 46-24 74 16 52-4 74 30v44H536q-22-4-16-20z"/><path d="M-20 760q20-60 84-48 30-60 96-34 66-10 72 50 50 0 60 48H-20z"/><path opacity=".8" d="M520 850q10-50 70-44 26-54 90-30 50-10 64 32 40-6 60 20v60H540q-26-10-20-38z"/></g>
+<!-- far below -->
+<ellipse cx="400" cy="1560" rx="900" ry="690" fill="#26a269"/><ellipse cx="400" cy="1590" rx="900" ry="690" fill="#1e8f5b"/>
+<g transform="translate(600 886) rotate(6)"><path fill="#fff3dc" d="M0-40h54V6H0zM76-62h62V12H76z"/><path fill="#e8483f" d="M-8-40L27-72 62-40zM68-62l39-32 39 32z"/><path fill="#0b4f9c" d="M12-26h12v14H12zM32-26h12v14H32zM90-46h14v16H90zM112-46h14v16h-14z"/></g>
+<g transform="translate(470 872)"><path fill="#14693f" d="M0 4q-30-2-26-30 2-28 28-30 30 2 30 32-2 26-32 28z"/><path stroke="#6b3d1e" stroke-width="8" d="M2 0v20"/></g>
+<!-- the next one in line for the swing, arms folded, and his briefcase -->
+<g transform="translate(78 868)"><path fill="#ffcf3f" d="M0 28q0-40 32-40t32 40v26H0z"/><path fill="#1c3d8f" d="M4 50h24v34H4zM36 50h24v34H36z"/><circle cx="32" cy="-32" r="28" fill="#ffd9b8"/><path fill="#5a2f16" d="M2-34q0-32 30-32t30 32q-30-16-60 0z"/><path stroke="#ffd9b8" stroke-width="11" stroke-linecap="round" d="M8 22l44 8M12 32l42-10"/><path stroke="#5a2f16" stroke-width="5" stroke-linecap="round" fill="none" d="M14-30l12 5M50-30l-12 5M24-14q8-6 16 0"/></g>
+<g transform="translate(176 912)"><rect width="74" height="50" rx="7" fill="#7a3f1d"/><path fill="none" stroke="#7a3f1d" stroke-width="8" d="M24 0v-14h26V0"/><path stroke="#ffcf3f" stroke-width="5" d="M0 20h74"/></g>
+</svg>
+<svg class="layer ring" viewBox="0 0 800 1200" aria-hidden="true">
+<path data-ring="262 300 214 92 120 wave" data-lag=".3" fill="#fff" opacity=".35"/>
+<path data-ring="262 300 200 74 120 wave" fill="#ffe86b"/>
+<circle data-pulse="262 300 .03" cx="262" cy="300" r="186" fill="#ffc81f"/>
+</svg>
+<!-- the chains sit under the picture so the hands can hold them -->
+<svg class="layer swing" viewBox="0 0 800 1200" aria-hidden="true"><g stroke="#1b2c5e" stroke-linecap="round"><path stroke-width="9" stroke-dasharray="15 11" d="M465 690L865-10"/><path stroke-width="9" stroke-dasharray="15 11" d="M415 668L822-30" opacity=".65"/><path stroke="#c6392f" stroke-width="24" d="M372 684L512 750"/><path stroke="#1b2c5e" stroke-width="9" d="M484 712L506 740"/></g></svg>
+<div class="layer character"><div class="pic">
+<img src="../assets/sky-high.png" alt="">
+<svg viewBox="180 380 645 430" aria-hidden="true">
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path stroke="#16306b" stroke-width="58" d="M505 662L372 668L262 610"/><path stroke="#fff" stroke-width="40" d="M262 610l-34-18"/><path stroke="#e8483f" stroke-width="40" d="M228 592l-28-34"/><path stroke="#ffd9b8" stroke-width="20" d="M198 556l-4-10"/>
+<path stroke="#1d3f8f" stroke-width="62" d="M505 655L380 590L276 500"/><path stroke="#fff" stroke-width="42" d="M268 494l-16-15"/><path stroke="#3b2013" stroke-width="44" d="M244 474l-22-46"/>
+<path stroke="#fff" stroke-width="40" d="M668 580L600 500L584 548"/>
+</g>
+<path fill="#fff" d="M470 690q-20-46 26-64l130-106q60-20 92 30 20 50-20 82l-150 76q-50 12-78-18z"/>
+<path fill="#c9e0f7" d="M520 712l140-72q50-30 42-80 26 50-16 86l-136 70z"/><path fill="#1d3f8f" d="M468 692q-22-46 22-64l30-16 44 84-20 10q-50 14-76-14z"/>
+<path fill="#e8483f" d="M640 560l-34-20-70-84-60-10 18 46 90 62 46 20z"/>
+<path fill="#ffd9b8" d="M690 560l40-26 20 40-36 24z"/>
+<circle cx="742" cy="500" r="64" fill="#ffd9b8"/>
+<path fill="#2a1a14" d="M700 448q30-44 80-22 40 20 34 76 12 40-26 62-14 2-14-20 8-40-16-60-20-24-58-36z"/><path fill="#2a1a14" d="M716 436l-30-26 50 4 8-28 26 38z"/>
+<g fill="none" stroke="#2a1a14" stroke-width="7" stroke-linecap="round"><path d="M692 484q12-14 24-4M728 496q14-12 26 0M694 460l18-4M738 468l20 6"/></g>
+<path fill="#a3242a" d="M684 510q26 30 62 22-10 40-42 34-26-14-20-56z"/><path fill="#fff" d="M684 510q26 30 62 22l-3 10q-36 4-57-20z"/>
+<g stroke-linecap="round" fill="none"><path stroke="#a9cdf0" stroke-width="54" d="M688 596L634 566L598 534"/><path stroke="#fff" stroke-width="42" d="M688 594L632 562L594 532"/><circle cx="578" cy="548" r="24" fill="#ffd9b8"/><circle cx="596" cy="506" r="22" fill="#ffd9b8"/></g>
+</svg></div></div>
+<svg class="layer front" viewBox="0 0 800 1200" aria-hidden="true">
+<!-- the shoe -->
+<g transform="translate(262 292) rotate(-34) scale(1.25)"><path fill="#4a2412" d="M-78-30q34-10 62 2 34 30 84 34 24 4 24 30H-84q-6-36 6-66z"/><path fill="#1f0e07" d="M-86 34H94v14H-20v10h-62zM-76-28q30-12 58 2l-8 10q-26-10-52 0z"/><path stroke="#ffe86b" stroke-width="6" stroke-linecap="round" d="M-2-4l16-16M16 6l14-16"/></g>
+<g stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M326 404l-16-30M288 424l-12-34M360 376l-20-22"/></g>
+</svg>
+<svg class="layer lettering" viewBox="0 0 800 1200" role="img" aria-label="Sky High, Elektronomia">
+<g transform="rotate(-5 400 1060)"><text class="title" x="404" y="1098" text-anchor="middle" fill="#0b5136" textLength="724" lengthAdjust="spacingAndGlyphs">Sky High</text><text class="title" x="396" y="1086" text-anchor="middle" fill="#fff" textLength="724" lengthAdjust="spacingAndGlyphs">Sky High</text></g>
+<text x="760" y="1172" text-anchor="end" font-size="46" fill="#fff">Elektronomia</text>
+</svg>
+</div>
+<script src="poster.js"></script>
+</body>
+</html>
