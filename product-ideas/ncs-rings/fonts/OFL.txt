@@ -5,7 +5,7 @@ blackletter.woff2 (from UnifrakturCook).
 
 shrikhand.woff2: Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
 bagel-fat-one.woff2: Copyright 2022 The Bagel Fat Project Authors (https://github.com/JAMO-TYPEFACE/BagelFat)
-dela-gothic-one.woff2: Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+dela-gothic-one.woff2, dela-kana.woff2 (a few Japanese letters): Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
 anton.woff2: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 fredoka-700.woff2: Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One)
 league-gothic.woff2: Copyright 2010 The League Gothic Project Authors (https://github.com/theleagueof/league-gothic)

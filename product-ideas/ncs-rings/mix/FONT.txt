@@ -1,0 +1,1 @@
+serif-black.woff2: a few letters from Noto Serif HK (Black), SIL Open Font License 1.1. Licence text: ../fonts/OFL.txt
