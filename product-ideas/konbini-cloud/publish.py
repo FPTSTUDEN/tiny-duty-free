@@ -33,13 +33,4 @@ shutil.copytree(src / 'assets/icons', out / 'assets/icons')
 for f in (src / 'fonts').rglob('*'):
     if f.suffix in ('.css', '.woff2'): to = out / f.relative_to(src); to.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(f, to)
 (out / '.nojekyll').touch()
-(out / 'README.md').write_bytes('''# Konbini Cloud
-
-A pretend Japanese convenience store where every product is a cloud service.
-
-Open it: https://fptstuden.github.io/konbini-cloud/
-
-These files are built by `product-ideas/konbini-cloud/publish.py` in [tiny-duty-free](https://github.com/FPTSTUDEN/tiny-duty-free). Change them there, not here.
-
-Nothing is for sale. Service names belong to their owners, who aren't involved. The gopher charm is redrawn from the [Go gopher](https://go.dev/blog/gopher) by Renee French, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Fonts: Dela Gothic One and Zen Kaku Gothic New, SIL Open Font License 1.1.
-'''.encode())
+for f in (src / 'site-docs').iterdir(): shutil.copy2(f, out / f.name) # the public repo's own README and notes
