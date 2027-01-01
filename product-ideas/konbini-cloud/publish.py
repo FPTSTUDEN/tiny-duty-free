@@ -30,6 +30,7 @@ for f in (src / 'boards').rglob('*'):
 with ThreadPoolExecutor(4) as pool:
     list(pool.map(picture, [*(src / 'assets').glob('*.png'), *(src / 'previews').rglob('*.png'), *(src / 'mockups').glob('*.png')]))
 shutil.copytree(src / 'assets/icons', out / 'assets/icons')
+for f in (src / 'assets').glob('*.webp'): shutil.copy2(f, out / 'assets' / f.name)
 for f in (src / 'fonts').rglob('*'):
     if f.suffix in ('.css', '.woff2'): to = out / f.relative_to(src); to.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(f, to)
 (out / '.nojekyll').touch()

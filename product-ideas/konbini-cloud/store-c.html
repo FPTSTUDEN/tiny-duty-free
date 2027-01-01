@@ -26,7 +26,9 @@ h1{font-size:25px;white-space:nowrap} header p{margin-right:auto}
 .sw{white-space:nowrap;gap:10px;text-align:left;min-height:46px;padding:2px 12px;border-width:3px;box-shadow:none}.sw .e{font-size:13px}.sw i{flex:none;width:46px;height:26px;border:4px solid var(--ink);border-radius:99px;background:#fff;position:relative}.sw i::after{content:"";position:absolute;left:1px;top:1px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:left .15s}.sw[aria-pressed=true]{background:#ffe14d}.sw[aria-pressed=true] i::after{left:21px}
 
 /* the lane: only this scrolls sideways. The world is 720 units tall; --f is one screen pixel in those units */
-.lane{overflow-x:auto;overflow-y:hidden;position:relative;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;background:#37407f;outline:0}
+.lane{overflow-x:auto;overflow-y:hidden;position:relative;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;outline:0}
+/* the real town far behind the shops. It stays put and only drifts a little while you walk */
+.far{position:fixed;z-index:-1;overflow:hidden;background:#1d2b4a}.far img{display:block;height:100%;object-fit:cover;object-position:50% 50%}
 .lane:focus-visible{box-shadow:none}
 .lane::-webkit-scrollbar{display:none}
 .lane.drag{cursor:grabbing;user-select:none}.lane.drag *{pointer-events:none}
@@ -105,6 +107,7 @@ h1{font-size:25px;white-space:nowrap} header p{margin-right:auto}
  header{grid-area:2/2;border:0;border-top:5px solid var(--ink);padding:5px 12px 8px 0}header::before,header p{display:none}
  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .map{right:auto;width:calc(100vw - 16px);max-height:calc(100dvh - 86px)}
+ #endwall .tools{display:none}.small{top:218px!important;left:6372px!important;width:406px!important;padding:3px 10px;line-height:1.2}.small a{min-height:calc(24px*var(--f))}
 }
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
 </style>
@@ -116,6 +119,7 @@ const stilled = () => document.documentElement.classList.toggle('still', motion 
 stilled();
 </script>
 <header><h1>コンビニクラウド横丁</h1><p lang="en"><b>Konbini Cloud Lane.</b> Every door opens a different page.</p><button class="btn sw" id="motion" aria-pressed="true"><i aria-hidden="true"></i><span>動き<span class="e" lang="en">Animations</span></span></button></header>
+<div class="far" id="far" aria-hidden="true"><img src="assets/tokyo-bay-twilight.webp" alt="" draggable="false"></div>
 <main class="lane" id="lane" tabindex="-1" aria-label="The lane. Left and right arrow keys walk between shops."><div class="size" id="size"><div class="world" id="world"></div></div></main>
 <nav class="bar" id="bar" aria-label="Walk along the lane">
 <button class="btn arrow" id="prev" aria-label="Previous shop">←</button><button class="where" id="where" aria-controls="map"></button><button class="btn arrow" id="next" aria-label="Next shop">→</button>
@@ -268,13 +272,9 @@ const PLACES = [
 ];
 const W = 6840;
 
-/* ---------- the lane itself: sky, roofs behind, glass roof, pavement ---------- */
+/* ---------- the lane itself: poles, glass roof, pavement. The town behind is a photo, see drift() ---------- */
 const scenery = () => {
-  let s = `<rect y="-600" width="${W}" height="760" fill="#37407f"/><rect y="150" width="${W}" height="130" fill="#6b589f"/><rect y="270" width="${W}" height="120" fill="#c9718f"/><rect y="380" width="${W}" height="230" fill="#ffb37a"/>`;
-  // flat clouds on the colour steps
-  for (let x = 100, i = 0; x < W; x += 430, i++) s += `<path d="M${x} ${[152, 272, 382][i % 3]}q14-26 44-20q16-30 52-16q30-16 52 10q34-4 40 26Z" fill="${['#6b589f', '#c9718f', '#ffb37a'][i % 3]}"/>`;
-  // houses behind
-  for (let x = -40, i = 0; x < W; i++) { const w = 120 + (i * 53) % 90, h = 300 + (i * 71) % 130, c = ['#4b3f78', '#57477f', '#433a70'][i % 3]; s += i % 3 ? `<path d="M${x} 610V${h}H${x + w}V610Z" fill="${c}"/><path d="M${x + w - 46} ${h}v-34h28v34Z" fill="${c}"/>` : `<path d="M${x - 12} ${h + 8}L${x + w / 2} ${h - 52}L${x + w + 12} ${h + 8}H${x + w}V610H${x}V${h + 8}Z" fill="${c}"/>`; for (let y = h + 30, n = 0; y < 560; y += 62, n++) for (let q = 18; q < w - 30; q += 44) if ((q + n * 3 + i) % 4) s += `<rect x="${x + q}" y="${y}" width="24" height="30" fill="${(q + n + i) % 3 ? '#ffd76b' : '#6a5a98'}"/>`; x += w - 6; }
+  let s = '';
   // poles and wires
   for (const x of [962, 2324, 3165, 4150, 5006, 5790]) s += ink(`<path d="M${x - 7} 600V90H${x + 7}V600Z" fill="#8a7f9c"/><path d="M${x - 38} 124H${x + 38}M${x - 28} 150H${x + 28}" stroke-width="9"/>`, 4);
   const ends = [0, 962, 2324, 3165, 4150, 5006, 5790, W];
@@ -288,11 +288,9 @@ const roof = () => `<rect y="-600" width="${W}" height="634" fill="#9fc3e8"/><pa
 
 const gate = () => {
   const post = (x) => box(x, 196, 44, 420, '#d92d4a') + box(x - 8, 582, 60, 40, '#4b4560', 4) + box(x, 330, 44, 12, '#ffe14d') + box(x, 350, 44, 6, '#ffe14d');
-  // the lane going on into the distance
-  let far = `<svg x="92" y="210" width="346" height="390" viewBox="92 210 346 390">${box(92, 210, 346, 390, '#ffb37a')}${box(92, 210, 346, 70, '#c9718f')}<circle cx="265" cy="396" r="44" fill="#ffe9a8"/>`;
-  far += ink('<path d="M92 600L240 440H290L438 600Z" fill="#b9afd2"/><path d="M92 300L150 330V540L92 600Z" fill="#ffe14d"/><path d="M150 348L196 368V490L150 540Z" fill="#00a37a"/><path d="M196 384L240 398V440L196 490Z" fill="#ff5f9e"/><path d="M438 270L376 316V536L438 600Z" fill="#3551d6"/><path d="M376 340L330 364V486L376 536Z" fill="#ff7a5c"/><path d="M330 384L290 400V440L330 486Z" fill="#8fdcd2"/>', 4);
-  far += ink('<path d="M106 400L138 406V544L106 574ZM424 392L390 400V540L424 574Z" fill="#fff6d0"/><path d="M160 410L186 416V478L160 502ZM366 412L342 418V478L366 502Z" fill="#fff6d0"/>', 3);
-  far += `<path d="M92 236Q265 330 438 236M150 286Q265 350 376 286" fill="none" stroke="${I}" stroke-width="3"/>` + [[150, 268, 12], [208, 286, 11], [265, 290, 10], [322, 286, 11], [380, 268, 12], [214, 316, 7], [265, 320, 7], [316, 316, 7]].map(([x, y, r]) => ink(`<ellipse cx="${x}" cy="${y + r}" rx="${r}" ry="${r * 1.2}" fill="#ffd76b"/>`, 3)).join('') + '</svg>';
+  // the gate is open: the real town shows through, behind strings of lanterns
+  let far;
+  far = `<path d="M92 236Q265 330 438 236M150 286Q265 350 376 286" fill="none" stroke="#ffe9b0" stroke-width="3"/>` + [[150, 268, 12], [208, 286, 11], [265, 290, 10], [322, 286, 11], [380, 268, 12], [214, 316, 7], [265, 320, 7], [316, 316, 7]].map(([x, y, r]) => ink(`<ellipse cx="${x}" cy="${y + r}" rx="${r}" ry="${r * 1.2}" fill="#ffd76b"/>`, 3)).join('') ;
   return at(40, 0, `<g transform="translate(-40 0)">${far}</g>` + ink(post(12) + post(396), 7) + ink('<path d="M-22 96Q225 58 472 96L462 218Q225 186-12 218Z" fill="#ffe14d"/><path d="M-34 92Q225 50 484 92L480 74Q225 32-30 74Z" fill="#d92d4a"/>', 7)
     + txt('コンビニクラウド', 225, 133, 47) + txt('横丁', 82, 193, 54, '#d92d4a') + txt('Konbini Cloud Lane', 291, 181, 26));
 };
@@ -319,7 +317,7 @@ ${PLACES.filter((p) => p.href).map(shop).join('')}
 <section id="endwall" aria-label="End of the lane"><svg style="position:absolute;left:6360px;top:80px;pointer-events:none;overflow:visible" width="430" height="540" viewBox="0 80 430 540" aria-hidden="true">${ink(box(0, 200, 430, 402, '#aebcc3') + box(-8, 176, 446, 40, '#5c6b74', 6), 7)}<path d="${many(17, (i) => `M4 ${236 + i * 22}H426`)}" stroke="#7f9098" stroke-width="5"/>${ink('<path d="M110 60V96M320 60V96"/>' + box(60, 94, 310, 72, '#00a37a', 8), 6)}${txt('突き当たり', 215, 130, 33, '#fff')}</svg>
 <div class="say" lang="en" style="left:6420px;width:310px;top:132px;text-align:center;color:#fff">End of the lane</div>
 <div class="tools card" style="left:6392px;width:366px;top:226px;padding:8px;transform:rotate(-1deg)"><b style="font-size:38px;color:#c01f3b">この先、準備中</b><span lang="en"><b style="display:inline;font:inherit;font-weight:900">More shops, maybe.</b></span></div>
-<div class="small" lang="en" style="left:6392px;width:366px;top:340px"><p>A pretend shop. Service names belong to their owners, who aren’t involved.</p><p>Gopher charm redrawn from the <a href="https://go.dev/blog/gopher">Go gopher</a> by Renee French, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></section>`;
+<div class="small" lang="en" style="left:6392px;width:366px;top:340px"><p>A pretend shop. Service names belong to their owners, who aren’t involved.</p><p>Gopher charm redrawn from Renee French’s <a href="https://go.dev/blog/gopher">Go gopher</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p><p>Town photo by xegxef, cropped: <a href="https://commons.wikimedia.org/wiki/File:Illuminated_buildings_at_twilight_in_Minato-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086645).jpg">Tokyo at twilight</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p></div></section>`;
 
 /* ---------- the map: one small drawing per stop ---------- */
 const MINI = {
@@ -392,9 +390,13 @@ lane.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.sto
   const a = e.target.closest('.shop'); if (a && !(e.ctrlKey || e.metaKey || e.shiftKey)) { loose(); clearTimeout(idle); here(PLACES.findIndex((x) => x.id === a.dataset.p)); remember(); } }, true);
 
 /* ---------- size: the lane fills the height; a phone on its side leaves out the glass roof and some pavement ---------- */
+const far = $('#far'), photo = far.firstChild; let room = 0;
+const drift = () => { const end = W * k - lane.clientWidth; photo.style.transform = `translate3d(${-room * (calm() || end <= 0 ? .5 : Math.min(1, Math.max(0, lane.scrollLeft / end)))}px,0,0)`; };
+lane.addEventListener('scroll', drift, { passive: true });
 const fit = () => { const at = goal !== null || seen.on ? mid(cur) : seen.c, H = lane.clientHeight, short = H < 430, top = short ? 58 : 0, tall = short ? 640 : 720;
   wide0 = lane.clientWidth; k = Math.min(H / tall, wide0 / 430); world.style.setProperty('--f', 1 / Math.max(k, .01));
   world.style.transform = `translateY(${(H - tall * k) * .4 - top * k}px) scale(${k})`; $('#size').style.width = W * k + 'px';
+  const b = lane.getBoundingClientRect(); room = Math.round(wide0 * .16); Object.assign(far.style, { left: b.left + 'px', top: b.top + 'px', width: wide0 + 'px', height: Math.min(H, (H - tall * k) * .4 + (604 - top) * k) + 'px' }); photo.style.width = wide0 + room + 'px'; drift();
   if (ready) { const to = aim(at); if (Math.abs(to - lane.scrollLeft) > 1) { clearTimeout(goalT); goal = to; lane.scrollTo({ left: to, behavior: 'instant' }); goalT = setTimeout(arrive, 300); } } };
 new ResizeObserver(fit).observe(lane);
 fit();
@@ -406,7 +408,7 @@ open(); ready = true;
 addEventListener('hashchange', () => { const i = PLACES.findIndex((p) => '#' + p.id === location.hash); if (i !== cur) walk(Math.max(0, i)); });
 
 /* ---------- animations ---------- */
-const moved = () => { stilled(); $('#motion').setAttribute('aria-pressed', !calm()); };
+const moved = () => { stilled(); drift(); $('#motion').setAttribute('aria-pressed', !calm()); };
 $('#motion').onclick = () => { motion = calm() ? 'on' : 'off'; try { localStorage.setItem(MOTION, motion); } catch {} moved(); };
 less.addEventListener('change', moved); moved();
 </script>
