@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konbini Cloud Lane</title>
+<link rel="stylesheet" href="fonts/dela-gothic-one/400.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/500.css"><link rel="stylesheet" href="fonts/zen-kaku-gothic-new/900.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17272f;--d:'Dela Gothic One',sans-serif;--z:'Zen Kaku Gothic New',sans-serif}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);height:100dvh;overflow:hidden;background:var(--ink);color:var(--ink);font:500 16px/1.45 var(--z)}
+h1,.dg{font-family:var(--d);font-weight:400;margin:0;line-height:1.2}
+[hidden]{display:none!important}
+b{font-weight:900} p{margin:0} img{display:block}
+.e{display:block;font-weight:500;font-size:14px;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:5px 14px;border:4px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:900 16px/1.2 var(--z);cursor:pointer;touch-action:manipulation;box-shadow:0 4px 0 var(--ink)}
+.btn:hover{background:#fff4c9}.btn:active{transform:translateY(4px);box-shadow:none}
+.btn[aria-disabled=true]{opacity:.45;cursor:default;transform:none;box-shadow:0 4px 0 var(--ink)}
+:focus-visible{outline:5px solid #0067ff;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg text{font-family:var(--z);font-weight:900} svg .dg{font-family:var(--d);font-weight:400}
+
+header{background:#fff;display:flex;align-items:center;gap:6px 16px;padding:19px 20px 7px;position:relative;border-bottom:5px solid var(--ink)}
+header::before{content:"";position:absolute;inset:0 0 auto;height:13px;background:linear-gradient(#ff8a2a 0 36%,#fff 36% 46%,#00a37a 46% 74%,#fff 74% 84%,#d92d4a 84%)}
+h1{font-size:25px;white-space:nowrap} header p{margin-right:auto}
+/* same switch as store-b.html */
+.sw{white-space:nowrap;gap:10px;text-align:left;min-height:46px;padding:2px 12px;border-width:3px;box-shadow:none}.sw .e{font-size:13px}.sw i{flex:none;width:46px;height:26px;border:4px solid var(--ink);border-radius:99px;background:#fff;position:relative}.sw i::after{content:"";position:absolute;left:1px;top:1px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:left .15s}.sw[aria-pressed=true]{background:#ffe14d}.sw[aria-pressed=true] i::after{left:21px}
+
+/* the lane: only this scrolls sideways. The world is 720 units tall; --f is one screen pixel in those units */
+.lane{overflow-x:auto;overflow-y:hidden;position:relative;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;background:#37407f;outline:0}
+.lane:focus-visible{box-shadow:none}
+.lane::-webkit-scrollbar{display:none}
+.lane.drag{cursor:grabbing;user-select:none}.lane.drag *{pointer-events:none}
+.size{overflow:clip;position:relative;height:100%}
+.world{--f:1;--t:max(17px,calc(13.5px*var(--f)));position:absolute;left:0;top:0;height:720px;transform-origin:0 0}
+.world>svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.shop{position:absolute;color:var(--ink);text-decoration:none;border-radius:10px;-webkit-tap-highlight-color:#0000}
+.shop>svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.shop:focus-visible{outline-width:calc(5px*var(--f));outline-offset:calc(3px*var(--f));box-shadow:0 0 0 calc(3px*var(--f)) #fff;z-index:3}
+.say{position:absolute;font-weight:900;font-size:var(--t);line-height:1.22;text-wrap:balance}
+.card{background:#fff;border:4px solid var(--ink);border-radius:8px;padding:7px 10px}
+.go{position:absolute;display:grid;place-content:center;text-align:center;border:5px solid var(--ink);border-radius:12px;background:#00a37a;color:#fff;font:400 27px/1.05 var(--d);padding:4px 8px 6px;transition:transform .2s;white-space:nowrap}
+.go .e{font:900 var(--t)/1.05 var(--z)}
+.go.play{background:#d92d4a}
+.shop:hover .go,.shop:focus-visible .go{transform:scale(1.09) rotate(-2deg);background:#ffe14d;color:var(--ink)}
+.stand{background:#ffe14d;border:5px solid var(--ink);border-radius:10px 10px 4px 4px;padding:8px 10px;text-align:center}
+.tagy{background:#ffd93d;text-align:center;padding:5px 6px 7px}
+.go.amber{background:#ffb84d;color:var(--ink)}.go.teal{background:#1f6f63}
+.door{transition:transform .45s}
+.shop:hover .door,.shop:focus-visible .door{transform:translateX(var(--open))}
+.noren{transition:transform .35s;transform-box:fill-box;transform-origin:50% 0}
+.shop:hover .noren,.shop:focus-visible .noren{transform:scaleY(.5)}
+.pop{transition:transform .25s;transform-box:fill-box;transform-origin:50% 100%}
+.shop:hover .pop,.shop:focus-visible .pop{transform:translateY(-7px) rotate(-2deg)}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite alternate}.sway.b{animation-delay:-1.6s}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.paw{transform-origin:78px 62px;animation:paw 1.8s ease-in-out infinite}@keyframes paw{50%{transform:rotate(-16deg)}}
+.bob{animation:bob 1.3s ease-in-out infinite}.bob.b{animation-delay:-.6s}@keyframes bob{50%{transform:translateY(-5px)}}
+
+/* the inventor */
+.inv{position:absolute;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff);pointer-events:none;user-select:none}
+.bubble{position:absolute;background:#fff;border:5px solid var(--ink);border-radius:22px;padding:9px 16px 10px;font:900 max(21px,var(--t))/1.25 var(--z);text-align:center}
+.bubble .e{font-size:var(--t)}
+.bubble::after{content:"";position:absolute;left:214px;bottom:-20px;width:24px;height:24px;background:#fff;border:solid var(--ink);border-width:0 5px 5px 0;transform:skewX(24deg) rotate(38deg)}
+.tools{position:absolute;text-align:center}
+.tools b{display:block;font:400 26px/1.2 var(--d)}.tools span{font-size:var(--t)}
+.patch{position:absolute;--s:max(56px,calc(45px*var(--f)));width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;border-radius:50%;-webkit-tap-highlight-color:#0000;--far:calc(max(0px,var(--s) - 60px)/2);translate:calc(var(--far)*var(--ox)) calc(var(--far)*var(--oy))}
+/* where a finger needs more room than the drawing has, the targets move apart and the rings stay on the patches */
+.patch::before{content:"";position:absolute;left:50%;top:50%;width:var(--r);height:var(--r);margin:calc(var(--r)/-2);border:3px dashed #ffe14d;border-radius:50%;transform:translate(calc(var(--far)*var(--ox)*-1),calc(var(--far)*var(--oy)*-1));filter:drop-shadow(0 0 1px #17272f) drop-shadow(0 0 1px #17272f)}
+.patch:hover::before,.patch[aria-pressed=true]::before{border:5px solid #ffe14d}
+.patch:focus-visible{outline-width:calc(5px*var(--f));outline-offset:0;z-index:2}
+.nm{position:absolute;top:50%;translate:0 -50%;background:#ffe14d;border:4px solid var(--ink);border-radius:9px;padding:2px 9px 3px;font:900 max(19px,var(--t))/1.15 var(--z);color:var(--ink);visibility:hidden;white-space:nowrap;z-index:4;pointer-events:none}
+.nm.r{left:calc(50% + 32px)}.nm.l{right:calc(50% + 32px)}.nm.d{left:50%;top:calc(50% + 46px);translate:-40% -50%}
+.patch:hover .nm,.patch[aria-pressed=true] .nm{visibility:visible}
+
+.small{position:absolute;background:#fff;border:4px solid var(--ink);padding:8px 12px;font-size:var(--t);line-height:1.3}
+.small a{display:inline-flex;align-items:center;min-height:calc(44px*var(--f));min-width:calc(44px*var(--f));color:#0050b8;font-weight:900;text-underline-offset:3px}
+.small a:focus-visible{outline-offset:-2px}
+
+/* where you are */
+.bar{background:#fff;border-top:5px solid var(--ink);display:grid;grid-template-columns:auto 190px auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 16px 12px;position:relative}
+.arrow{width:54px;padding:0;font-size:26px}
+.where{border:0;background:none;color:inherit;text-align:center;font:900 16px/1.25 var(--z);min-height:50px;padding:0 4px;border-radius:10px}
+.where .e{font-size:14px}
+.map{display:flex;justify-content:space-between;gap:2px;margin:0;padding:0;list-style:none;min-width:0}
+.map li{flex:0 1 54px;min-width:44px}
+.map button{display:block;width:100%;min-height:50px;padding:2px;border:3px solid #0000;border-radius:10px;background:none;color:inherit;cursor:pointer;touch-action:manipulation;font:900 15px/1.2 var(--z);text-align:left}
+.map svg{display:block;width:38px;height:38px;margin:auto}.map span{display:none}
+.map button:hover{background:#fff4c9}.map button[aria-current]{background:#ffe14d;border-color:var(--ink)}
+.map button:focus-visible{outline-offset:0}
+@media(max-width:1139px){
+ header{padding-inline:14px}header p{font-size:15px}
+ .bar{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 12px 12px}
+ .where{border:4px solid var(--ink);border-radius:12px;background:#d8f3ea;cursor:pointer;min-height:54px}.where:hover{background:#c0ead9}
+ .where::after{content:"";display:inline-block;width:10px;height:10px;border:solid var(--ink);border-width:4px 0 0 4px;transform:rotate(45deg);position:absolute;right:16px;top:24px}.where{position:relative}
+ .map{position:absolute;left:8px;right:8px;bottom:calc(100% + 11px);z-index:9;display:none;background:#fff;border:5px solid var(--ink);border-radius:16px;padding:8px;gap:4px;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain}
+ .open .map{display:grid}
+ .map button{display:flex;align-items:center;gap:8px}.map svg{flex:none;margin:0}.map span{display:block}.map .e{font-size:13.5px}
+}
+@media(max-width:640px){header{padding:17px 10px 5px;gap:8px}h1{font-size:min(21px,5.1vw);margin-right:auto}header p{display:none}.sw{padding-inline:8px;gap:7px;font-size:14px}.map{grid-template-columns:1fr 1fr}.map button{gap:5px;padding:2px 0;font-size:14px;line-height:1.15}.map svg{width:32px}.map button>span{letter-spacing:-.03em}}
+@media(max-width:345px){.sw i{display:none}.sw[aria-pressed=false]{text-decoration:line-through}}
+/* phone on its side: the gate already has the title, so the header is only the switch, beside the arrows */
+@media(max-height:480px){
+ body{grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto}.lane{grid-column:1/-1;grid-row:1}
+ .bar{grid-area:2/1;padding:5px 10px 8px}.btn{min-height:44px}.where{min-height:46px}
+ header{grid-area:2/2;border:0;border-top:5px solid var(--ink);padding:5px 12px 8px 0}header::before,header p{display:none}
+ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .map{right:auto;width:calc(100vw - 16px);max-height:calc(100dvh - 86px)}
+}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+</style>
+<script>
+/* animations: one choice shared with store-b.html. The visitor's choice wins; until there is one, the system's reduced-motion setting. Here, so it applies before anything is drawn. */
+const MOTION = 'konbini-cloud-store-b-motion', less = matchMedia('(prefers-reduced-motion:reduce)');
+let motion = null; try { motion = localStorage.getItem(MOTION); } catch {}
+const stilled = () => document.documentElement.classList.toggle('still', motion === 'off' || (motion !== 'on' && less.matches));
+stilled();
+</script>
+<header><h1>コンビニクラウド横丁</h1><p lang="en"><b>Konbini Cloud Lane.</b> Every door opens a different page.</p><button class="btn sw" id="motion" aria-pressed="true"><i aria-hidden="true"></i><span>動き<span class="e" lang="en">Animations</span></span></button></header>
+<main class="lane" id="lane" tabindex="-1" aria-label="The lane. Left and right arrow keys walk between shops."><div class="size" id="size"><div class="world" id="world"></div></div></main>
+<nav class="bar" id="bar" aria-label="Walk along the lane">
+<button class="btn arrow" id="prev" aria-label="Previous shop">←</button><button class="where" id="where" aria-controls="map"></button><button class="btn arrow" id="next" aria-label="Next shop">→</button>
+<ul class="map" id="map"></ul></nav>
+<div class="sr" role="status" id="said"></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = () => document.documentElement.classList.contains('still');
+const lane = $('#lane'), world = $('#world'), bar = $('#bar');
+const I = '#17272f', T = (jp, en) => jp ? `${jp}<span class="e" lang="en">${en}</span>` : `<span lang="en">${en}</span>`;
+
+/* ---------- drawing helpers. Every shop is drawn in lane coordinates: x from its own left edge, y from the top of the lane, pavement at 600 ---------- */
+const ink = (a, w = 5) => `<g stroke="${I}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">${a}</g>`;
+const at = (x, y, a, s = '') => `<g transform="translate(${x} ${y})${s ? ` scale(${s})` : ''}">${a}</g>`;
+const box = (x, y, w, h, c, r = 0, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${o}/>`;
+const txt = (t, x, y, s, c = I, o = '') => `<text class="dg" x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="${c}" stroke="none" ${o}>${t}</text>`;
+const fat = (t, x, y, s, c, w = 12, o = '') => `<text class="dg" x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="${c}" stroke="${I}" stroke-width="${w}" stroke-linejoin="round" paint-order="stroke" ${o}>${t}</text>`;
+const pic = (name, x, y, w, h) => `<image href="assets/${name}.png" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const bands = (x, y, w) => box(x, y, w, 11, '#ff8a2a') + box(x, y + 15, w, 9, '#00a37a') + box(x, y + 28, w, 5, '#d92d4a');
+// lit lanterns hang only at the game shops
+const lantern = (x, y, b = '') => at(x, y, `<g class="sway ${b}">${ink(`<path d="M0-22V2"/><path d="M-16 2H16V12H-16ZM-16 88H16V98H-16Z" fill="${I}"/><path d="M-20 12H20Q37 28 37 50T20 88H-20Q-37 72-37 50T-20 12Z" fill="#ff4b3e"/>`)}<path d="M-22 18Q-31 34-31 50T-22 82Q-27 50-12 18Z" fill="#ffb04d"/><path d="M-33 32H33M-33 68H33" stroke="#b3202c" stroke-width="3"/>${fat('遊', 0, 49, 31, '#fff6d8', 7)}${fat('ぶ', 0, 80, 31, '#fff6d8', 7)}</g>`);
+// food drawn for bento.html, 160 x 120
+const FOOD = {
+  workers: '<g transform="translate(80 60) rotate(64)"><path fill="#cfd6dd" d="M-22 -66H22L27 -54H-27zM-22 66H22L27 54H-27z"/><path fill="#ff7a1a" d="M-26 -58H26Q33 -53 33 -44V44Q33 53 26 58H-26Q-33 53 -33 44V-44Q-33 -53 -26 -58z"/><path fill="#1c1b52" d="M-33 -20L33 -40V20L-33 40z"/><g stroke="none"><path fill="#ffb066" d="M-25 -48h9v23l-9 3zM-25 43l9-3v9h-9z"/><path fill="#d95608" d="M22 25l9-3v24l-9 6z"/></g><path fill="#ffd93d" stroke-width="3" transform="rotate(-64) scale(1.1)" d="M7 -24L-15 4H-2L-7 24L15 -6H2z"/></g>',
+  supabase: '<circle cx="36" cy="54" r="21" fill="#ffd34a"/><path stroke="#c98a12" stroke-width="3.5" d="M36 55q-6-2-4-8t11-3t2 16t-19-2"/><path fill="#b9642a" d="M106 40q8-12 20-7t16 12t0 18t-12 16h-24z"/><g stroke="none"><path fill="#e0944f" d="M113 44q6-8 14-3l-4 7z"/></g><path fill="#fff" d="M10 62l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7l9 7l9-7L139 112Q80 122 21 112z"/><path stroke="#f0a7b4" stroke-width="4" d="M29 76l6 30M131 76l-6 30M46 78l3 31M114 78l-3 31"/><path fill="#35c67d" d="M52 34Q46 27 50 17Q56 7 66 11Q71 13 73 18H87Q89 13 94 11Q104 7 110 17Q114 27 108 34Q116 44 110 55Q122 72 113 92Q80 101 47 92Q38 72 50 55Q44 44 52 34z"/><g stroke="none"><path fill="#c9f5d4" d="M56 88Q54 66 80 64Q106 66 104 88Q80 95 56 88z"/><circle cx="61" cy="22" r="8" fill="#fff"/><circle cx="99" cy="22" r="8" fill="#fff"/></g><path stroke-width="7" d="M62 23v1M98 23v1"/><path d="M50 14l18 5M110 14l-18 5M66 48q14 -7 28 0"/><path fill="#22a463" d="M44 66Q60 82 91 73Q99 72 98 79Q92 88 70 88Q50 88 42 78zM116 66Q100 82 82 76Q74 74 71 79Q78 90 94 89Q112 87 118 78z"/>',
+  vercel: '<g transform="translate(112 66) rotate(17) scale(0.74)"><path fill="#e8263d" d="M0 -36Q30 -46 42 -22Q50 8 8 48Q0 55 -8 48Q-50 8 -42 -22Q-30 -46 0 -36z"/><path fill="#fff4dc" d="M-44 -4Q-33 7 -22 -1Q-10 -9 0 1Q11 10 22 0Q33 -8 44 -4Q40 20 8 48Q0 55 -8 48Q-40 20 -44 -4z"/><path stroke="#ff7fa5" stroke-width="5" d="M-28 11L-12 5L-15 22L4 9L2 30L22 11L15 27"/><g stroke="none"><g fill="#ffd9a0"><circle cx="-26" cy="-20" r="2.6"/><circle cx="-10" cy="-16" r="2.6"/><circle cx="10" cy="-14" r="2.6"/><circle cx="27" cy="-19" r="2.6"/></g></g><path fill="#3fae52" d="M0 -30L-13 -24L-17 -35L-32 -34L-20 -45L-4 -44L2 -56L9 -43L23 -45L31 -33L17 -34L12 -24z"/></g><g transform="translate(58 62) rotate(-14) scale(1.02)"><path fill="#e8263d" d="M0 -36Q30 -46 42 -22Q50 8 8 48Q0 55 -8 48Q-50 8 -42 -22Q-30 -46 0 -36z"/><path fill="#ff9cbc" d="M-44 -4Q-33 7 -22 -1Q-10 -9 0 1Q11 10 22 0Q33 -8 44 -4Q40 20 8 48Q0 55 -8 48Q-40 20 -44 -4z"/><path stroke="#fff" stroke-width="5" d="M-28 11L-12 5L-15 22L4 9L2 30L22 11L15 27"/><g stroke="none"><g fill="#ffd9a0"><circle cx="-26" cy="-20" r="2.6"/><circle cx="-10" cy="-16" r="2.6"/><circle cx="10" cy="-14" r="2.6"/><circle cx="27" cy="-19" r="2.6"/></g></g><path fill="#3fae52" d="M0 -30L-13 -24L-17 -35L-32 -34L-20 -45L-4 -44L2 -56L9 -43L23 -45L31 -33L17 -34L12 -24z"/></g>',
+  netlify: '<path fill="#fffdf6" d="M80 5Q93 5 101 19L142 84Q154 111 128 113H32Q6 111 18 84L59 19Q67 5 80 5z"/><g stroke="none"><path fill="#e5dcc6" d="M101 23L138 84Q149 109 128 110H112Q134 104 126 84L98 32z"/><path fill="#ff7d5c" d="M69 21Q80 11 91 21Q93 31 80 32Q67 31 69 21z"/></g><path stroke="#d8ccb0" stroke-width="3.4" d="M52 45q4-4 8-2M99 48q5 0 7 5M34 77q5-3 8 1M116 72q5-2 8 2M68 45q5 2 5 6M30 96q5 1 6 5"/><path fill="#163b34" d="M48 113V62H71L79 71H112V113z"/><path stroke="#3b7467" stroke-width="3.4" d="M56 79H104M60 91h14M84 100h16"/>',
+  queues: '<g transform="rotate(-13 80 60)"><path stroke-width="11" d="M4 60H156"/><path stroke="#dca55c" stroke-width="4.5" d="M4 60H156"/><circle cx="124" cy="60" r="26" fill="#a5d86b"/><g stroke="none"><path fill="#7bb545" d="M138 41A24 24 0 0 1 107 77A28 28 0 0 0 138 41z"/><ellipse cx="115" cy="47" rx="8" ry="5" fill="#d6f2ae" transform="rotate(-30 115 47)"/></g><circle cx="79" cy="60" r="26" fill="#fffaf0"/><g stroke="none"><path fill="#e6d9bf" d="M93 41A24 24 0 0 1 62 77A28 28 0 0 0 93 41z"/><ellipse cx="70" cy="47" rx="8" ry="5" fill="#fff" transform="rotate(-30 70 47)"/></g><circle cx="34" cy="60" r="26" fill="#ff9dbd"/><g stroke="none"><path fill="#e8759b" d="M48 41A24 24 0 0 1 17 77A28 28 0 0 0 48 41z"/><ellipse cx="25" cy="47" rx="8" ry="5" fill="#ffd3e1" transform="rotate(-30 25 47)"/></g></g>',
+  sqs: '<path stroke-width="14" d="M27 31L75 27L123 34L131 82L83 90L35 86"/><g transform="translate(27 31) rotate(-7)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#ff4f87"/><g stroke="none"><rect x="-14" y="-16" width="24" height="5" rx="2.5" fill="#fff" opacity=".75"/></g><text y="13" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="29" fill="#fff" stroke-width="6" paint-order="stroke">1</text></g><g transform="translate(75 27) rotate(5)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#ff8f1f"/><g stroke="none"><rect x="-14" y="-16" width="24" height="5" rx="2.5" fill="#fff" opacity=".75"/></g><text y="13" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="29" fill="#fff" stroke-width="6" paint-order="stroke">2</text></g><g transform="translate(123 34) rotate(9)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#1db894"/><g stroke="none"><rect x="-14" y="-16" width="24" height="5" rx="2.5" fill="#fff" opacity=".75"/></g><text y="13" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="29" fill="#fff" stroke-width="6" paint-order="stroke">3</text></g><g transform="translate(131 82) rotate(-6)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#8a5cf0"/><g stroke="none"><rect x="-14" y="-16" width="24" height="5" rx="2.5" fill="#fff" opacity=".75"/></g><text y="13" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="29" fill="#fff" stroke-width="6" paint-order="stroke">4</text></g><g transform="translate(83 90) rotate(6)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#ff4f87"/><g stroke="none"><rect x="-14" y="-16" width="24" height="5" rx="2.5" fill="#fff" opacity=".75"/></g><text y="13" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="29" fill="#fff" stroke-width="6" paint-order="stroke">5</text></g><g transform="translate(35 86) rotate(-8)"><rect x="-21" y="-21" width="42" height="42" rx="12" fill="#ff8f1f"/><g stroke="none"><rect x="-14" y="-16" width="24" height="5" rx="2.5" fill="#fff" opacity=".75"/></g><text y="13" text-anchor="middle" font-family="Zen Kaku Gothic New" font-weight="900" font-size="29" fill="#fff" stroke-width="6" paint-order="stroke">6</text></g>',
+};
+const food = (id, x, y, s, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-80 -60)" stroke="#2b1322" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">${FOOD[id]}</g>`;
+// products. can 100 x 165; packs 100 x 140
+const can = (x, y, s, r = 0, c = '#ff8a2a', b = '#14123a') => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="${I}" stroke-width="${4 / Math.max(s, .6)}" stroke-linejoin="round"><path d="M-34-82H34L46-66V66L34 82H-34L-46 66V-66Z" fill="#dfe5ec"/><path d="M-46-62H46V62H-46Z" fill="${c}"/><path d="M-46-14L46-42V14L-46 42Z" fill="${b}"/><text class="dg" y="13" font-size="37" font-style="italic" text-anchor="middle" fill="#fff" stroke="none" transform="rotate(-16)">0ms</text></g>`;
+const row = (y, w, c) => `<path d="M${50 - w / 2} ${y}H${50 + w / 2}" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`;
+const pack = (x, y, w, c, o = {}) => `<svg x="${x}" y="${y}" width="${w}" height="${w * (o.h || 140) / 100}" viewBox="0 0 100 ${o.h || 140}"><rect x="2" y="2" width="96" height="${(o.h || 140) - 4}" rx="${o.r ?? 5}" fill="${c}" stroke="${I}" stroke-width="5"/>${o.bag ? `<path d="M4 12H96M4 ${(o.h || 140) - 12}H96" stroke="${I}" stroke-width="3" stroke-dasharray="4 4"/>` : ''}${o.a || ''}</svg>`;
+const star = (x, y, s, c) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-50L10-32 28-42 26-21 47-17 33 0 47 17 26 21 28 42 10 32 0 50-10 32-28 42-26 21-47 17-33 0-47-17-26-21-28-42-10-32Z" fill="${c}"/>`;
+const PK = {
+  choc: pack.bind(null), // filled in below
+};
+const P = {
+  choco: (x, y, w) => pack(x, y, w, '#bfe8d6', { a: row(20, 66, I) + row(36, 50, I) + many(12, (i) => `<rect x="${14 + (i % 4) * 18.5}" y="${52 + Math.floor(i / 4) * 20}" width="15" height="16" rx="2" fill="${[1, 5, 6, 10].includes(i) ? '#4a1f14' : '#fff8'}" stroke="${I}" stroke-width="2"/>`) + `<text class="dg" x="74" y="131" font-size="19" text-anchor="middle" fill="${I}">¥0</text>` }),
+  ice: (x, y, w) => pack(x, y, w, '#0c4a75', { bag: 1, a: row(26, 60, '#5dffb0') + `<circle cx="50" cy="76" r="33" fill="#ff8fc0"/><path d="M34 62Q34 48 50 48T66 62V100H34Z" fill="#56d3ec" stroke="${I}" stroke-width="4"/><path d="M45 100H55V120H45Z" fill="#f0c98b" stroke="${I}" stroke-width="4"/><path d="M41 74q4 4 7 0M53 74q4 4 7 0" stroke="${I}" stroke-width="3" fill="none"/>` }),
+  pink: (x, y, w) => pack(x, y, w, '#ffb9d0', { a: row(20, 70, '#8a2456') + `<rect x="14" y="34" width="72" height="68" rx="10" fill="#fff"/><circle cx="50" cy="68" r="28" fill="#ffe14d"/><path d="M50 92Q24 74 31 58Q40 46 50 58Q60 46 69 58Q76 74 50 92Z" fill="#e8263d" stroke="${I}" stroke-width="4"/>${many(7, (i) => `<rect x="${14 + i * 10.6}" y="112" width="8" height="12" fill="${i % 3 ? '#8a2456' : '#fff'}"/>`)}` }),
+  ramen: (x, y, w) => pack(x, y, w, '#1f2328', { h: 84, a: `<path d="M5 5H95V22H5Z" fill="#c8161d"/><path d="M14 46H50Q48 72 32 72T14 46Z" fill="#c8161d" stroke="#fff" stroke-width="3"/><path d="M18 44Q24 32 32 42T46 42" stroke="#ffd34a" stroke-width="6" fill="none"/>${many(3, (i) => `<circle cx="62" cy="${36 + i * 15}" r="5" fill="#36c56f"/><path d="M72 ${36 + i * 15}H88" stroke="#fff" stroke-width="5"/>`)}` }),
+  warm: (x, y, w) => pack(x, y, w, '#f04e1a', { bag: 1, a: `<path d="M50 74L4 20V50ZM50 74L96 20V50ZM50 74L4 110V134ZM50 74L96 110V134Z" fill="#ff8a3a"/><rect x="24" y="36" width="52" height="58" rx="10" fill="#bfe6ff" stroke="${I}" stroke-width="4"/><path d="M50 84Q36 78 42 62Q48 64 48 50Q64 60 60 76Q58 84 50 84Z" fill="#ff5a2a" stroke="${I}" stroke-width="3"/>` + row(110, 62, '#fff') }),
+  bento: (x, y, w) => pack(x, y, w, '#3ecf8e', { h: 76, a: row(16, 60, I) + `<rect x="10" y="26" width="80" height="40" fill="#fff"/>${many(3, (i) => `<rect x="15" y="${30 + i * 12}" width="9" height="8" fill="${['#ff8f7a', '#ffc83a', '#b8691c'][i]}"/><path d="M30 ${34 + i * 12}H82" stroke="${I}" stroke-width="3"/>`)}` }),
+  jelly: (x, y, w) => pack(x, y, w, '#ffdf2b', { bag: 1, a: row(28, 60, '#d9102a') + many(20, (i) => `<rect x="${12 + (i % 5) * 15.5}" y="${42 + Math.floor(i / 5) * 12}" width="14" height="11" fill="${[7, 11, 12, 13].includes(i) ? '#fff' : i > 9 ? '#2a4fc4' : '#9ed2ff'}" stroke="${I}" stroke-width="1.5"/>`) + `<path d="M28 124Q28 102 50 102T72 124Z" fill="#ee1c2e" stroke="${I}" stroke-width="4"/>` }),
+  mail: (x, y, w) => pack(x, y, w, '#c3b5ff', { bag: 1, a: row(28, 66, I) + `<circle cx="50" cy="80" r="33" fill="#d98a3d" stroke="${I}" stroke-width="4"/><path d="M30 66H70V94H30Z" fill="#fff" stroke="${I}" stroke-width="4"/><path d="M30 67L50 83 70 67" fill="none" stroke="${I}" stroke-width="4"/>` }),
+  tin: (x, y, w) => pack(x, y, w, '#ffc93c', { h: 104, r: 14, a: `<path d="M5 30H95V74H5Z" fill="#3551d6"/><circle cx="50" cy="52" r="17" fill="#fff" stroke="${I}" stroke-width="4"/><path d="M50 43a6 6 0 0 1 3 11l2 8h-10l2-8a6 6 0 0 1 3-11Z" fill="${I}"/>` }),
+};
+const cat = `<g class="paw"><path d="M72 74Q90 66 86 38q-1-10 8-10t9 11q1 34-24 50z" fill="#f4ecd8" stroke="${I}" stroke-width="4"/></g><path d="M12 112Q8 74 30 64h42q22 12 18 48z" fill="#f4ecd8" stroke="${I}" stroke-width="4"/><path d="M12 44 14 10 34 22h32L86 10l2 34q0 28-38 28T12 44z" fill="#fff8e6" stroke="${I}" stroke-width="4"/><path d="M18 18l1 16 11-9zM82 18l-1 16-11-9z" fill="#c5321f"/><path d="M62 21h6l18-11 1 24q-14 4-25-13z" fill="#e89a3d"/><path d="M24 66q26 14 52 0v8q-26 14-52 0z" fill="#c5321f"/><circle cx="50" cy="78" r="7" fill="#e8b23c"/><path d="M26 44q7 6 14 0M60 44q7 6 14 0M45 54q2.5 4 5 0q2.5 4 5 0" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`;
+const cloud = (x, y, s) => at(x, y, `<path d="M-34 20Q-52 20-52 4T-34-12Q-32-34-8-34Q10-34 16-20Q40-26 44-4Q56 0 52 12Q50 20 40 20Z" fill="#fff" stroke="${I}" stroke-width="5" stroke-linejoin="round"/><path d="M-16-4v4M14-4v4" stroke="${I}" stroke-width="6" stroke-linecap="round"/><path d="M-6 4q5 6 10 0" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`, s);
+const plant = (x, y, s = 1) => at(x, y, ink('<path d="M0-34Q-34-46-30-82Q-4-76 0-40Q2-90 30-96Q40-62 6-36Q32-60 48-44Q40-24 4-28" fill="#3dae6a"/><path d="M-24-32H26L20 0H-18Z" fill="#c9673c"/>', 4), s);
+const crate = (x, y, c) => at(x, y, ink(`<path d="M0-50H84V0H0Z" fill="${c}"/><path d="M12-36H72M12-22H72" stroke-width="7"/>`, 4));
+
+/* ---------- the shops, in walking order. x: left edge. w: width. y..b: top and bottom. no href: a place, not a door ---------- */
+const PLACES = [
+  { id: 'entrance', x: 40, w: 450, jp: '入口', en: 'Entrance' },
+  { id: 'tools', x: 520, w: 420, jp: '好きな道具', en: 'Tools he likes' },
+  { id: 'store', href: 'store.html', x: 990, w: 440, y: 168, b: 606, jp: '第1通路', en: 'Aisle one', tip: 'Walk in and try six products.',
+    art: () => ink(`${box(4, 262, 432, 340, '#fff1cf')}${box(4, 176, 432, 88, '#fff')}`, 7) + bands(8, 180, 424) + `<path d="M4 218H436" stroke="${I}" stroke-width="4"/>`
+      + txt('第1通路', 132, 253, 33) + ink(box(0, 262, 440, 12, '#00a37a'), 4)
+      // the cold case
+      + ink(box(20, 290, 212, 268, '#14123a', 8), 6) + txt('つめた〜い', 126, 322, 27, '#ff8a2a') + box(32, 334, 188, 212, '#cfe9ff') + many(4, (i) => can(56 + i * 47, 378, .44)) + `<path d="M32 420H220" stroke="#14123a" stroke-width="7"/>` + can(74, 484, .66) + can(178, 484, .66) + `<g class="pop">${can(126, 478, .8)}</g><path d="M56 340L36 400M78 340L36 460" stroke="#fff" stroke-width="7" opacity=".7"/>`
+      // the door, aisle behind it
+      + box(254, 298, 166, 302, '#ffe9b0') + bands(254, 330, 166) + many(3, (r) => many(4, (c) => box(254 + c * 41.5, 510 + r * 30, 41.5, 30, (r + c) % 2 ? '#8fdcd2' : '#e3f7f3'))) + `<path d="M262 400H316V510H262ZM358 400H412V510H358Z" fill="#14123a"/><path d="M268 410H310V500H268ZM364 410H406V500H364Z" fill="#ffdf2b"/><path d="M268 440H310M268 470H310M364 440H406M364 470H406" stroke="${I}" stroke-width="5"/>`
+      + `<svg x="254" y="298" width="166" height="302" viewBox="254 298 166 302">${[[256, '-62px', 322], [338, '62px', 352]].map(([x, o, h]) => `<g class="door" style="--open:${o}">${ink(box(x, 300, 80, 298, '#dff6ffb0') + `<path d="M${h} 430V486"/>`, 6)}</g>`).join('')}</svg>` + ink(box(254, 298, 166, 302, 'none'), 7),
+    html: `<b class="say dg" style="left:226px;top:54px;width:206px;font-size:max(27px,var(--t))" lang="en">Aisle one</b><span class="go" style="left:276px;top:104px;width:122px">${T('入る', 'Go in')}</span><span class="say stand" lang="en" style="left:10px;width:228px;bottom:-84px">Walk in and try six products.</span>` },
+  { id: 'store-b', href: 'store-b.html', x: 1494, w: 470, y: 82, b: 606, jp: '全商品', en: 'The whole shop', tip: 'All 35 packs, with a shopping cart.',
+    art: () => ink(box(4, 200, 462, 402, '#fff1cf') + box(26, 86, 418, 118, '#fff1cf', 8), 7) + bands(30, 90, 410) + txt('全商品', 144, 188, 66)
+      // one awning stripe for each section of the page
+      + ink(many(10, (i) => `<path d="M${-6 + i * 48.2} 206h48.2V238a24.1 20 0 0 1-48.2 0Z" fill="${['#14123a', '#00a37a', '#ff5f9e', '#ffc93c', '#ee1c2e'][i % 5]}"/>`), 6)
+      + ink(box(20, 268, 304, 250, '#cfe9ff', 10), 9) + P.ice(36, 286, 60) + can(134, 328, .56) + P.jelly(172, 286, 60) + P.mail(246, 286, 60) + `<path d="M24 380H320" stroke="#14123a" stroke-width="9"/>` + P.pink(36, 394, 64) + P.choco(108, 394, 64) + P.warm(180, 394, 64) + P.tin(254, 434, 52) + `<path d="M24 494H320V514H24Z" fill="#14123a"/>`
+      + box(338, 290, 112, 310, '#ffe9b0') + bands(338, 330, 112) + box(346, 400, 96, 44, '#14123a') + box(346, 460, 96, 44, '#00a37a') + can(368, 424, .2) + can(394, 424, .2) + can(420, 424, .2) + box(338, 530, 112, 70, '#8fdcd2')
+      + `<svg x="338" y="290" width="112" height="310" viewBox="338 290 112 310"><g class="door" style="--open:88px">${ink(box(340, 292, 108, 306, '#dff6ffb0') + '<path d="M354 430V486"/>', 6)}</g></svg>` + ink(box(338, 290, 112, 310, 'none'), 7),
+    front: () => { const a = `<path d="M16 540H238L214 640H46Z" fill="#eef4f6"/><path fill="none" d="M26 574H230M36 608H222M58 540L74 640M90 540L100 640M124 540L128 640M158 540L156 640M192 540L184 640M4 520L16 540 50 660H212"/>`;
+      return at(14, 0, P.pink(50, 470, 56) + can(138, 516, .5, 10) + P.ice(164, 476, 50) + ink(a, 5) + `<path d="M-14 518H12" stroke="${I}" stroke-width="20" stroke-linecap="round"/><path d="M-14 518H12" stroke="#d92d4a" stroke-width="11" stroke-linecap="round"/>` + ink('<circle cx="66" cy="676" r="13" fill="#fff"/><circle cx="196" cy="676" r="13" fill="#fff"/>', 6)); },
+    html: `<b class="say dg" style="left:254px;top:46px;width:190px;font-size:29px;line-height:1.1" lang="en">The whole shop</b><span class="go" style="left:338px;top:222px;width:112px">${T('入る', 'Go in')}</span><span class="say card" lang="en" style="left:258px;width:188px;bottom:-84px">All 35 packs, with a shopping cart.</span>` },
+  { id: 'shelf', href: 'shelf.html', x: 2034, w: 260, y: 274, b: 640, jp: 'いらっしゃいませ！', en: 'The shelf', tip: 'Pick a product for a closer look.',
+    art: () => ink(`<path d="M-4 330L16 280H244L264 330Z" fill="#fff"/><path d="M9 298H251L256 311H4Z" fill="#ff8a2a"/><path d="M4 311H256L260 322H0Z" fill="#00a37a"/>`, 6) + ink(box(6, 330, 248, 284, '#b9c7cd', 6), 7) + ink(box(20, 372, 220, 168, '#fbfeff'), 5)
+      + `<g class="pop">${can(52, 414, .46)}</g>` + P.ice(84, 376, 52 * .95) + can(160, 414, .46) + P.pink(190, 382, 46) + `<path d="M20 453H240" stroke="#8fa2aa" stroke-width="6"/>` + P.choco(32, 464, 40) + P.ramen(84, 480, 62) + P.warm(160, 462, 42) + P.bento(204, 496, 32)
+      + [[34, 1], [90, 1], [142, 0], [194, 1]].map(([x, y]) => ink(box(x, 446, 36, 14, y ? '#ffd93d' : '#fff', 2), 3)).join('') + txt('いらっしゃいませ！', 130, 363, 26) + ink('<circle cx="40" cy="624" r="14" fill="#fff"/><circle cx="220" cy="624" r="14" fill="#fff"/>', 6),
+    html: `<span class="say card tagy" lang="en" style="left:8px;width:244px;top:252px"><b class="dg" style="display:block;font-size:max(23px,var(--t));line-height:1.15">The shelf</b>Pick a product for a closer look.</span>` },
+  { id: 'flyer', href: 'flyer.html', x: 2352, w: 260, y: 176, b: 560, jp: '無料枠まつり', en: 'Free Tier Festival', tip: 'Weekly flyer',
+    art: () => `<svg x="0" y="180" width="260" height="376" viewBox="0 180 260 376">${box(0, 180, 260, 376, '#e8141c')}<g fill="#ff8a2a">${box(0, 330, 260, 230, '#ff7a1a')}</g><g fill="#ffa24d">${many(12, (i) => `<path d="M170 440L${170 + 400 * Math.cos(i * .5236)} ${440 + 400 * Math.sin(i * .5236)}L${170 + 400 * Math.cos(i * .5236 + .24)} ${440 + 400 * Math.sin(i * .5236 + .24)}Z"/>`)}</g>${box(0, 180, 260, 152, '#e8141c')}${box(0, 180, 260, 22, '#ffe600')}<g class="pop">${pic('runner-v2', 66, 330, 176, 246)}</g></svg>` + ink(box(0, 180, 260, 376, 'none'), 7)
+      + fat('無料枠', 130, 273, 78, '#ffe600', 14) + fat('まつり', 88, 332, 53, '#ffe600', 13) + ink(star(216, 314, .68, '#ffe600'), 4) + txt('¥0', 216, 325, 28, '#d9102a') + ink(star(48, 404, .78, '#e8141c'), 4) + txt('¥0', 48, 416, 31, '#ffe600') + ink('<circle cx="14" cy="186" r="9" fill="#3d8bff"/><circle cx="246" cy="186" r="9" fill="#3d8bff"/>', 4),
+    html: `<span class="say" lang="en" style="left:10px;right:10px;bottom:10px;background:#fff;border:4px solid var(--ink);padding:5px 9px"><b class="dg" style="display:block;font-size:max(22px,var(--t));line-height:1.1;color:#c01020">Free Tier Festival</b>Weekly flyer</span>` },
+  { id: 'game', href: 'game.html', game: 1, x: 2672, w: 470, y: 116, b: 606, jp: '夜勤レジ', en: 'Night Shift', tip: 'Guess which cloud service each customer wants.',
+    art: () => ink(box(4, 176, 462, 426, '#0b2b2f') + `<path d="M-8 176L14 122H456L478 176Z" fill="#14464a"/>`, 7) + txt('Night Shift', 235, 163, 35, '#ffcb6b')
+      + box(24, 196, 422, 236, '#0f3b40') + box(70, 196, 330, 236, '#a8efe2') + box(104, 196, 262, 236, '#d9fff4') + many(2, (r) => many(13, (i) => `<path transform="translate(${84 + i * 25} ${254 + r * 62})" d="M-8 0V-26Q-8-32-4-34V-44H4V-34Q8-32 8-26V0Z" fill="${['#5fb8ac', '#7cc9b4', '#4aa29e', '#9fd6a8'][(i * 3 + r) % 4]}"/>`) + box(70, 254 + r * 62, 330, 5, '#3d8f8c')) + `<path d="M152 196V432M235 196V432M318 196V432" stroke="#0b2b2f" stroke-width="6"/>`
+      + ink('<path d="M456 428V340Q456 310 430 316" fill="none" stroke-width="8"/>', 5) + `<path d="M412 350L372 428H456L440 356Z" fill="#ffcf80"/>` + ink('<path d="M402 342Q406 312 434 316Q450 326 442 354Q420 356 402 342Z" fill="#2b9a8c"/>', 5)
+      + `<g stroke="#d9fff4" stroke-width="14" stroke-linejoin="round" paint-order="stroke">${'夜勤レジ'.split('').map((c, i) => `<text class="dg" x="${128 + i * 83}" y="421" font-size="89" text-anchor="middle" fill="#04181b">${c}</text>`).join('')}</g>` + ink(box(0, 428, 470, 20, '#1b5552'), 6) + at(6, 356, cat, .68)
+      // the till
+      + ink(box(40, 448, 390, 88, '#cbb98c', 10) + box(20, 532, 430, 70, '#b7a577', 6), 6) + box(54, 458, 362, 74, '#241705', 6) + box(34, 543, 402, 52, '#241f16', 6),
+    front: () => lantern(48, 200) + lantern(422, 200, 'b'),
+    html: `<span class="say" lang="en" style="left:62px;width:346px;top:342px;height:74px;display:grid;place-content:center;text-align:center;color:#ffcb6b;line-height:1.15">Guess which cloud service each customer wants.</span><span class="go play amber" style="left:140px;width:190px;top:420px">${T('遊ぶ', 'Play')}</span>` },
+  { id: 'bento', href: 'bento.html', game: 1, x: 3200, w: 430, y: 92, b: 606, jp: 'お弁当づめ', en: 'Pack the Bento', tip: 'Pick the best service for each job, then the box gets shaken.',
+    art: () => `<defs><pattern id="ging" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 0H44V44H0Z" fill="#fff8e0"/><path d="M0 0H22V44H0Z" fill="#ffc62b" opacity=".55"/><path d="M0 0H44V22H0Z" fill="#ffc62b" opacity=".55"/></pattern></defs>`
+      // the cloth the box came in, still knotted on top
+      + ink('<path d="M-10 210Q60 158 170 158H260Q370 158 440 210Z" fill="url(#ging)"/><path d="M206 160Q120 82 84 112Q92 158 200 166ZM224 160Q310 82 346 112Q338 158 230 166Z" fill="url(#ging)"/><path d="M190 138H240L246 172H184Z" fill="url(#ging)"/>', 6)
+      + ink(box(4, 198, 422, 404, '#2a1410', 22), 7) + `<rect x="13" y="207" width="404" height="386" rx="15" fill="none" stroke="#e9b23c" stroke-width="4"/>`
+      + box(26, 220, 240, 206, '#fffdf2', 8) + `<path d="${many(40, (i) => `M${38 + (i * 53) % 216} ${232 + (i * 37) % 184}q6-5 11 0`)}" stroke="#ddd6c0" stroke-width="4" fill="none" stroke-linecap="round"/>` + txt('お弁当', 146, 300, 76, '#13231f') + txt('づめ', 98, 378, 67, '#13231f')
+      + box(278, 220, 126, 98, '#e2371f', 8) + box(278, 328, 126, 98, '#e2371f', 8) + `<g class="pop">${food('supabase', 341, 269, .72)}</g>` + `<g class="pop">${food('vercel', 341, 378, .72)}</g>`
+      + box(26, 438, 240, 146, '#e2371f', 8) + box(278, 438, 126, 156, '#ffc62b', 8)
+      + `<svg x="278" y="438" width="126" height="156" viewBox="278 438 126 156">${food('workers', 318, 540, .6, -20)}<g class="door" style="--open:-92px">${ink(box(281, 441, 120, 150, '#a8201a', 6) + '<path d="M388 556V576"/>', 6)}</g></svg>`,
+    front: () => lantern(-20, 232),
+    html: `<b class="say dg" lang="en" style="left:171px;width:95px;top:226px;font-size:max(21px,var(--t));line-height:1.08;text-wrap:wrap">Pack the Bento</b><span class="say" lang="en" style="left:32px;width:230px;top:350px;min-height:138px;background:#fffdf2;border:4px solid var(--ink);border-left:12px solid #1f58b0;padding:2px 6px;display:grid;align-content:center;line-height:1.1;text-wrap:wrap">Pick the best service for each job, then the box gets shaken.</span><span class="go play" style="left:286px;width:110px;top:362px">${T('遊ぶ', 'Play')}</span>` },
+  { id: 'kitchen', href: 'kitchen.html', game: 1, x: 3694, w: 430, y: 78, b: 606, jp: '残りものキッチン', en: 'Leftovers Kitchen', tip: 'Find the less obvious things each service can do.',
+    art: () => ink(box(4, 196, 422, 406, '#8fd3c5'), 7) + `<path d="${many(10, (i) => `M8 ${232 + i * 38}H422`)}${many(4, (i) => `M${24 + i * 20 + (i > 1 ? 322 : 0)} 200V600`)}" stroke="#5fb0a4" stroke-width="4"/>`
+      + ink('<path d="M40 602V122Q40 82 80 82H350Q390 82 390 122V602Z" fill="#ff7a5c"/>', 8) + `<path d="M54 590V126Q54 97 84 97H330" stroke="#ffb39f" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M376 130V590" stroke="#dc4f36" stroke-width="12"/><path d="M44 500H386" stroke="${I}" stroke-width="7"/>` + ink(box(56, 306, 17, 120, '#dfe7ee', 8) + box(56, 520, 17, 54, '#dfe7ee', 8), 5)
+      + `<g stroke="${I}">${[['残', 124, '#ffe14d', -4], ['り', 196, '#7fe8d2', 3], ['も', 266, '#fff', -2], ['の', 336, '#8cc4ff', 5]].map(([c, x, f, r]) => `<g transform="rotate(${r} ${x} 190)">${fat(c, x, 214, 76, f, 13)}</g>`).join('')}${[['キ', 124, '#fff', 3], ['ッ', 192, '#ffe14d', -3], ['チ', 262, '#b9a2ff', 4], ['ン', 336, '#7fe8d2', -4]].map(([c, x, f, r]) => `<g transform="rotate(${r} ${x} 280)">${fat(c, x, 302, 78, f, 13)}</g>`).join('')}</g>` + fat('Leftovers Kitchen', 218, 342, 28, '#fff', 9)
+      + `<g class="pop">${food('netlify', 92, 126, .42, -10)}</g>` + food('sqs', 342, 124, .42, 8) + food('queues', 340, 480, .4, -12),
+    front: () => lantern(422, 226, 'b') + at(212, 0, ink('<circle cy="366" r="11" fill="#3d8bff"/>', 4)),
+    html: `<span class="say" lang="en" style="left:80px;width:284px;top:288px;min-height:102px;background:#fffbef;border:4px solid var(--ink);padding:9px 4px 4px;text-align:center;display:grid;align-content:center;line-height:1.15;transform:rotate(-1deg)">Find the less obvious things each service can do.</span><span class="go play teal" style="left:130px;width:180px;top:432px">${T('遊ぶ', 'Play')}</span>` },
+  { id: 'social', href: 'social.html', x: 4180, w: 270, y: 150, b: 590, jp: '合計 ¥0', en: 'Receipt posts', tip: 'Every receipt comes to ¥0.',
+    art: () => `<svg x="0" y="154" width="270" height="432" viewBox="0 154 270 432">${box(0, 154, 270, 432, '#ff8a2a')}<path d="${many(9, (i) => `M-60 ${190 + i * 96}L330 ${20 + i * 96}V${66 + i * 96}L-60 ${236 + i * 96}Z`)}" fill="#14123a"/></svg>` + ink(box(0, 154, 270, 432, 'none'), 7)
+      + `<g transform="rotate(-3 135 370)">${ink(`<path d="M22 138H250V578${many(12, (i) => `l-9.5 ${i % 2 ? 14 : -14}l-9.5 ${i % 2 ? -14 : 14}`)}Z" fill="#fffdf6"/>`, 6)}<path d="M34 190L64 198 72 168 104 196 140 178 136 222 168 244 132 264 138 312 102 290 74 330 62 284 34 286Z" fill="#14123a" stroke="${I}" stroke-width="5" stroke-linejoin="round"/><path d="M168 176H234M176 196H234M168 216H234M180 236H234M168 262H234" stroke="${I}" stroke-width="6" stroke-dasharray="26 6"/><path d="M36 342H236M36 472H236" stroke="${I}" stroke-width="5" stroke-dasharray="9 7"/>${txt('合計', 64, 374, 27)}${txt('¥0', 148, 462, 98)}</g><g class="pop">${pic('runner-v2', 10, 150, 142, 199)}</g>`,
+    html: `<span class="say" lang="en" style="left:28px;width:226px;top:326px;text-align:center;rotate:-3deg;line-height:1.05"><b class="dg" style="display:block;white-space:nowrap;line-height:1.1;font-size:max(24px,var(--t))">Receipt posts</b>Every receipt comes to ¥0.</span>` },
+  { id: 'pairing', href: 'pairing.html', game: 1, x: 4510, w: 450, y: 104, b: 606, jp: '食べ合わせ', en: 'Good Pairing', tip: 'Combine services so the app works.',
+    art: () => ink(box(4, 196, 442, 406, '#eab676'), 7) + `<path d="${many(7, (i) => `M8 ${244 + i * 52}H442`)}M110 400V452M330 348V400M70 504V556M380 452V504" stroke="#c48a4c" stroke-width="5"/>`
+      + ink('<path d="M-26 206L74 112H376L476 206Z" fill="#8a4a2b"/><path d="M90 112L30 206M140 112L106 206M196 112L184 206M254 112L266 206M310 112L344 206M360 112L420 206" fill="none" stroke-width="5"/><path d="M64 104H386V122H64Z" fill="#c9673c"/>', 7)
+      + ink(box(16, 176, 418, 158, '#27407f', 16), 7) + ink([['食', '#8fc1dd', '#dcecf5'], ['べ', '#ffb27a', '#ffe3cb'], ['合', '#9ccaa0', '#dcefdb'], ['わ', '#f2a7bd', '#ffe0e9'], ['せ', '#e8c45a', '#fff1c4']].map(([c, a, b], i) => `<circle cx="${61 + i * 82}" cy="232" r="38" fill="${a}"/><circle cx="${61 + i * 82}" cy="232" r="28" fill="${b}" stroke="none"/>${txt(c, 61 + i * 82, 249, 46, '#2b1322')}`).join(''), 5) + txt('Good Pairing', 225, 316, 36, '#fff')
+      // the chef and the queue
+      + box(24, 350, 250, 112, '#cdeaf2') + ink('<circle cx="232" cy="398" r="15" fill="#ffd9bd"/><path d="M214 388Q204 366 220 366Q232 352 244 366Q260 366 250 388Z" fill="#fff"/><path d="M212 440V426Q214 414 232 414T252 426V440Z" fill="#fff"/>', 4) + `<path d="M227 396v3M237 396v3" stroke="${I}" stroke-width="4" stroke-linecap="round"/>` + [[52, '#e89a3d', ''], [92, '#2f9e6b', 'b'], [132, '#3f72d6', '']].map(([x, c, b]) => `<g class="bob ${b}">${ink(`<path d="M${x - 19} 466V430Q${x - 17} 414 ${x} 414T${x + 19} 430V466Z" fill="${c}"/><circle cx="${x}" cy="400" r="15" fill="#ffd9bd"/><path d="M${x - 19} 398Q${x - 17} 378 ${x} 378T${x + 19} 398Z" fill="#ffd21f"/>`, 4)}</g>`).join('') + ink(box(164, 436, 108, 30, '#fff8e6') + box(24, 350, 250, 116, 'none'), 5) + food('queues', 196, 428, .28) + food('sqs', 246, 428, .25)
+      + box(292, 372, 136, 228, '#4a2416') + `<path d="M292 560H428V600H292Z" fill="#c48a4c"/>` + box(306, 470, 108, 12, '#eab676') + food('netlify', 332, 452, .28) + food('vercel', 384, 454, .3) + ink(box(292, 372, 136, 228, 'none'), 7) + `<g class="noren">${ink('<path d="M286 372H434V446H362V372H358V446H286Z" fill="#27407f"/>', 6)}</g>`,
+    front: () => lantern(-10, 232) + lantern(462, 232, 'b'),
+    html: `<span class="say" lang="en" style="left:24px;width:250px;top:378px;min-height:92px;background:#fffbef;border:4px solid var(--ink);padding:5px 9px;text-align:center;display:grid;align-content:center">Combine services so the app works.</span><span class="go play" style="left:302px;width:116px;top:394px">${T('遊ぶ', 'Play')}</span>` },
+  { id: 'bio', href: 'dev-bio.html', x: 5052, w: 200, y: 262, b: 626, jp: '葉山のり', en: 'Vending machine', tip: 'Meet the inventor, one can at a time.',
+    art: () => ink(box(4, 268, 192, 346, '#0f8a7c', 14), 7) + `<path d="M12 276H110V286H12Z" fill="#ff5f9e"/><path d="M110 276H150V286H110Z" fill="#fff4dc"/><path d="M150 276H188V286H150Z" fill="#ff8a2a"/>` + txt('葉山のり', 100, 324, 38, '#fff4dc')
+      + ink(box(16, 336, 168, 158, '#fff4dc', 8), 5) + box(19, 400, 162, 16, '#d92d4a') + box(19, 476, 162, 15, '#1f62d6')
+      + [['#ff5f9e', '<path d="M-12 2Q-12-12 0-12T12 2ZM0 2V12Q0 16-5 15" fill="#fff4dc"/>'], ['#5a2f9e', '<path d="M-10-10H10V8H-10Z" fill="#fff4dc"/><path d="M-10 0H10M-6 8L-9 14M6 8L9 14"/>'], ['#fff4dc', '<path d="M0-9V9M-9 0H9" stroke-width="5"/>'], ['#2f86e0', '<path d="M-9-13H9V13H-9Z" fill="#fff4dc"/><path d="M-9-2H9"/>'], ['#ff8a2a', '<path d="M-10-12H10V12L5 8 0 12-5 8-10 12Z" fill="#fff4dc"/>'], ['#ffd34a', '<path d="M-11 10V-10L-4-4H4L11-10V10Z" fill="#fff4dc"/>']].map(([c, a], i) => at(45 + (i % 3) * 55, 369 + Math.floor(i / 3) * 76, ink(`<path d="M-15-29H15L19-22V22L15 29H-15L-19 22V-22Z" fill="${c}"/>${a}`, 3.5))).join('')
+      + ink(box(20, 576, 160, 26, '#3d0b2c', 6), 5) + box(30, 612, 30, 10, I) + box(140, 612, 30, 10, I),
+    html: `<span class="say" lang="en" style="left:12px;right:12px;top:236px;background:#ffd34a;border:4px solid var(--ink);border-radius:8px;text-align:center;padding:6px 4px 7px">Vending machine</span>` },
+  { id: 'bio-b', href: 'dev-bio-b.html', x: 5276, w: 220, y: 282, b: 626, jp: 'レジ', en: 'Cash register', tip: 'Meet the inventor on a receipt.',
+    art: () => ink(box(6, 524, 208, 92, '#ff5d48', 4), 7) + ink(`<path class="pop" d="M128 484V298${many(6, (i) => `l6.5 -9l6.5 9`)}V484Z" fill="#fff"/>`, 5) + `<g class="pop">${txt('葉山', 167, 338, 31)}<path d="M138 352H196" stroke="${I}" stroke-width="4" stroke-dasharray="7 5"/><path d="M138 372H172M138 394H172M138 416H172M138 438H172" stroke="${I}" stroke-width="6"/><path d="M182 366h12v12h-12zM182 388h12v12h-12zM182 410h12v12h-12z" fill="none" stroke="${I}" stroke-width="3"/></g>`
+      + ink(box(10, 334, 108, 88, '#fff', 10) + box(18, 342, 92, 72, '#d5f1ff', 6) + box(6, 420, 116, 106, '#2f45e0', 8) + box(118, 468, 96, 58, '#ff86c0', 8), 6) + txt('¥0', 64, 394, 42) + ink(box(16, 432, 40, 20, '#fff', 5) + box(62, 432, 50, 46, '#ff86c0', 5) + box(16, 458, 40, 20, '#fff', 5), 4) + box(40, 496, 46, 10, '#d4f25a', 5) + box(130, 494, 14, 14, '#d4f25a', 3),
+    html: `<span class="say" lang="en" style="left:14px;right:14px;top:254px;background:#d4f25a;border:4px solid var(--ink);border-radius:8px;text-align:center;padding:6px 4px 7px">Cash register</span>` },
+  { id: 'bio-c', href: 'dev-bio-c.html', x: 5520, w: 230, y: 246, b: 626, jp: 'つくったもの', en: 'Shop at night', tip: 'Meet the inventor through his shop window.',
+    art: () => ink(box(14, 330, 202, 284, '#b9783f'), 7) + ink('<path d="M2 300L20 252H210L228 300Z" fill="#ff5fa0"/>', 6) + '<path d="M18 266H212M12 280H218M7 292H223" stroke="#ffd968" stroke-width="4"/>' + ink(box(4, 300, 222, 62, '#fff8e6'), 6) + cloud(46, 336, .62) + `<text class="dg" x="82" y="329" font-size="26" fill="${I}">Nori</text><text class="dg" x="82" y="355" font-size="26" fill="${I}">Hayama</text>`
+      + ink(box(26, 376, 108, 142, '#ffd34a'), 6) + ink(box(36, 386, 88, 62, '#ff5fa0'), 4) + ink('<path d="M52 424Q52 398 80 398T108 424ZM80 424V436Q80 442 73 440" fill="#fff8e6"/>', 4) + ink(box(36, 456, 40, 26, '#5a2f9e') + box(84, 456, 40, 26, '#2f86e0') + box(36, 488, 40, 24, '#ff8a2a') + box(84, 488, 40, 24, '#9a8a3a'), 3)
+      + box(146, 376, 58, 236, '#fff0b0') + `<svg x="146" y="376" width="58" height="236" viewBox="146 376 58 236"><g class="door" style="--open:44px">${ink(box(148, 378, 54, 232, '#ffd34a') + '<path d="M158 470V510M196 392L162 440" />', 5)}</g></svg>` + ink(box(146, 376, 58, 236, 'none'), 6),
+    html: `<span class="say" lang="en" style="left:14px;right:14px;top:284px;background:#1f7a4c;color:#fff;border:4px solid var(--ink);border-radius:8px;text-align:center;padding:6px 4px 7px">Shop at night</span>` },
+  { id: 'gallery', href: 'index.html', x: 5826, w: 470, y: 122, b: 606, jp: '', en: 'Gallery', tip: 'Every pack on one wall.',
+    art: () => ink(box(4, 196, 462, 406, '#dcdcdc') + box(-8, 176, 486, 24, '#b9bdc0'), 7) + ink(box(56, 126, 300, 66, '#fff'), 6) + txt('Gallery', 206, 177, 47)
+      + ink(box(20, 218, 430, 226, '#f6f6f6'), 6) + P.choco(36, 250, 88) + `<g class="pop">${can(184, 312, .98)}</g>` + P.bento(246, 312, 92) + P.pink(350, 250, 88) + `<path d="M50 388H110M156 408H212M262 394H322M364 388H424" stroke="#8a9398" stroke-width="7" stroke-linecap="round"/>` + many(4, (i) => ink(`<path d="M${80 + i * 106} 218l-10 15h20Z" fill="#ffe9b0"/>`, 4))
+      + box(318, 462, 122, 138, '#17272f') + P.ice(334, 486, 40) + P.mail(386, 486, 40) + `<svg x="318" y="462" width="122" height="138" viewBox="318 462 122 138">${[[320, '-46px', 368], [380, '46px', 390]].map(([x, o, h]) => `<g class="door" style="--open:${o}">${ink(box(x, 464, 58, 134, '#eef3f5') + `<path d="M${h} 540V568"/>`, 5)}</g>`).join('')}</svg>` + ink(box(318, 462, 122, 138, 'none'), 6),
+    html: `<span class="say card" lang="en" style="left:24px;width:272px;top:344px">Every pack on one wall.</span><span class="go" style="left:322px;width:114px;top:348px">${T('入る', 'Go in')}</span>` },
+  { id: 'end', x: 6360, w: 430, jp: '突き当たり', en: 'End of the lane' },
+];
+const W = 6840;
+
+/* ---------- the lane itself: sky, roofs behind, glass roof, pavement ---------- */
+const scenery = () => {
+  let s = `<rect y="-600" width="${W}" height="760" fill="#37407f"/><rect y="150" width="${W}" height="130" fill="#6b589f"/><rect y="270" width="${W}" height="120" fill="#c9718f"/><rect y="380" width="${W}" height="230" fill="#ffb37a"/>`;
+  // flat clouds on the colour steps
+  for (let x = 100, i = 0; x < W; x += 430, i++) s += `<path d="M${x} ${[152, 272, 382][i % 3]}q14-26 44-20q16-30 52-16q30-16 52 10q34-4 40 26Z" fill="${['#6b589f', '#c9718f', '#ffb37a'][i % 3]}"/>`;
+  // houses behind
+  for (let x = -40, i = 0; x < W; i++) { const w = 120 + (i * 53) % 90, h = 300 + (i * 71) % 130, c = ['#4b3f78', '#57477f', '#433a70'][i % 3]; s += i % 3 ? `<path d="M${x} 610V${h}H${x + w}V610Z" fill="${c}"/><path d="M${x + w - 46} ${h}v-34h28v34Z" fill="${c}"/>` : `<path d="M${x - 12} ${h + 8}L${x + w / 2} ${h - 52}L${x + w + 12} ${h + 8}H${x + w}V610H${x}V${h + 8}Z" fill="${c}"/>`; for (let y = h + 30, n = 0; y < 560; y += 62, n++) for (let q = 18; q < w - 30; q += 44) if ((q + n * 3 + i) % 4) s += `<rect x="${x + q}" y="${y}" width="24" height="30" fill="${(q + n + i) % 3 ? '#ffd76b' : '#6a5a98'}"/>`; x += w - 6; }
+  // poles and wires
+  for (const x of [962, 2324, 3165, 4150, 5006, 5790]) s += ink(`<path d="M${x - 7} 600V90H${x + 7}V600Z" fill="#8a7f9c"/><path d="M${x - 38} 124H${x + 38}M${x - 28} 150H${x + 28}" stroke-width="9"/>`, 4);
+  const ends = [0, 962, 2324, 3165, 4150, 5006, 5790, W];
+  s += `<path d="${ends.slice(1).map((x, i) => [118, 144].map((y) => `M${ends[i]} ${y}Q${(ends[i] + x) / 2} ${y + 56} ${x} ${y}`).join('')).join('')}" fill="none" stroke="${I}" stroke-width="4"/>`;
+  // pavement: runs on below, for tall windows
+  s += `<rect y="596" width="${W}" height="700" fill="#a79cc4"/><rect y="596" width="${W}" height="14" fill="#d8cfe6"/><path d="M0 596H${W}M0 611H${W}" stroke="${I}" stroke-width="5"/>`;
+  for (let r = 0; r < 9; r++) { s += `<path d="M0 ${664 + r * 62}H${W}" stroke="#81759f" stroke-width="4"/>`; for (let x = r % 2 ? 60 : 0; x < W; x += 124) s += `<path d="M${x} ${r ? 602 + r * 62 : 613}V${664 + r * 62}" stroke="#81759f" stroke-width="4"/>${(x / 4 + r * 7) % 5 < 1 ? `<path d="M${x + 2} ${r ? 604 + r * 62 : 614}h120v${r ? 58 : 48}h-120z" fill="#b9afd2"/>` : ''}`; }
+  return s;
+};
+const roof = () => `<rect y="-600" width="${W}" height="634" fill="#9fc3e8"/><path d="${many(Math.ceil(W / 96), (i) => `M${i * 96} -600V34`)}M0 12H${W}" stroke="${I}" stroke-width="5"/><path d="${many(Math.ceil(W / 192), (i) => `M${i * 192 + 20} 6L${i * 192 + 52} -60`)}" stroke="#fff" stroke-width="8" opacity=".6"/>` + ink(many(Math.ceil(W / 48), (i) => `<path d="M${i * 48} 32h48v16a24 17 0 0 1-48 0Z" fill="${['#ff8a2a', '#fff8e6', '#00a37a', '#fff8e6'][i % 4]}"/>`) + `<path d="M0 32H${W}"/>`, 4);
+
+const gate = () => {
+  const post = (x) => box(x, 196, 44, 420, '#d92d4a') + box(x - 8, 582, 60, 40, '#4b4560', 4) + box(x, 330, 44, 12, '#ffe14d') + box(x, 350, 44, 6, '#ffe14d');
+  // the lane going on into the distance
+  let far = `<svg x="92" y="210" width="346" height="390" viewBox="92 210 346 390">${box(92, 210, 346, 390, '#ffb37a')}${box(92, 210, 346, 70, '#c9718f')}<circle cx="265" cy="396" r="44" fill="#ffe9a8"/>`;
+  far += ink('<path d="M92 600L240 440H290L438 600Z" fill="#b9afd2"/><path d="M92 300L150 330V540L92 600Z" fill="#ffe14d"/><path d="M150 348L196 368V490L150 540Z" fill="#00a37a"/><path d="M196 384L240 398V440L196 490Z" fill="#ff5f9e"/><path d="M438 270L376 316V536L438 600Z" fill="#3551d6"/><path d="M376 340L330 364V486L376 536Z" fill="#ff7a5c"/><path d="M330 384L290 400V440L330 486Z" fill="#8fdcd2"/>', 4);
+  far += ink('<path d="M106 400L138 406V544L106 574ZM424 392L390 400V540L424 574Z" fill="#fff6d0"/><path d="M160 410L186 416V478L160 502ZM366 412L342 418V478L366 502Z" fill="#fff6d0"/>', 3);
+  far += `<path d="M92 236Q265 330 438 236M150 286Q265 350 376 286" fill="none" stroke="${I}" stroke-width="3"/>` + [[150, 268, 12], [208, 286, 11], [265, 290, 10], [322, 286, 11], [380, 268, 12], [214, 316, 7], [265, 320, 7], [316, 316, 7]].map(([x, y, r]) => ink(`<ellipse cx="${x}" cy="${y + r}" rx="${r}" ry="${r * 1.2}" fill="#ffd76b"/>`, 3)).join('') + '</svg>';
+  return at(40, 0, `<g transform="translate(-40 0)">${far}</g>` + ink(post(12) + post(396), 7) + ink('<path d="M-22 96Q225 58 472 96L462 218Q225 186-12 218Z" fill="#ffe14d"/><path d="M-34 92Q225 50 484 92L480 74Q225 32-30 74Z" fill="#d92d4a"/>', 7)
+    + txt('コンビニクラウド', 225, 133, 47) + txt('横丁', 82, 193, 54, '#d92d4a') + txt('Konbini Cloud Lane', 291, 181, 26));
+};
+// patch positions: the translate() of each group in assets/konbini-cloud-inventor-patches.svg (the feather is drawn above its point, so its ring is too)
+const Z = 540 / 1457, INV = { x: 530, y: 158 };
+const PATCHES = [['Hono', 232, 764, 92, 'l', 1, 0], ['TypeScript', 704, 668, 104, 'r', 0, -1], ['Go', 676, 836, 104, 'r', 0, 1], ['SQLite', 58, 862, 112, 'd', -1, 0], ['Postgres', 872, 962, 112, 'd', 1.2, 0]];
+const shop = (p) => `<a class="shop" id="at-${p.id}" href="${p.href}" data-p="${p.id}" aria-label="${p.en}. ${p.tip}${p.game ? ' Play.' : ''}" style="left:${p.x}px;top:${p.y}px;width:${p.w}px;height:${p.b - p.y}px"><svg viewBox="0 ${p.y} ${p.w} ${p.b - p.y}" aria-hidden="true">${p.art()}${p.front ? p.front() : ''}</svg>${p.html}</a>`;
+const wall = (x, w, y, c, l) => ink(box(x, y, w, 602 - y, c) + box(x - 10, y - 16, w + 20, 18, '#8a7f9c', 4), 6) + `<path d="${l}" stroke="#0002" stroke-width="5"/>`;
+const grid = (x, w, y, a, b) => many(Math.floor((600 - y) / b), (i) => `M${x} ${y + (i + 1) * b}H${x + w}`) + (a ? many(Math.floor(w / a), (i) => `M${x + (i + 1) * a} ${y}V600`) : '');
+const bike = (x, y) => at(x, y, ink('<g fill="none"><circle cx="-46" cy="-32" r="31"/><circle cx="48" cy="-32" r="31"/></g><path d="M-46-32L-18-78H34L48-32M-18-78L4-32H-46M4-32L34-78M34-78L28-100H48M-28-84H-8" fill="none" stroke="#d92d4a" stroke-width="7"/><path d="M36-102H66V-72H42Z" fill="#eef4f6"/>', 5));
+world.style.width = W + 'px';
+world.innerHTML = `<svg width="${W}" height="720" viewBox="0 0 ${W} 720" aria-hidden="true">${scenery()}${roof()}
+${wall(2326, 312, 250, '#b98a5f', many(7, (i) => `M${2326 + (i + 1) * 40} 250V600`))}${wall(4152, 326, 236, '#d9a08c', grid(4152, 326, 236, 0, 40))}${wall(5026, 744, 232, '#c6ec52', grid(5026, 744, 232, 62, 62))}${wall(6338, 480, 190, '#93a3ad', grid(6338, 480, 190, 0, 46))}
+${gate()}
+${ink(box(5136, 104, 524, 112, '#fff', 10) + '<path d="M5176 216V236M5620 216V236"/>', 6)}${txt('葉山のり', 5258, 178, 52)}
+<path d="M${W - 24} 60V600" stroke="${I}" stroke-width="8"/></svg>
+<div class="tools" style="left:5372px;top:126px;width:274px;text-align:left" lang="en"><b style="font-size:27px">Nori Hayama</b><span>Meet the inventor.</span></div>
+<img class="inv" src="assets/konbini-cloud-inventor-patches.png" width="${1027 * Z}" height="540" draggable="false" style="left:${INV.x}px;top:${INV.y}px" alt="The inventor, a tired young developer in an orange and white shop jacket, squats on the pavement and sets a rice ball at the door of a tiny cardboard shop">
+<div class="bubble" style="left:536px;top:66px;width:max(384px,calc(284px*var(--f)))">${T('小さい店、増やしすぎた。', 'I built one tiny shop. Then I couldn’t stop.')}</div>
+<div class="tools card" style="left:797px;top:174px;width:max(144px,calc(97px*var(--f)));padding:7px 1px;white-space:nowrap;line-height:1.2"><b>好きな道具</b><span lang="en">Tools he likes.<br>Press a patch.</span></div>
+${PATCHES.map(([n, x, y, r, side, ox, oy]) => `<button class="patch" data-n="${n}" aria-pressed="false" aria-label="Patch: ${n}" style="left:${INV.x + x * Z}px;top:${INV.y + y * Z}px;--r:${r * Z * 1.25}px;--ox:${ox};--oy:${oy}"><span class="nm ${side}" lang="en">${n}</span></button>`).join('')}
+${PLACES.filter((p) => p.href).map(shop).join('')}
+<svg width="${W}" height="720" viewBox="0 0 ${W} 720" aria-hidden="true">${plant(976, 640, .8)}${crate(2346, 654, '#ffc93c')}${crate(2438, 654, '#3551d6')}${bike(5970, 672)}${plant(3166, 646)}${plant(3662, 646, .9)}${plant(4992, 646)}${plant(5806, 646, .9)}${plant(4478, 646, .7)}</svg>
+<section id="endwall" aria-label="End of the lane"><svg style="position:absolute;left:6360px;top:80px;pointer-events:none;overflow:visible" width="430" height="540" viewBox="0 80 430 540" aria-hidden="true">${ink(box(0, 200, 430, 402, '#aebcc3') + box(-8, 176, 446, 40, '#5c6b74', 6), 7)}<path d="${many(17, (i) => `M4 ${236 + i * 22}H426`)}" stroke="#7f9098" stroke-width="5"/>${ink('<path d="M110 60V96M320 60V96"/>' + box(60, 94, 310, 72, '#00a37a', 8), 6)}${txt('突き当たり', 215, 130, 33, '#fff')}</svg>
+<div class="say" lang="en" style="left:6420px;width:310px;top:132px;text-align:center;color:#fff">End of the lane</div>
+<div class="tools card" style="left:6392px;width:366px;top:226px;padding:8px;transform:rotate(-1deg)"><b style="font-size:38px;color:#c01f3b">この先、準備中</b><span lang="en"><b style="display:inline;font:inherit;font-weight:900">More shops, maybe.</b></span></div>
+<div class="small" lang="en" style="left:6392px;width:366px;top:340px"><p>A pretend shop. Service names belong to their owners, who aren’t involved.</p><p>Gopher charm redrawn from the <a href="https://go.dev/blog/gopher">Go gopher</a> by Renee French, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></div></section>`;
+
+/* ---------- the map: one small drawing per stop ---------- */
+const MINI = {
+  entrance: '<path d="M4 8H36V16H4ZM8 16H14V36H8ZM26 16H32V36H26Z" fill="#d92d4a"/>', tools: '<circle cx="20" cy="17" r="11" fill="#f2e6b8"/><path d="M8 12L14 4 20 8 27 3 32 13Z" fill="#17272f"/><path d="M6 37Q8 27 20 27T34 37Z" fill="#ff8a2a"/>',
+  store: '<path d="M12 4H28L31 9V31L28 36H12L9 31V9Z" fill="#ff8a2a"/><path d="M9 20L31 13V24L9 31Z" fill="#14123a"/>', 'store-b': '<path d="M3 8H9L14 27H32L36 13H10" fill="#cfe9ff"/><circle cx="16" cy="33" r="3" fill="#fff"/><circle cx="30" cy="33" r="3" fill="#fff"/>',
+  shelf: '<path d="M6 5H34V36H6Z" fill="#dfe9ec"/><path d="M6 20H34" /><path d="M12 11H17V20H12ZM22 9H28V20H22ZM14 26H26V36H14Z" fill="#ffd93d"/>', flyer: '<path d="M7 4H33V36H7Z" fill="#e8141c"/><path d="M20 10L23 17 30 18 25 23 26 30 20 26 14 30 15 23 10 18 17 17Z" fill="#ffe600"/>',
+  game: '<path d="M4 4H36V36H4Z" fill="#0b2b2f"/><path d="M25 10A11 11 0 1 0 31 25A9 9 0 0 1 25 10Z" fill="#ffcb6b"/>', bento: '<path d="M4 7H36V34H4Z" fill="#2a1410"/><path d="M8 11H21V30H8Z" fill="#fff" stroke="none"/><path d="M24 11H32V19H24ZM24 22H32V30H24Z" fill="#e2371f" stroke="none"/>',
+  kitchen: '<path d="M9 7Q9 3 13 3H27Q31 3 31 7V37H9Z" fill="#ff7a5c"/><path d="M9 25H31M14 12V19M14 29V33"/>', social: '<path d="M9 3H31V36L27 33 23.5 36 20 33 16.5 36 13 33 9 36Z" fill="#fff"/><path d="M14 9L20 17 26 9M20 17V27M14 18H26M14 23H26"/>',
+  pairing: '<circle cx="14" cy="16" r="11" fill="#8fc1dd"/><circle cx="26" cy="25" r="11" fill="#ffb27a"/>', bio: '<path d="M8 3H32V37H8Z" fill="#0f8a7c"/><path d="M12 8H28V24H12Z" fill="#fff4dc"/><path d="M14 31H26"/>',
+  'bio-b': '<path d="M20 4H33V22H20Z" fill="#fff"/><path d="M4 12H17V21H4ZM4 21H36V35H4Z" fill="#2f45e0"/><path d="M10 28H18"/>', 'bio-c': '<path d="M3 14L8 5H32L37 14Z" fill="#ff5fa0"/><path d="M6 14H34V36H6Z" fill="#ffd34a"/><path d="M20 20H30V36H20Z" fill="#b9783f"/>',
+  gallery: '<path d="M3 6H37V34H3Z" fill="#dcdcdc"/><path d="M7 12H14V26H7Z" fill="#bfe8d6"/><path d="M17 10H24V28H17Z" fill="#ff8a2a"/><path d="M27 12H33V26H27Z" fill="#ffb9d0"/>', end: '<path d="M4 6H36V36H4Z" fill="#aebcc3"/><path d="M4 14H36M4 21H36M4 28H36"/>',
+};
+$('#map').innerHTML = PLACES.map((p, i) => `<li><button data-i="${i}" title="${p.en}" aria-label="${p.en}"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="${I}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${MINI[p.id]}</svg><span>${T(p.jp, p.en)}</span></button></li>`).join('');
+
+/* ---------- walking ---------- */
+const LAST = PLACES.length - 1, mid = (i) => PLACES[i].x + PLACES[i].w / 2;
+let k = 1, wide0 = 0, seen = { c: 0, on: true }, cur = 0, goal = null, goalT = 0, idle = 0, ready = false;
+const aim = (c) => Math.max(0, Math.min(W * k - lane.clientWidth, c * k - lane.clientWidth / 2));
+const centre = () => (lane.scrollLeft + lane.clientWidth / 2) / k;
+// The address remembers the stop (#game) and, for Back and reload, the exact place. file:// pages may refuse, and then the lane still works.
+const remember = (i = cur) => { if (ready) try { history.replaceState({ id: PLACES[i].id, c: centre() }, '', '#' + PLACES[i].id); } catch {} };
+const here = (i) => { cur = i; $('#where').innerHTML = `<span class="sr">You are at: </span>${T(PLACES[i].jp, `${PLACES[i].en}`)}`;
+  $('#prev').setAttribute('aria-disabled', !i); $('#next').setAttribute('aria-disabled', i === LAST);
+  $$('#map button').forEach((b, j) => j === i ? b.setAttribute('aria-current', 'location') : b.removeAttribute('aria-current')); };
+const arrive = () => { clearTimeout(goalT); goal = null; look(); remember(); };
+const walk = (i, now) => { i = Math.max(0, Math.min(LAST, i)); here(i); goal = aim(mid(i)); clearTimeout(goalT); goalT = setTimeout(arrive, 2500);
+  lane.scrollTo({ left: goal, behavior: now || calm() ? 'instant' : 'smooth' }); if (Math.abs(lane.scrollLeft - goal) < 2) arrive(); };
+// On a wide screen two stops can fit one view: the arrows skip a stop that would not move anything.
+const step = (d) => { let i = cur + d; while (i > 0 && i < LAST && Math.abs(aim(mid(i)) - aim(mid(cur))) < 30) i += d; return Math.max(0, Math.min(LAST, i)); };
+// what the visitor is looking at, in lane units: a resize or a turned phone puts the same thing back in view
+const look = () => { seen = { c: centre(), on: Math.abs(lane.scrollLeft - aim(mid(cur))) < 4 }; };
+lane.addEventListener('scroll', () => {
+  if (lane.clientWidth !== wide0) return; // mid-resize: fit() is about to put things right
+  if (goal !== null) { if (Math.abs(lane.scrollLeft - goal) < 2) arrive(); return; }
+  if (Math.abs(lane.scrollLeft - aim(mid(cur))) > 4) { const c = centre(); let n = 0; PLACES.forEach((p, i) => { if (Math.abs(mid(i) - c) < Math.abs(mid(n) - c)) n = i; }); if (lane.scrollLeft < 4) n = 0; if (lane.scrollLeft > W * k - lane.clientWidth - 4) n = LAST; if (n !== cur) here(n); }
+  look();
+  clearTimeout(idle); idle = setTimeout(remember, 160);
+}, { passive: true });
+const loose = () => { if (goal !== null) { clearTimeout(goalT); goal = null; } };
+$('#prev').onclick = () => walk(step(-1)); $('#next').onclick = () => walk(step(1));
+
+const menu = (on) => { bar.classList.toggle('open', on); $('#where').setAttribute('aria-expanded', on); };
+// on a wide screen the whole map is in the bar, so the name has nothing to open
+const wide = matchMedia('(min-width:1140px)'), folded = () => !wide.matches, unfold = () => { $('#where').disabled = wide.matches; menu(false); };
+wide.addEventListener('change', unfold);
+unfold();
+$('#where').onclick = () => { if (!folded()) return; const on = !bar.classList.contains('open'); menu(on); if (on) $('#map [aria-current]').focus(); };
+$('#map').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (folded()) { menu(false); $('#where').focus({ preventScroll: true }); } walk(+b.dataset.i); };
+addEventListener('pointerdown', (e) => { if (!bar.contains(e.target)) menu(false); });
+bar.addEventListener('focusout', (e) => { if (e.relatedTarget && !bar.contains(e.relatedTarget)) menu(false); });
+
+addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && bar.classList.contains('open')) { menu(false); $('#where').focus(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || bar.classList.contains('open')) return;
+  const to = { ArrowRight: step(1), ArrowLeft: step(-1), Home: 0, End: LAST }[e.key]; if (to === undefined) return;
+  e.preventDefault(); walk(to);
+  // the keyboard goes along, so Enter opens the shop you stopped at
+  const f = document.activeElement; if (f === document.body || lane.contains(f)) (PLACES[to].href ? $('#at-' + PLACES[to].id) : lane).focus({ preventScroll: true }); });
+world.addEventListener('focusin', (e) => { const t = e.target; if (!t.matches(':focus-visible') || goal !== null && t.dataset.p === PLACES[cur].id) return;
+  const i = t.dataset.p ? PLACES.findIndex((p) => p.id === t.dataset.p) : t.closest('#endwall') ? LAST : 1; if (i !== cur || Math.abs(lane.scrollLeft - aim(mid(i))) > 4) walk(i); });
+lane.addEventListener('wheel', (e) => { loose(); if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return; e.preventDefault(); lane.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? lane.clientWidth : 1); }, { passive: false });
+// mouse drag; touch and trackpads scroll by themselves
+let drag = null, dragged = false;
+lane.addEventListener('pointerdown', (e) => { loose(); dragged = false; if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, l: lane.scrollLeft }; });
+addEventListener('pointermove', (e) => { if (!drag) return; if (!(e.buttons & 1)) { drag = null; lane.classList.remove('drag'); return; } const d = e.clientX - drag.x; if (Math.abs(d) > 6) { dragged = true; lane.classList.add('drag'); } if (dragged) lane.scrollLeft = drag.l - d; });
+addEventListener('pointerup', () => { drag = null; lane.classList.remove('drag'); if (dragged) setTimeout(() => { dragged = false; }, 60); });
+lane.addEventListener('dragstart', (e) => e.preventDefault());
+lane.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); return; }
+  const p = e.target.closest('.patch'); if (p) { const on = p.getAttribute('aria-pressed') !== 'true'; p.setAttribute('aria-pressed', on); $('#said').textContent = on ? p.dataset.n : ''; return; }
+  const a = e.target.closest('.shop'); if (a && !(e.ctrlKey || e.metaKey || e.shiftKey)) { loose(); clearTimeout(idle); here(PLACES.findIndex((x) => x.id === a.dataset.p)); remember(); } }, true);
+
+/* ---------- size: the lane fills the height; a phone on its side leaves out the glass roof and some pavement ---------- */
+const fit = () => { const at = goal !== null || seen.on ? mid(cur) : seen.c, H = lane.clientHeight, short = H < 430, top = short ? 58 : 0, tall = short ? 640 : 720;
+  wide0 = lane.clientWidth; k = Math.min(H / tall, wide0 / 430); world.style.setProperty('--f', 1 / Math.max(k, .01));
+  world.style.transform = `translateY(${(H - tall * k) * .4 - top * k}px) scale(${k})`; $('#size').style.width = W * k + 'px';
+  if (ready) { const to = aim(at); if (Math.abs(to - lane.scrollLeft) > 1) { clearTimeout(goalT); goal = to; lane.scrollTo({ left: to, behavior: 'instant' }); goalT = setTimeout(arrive, 300); } } };
+new ResizeObserver(fit).observe(lane);
+fit();
+
+/* ---------- where to start ---------- */
+const open = () => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch {} const i = PLACES.findIndex((p) => p.id === id), s = history.state; walk(Math.max(0, i), true); if (i >= 0 && s && s.id === id && Number.isFinite(s.c) && Math.abs(aim(s.c) - lane.scrollLeft) > 2) { goal = aim(s.c); lane.scrollLeft = goal; goalT = setTimeout(arrive, 300); } };
+try { history.scrollRestoration = 'manual'; } catch {}
+open(); ready = true;
+addEventListener('hashchange', () => { const i = PLACES.findIndex((p) => '#' + p.id === location.hash); if (i !== cur) walk(Math.max(0, i)); });
+
+/* ---------- animations ---------- */
+const moved = () => { stilled(); $('#motion').setAttribute('aria-pressed', !calm()); };
+$('#motion').onclick = () => { motion = calm() ? 'on' : 'off'; try { localStorage.setItem(MOTION, motion); } catch {} moved(); };
+less.addEventListener('change', moved); moved();
+</script>
+</html>
