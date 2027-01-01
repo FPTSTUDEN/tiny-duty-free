@@ -1,0 +1,21 @@
+THE HIGH BOARD — JUST A MOMENT
+Aspect ratio: 2:3 portrait
+
+A huge muscular anime man of about fifty stands on a high diving board and has just looked down. He is seen from behind and from above. His back is to us, but his head is turned over his right shoulder to look back, so we see his face in three-quarter view. His eyes are round with tiny pupils, his eyebrows are tilted up in the middle, and his mouth under a thick dark moustache is a small wobbly line. He is asking, very politely, whether he may climb down again.
+
+He has enormous shoulders and arms and tan skin. He wears an old-fashioned one-piece swimsuit with red and white horizontal stripes, covering his body from shoulders to upper thighs, and a tight yellow swimming cap with a red band. On each upper arm sits a small inflatable yellow armband shaped like a duck. His arms are pressed stiffly to his sides with clenched fists. His knees are pushed together and knocking, with his feet apart and his toes turned in.
+
+Red, white, duck yellow and warm tan palette, bright clear midday light from above.
+
+ART STYLE: Clean minimal Japanese summer-poster anime, smooth large shapes, thin dark-teal outlines, crisp two-tone cel shading, lots of calm, dry comic timing.
+
+Composition: one full figure from the swimming cap to both bare feet, seen from behind at a high angle, head bigger and feet smaller because of the height, standing upright in the middle with empty space on every side. Exactly two hands and two feet. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character. Crisp closed edges.
+
+Do not include other people, a diving board, water, a pool, a ladder, splashes, goggles, trembling lines or sweat drops.
+
+NEGATIVE PROMPT: front view, brave smile, slim boy, shirtless, swimming shorts, diving, jumping, water, pool, board, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 2:3 canvas, save as assets/fearless.png.
+Box in posters/fearless.html: --pic-x 200, --pic-y 520, --pic-w 400, --pic-h 600.
+His feet go on the board at about y 1055. The poster draws the trembling lines, the sweat drops and the three children who are waiting.

@@ -1,0 +1,21 @@
+THE PUSH — THREE IN THE MORNING
+Aspect ratio: 3:2 landscape
+
+Three anime friends in their early twenties push a broken car toward the viewer with everything they have left. All three are seen from the front, side by side, from the waist up, leaning on one invisible horizontal edge at the bottom of the picture.
+
+On the left, a big broad-shouldered man with brown skin, short black hair and a full beard, in a red hoodie, has his head pushed down between his shoulders. His elbows point outward, both palms press down, his eyes are squeezed shut and his teeth are clenched. In the middle and a little higher, a woman with light skin and a platinum-blonde side ponytail, in a mustard-yellow bomber jacket, pushes with both arms straight and hands spread, shouting the count with her mouth wide open. On the right, a slim man with black hair, round glasses and a violet hoodie has run out of strength. He leans back with his head tilted to the right, eyes closed, mouth open, and wipes his forehead with the back of one hand.
+
+Red, mustard yellow, violet and dark night-blue shadow palette, warm light from below on the left and cool moonlight on the hair.
+
+ART STYLE: Japanese anime film poster, strong night lighting with warm light from below, sharp two-tone shadows, clean dark-blue outlines, sweaty comic heroism.
+
+Composition: three people as one wide group, heads at three different heights, the middle one highest, everybody cut off at the waist by the straight bottom edge, hands close to the bottom edge at the left and in the middle, and empty background above them. Exactly six arms, no extra hands. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the characters. Crisp closed edges.
+
+Do not include a car, a road, a dog, a street lamp, a headlight, stars, smoke or a fourth person.
+
+NEGATIVE PROMPT: car, vehicle, road, two people, four people, smiling for the camera, standing relaxed, peace sign, full body, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 3:2 canvas, save as assets/heroes-tonight.png.
+Box in posters/heroes-tonight.html: --pic-x 90, --pic-y 120, --pic-w 620, --pic-h 413.
+The car is drawn over the picture, and its roof starts at about y 450. Place the hands just above that line. The dog is already at the wheel.

@@ -1,0 +1,23 @@
+THE KNIGHT — STAND BACK, BEAST
+Aspect ratio: 3:4 portrait
+
+A six-year-old anime girl in home-made cardboard armour faces a terrible enemy with total courage. She is fully clothed and stands like a superhero, boots planted wide, seen from a very low angle so that she looks as tall as a tower. Her right arm, on the left of the picture, is stretched out to the left at chest height with a closed fist, as if holding a big shield in front of her. That hand holds nothing. Her other arm is raised high on the right and swings a cardboard tube like a sword.
+
+Her helmet is an upside-down cardboard box with its flaps standing up like horns and a square hole cut out for her face. Her chest plate is a larger cardboard box closed with silver tape, with a crooked yellow paper star stuck on it. She wears a long-sleeved blue shirt, grey shorts, blue rain boots that are too big, a plaster on one knee and another on her cheek, and a red bath towel tied around her neck that blows out to the right like a cape.
+
+She glares down toward the lower left. Her eyebrows are two angry strokes, her dark brown eyes are huge and shining, and her mouth is wide open in a battle cry with one front tooth missing. Two short dark brown pigtails stick out under the box.
+
+Cardboard brown, hero red, bright blue, silver and a little yellow palette, hard light from the upper left.
+
+ART STYLE: Explosive Japanese action-manga cover, thick black brush outlines with varied line weight, high-contrast cel shading, bold flat colours, comic exaggeration.
+
+Composition: one full standing figure from the box flaps to both boots, low camera near the ground, body in the right two thirds of the picture, and plain empty background in the whole left third around the stretched fist. Exactly two hands and two feet. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character or armour. Crisp closed edges.
+
+Do not include other people, a dog, any animal, a shield, a bin lid, ground, explosions or writing on the cardboard.
+
+NEGATIVE PROMPT: shield, dog, monster, metal armour, real sword, adult, teenager, cute smile, high angle, writing on box, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 3:4 canvas, save as assets/invincible.png.
+Box in posters/invincible.html: --pic-x 205, --pic-y 300, --pic-w 600, --pic-h 800.
+The bin lid lies over the picture at x 255, y 700, so the stretched fist should end up behind it. The dog stays at the bottom left.

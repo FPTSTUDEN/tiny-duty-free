@@ -1,0 +1,23 @@
+THE CONFESSION — NINE DRAFTS LATER
+Aspect ratio: 2:3 portrait
+
+A nervous anime university student, a young man of twenty, lies in bed wrapped in a duvet like a burrito. The camera looks straight down at him from the ceiling. His head is at the upper left part of the picture and the duvet wraps around it like a hood, then fills the whole right side and runs off the top and right edges. Only his face, one hand and one long arm have escaped.
+
+The free arm comes out of the duvet, bends at the elbow on the right, and reaches down to the lower left. The hand is a loose fist with the thumb stretched out. The tip of the thumb points to the lower left and is the lowest point of the whole picture, hovering and trembling above nothing. The fingers of his other hand grip the edge of the duvet under his chin.
+
+His face is bright red from the nose down. One eye is squeezed shut and the other is wide open, staring down at his own thumb. His mouth is a wobbly line. He has messy dark brown hair with a tuft sticking up. He wears a soft yellow pyjama sleeve. The duvet is sky blue with large white dots.
+
+Sky blue, white, soft yellow, dark brown and blush red palette, soft light from the lower left.
+
+ART STYLE: Soft pastel Japanese romance-manga cover, rounded shapes, thin dark-plum outlines, gentle two-tone cel shading, rosy blush, sweet comic panic.
+
+Composition: top-down view of one person, face in the upper left quarter, duvet filling the upper right, and one arm making a long hook down to the lower left. Plain empty background in the whole lower half except for the arm and hand. Exactly two hands, the lower one with a clearly separate thumb. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character. Crisp closed edges.
+
+Do not include other people, a phone, a bed, pillows, hearts, a cat, sweat drops or blush lines.
+
+NEGATIVE PROMPT: phone, screen, pointing index finger, bed frame, pillow, heart symbols, calm face, two eyes closed, shirtless, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 2:3 canvas, save as assets/my-heart.png.
+Box in posters/my-heart.html: --pic-x 250, --pic-y 10, --pic-w 620, --pic-h 930.
+Put the thumb tip at about x 360, y 935, just over the send button. Nothing may cover the "My Heart" bubble, so if the forearm is too far left, move the picture right.

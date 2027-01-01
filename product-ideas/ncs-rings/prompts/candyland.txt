@@ -1,0 +1,21 @@
+THE GRANDMOTHER — NOT SHARING
+Aspect ratio: 3:4 portrait
+
+A tiny, magnificent anime grandmother in her seventies has bought one of everything at the summer festival, and then another one. She hugs an enormous heap of sweets against her chest with both arms. The heap is wider than she is: three shiny red candy apples, four big spiral lollipops standing up like flowers, a fish-shaped taiyaki cake, a pink iced doughnut, and a skewer of round dango in pink, white and orange. One huge pink cotton candy on a stick rises on the left of her head and one pale blue cotton candy on the right, each as big as her head.
+
+She has a round wrinkled face with full, stuffed cheeks, a small, smug, unapologetic smile, and a lollipop stick poking out of the corner of her mouth. She looks straight at the viewer through large pink heart-shaped sunglasses. Her lilac-grey hair is in a neat high bun, with an orange lollipop stuck through it as a hairpin. She wears an indigo summer yukata with a pattern of small orange goldfish and a white inner collar.
+
+Indigo, candy pink, red, yellow, pale blue and lilac-grey palette, warm lantern light from both sides.
+
+ART STYLE: Glossy candy-coloured Japanese anime illustration, rounded plump shapes, clean dark-violet outlines, shiny highlights on every sweet, two-tone cel shading, loud happy festival mood.
+
+Composition: one woman from the thighs up, seen straight from the front, perfectly centred like a monument. Her bun is at the very top and the two cotton candies stand on both sides of her head without covering it. Her face is completely uncovered above the heap. Her yukata runs off the bottom edge. Exactly two hands. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character or the sweets. Crisp closed edges.
+
+Do not include other people, stalls, lanterns, a Ferris wheel, bags, price tags, wrappers with writing or fireworks.
+
+NEGATIVE PROMPT: young woman, child, green candy, ferris wheel, lanterns, night sky, price tag, hidden face, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 3:4 canvas, save as assets/candyland.png.
+Box in posters/candyland.html: --pic-x 110, --pic-y 470, --pic-w 585, --pic-h 780.
+Keep the top quarter light: the poster has the Ferris wheel right above her bun. The ticket and the fox-masked thief cover the two bottom corners.

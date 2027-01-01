@@ -1,0 +1,23 @@
+THE LAST TRAIN — ALMOST HOME
+Aspect ratio: 1:1 square
+
+A cute young adult anime woman in her mid twenties has fallen asleep on the last train home. Her head is tipped to the left of the picture, about ten degrees, and her cheek is squashed softly against her own hand, which is curled into a loose fist on the right side of her face. Her eyes are closed, her eyebrows are relaxed and slightly raised, and her mouth is a tiny tired smile, like someone who finally stopped thinking about work.
+
+She has a chin-length blue-black bob with a side-swept fringe falling over one temple, long lashes, faint shadows under her eyes and a light flush on both cheeks. She wears a dark navy wool coat with a wide collar and a big soft rust-red scarf wound twice around her neck, high enough to touch her chin. One thin white earphone cable hangs from the ear on the right and disappears into the scarf.
+
+Warm amber light falls on her from the right. The left side of her hair and coat is in cool deep blue shade.
+
+Dark navy, rust red, warm skin and blue-black palette, amber light on the right and cool blue shade on the left.
+
+ART STYLE: Quiet cinematic Japanese anime film still, soft painterly cel shading, thin dark-blue outlines, gentle film-like light, muted colours, late-night stillness.
+
+Composition: one woman from the chest up, seen straight from the front at eye level, face in the middle of the square and filling about half its height, scarf and shoulders running off the bottom edge. Exactly one hand visible. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character. Crisp closed edges.
+
+Do not include other people, a window, glass, a seat, a train, reflections, raindrops, city lights or a phone.
+
+NEGATIVE PROMPT: open eyes, crying, window, glass, train interior, bokeh, two hands, headphones, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 1:1 canvas, save as assets/fade.png.
+Box in posters/fade.html: --pic-x 130, --pic-y 430, --pic-w 540, --pic-h 540.
+The poster fades out the left side of the picture by itself and crops it to the wiped circle, so keep the face a little right of centre. The face must stay inside the circle.

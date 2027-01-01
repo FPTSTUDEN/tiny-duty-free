@@ -1,0 +1,23 @@
+THE SWING — HIGHER THAN ALLOWED
+Aspect ratio: 3:2 landscape
+
+A cheerful anime man in his early forties, an office worker who should be at a meeting, is at the very top of a swing and having the best second of his year. He is seen from the side, facing left, leaning far back so that his body is almost lying down: his head is on the right, his hips are low in the middle, and both legs kick out to the upper left. The leg nearer to us reaches higher and wears a brown leather dress shoe. The other foot has lost its shoe and shows a red sock with a hole, one toe sticking out.
+
+Both arms are stretched in front of his chest and both hands are closed into fists, one above the other, as if holding a thin diagonal line that runs to the upper right. The hands hold nothing. His eyes are squeezed into happy arcs and his mouth is wide open, laughing like a seven-year-old.
+
+He has short messy black hair blown backwards, slight stubble and laugh lines. He wears a white business shirt with rolled sleeves, royal blue suit trousers and a red tie that flies loose toward the upper left.
+
+Royal blue, white, red and warm brown palette, bright sunlight from the upper left.
+
+ART STYLE: Bright contemporary Japanese anime key visual, clean dark-navy outlines, crisp two-tone cel shading, strong summer sunlight, big simple shapes, joyful energy.
+
+Composition: one full figure from the toes at the upper left to the hair at the right, a long shallow V shape that still reads when very small, with empty space above and below him. Seen from slightly below. Exactly two hands and two feet, one shoe and one sock. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character. Crisp closed edges.
+
+Do not include other people, a swing, a seat, chains, ropes, a flying shoe, sun, sky, clouds, ground or a briefcase.
+
+NEGATIVE PROMPT: swing, rope, chain, standing, sitting upright, two shoes, barefoot, sky, sun, female, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 3:2 canvas, save as assets/sky-high.png.
+Box in posters/sky-high.html: --pic-x 140, --pic-y 380, --pic-w 645, --pic-h 430.
+The poster draws the chains under the picture, and they pass through the fists of the stand-in. Move the picture until his fists sit on the near chain. The loose shoe is in front of the sun already.

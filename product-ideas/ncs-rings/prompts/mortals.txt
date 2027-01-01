@@ -1,0 +1,23 @@
+THE UMBRELLA — GOING THE SAME WAY
+Aspect ratio: 1:1 square
+
+The Grim Reaper and a young anime man walk home together under one red umbrella, and they get along very well. Both are seen from the front, full body, side by side.
+
+On the left is the tall Reaper in a long black hooded robe that reaches the ground, with a clean, rounded ivory skull face and a shy pink blush on both cheekbones. One skeleton hand holds the handle of the umbrella, in the middle between them, and tips it far to the right, so that it covers the young man completely and leaves the Reaper's own outer shoulder in the open. A long scythe leans on that outer shoulder, its blade at the upper left. A plain white shopping bag hangs from the scythe, with a leek sticking out of the top.
+
+On the right is the shorter man, in his mid twenties, with light skin, soft brown hair, closed smiling eyes and an open, chatting mouth. He wears a mustard duffel coat with a thick white scarf, charcoal trousers and black boots, and keeps his hands in his pockets. He is in the middle of a long story and has not noticed anything unusual.
+
+Black, blood red, ivory and mustard palette with grey shadows, soft backlight from above.
+
+ART STYLE: Elegant Japanese gothic picture-book anime, ink-like black shapes, fine dark outlines, restrained two-tone shading, woodblock-print calm, tender deadpan humour.
+
+Composition: two full figures close together under one wide umbrella, forming one triangle, the top of the umbrella in the upper middle, feet on one line near the bottom edge, whole scythe blade in frame, both faces uncovered. Plain, solid, flat bright blue background, one uniform colour from edge to edge. No blue on the characters or props. Crisp closed edges.
+
+Do not include other people, rain, puddles, a street, a lamp, a moon, a sun, an eclipse, blood or a crow.
+
+NEGATIVE PROMPT: scary, gore, blood, evil grin, glowing eyes, two umbrellas, rain, moon, eclipse, romantic kiss, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 1:1 canvas, save as assets/mortals.png.
+Box in posters/mortals.html: --pic-x 110, --pic-y 378, --pic-w 600, --pic-h 600.
+The top of the umbrella should stay below y 385, just under the eclipse. The poster adds the rain on the Reaper's open shoulder at about x 220, y 660.

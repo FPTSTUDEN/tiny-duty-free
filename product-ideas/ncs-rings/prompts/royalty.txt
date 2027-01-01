@@ -1,0 +1,23 @@
+THE QUEEN — FORTY-SEVEN MINUTES LEFT
+Aspect ratio: 2:3 portrait
+
+A regal anime woman of about thirty rules over a laundromat at midnight. She sits perfectly upright and perfectly symmetrical on an upside-down orange plastic laundry basket, as if it were a throne, facing the viewer. Her legs are crossed at the knee. Her chin is raised, her eyes are half closed, and she looks down at us with calm, bored, total authority.
+
+She has deep brown skin, pale blue eyeshadow, dark red lipstick, and black hair set in large pink and mint-blue foam curlers on both sides of her face. Her crown is a band of golden wooden clothes pegs standing straight up. She wears a closed pale pink bathrobe with a wide collar and a tied belt, and white fluffy rabbit slippers with long ears. A large purple bath towel lies over her shoulders like a royal cape and falls to the floor on both sides. Its edge is a strip of white bath mat with small dark spots, like ermine.
+
+In her hand on the left she holds a plunger upright like a sceptre, with the red rubber cup at the top. In her hand on the right she lifts a small square blue detergent bottle with no label, like a royal orb.
+
+Pale pink, royal purple, gold, white and deep brown palette with small red and blue accents, cool tube light from above.
+
+ART STYLE: Lavish Japanese fashion-anime illustration with art-deco symmetry, elegant long lines, fine dark-plum outlines, polished two-tone cel shading, rich flat colours, straight-faced comedy.
+
+Composition: one full seated figure from the tips of the crown to both slippers, strictly frontal and centred, head in the upper third, cape making a wide triangle toward the bottom, plunger and bottle at chest height on either side and not covering the face. Exactly two hands and two feet. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character or props. Crisp closed edges.
+
+Do not include other people, washing machines, a round window, a floor, a carpet, socks, jewels, labels or clouds of bubbles.
+
+NEGATIVE PROMPT: washing machine, real throne, jewels, gold metal crown, smiling, asymmetrical pose, side view, bare shoulders, bubbles, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 2:3 canvas, save as assets/royalty.png.
+Box in posters/royalty.html: --pic-x 160, --pic-y 210, --pic-w 480, --pic-h 720.
+Her head belongs in the middle of the washing machine door, at x 400, y 430. The slippers should end above y 925, over the title.

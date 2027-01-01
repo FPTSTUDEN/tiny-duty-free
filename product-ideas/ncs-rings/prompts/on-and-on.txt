@@ -1,0 +1,21 @@
+THE TWO FRIENDS — NO, I WILL WALK YOU
+Aspect ratio: 1:1 square
+
+Two anime high-school friends are having the same friendly argument they have every evening: who walks whom home. The camera looks down on them steeply from a second-floor window, so their heads are large, their bodies are short and their feet are small. They walk side by side and look at each other, and both are shouting and laughing at the same time.
+
+The boy on the left has short dark navy hair and light skin, and wears a bright blue hoodie, dark trousers, white trainers and a yellow backpack. His arm stretches down to the lower right, pointing with one finger. The girl on the right has reddish-brown hair in a round bun and tan skin, and wears a tomato-red jacket, dark trousers and white trainers. Her arm stretches up to the upper left, pointing with one finger the opposite way. Their two pointing arms cross between them in an X. Eyebrows down, mouths wide open, stubborn and completely happy.
+
+Bright blue, tomato red, dark plum and a touch of yellow palette, low evening sun from the left.
+
+ART STYLE: Flat retro Japanese picture-book anime, 1970s travel-map charm, bold simple shapes, thick clean plum outlines, minimal two-tone shading, limited colours.
+
+Composition: two full figures seen from a steep high angle, close together as one compact group in the middle of the square, both whole heads, both pointing hands and all four shoes in frame, with a small margin on every side. Exactly four hands and four feet. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the characters. Crisp closed edges.
+
+Do not include other people, a road, footprints, houses, trees, a cat, a map, arrows or school emblems.
+
+NEGATIVE PROMPT: eye-level view, low angle, holding hands, kissing, road, houses, arrows, one person, three people, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 1:1 canvas, save as assets/on-and-on.png.
+Box in posters/on-and-on.html: --pic-x 405, --pic-y 455, --pic-w 380, --pic-h 380.
+Each friend points at the other one's house: blue roof at the top left, red roof at the bottom right. If the arms come out swapped, mirror the picture. Keep the "&" in the roundabout clear of the picture.
