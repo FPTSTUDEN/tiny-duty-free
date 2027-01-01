@@ -1,0 +1,21 @@
+THE OLD ROOM — ONE LAST SONG
+Aspect ratio: 3:2 landscape
+
+Two people sit close together and look at each other. They are the same person at two ages: a child of nine on the left and a grown-up of about twenty-five on the right. Both are shown from the chest up in clean side profile, face to face, with a hand-width of empty space between their noses.
+
+The child faces right and looks up with a wide open eye and a small proud smile. They have messy brown hair with a cowlick at the back and a blue jumper with two yellow stripes. The grown-up faces left and looks down at the child with a soft, slightly sad smile and one small tear on the cheek. They have the same face, the same nose and the same cowlick, darker brown hair, and a white jacket with a dark red collar. Each of them wears one white earbud in the ear we can see, and the two thin white cords meet in the gap between them and run down out of the picture.
+
+Navy, sky blue, white and dark red palette, with a thin yellow rim of light on both foreheads and noses.
+
+ART STYLE: Quiet Japanese anime film still, soft two-tone cel shading, thin navy outlines, tender realistic faces, evening light.
+
+Composition: two heads at the same height, the child a little smaller, both bodies cut off by the bottom edge, empty space above the heads. Exactly two people, no visible hands. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the characters. Crisp closed edges.
+
+Do not include a monitor, a desk, boxes, pixels, a third person or headphones with a band.
+
+NEGATIVE PROMPT: seen from behind, front view, hugging, crying hard, smartphone, two children, two adults, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 3:2 canvas, save as assets/fade-2.png.
+Box in posters/fade-2.html: --pic-x 70, --pic-y 760, --pic-w 690, --pic-h 460.
+The tops of the heads stay below y 780, so they never touch the monitor. The poster draws the monitor, the box and the loose pixels. In the stand-in the child fades out on the left; for the same look, erase the child's left edge softly after cutting out.

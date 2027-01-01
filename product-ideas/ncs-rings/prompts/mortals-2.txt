@@ -1,0 +1,23 @@
+THE UMBRELLA — LEAVING THE GROUND
+Aspect ratio: 1:1 square
+
+The Grim Reaper and a young man float gently upward side by side, seen from the front, full body, with nothing under their feet.
+
+On the left is the tall Reaper in a long black hooded robe whose torn hem drifts in the air. The face is a clean, rounded ivory skull with a shy pink blush on both cheekbones and a small careful smile, and it is turned toward the young man to check that he is all right. The Reaper's near hand is a skeleton fist held at chest height in the middle, as if gripping a thin vertical pole. The other skeleton hand holds the young man's hand, lower down.
+
+On the right is the young man, in his mid twenties, with light skin, soft brown hair, a mustard duffel coat, a thick white scarf whose end floats up to the right, dark trousers and brown boots. His legs dangle loosely. He looks back down over his shoulder to the lower right with a calm half-smile and a single tear. His free hand is open, letting go.
+
+Black, ivory, mustard and white palette, cool blue-green rim light on the black robe.
+
+ART STYLE: Elegant Japanese gothic picture-book anime, ink-like black shapes, fine dark outlines, restrained two-tone shading, woodblock-print calm, tender.
+
+Composition: two full figures close together, the Reaper taller on the left, both faces uncovered, feet and hem in the lower fifth, nothing beneath them. Exactly four hands: two of bone, two human. Plain, solid, flat bright blue background, one uniform colour from edge to edge. No bright blue on the characters. Crisp closed edges.
+
+Do not include an umbrella, rain, a moon, a city, clouds, a scythe or a shopping bag.
+
+NEGATIVE PROMPT: scary, gore, blood, evil grin, glowing eyes, standing on the ground, falling, wings, angel, romantic kiss, moon, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 1:1 canvas, save as assets/mortals-2.png.
+Box in posters/mortals-2.html: --pic-x 60, --pic-y 244, --pic-w 700, --pic-h 700.
+The Reaper's upper fist closes around the umbrella handle at about x 393, y 654. The poster draws the open umbrella behind them, the rain on the Reaper's side, and the man's own umbrella left under the street lamp.

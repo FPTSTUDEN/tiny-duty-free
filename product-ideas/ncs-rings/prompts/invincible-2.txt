@@ -1,0 +1,23 @@
+THE TRACTOR TYRE — ALL BY HERSELF
+Aspect ratio: 4:3 landscape
+
+Three friends stand in a tight row, seen from the front and cut off at the waist. Their arms go up out of the top of the group to hold something very heavy above their heads.
+
+In the middle and in front is the smallest, a girl of about thirteen with light skin, brown pigtails with mint hair ties, a plaster across her nose, a gap between her teeth and a red tracksuit top with white stripes. She grins fiercely into the camera, completely sure of herself. She lifts with one single pointing finger and keeps her other fist on her hip.
+
+Behind her on the left, a big broad boy with brown skin and short black hair, in a blue sweatshirt, is doing the real work: both arms up, palms flat, eyes screwed shut, teeth clenched. Behind her on the right, a tall girl with brown skin, long straight black hair and round white glasses, in an amber jumper, pushes up with one hand. She looks at us and holds one finger of the other hand upright in front of her lips: do not tell her.
+
+Red, cobalt blue and amber palette with small mint accents, cool light from behind.
+
+ART STYLE: Punchy shonen manga cover, thick black-teal outlines, hard two-tone shadows, low camera, heroic mood with a wink.
+
+Composition: three people, the small one lower and in front, hands reaching to the top edge of the picture, hips at the bottom edge. Exactly six hands. Plain, solid, flat bright magenta background, one uniform colour from edge to edge. No magenta on the characters. Crisp closed edges.
+
+Do not include a tyre, a barbell, a gym, a city, flying sweat or a fourth person.
+
+NEGATIVE PROMPT: muscular girl, superhero costume, everyone smiling, fighting, weapons, angry at each other, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 4:3 canvas, save as assets/invincible-2.png.
+Box in posters/invincible-2.html: --pic-x 20, --pic-y 470, --pic-w 760, --pic-h 570.
+The bottom of the tyre is at about y 590. Her finger touches it at x 335, his hands at x 150 and x 232, the tall girl's hand at x 654. The poster draws the tyre, the sweat and the city.

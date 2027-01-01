@@ -1,0 +1,23 @@
+THE DRIVEWAY — UNTIL THE SONG IS OVER
+Aspect ratio: 4:3 landscape
+
+Two best friends in their seventies sing in the front seats of a car, seen from the front and cut off at the chest. They have been doing this for fifty years.
+
+On the left is a man with dark brown skin, a big white moustache, white eyebrows and an olive flat cap. He wears a blue jacket over a white open collar. He leans toward her, eyes squeezed shut in joy with one happy tear, and sings at the top of his voice into a red thermos flask that he holds like a microphone.
+
+On the right is a woman with light skin, a cloud of curly white hair, round raspberry-red glasses and turquoise earrings. She wears a sunflower-yellow cardigan. Her eyes are closed, her mouth is wide open in song, one arm is around his shoulders and her other hand is raised with spread fingers, keeping time.
+
+Sunflower yellow, denim blue, olive and raspberry palette, warm amber light from inside the car.
+
+ART STYLE: Cosy Japanese animated-film look, rounded shapes, dark violet outlines, soft two-tone shading, lively wrinkles, infectious joy.
+
+Composition: two people side by side, heads at the same height and leaning together, bodies cut off by the bottom edge. Exactly four hands at most. Plain, solid, flat bright green background, one uniform colour from edge to edge. Only the cap is olive; no bright green on the characters. Crisp closed edges.
+
+Do not include a car, a steering wheel, seat belts, a windscreen, a mirror, a dog or a real microphone.
+
+NEGATIVE PROMPT: young people, romantic kiss, driving, hands on a steering wheel, sad, sleeping, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 4:3 canvas, save as assets/on-and-on-2.png.
+Box in posters/on-and-on-2.html: --pic-x 40, --pic-y 370, --pic-w 720, --pic-h 540.
+The steering wheel is drawn over the picture, centred at x 598, y 806, so keep her chin above y 650 and nothing important on her chest. The dog sits between them at about x 400, y 620 and is drawn behind the picture.

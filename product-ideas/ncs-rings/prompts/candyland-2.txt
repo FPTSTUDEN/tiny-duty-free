@@ -1,0 +1,23 @@
+THE BIGGEST BUBBLE — ON THE RAINY BUS
+Aspect ratio: 1:1 square
+
+Two strangers sit side by side on a bus, shown from the front and cut off at the waist. On the left is an enormous man of about fifty, bald, with a thick ginger beard, a small blue star tattooed on his temple, a gold earring and wave tattoos on his forearm. He wears a black leather waistcoat over a cream shirt, with a tiny yellow smiley badge.
+
+His head is tipped far back toward the upper right. His lips are pursed tight as if blowing, one cheek is round and pink with effort, and his eyes slide sideways to the girl to see whether it is working. With his near hand he holds out a stick of chewing gum in pink and yellow paper to her.
+
+On the right is a girl of about sixteen in a plain violet hijab and a blue-grey hoodie. She was crying a minute ago: two tears are still on her cheeks. Now she looks up to the left and bursts out laughing, and one hand reaches for the gum.
+
+Black, cream, ginger, violet and blue-grey palette with small touches of candy pink and yellow.
+
+ART STYLE: Warm comic Japanese anime, bold dark plum outlines, flat bright cel colours, large expressive eyes, gentle slapstick.
+
+Composition: two people, his head higher and on the left with his lips pointing to the upper right corner, her head lower and on the right, the gum between them near the bottom. Large empty area in the upper right, above her head and in front of his lips. Exactly four hands at most, every hand with five fingers. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the characters. Crisp closed edges.
+
+Do not include a bubble, a bus, seats, a window, rain or sweets floating in the air.
+
+NEGATIVE PROMPT: angry man, threatening, romantic, holding a bubble, balloon, sad ending, smoking, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 1:1 canvas, save as assets/candyland-2.png.
+Box in posters/candyland-2.html: --pic-x 0, --pic-y 410, --pic-w 800, --pic-h 800.
+His lips have to touch the end of the bubble at about x 290, y 628. The poster draws the bubble, the grey town and the sweet one.

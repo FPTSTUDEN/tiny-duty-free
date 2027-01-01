@@ -1,0 +1,21 @@
+THE ROAD MIRROR — WAVING BACK
+Aspect ratio: 2:3 portrait
+
+A nurse of about thirty-five walks home alone after a night shift and has stopped in the middle of the road. She is seen full body from behind at a three-quarter angle. Her body faces away from us, but her head is tipped back and turned to the right, so we see her face in profile, looking up at something high and bright.
+
+She has brown skin and black hair in a loose bun with a pink hair tie. She is tired, but her lips are starting to smile, and one tear runs down her cheek. Her left arm is raised in a small, shy wave with open fingers. Her other arm hangs down and carries a plain white shopping bag. She wears a long dusty-blue coat over turquoise hospital trousers and white shoes.
+
+Dusty blue, turquoise and white palette, warm orange light on her face from the upper right, cool violet shadows.
+
+ART STYLE: Emotional anime film still, soft two-tone shading, dark indigo outlines, delicate light on the profile, calm and sincere.
+
+Composition: one full figure from the raised hand to both shoes, standing upright, feet near the bottom edge. Exactly two hands. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character. Crisp closed edges.
+
+Do not include a mirror, a road, a lamp, other people, a cat or a cape.
+
+NEGATIVE PROMPT: front view, big grin, running, mask, stethoscope, angel wings, superhero cape, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 2:3 canvas, save as assets/heroes-tonight-2.png.
+Box in posters/heroes-tonight-2.html: --pic-x 95, --pic-y 648, --pic-w 340, --pic-h 510.
+Her shoes stand at about y 1140 and her face should end left of x 350. The poster draws the mirror with everybody who worked tonight, the cat and the street lamp.

@@ -1,0 +1,23 @@
+THE PAPER CROWN — NOBODY ELSE WAS GOING TO
+Aspect ratio: 2:3 portrait
+
+A violinist of nineteen stands straight and looks directly into the camera. Seen from the front, from the top of the head to the shins. She has been told no many times and has stopped asking.
+
+She has light skin and a chin-length black bob with one red streak, and dark red eyes. Her eyebrows are low and calm, and one corner of her mouth goes up a little. A beige plaster sticks to one cheek and there are two small scratches on the other. She wears an old black blazer that is too big, a white shirt, a narrow red tie and dark blue jeans with torn knees.
+
+Her right arm is raised and bent, with the hand open beside the top of her head, as if she had just put a crown on herself. Her left arm hangs down and holds a worn violin by the neck together with its bow. The violin has been mended with a strip of tape. White tape is wrapped around two fingers of each hand.
+
+Black, white, blood red and violin-brown palette, warm gold light from behind, red light from the sides.
+
+ART STYLE: Dramatic dark-fantasy anime key visual, sharp ink-black shapes, hard two-tone shading, strong backlight, proud and still.
+
+Composition: one figure, symmetrical stance, head in the upper quarter with empty space above it, legs cut off by the bottom edge. Exactly two hands, one violin and one bow. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the character. Crisp closed edges.
+
+Do not include a crown, paper, letters, a window, a cape, a throne or other people.
+
+NEGATIVE PROMPT: glowing eye, magic aura, sword, armour, playing the violin, smiling widely, gold jewellery, gown, kneeling, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 2:3 canvas, save as assets/royalty-2.png.
+Box in posters/royalty-2.html: --pic-x 160, --pic-y 285, --pic-w 520, --pic-h 780.
+The paper crown is drawn over the picture, with its rim from x 292 to 508 at y 318 to 346. Put the hairline just under it and the raised hand at about x 274, y 346. The cloak of letters is drawn behind her.

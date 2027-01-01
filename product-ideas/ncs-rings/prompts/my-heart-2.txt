@@ -1,0 +1,23 @@
+THE SPIN CYCLE — WHY IS MY FOOT MOVING
+Aspect ratio: 3:4 portrait
+
+Two strangers in their early twenties sit side by side on an invisible ledge, seen from the front, full body, with their legs hanging down and their feet kicking. They like each other very much and neither will admit it.
+
+On the left is a man with light tan skin and short messy black hair, in a teal sweatshirt with one white stripe, slate trousers and white trainers. His eyes look far away to the left, his mouth is a small wobbly line and his cheeks are bright red. On the right is a woman with brown skin and a big round cloud of copper curls, in an amber cardigan over a white T-shirt, amber trousers and red trainers. She looks up and away to the right with a small secret smile and blushing cheeks.
+
+Each has one hand flat on the ledge on the outer side. In the middle their little fingers have just touched.
+
+Teal, copper, amber and white palette with warm red blushes.
+
+ART STYLE: Sweet romantic-comedy anime, smooth wine-red outlines, clean two-tone shading, big shy eyes, light and bouncy.
+
+Composition: two full figures with a small gap between them, heads near the top, hips at the middle, lower legs apart so that the left person's legs hang on the far left and the right person's legs hang on the far right. Keep the lower middle completely empty. Exactly four hands and four feet. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the characters. Crisp closed edges.
+
+Do not include a washing machine, a bench, hearts, laundry, suds or a floor.
+
+NEGATIVE PROMPT: looking at each other, kissing, hugging, holding hands firmly, standing, sad, children, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 3:4 canvas, save as assets/my-heart-2.png.
+Box in posters/my-heart-2.html: --pic-x 145, --pic-y 181, --pic-w 510, --pic-h 680.
+They sit on the top of the machine at about y 565. The door fills the space between their legs, centred at x 404, y 857, so their shins must stay outside x 250 to 555.

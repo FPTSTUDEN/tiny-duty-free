@@ -1,0 +1,21 @@
+THE TOP OF THE JUMP — NOTHING WEIGHS ANYTHING
+Aspect ratio: 3:4 portrait
+
+A mother of about forty-five is at the very top of a huge jump, seen from high above. The camera looks straight down at her and she looks straight up into it. Strong foreshortening: her face and her two hands are big and close, her body gets smaller below, and her feet are tiny and far away.
+
+She is laughing with her mouth wide open and her eyes shining, as surprised as a child. She has warm light skin, smile lines beside her eyes and shoulder-length brown hair that floats up and outward in every direction. Both arms are thrown wide with spread fingers. She wears a coral long-sleeved top, a cream apron with a light blue pocket, the hem of the apron floating up, rolled blue jeans, white socks with a red stripe and no shoes. A small yellow watch is on one wrist.
+
+Coral, cream, denim blue and warm brown palette, clear midday sun from above.
+
+ART STYLE: Bright summer anime key visual, clean plum outlines, crisp two-tone cel shading, big open shapes, dynamic foreshortening.
+
+Composition: one full figure from the floating hair to both socks, head in the upper half, arms reaching to both sides, feet near the bottom edge. Exactly two hands and two feet. Plain, solid, flat bright magenta background, one uniform colour from edge to edge. No magenta or pink on the character. Crisp closed edges.
+
+Do not include a trampoline, children, a garden, clouds, birds, clothes pegs, slippers or a washing line.
+
+NEGATIVE PROMPT: falling in fear, scared face, side view, view from below, teenager, shoes, superhero pose, wings, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 3:4 canvas, save as assets/sky-high-2.png.
+Box in posters/sky-high-2.html: --pic-x 85, --pic-y 60, --pic-w 630, --pic-h 840.
+Her socks end at about y 830, over the middle of the trampoline. The poster draws the trampoline, her small shadow, the two children, the flying pegs and the slipper.

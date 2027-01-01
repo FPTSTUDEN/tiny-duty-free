@@ -1,0 +1,21 @@
+THE DROP — SECOND TRY
+Aspect ratio: 2:3 portrait
+
+A chubby boy of about thirteen stands with both feet together, seen from the front and slightly above, full body. He is about to do the thing that hurt him last time.
+
+He has light skin, round pink cheeks and thick black glasses held together with white tape. His eyes are wide and his eyebrows are worried, but he keeps his chin up and his teeth clenched. His neon green skate helmet is a size too big. He wears a loose dark green T-shirt, blue jeans, orange knee pads, one orange elbow pad and white high-top trainers with a green line. One forearm is in a white plaster cast with a small red heart drawn on it, and he holds it across his chest with a fist. His other arm hangs down with the fist tight. His knees are pressed inward.
+
+Neon green, dark green, orange and white palette, hard floodlight from above left and right.
+
+ART STYLE: Sports anime at the decisive moment, strong black-green outlines, hard cel shadows, serious heroic light on a very nervous boy.
+
+Composition: one full figure from the helmet to both shoes, centred, shoes flat on one line near the lower quarter. Exactly two hands. Plain, solid, flat bright magenta background, one uniform colour from edge to edge. No magenta or pink on the character apart from the cheeks. Crisp closed edges.
+
+Do not include a skateboard, a skate bowl, a crowd, lamps or sweat drops.
+
+NEGATIVE PROMPT: confident smirk, muscular, adult, mid-air, falling, crying, sunglasses, blood, text, letters, logo, watermark, signature, frame, border, circle, ring, halo, glow, sparkles, motion lines, speech bubble, cast shadow, gradient background, scenery, extra fingers, extra hands, extra limbs, fused fingers, cropped head, blurry, 3d render, photo, existing character
+
+--- NOTES FOR PLACING IT (do not paste) ---
+Cut out the background, keep the full 2:3 canvas, save as assets/fearless-2.png.
+Box in posters/fearless-2.html: --pic-x 160, --pic-y 85, --pic-w 480, --pic-h 720.
+His shoes stand on the pink board at about y 635. If they end up elsewhere, change --pic-y. The poster draws the board, the bowl, what is left of his first board, and the audience.
