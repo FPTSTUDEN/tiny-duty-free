@@ -11,7 +11,7 @@ Teal, copper, amber and white palette with warm red blushes.
 
 ART STYLE: Sweet romantic-comedy anime, smooth wine-red outlines, clean two-tone shading, big shy eyes, light and bouncy.
 
-Composition: two full figures with a small gap between them, heads near the top, hips at the middle, lower legs apart so that the left person's legs hang on the far left and the right person's legs hang on the far right. Keep the lower middle completely empty. Exactly four hands and four feet. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the characters. Crisp closed edges.
+Composition: two full figures with a small gap between them, heads near the top, hips at the middle, lower legs apart so that the left person's legs hang on the far left and the right person's legs hang on the far right. Keep a wide empty gap between the two pairs of legs. Exactly four hands and four feet. Plain, solid, flat bright green background, one uniform colour from edge to edge. No green on the characters. Crisp closed edges.
 
 Do not include a washing machine, a bench, hearts, laundry, suds or a floor.
 
@@ -20,4 +20,4 @@ NEGATIVE PROMPT: looking at each other, kissing, hugging, holding hands firmly, 
 --- NOTES FOR PLACING IT (do not paste) ---
 Cut out the background, keep the full 3:4 canvas, save as assets/my-heart-2.png.
 Box in posters/my-heart-2.html: --pic-x 145, --pic-y 181, --pic-w 510, --pic-h 680.
-They sit on the top of the machine at about y 565. The door fills the space between their legs, centred at x 404, y 857, so their shins must stay outside x 250 to 555.
+They sit on the top of the machine at about y 565. The door fills the space between their legs, centred at x 404, y 857, so their feet may overlap its rim but must stay outside x 290 to 510.
