@@ -9,6 +9,7 @@ Open `index.html` in a browser; there is no build step. Each poster is also a pa
 |---|---|
 | `index.html` | the ten current posters, `posters/<song>-2.html` |
 | `round-2.html` | before and after for every song, with the reasoning |
+| `mix/sky-high-edit.html` | Sky High as a 15-second moving edit, with a borrowed Konbini Cloud character and a plain practice beat |
 | `round-1.html` | the first ten, `posters/<song>.html`, made from the titles alone |
 
 What listeners say, with sources, is in `research.md`.

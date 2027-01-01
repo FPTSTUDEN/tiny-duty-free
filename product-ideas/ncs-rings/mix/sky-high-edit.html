@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky High, as an edit</title>
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2)}
+@font-face{font-family:Syne;src:url(../fonts/syne-700.woff2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101526;color:#fff;font:17px Syne,system-ui;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px}
+canvas{display:block;height:calc(100vh - 84px);max-width:100%;aspect-ratio:9/16;object-fit:contain}
+.bar{display:flex;gap:10px;align-items:center;width:min(460px,100%)}
+button{font:inherit;color:#101526;background:#ffe11a;border:0;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{flex:1;min-width:0;accent-color:#ffe11a}
+.bare{padding:0}.bare .bar{display:none}.bare canvas{height:100vh}
+</style>
+</head>
+<body>
+<canvas id="c" width="720" height="1280" role="img" aria-label="A laughing girl falls through a bright blue sky, cut together with close-ups, giant words and a glowing music ring"></canvas>
+<div class="bar"><button id="play">Pause</button><button id="beat">Beat on</button><input id="seek" type="range" min="0" max="32" step="0.01" value="0" aria-label="Position"></div>
+<script>
+// Everything is drawn from one number, b = position in beats (0 to 32), so any frame can be drawn again exactly.
+const BPM=128, BEATS=32, LOOP=BEATS*60/BPM, W=1080, H=1920, T=Math.PI*2;
+const cv=document.getElementById('c'), main=cv.getContext('2d');
+let g=main;
+const BLUE='#1237c9', CYAN='#25c3ff', SUN='#ffe11a', RED='#ff4733', INK='#0b1a5c', WHITE='#fff';
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,t)=>a+(b-a)*t;
+const out=t=>1-Math.pow(1-clamp(t),4), inn=t=>Math.pow(clamp(t),3);
+const pop=t=>{t=clamp(t);return Math.max(0,1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2))};
+const hit=b=>Math.exp(-5*(b%1));            // 1 on each beat, then falls away
+const rnd=s=>{s=Math.sin(s*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+const sheet=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const o=g;g=c.getContext('2d');f(g);g=o;return c};
+const at=(x,y,r,s,f,sx=1)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(s*sx,s);f();g.restore()};
+const fill=c=>{g.fillStyle=c;g.fillRect(-200,-200,W+400,H+400)};
+
+/* ---------- pieces, drawn once ---------- */
+const S={};
+function cloud(seed,w,h,light,mid,dark){ // stacked puffs in three flat tones, like a painted anime cloud
+  return sheet(w,h,g=>{
+    const puffs=[];
+    for(let i=0;i<70;i++){const u=rnd(seed+i),hump=Math.pow(Math.sin(u*Math.PI),.8)*(.55+.45*Math.sin(u*9+seed));
+      const r=h*(.07+.12*rnd(seed+i+300)), y=h*.84-rnd(seed+i+600)*Math.max(0,hump)*h*.66;
+      puffs.push([w*(.12+.76*u),Math.max(r+6,y),r])}
+    puffs.sort((a,b)=>a[1]-b[1]);
+    for(const [c,dx,dy,k] of [[dark,0,0,1],[mid,-.1,-.16,.9],[light,-.2,-.34,.72]])
+      for(const [x,y,r] of puffs){g.fillStyle=c;g.beginPath();g.arc(x+dx*r,y+dy*r,r*k,0,T);g.fill()}
+    g.globalCompositeOperation='destination-out';
+    const f=g.createLinearGradient(0,h*.66,0,h*.98);f.addColorStop(0,'#0000');f.addColorStop(1,'#000');g.fillStyle=f;g.fillRect(0,h*.6,w,h*.4);
+  });
+}
+function build(img){
+  const iw=img.width, ih=img.height, pad=40;
+  S.girl=sheet(iw,ih,g=>g.drawImage(img,0,0));
+  const tint=c=>sheet(iw,ih,g=>{g.drawImage(img,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,iw,ih)});
+  S.red=tint(RED);S.cyan=tint(CYAN);S.sun=tint(SUN);S.ink=tint(INK);
+  const wh=tint(WHITE);
+  S.sticker=sheet(iw+pad*2,ih+pad*2,g=>{for(let i=0;i<140;i++)g.drawImage(wh,pad+Math.cos(i/140*T)*20,pad+Math.sin(i/140*T)*20);g.drawImage(img,pad,pad)});
+  S.sky=sheet(W,H,g=>{const f=g.createLinearGradient(0,0,0,H);[['#0a2fb8',0],['#1668ea',.35],['#36b2fb',.68],['#b8efff',1]].forEach(([c,p])=>f.addColorStop(p,c));g.fillStyle=f;g.fillRect(0,0,W,H)});
+  S.c1=cloud(3,1500,900,'#fff','#dcf1ff','#8fc4f5');
+  S.c2=cloud(41,1300,700,'#fff','#e6f4ff','#a5d3fa');
+  S.c3=cloud(77,1700,1000,'#fffdf2','#cfe8ff','#6fa9ee');
+  S.dots=sheet(W,H,g=>{g.fillStyle='#fff';for(let y=0;y<H+30;y+=30)for(let x=0;x<W+30;x+=30){const r=15*clamp((y/H-.35)*1.3);if(r>1){g.beginPath();g.arc(x+(y/30%2)*15,y,r,0,T);g.fill()}}});
+  S.grain=sheet(360,640,g=>{for(let i=0;i<15000;i++){g.fillStyle=rnd(i)>.5?'#fff':'#001';g.globalAlpha=rnd(i+.5)*.5;g.fillRect(rnd(i+.2)*360,rnd(i+.7)*640,1.5,1.5)}});
+  S.leak=sheet(540,960,g=>{for(const [x,y,r,c] of [[560,120,520,'#ff8a3d'],[20,900,420,'#ff4f8a']]){const f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,c);f.addColorStop(1,'#0000');g.fillStyle=f;g.fillRect(0,0,540,960)}});
+}
+
+/* ---------- drawing helpers ---------- */
+function girl(k,x,y,r,s,flip=1){const m=S[k];at(x,y,r,s,()=>g.drawImage(m,-m.width/2,-m.height/2),flip)}
+function ring(x,y,r,b,col,col2,power=1,bars=96){ // the music ring: spikes that jump on the beat
+  const k=hit(b);g.lineCap='butt';
+  for(let i=0;i<bars;i++){const a=i/bars*T+b*.05, n=Math.pow(rnd((i<bars/2?i:bars-i)+Math.floor(b*4)*.31),2);
+    const l=r*(.05+(.12+.5*k)*n*power);g.strokeStyle=i%8?col:col2;g.lineWidth=T*r/bars*.55;
+    g.beginPath();g.moveTo(x+Math.cos(a)*r*1.06,y+Math.sin(a)*r*1.06);g.lineTo(x+Math.cos(a)*(r*1.06+l),y+Math.sin(a)*(r*1.06+l));g.stroke()}
+  g.strokeStyle=col;g.lineWidth=r*.045*(1+k);g.beginPath();g.arc(x,y,r,0,T);g.stroke();
+}
+function word(t,x,y,w,col,{font='Anton',r=0,line=0,tall=1,lc=WHITE}={}){ // fit text to a width
+  g.save();g.translate(x,y);g.rotate(r);g.font=`200px ${font}`;const m=g.measureText(t),s=w/m.width;g.scale(s,s*tall);
+  g.textAlign='center';g.textBaseline='alphabetic';const o=(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+  if(line){g.lineJoin='round';g.strokeStyle=lc;g.lineWidth=line/s;g.strokeText(t,0,o)}
+  if(col){g.fillStyle=col;g.fillText(t,0,o)}g.restore();
+}
+function rays(x,y,col,n,seed,a=1){g.save();g.globalAlpha=a;g.fillStyle=col;for(let i=0;i<n;i++){const d=(i+rnd(i+seed))/n*T,w=.006+.022*rnd(i+seed+9),q=420+380*rnd(i+seed+5);
+  g.beginPath();g.moveTo(x+Math.cos(d)*q,y+Math.sin(d)*q);g.lineTo(x+Math.cos(d-w)*2400,y+Math.sin(d-w)*2400);g.lineTo(x+Math.cos(d+w)*2400,y+Math.sin(d+w)*2400);g.fill()}g.restore()}
+function star(x,y,r,col,turn=0){at(x,y,turn,1,()=>{g.fillStyle=col;g.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.2:r;g.lineTo(Math.sin(i/8*T)*q,-Math.cos(i/8*T)*q)}g.fill()})}
+function scribble(pts,col,w,t,b){ // hand-drawn line that draws itself and wobbles
+  const j=Math.floor(b*4),n=Math.ceil((pts.length-1)*clamp(t));if(n<1)return;g.strokeStyle=col;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();
+  for(let i=0;i<=n;i++){const x=pts[i][0]+6*rnd(i+j),y=pts[i][1]+6*rnd(i+j+50);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+const loops=(x,y,w,h,n)=>Array.from({length:n*14+1},(_,i)=>{const a=i/14*T;return[x+w*i/(n*14)+Math.sin(a)*h*.8,y-Math.cos(a)*h]});
+function paper(x,y,w,h,r,col,seed){at(x,y,r,1,()=>{g.fillStyle=col;g.beginPath();const n=26;
+  for(let i=0;i<=n;i++)g.lineTo(-w/2+w*i/n,-h/2+22*rnd(i+seed));for(let i=n;i>=0;i--)g.lineTo(-w/2+w*i/n,h/2-22*rnd(i+seed+40));g.fill()})}
+function scene(b,drift,dark=0){ // the painted sky
+  g.drawImage(S.sky,0,0);
+  const f=g.createRadialGradient(760,420,0,760,420,760);f.addColorStop(0,'#fffbe0');f.addColorStop(.16,'#ffffffb0');f.addColorStop(1,'#ffffff00');g.fillStyle=f;g.fillRect(0,0,W,H);
+  const put=(m,x,y,s)=>g.drawImage(m,x,y,m.width*s,m.height*s);
+  put(S.c2,-300-drift*.1,820-drift*.25,.9);put(S.c2,480+drift*.1,1010-drift*.3,.75);
+  put(S.c1,-420,1130-drift*.55,1.05);put(S.c3,120,1280-drift*.8,1.0);
+}
+function near(drift){g.drawImage(S.c1,-780,1560-drift*1.5,1800,1080);g.drawImage(S.c3,260,1690-drift*1.7,1900,1120)}
+function strip(y0,y1,slant,back,ix,iy,s,t,from){ // one close-up, seen through a slanted window
+  const dx=(1-out(t))*1300*from;g.save();g.translate(dx,0);g.beginPath();g.moveTo(-20,y0+slant);g.lineTo(W+20,y0-slant);g.lineTo(W+20,y1-slant);g.lineTo(-20,y1+slant);g.closePath();
+  g.fillStyle=back;g.fill();g.save();g.clip();const z=s*(1+.05*t),cy=(y0+y1)/2;g.globalAlpha=.9;rays(540,cy,'#ffffff66',30,ix);g.globalAlpha=1;
+  g.translate(540-t*14*from,cy);g.scale(z,z);g.drawImage(S.girl,-ix,-iy);g.restore();g.strokeStyle=WHITE;g.lineWidth=16;g.stroke();g.restore()}
+
+/* ---------- the edit ---------- */
+function calm(b){ // beats 0-8: wide, then closer
+  const wide=b<4, t=wide?b/4:(b-4)/4, d=wide?t*90:160+t*120;
+  const z=wide?1.04+t*.05:1.3+t*.07;
+  at(W/2,H/2,0,z,()=>{g.translate(-W/2,-H/2);scene(b,d);
+    g.save();g.globalAlpha=.9;ring(wide?560:540,wide?760:820,wide?270:390,b,'#ffffff','#ffe11a',.5);g.restore();
+    wide?girl('girl',560,760+Math.sin(b)*10,-.5+t*.12,.27):girl('girl',540,850+Math.sin(b)*14,-.42+t*.14,.47);
+    near(d)});
+  if(wide&&b>.6){g.save();g.globalAlpha=clamp((b-.6)*1.5);g.fillStyle=WHITE;g.font='52px Syne';g.textAlign='center';g.fillText('sky high',W/2,1620);g.restore()}
+}
+function buildUp(b){ // beats 8-16: close-ups stack until they fill the frame
+  const u=b-8;
+  if(b<14){
+    at(W/2,H/2,0,1.4+u*.03+hit(b)*.025,()=>{g.translate(-W/2,-H/2);scene(b,300+u*30)});
+    strip(90,690,70,SUN,310,175,2.5,u/1,-1);
+    if(u>=2)strip(710,1210,70,RED,150,600,1.9,u-2,1);
+    if(u>=4)strip(1230,1840,70,CYAN,1010,800,1.7,u-4,-1);
+    if(u>=5)word('SKY',540,960,1020*mix(1.5,1,out((u-5)*2)),WHITE,{r:-.13,line:34,lc:BLUE,tall:1.5});
+  }else{ // breath before the drop: everything pulls into one point
+    const t=(b-14)/2;fill(INK);rays(540,900,CYAN,70,Math.floor(b*4),.7*t);
+    g.save();g.globalAlpha=1;ring(540,900,mix(620,70,inn(t)),b,WHITE,SUN,.5);g.restore();
+    girl('girl',540,900,-.4-t*1.4,mix(.72,.05,inn(t)));
+  }
+}
+function drop(b){ // beats 16-24: one look for every two beats
+  const u=b-16,i=Math.floor(u/2)%4,t=u%2,k=hit(b),second=t>=1;
+  const look=[[SUN,RED,'SKY',BLUE],[BLUE,SUN,'HIGH',SUN],[RED,WHITE,'SKY',INK],[CYAN,BLUE,'HIGH',WHITE]][i];
+  const shake=k*22;g.save();g.translate(W/2+(rnd(Math.floor(b*16))-.5)*shake,H/2+(rnd(Math.floor(b*16)+7)-.5)*shake);const z=1+k*.1;g.scale(z,z);g.translate(-W/2,-H/2);
+  fill(look[0]);rays(540,900,i%2?'#ffffff':'#ffffffcc',46,Math.floor(b*4)+i,.55);
+  g.globalAlpha=.5;g.drawImage(S.dots,0,0);g.globalAlpha=1;
+  const w=i%2?1000:960;
+  for(let n=0;n<3;n++)word(look[2],540,360+n*600,w,n===1&&second||n!==1&&!second?look[3]:null,{tall:i%2?1.28:.96,line:n===1&&second||n!==1&&!second?0:10,lc:look[3]});
+  ring(540,920,410,b,WHITE,look[1],1.2);
+  const f=i%2?-1:1,p=pop(t*3),r=[-.55,.35,-1.1,.15][i]*f+(second?.22:0)*f+t*.05*f,s=(i%2?1:.87)*(second?1.16:.98)*mix(.55,1,p),cx=i%2?540:690,y=mix(1500,960,p);
+  for(const [n,c] of [[3,'sun'],[2,'red'],[1,'cyan']]){g.globalAlpha=.85;girl(c,cx-f*n*(20+70*k),y+n*(14+50*k),r-f*n*.035,s,f)}g.globalAlpha=1;
+  girl('sticker',cx,y,r,s,f);
+  scribble(loops(90,1700,860,60,6),i===1?RED:WHITE,16,t*1.4,b);
+  if(second){star(160,330,150,WHITE,b*.3);star(930,1500,190,look[1]===WHITE?SUN:look[1],-b*.3)}
+  g.restore();
+}
+function finale(b){ // beats 24-32: the scene again, with every layer on top. This is the poster.
+  const u=b-24,k=hit(b),leave=inn((u-6.6)/1.4);
+  at(W/2,H/2,0,1.06+k*.02+leave*.5,()=>{g.translate(-W/2,-H/2);scene(b,200+u*16);
+    g.globalAlpha=.55;g.drawImage(S.dots,0,0);g.globalAlpha=1;
+    word('SKY',540,400-leave*900,mix(1700,900,out(u*1.5)),WHITE,{tall:.98});
+    at(540,930,0,1-leave,()=>{g.translate(-540,-930);g.fillStyle=SUN;g.beginPath();g.arc(540,930,395*pop(u*1.5),0,T);g.fill();ring(540,930,420,b,RED,WHITE,1)});
+    near(150+u*16)});
+  g.save();g.translate(0,leave*1100);
+  if(u>=1){const t=out((u-1)*2);paper(mix(-900,390,t),1520,1180,330,-.09,RED,4);}
+  if(u>=1.5){const t=out((u-1.5)*2);paper(mix(1900,800,t),1795,820,120,.05,SUN,22);}
+  g.restore();
+  const p=pop(u*1.4),y=mix(2400,960,p)-leave*2300,r=-.42+Math.sin(u*.8)*.05;
+  for(const [n,c] of [[2,'red'],[1,'ink']])girl(c,625+n*(16+30*k),y+n*(16+26*k),r,.88);
+  girl('sticker',625,y,r,.88+k*.015);
+  g.save();g.translate(0,leave*1100);
+  if(u>=1)word('HIGH',540+(1-out((u-1)*2))*1200,1510,960,WHITE,{r:-.09,line:30,lc:INK,tall:.72});
+  if(u>=1.5){g.save();g.globalAlpha=clamp((u-1.5)*4);g.translate(800,1795);g.rotate(.05);g.fillStyle=INK;g.font='50px Syne';g.textAlign='center';g.fillText('Elektronomia',0,8);g.restore()}
+  g.restore();
+  g.save();g.globalAlpha=1-leave;
+  if(u>=2)scribble(loops(70,1235,300,42,3),SUN,15,(u-2)*1.2,b);
+  if(u>=2.5)scribble([[800,250],[850,120],[900,215],[960,90],[995,220],[1045,130],[1040,280],[805,255]],RED,17,(u-2.5)*1.5,b);
+  if(u>=3){star(915,700,110*pop((u-3)*2),WHITE,b*.2);star(985,1290,130*pop((u-3)*2),SUN,-b*.2);star(925,1180,55,WHITE,b*.3)}
+  g.restore();
+}
+function draw(b){
+  b=((b%BEATS)+BEATS)%BEATS;g=main;g.setTransform(cv.width/W,0,0,cv.width/W,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  (b<8?calm:b<16?buildUp:b<24?drop:finale)(b);
+  // finish over everything: warm light leak, film grain, one soft flash at each section change
+  g.globalCompositeOperation='screen';g.globalAlpha=b<8?.5:b<16?.25:b<24?0:.38;if(g.globalAlpha)g.drawImage(S.leak,Math.sin(b*.4)*80-80,-60,W+160,H+120);
+  g.globalCompositeOperation='overlay';g.globalAlpha=.34;const j=Math.floor(b*5);g.drawImage(S.grain,-rnd(j)*200,-rnd(j+3)*200,W+220,H+220);g.globalCompositeOperation='source-over';
+  if(b<8){g.globalAlpha=1;g.fillStyle='#07102e';g.fillRect(0,0,W,190);g.fillRect(0,H-190,W,190)}
+  const f=Math.max(...[0,4,8,16,24].map(s=>b>=s?Math.exp(-4.5*(b-s))*(s===16?1:.75):0));
+  g.globalAlpha=f;g.fillStyle=WHITE;g.fillRect(0,0,W,H);g.globalAlpha=1;
+}
+
+/* ---------- a plain practice beat, made here; not the song ---------- */
+function synth(rate){
+  const n=Math.round(LOOP*rate),d=new Float32Array(n),sp=60/BPM;
+  const add=(t,len,f)=>{const a=Math.round(t*rate);for(let i=0;i<len*rate&&a+i<n;i++)d[a+i]+=f(i/rate)};
+  const note=m=>440*Math.pow(2,(m-69)/12),saw=x=>2*(x-Math.floor(x+.5)),roots=[44,39,46,41];let ns=7;const noise=()=>{ns=(ns*16807)%2147483647;return ns/1073741823.5-1};
+  for(let b=0;b<BEATS;b++){
+    const t=b*sp,big=b>=16&&b<31,root=roots[Math.floor(b/4)%4];
+    if(big||b>=8&&b<14)add(t,.3,x=>.55*Math.sin(T*(48*x+14*(1-Math.exp(-28*x))/2))*Math.exp(-11*x));
+    if(big&&b%2)add(t,.16,x=>.2*noise()*Math.exp(-24*x));
+    if(big)add(t+sp/2,.05,x=>.1*noise()*Math.exp(-70*x));
+    if(big)add(t+sp/2,sp*.45,x=>.13*saw(note(root-12)*x)*Math.exp(-3*x));
+    for(let q=0;q<2;q++){const m=root+24+[0,7,12,3,15,7,12,19][(b*2+q)%8],v=b<14?.09:big?.11:.05;add(t+q*sp/2,.42,x=>v*Math.sin(T*note(m)*x+1.2*Math.sin(T*2*note(m)*x)*Math.exp(-9*x))*Math.exp(-6*x))}
+  }
+  add(12*sp,4*sp,x=>.12*noise()*Math.pow(x/(4*sp),2));
+  for(let i=0;i<n;i++)d[i]=Math.tanh(d[i]*1.1)*.8;
+  return d;
+}
+
+/* ---------- player ---------- */
+const play=document.getElementById('play'),beat=document.getElementById('beat'),seek=document.getElementById('seek');
+let on=false,pos=0,last=0,ac,src;
+const sound=()=>{if(src){src.stop();src=null}if(ac&&on&&beat.dataset.on){src=ac.createBufferSource();src.buffer=ac.buf;src.loop=true;src.connect(ac.destination);src.start(0,pos/BEATS*LOOP)}};
+const label=()=>{play.textContent=on?'Pause':'Play';beat.textContent=beat.dataset.on?'Beat off':'Beat on'};
+function tick(now){if(on){pos=(pos+Math.min(.25,(now-last)/1000)*BPM/60)%BEATS;seek.value=pos;draw(pos)}last=now;requestAnimationFrame(tick)}
+play.onclick=()=>{on=!on;label();sound()};
+beat.onclick=()=>{if(!ac){ac=new AudioContext();const d=synth(ac.sampleRate);ac.buf=ac.createBuffer(1,d.length,ac.sampleRate);ac.buf.copyToChannel(d,0)}beat.dataset.on=beat.dataset.on?'':'1';label();sound()};
+seek.oninput=()=>{pos=+seek.value%BEATS;draw(pos);sound()};
+const img=new Image();img.src='../../konbini-cloud/assets/no-pick-lounger.png';
+window.ready=Promise.all([img.decode(),...['Anton','Syne'].map(f=>document.fonts.load(`50px ${f}`))]).then(()=>{
+  build(img);const q=new URLSearchParams(location.search),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(q.has('bare')){cv.width=W;cv.height=H;document.body.className='bare';draw(0);return}
+  on=!still;pos=still?28:0;seek.value=pos;draw(pos);label();requestAnimationFrame(t=>{last=t;tick(t)});
+});
+</script>
+</body>
+</html>
