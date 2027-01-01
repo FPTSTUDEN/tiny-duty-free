@@ -5,11 +5,19 @@ Unofficial fan project, not connected to NCS or the artists. It contains no musi
 
 Open `index.html` in a browser; there is no build step. Each poster is also a page of its own in `posters/`.
 
+| Page | What it shows |
+|---|---|
+| `index.html` | the ten current posters, `posters/<song>-2.html` |
+| `round-2.html` | before and after for every song, with the reasoning |
+| `round-1.html` | the first ten, `posters/<song>.html`, made from the titles alone |
+
+What listeners say, with sources, is in `research.md`.
+
 ## Add a picture
 
-1. Generate it from `prompts/<song>.txt` and cut out the background. Keep the whole canvas; don't trim it.
-2. Save it as `assets/<song>.png`, for example `assets/sky-high.png`. It replaces the simple figure the next time the page loads.
-3. To move or resize it, edit the values at the top of `posters/<song>.html`. The poster is 800 units wide and 1200 tall.
+1. Generate it from `prompts/<song>-2.txt` and cut out the background. Keep the whole canvas; don't trim it.
+2. Save it as `assets/<song>-2.png`, for example `assets/sky-high-2.png`. It replaces the simple figure the next time the page loads.
+3. To move or resize it, edit the values at the top of `posters/<song>-2.html`. The poster is 800 units wide and 1200 tall.
 
 | Variable | Meaning |
 |---|---|
@@ -17,7 +25,7 @@ Open `index.html` in a browser; there is no build step. Each poster is also a pa
 | `--pic-w`, `--pic-h` | size of the box the picture fits into, never stretched |
 | `--pic-turn` | rotation, such as `-4deg` |
 
-Until a picture exists, the browser console shows a "file not found" line for it. That is expected.
+The first round works the same way without the `-2`. Until a picture exists, the browser console shows a "file not found" line for it. That is expected.
 
 Every poster keeps its background, ring, character, front details and lettering in separate `.layer` elements. `posters/poster.js` draws the rings. They stand still when the system asks for reduced motion.
 
