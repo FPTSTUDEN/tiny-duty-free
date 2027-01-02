@@ -58,3 +58,34 @@ Maybe later, free amounts not checked: images (Cloudinary), content (Sanity).
   - Name the shape in plain words first, then the proper term. Examples: "a site that remembers things" (stateful: website or server + database), "a site that remembers nothing" (stateless), "small parts that pass each other notes" (event-driven or microservices: serverless + queue or notifications), "one big box" (monolith: one server + database).
   - Work from the 17 kinds in `KINDS`, not from brands, so any database fits the database slot.
   - Check each suggested pairing against official docs before printing it.
+
+## Candidates for later boards
+
+Noted 2026-12-30. The user wants some AWS boards first, and those do not have to be always free. Free plans and card terms below are not checked unless listed under "Next".
+
+- Not AWS, chosen to fill needs that are empty in `store-b.html` when "I forgot my card" is on, or to add a new kind:
+  - Cache: Upstash Redis, hot snack case with timers (also in "Next")
+  - Search: Algolia, furikake, type "sal" and salmon jumps out (also in "Next")
+  - Feature flags: PostHog, mystery-flavor gum, 10% of packs get the new flavor (also in "Next")
+  - Sign-in: Clerk, a hand stamp every door accepts
+  - Queue or workflow: Inngest, or finish the Cloudflare Queues dango draft (12)
+  - Photo storage: Cloudinary, a purikura booth that resizes you
+- AWS ideas, for the user to pick from. Already done: Lambda, DynamoDB, SNS, CloudFront, Cognito, Step Functions, SQS, CloudWatch, EventBridge Scheduler, X-Ray. The facts below were read on Amazon's own pages on 2026-12-30, and none of these services is on its maintenance or sunset lists (single features of some are). Read the page again before printing a number.
+  - First four suggested:
+    - EC2, server: a rental kitchen with a running meter. Billed for each second it runs, one minute minimum, "even if the instance remains idle". Not billed for use while stopped, but its disk still costs.
+    - RDS, managed SQL database: a guard dog you put to bed that gets up by itself. Stop it, and after seven days in a row RDS starts it again. Storage is charged while it is stopped.
+    - S3 Glacier Deep Archive, archive storage: mammoth meat, order today and thaw it within 12 hours. Charged for at least 180 days, even if you delete sooner.
+    - Rekognition, image recognition: a candy that says what is in your photo, with how sure it is ("onigiri, 98%").
+  - More:
+    - S3, file storage: charged by how much you keep. R2 already fills this kind.
+    - Polly, text to speech: a parrot cookie. Standard voices $4 per 1M characters, neural $16.
+    - Secrets Manager, passwords for apps (new kind): a diary with a lock. $0.40 a secret a month; a deleted one normally waits at least seven days before it is gone.
+    - SES, email: a practice postbox. New accounts can mail only verified addresses, 200 a day, until AWS approves them.
+    - API Gateway, front door for an app (new kind): a ticket machine that sends each order to the right counter.
+    - Fargate, containers without a server to run: a bento box that brings its own kitchen. Per second, one minute minimum.
+    - Route 53, web addresses (new kind): a town map. $0.50 a zone a month for the first 25; delete it within 12 hours and the zone is not charged.
+    - Translate: a sandwich that says the same thing in every language. $15 per 1M characters.
+    - Bedrock, AI models: a drinks bar with many models on tap. Charged by token.
+    - KMS, encryption keys: a key cabinet with rent. $1 a key a month.
+  - New AWS accounts: $100 in credits, up to $100 more; the free plan ends after 6 months or when the credits run out.
+- A pack that is not always free needs its own look. Do not print ¥0 or "VALID THRU: ALWAYS"; show what starts the charges. The ¥0 receipt and shelf tags in both stores also assume free, so they need a paid version first.
