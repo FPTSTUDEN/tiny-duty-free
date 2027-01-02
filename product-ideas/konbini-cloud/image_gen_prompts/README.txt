@@ -118,6 +118,9 @@ Unfinished boards are in boards/drafts: 08c, 10, 10b, 11, 12, 31, 32, 33. Render
   oracle_root_access_plant.txt            board 33 (draft)
   mongodb_parts_collector.txt             board 31b
   oracle_gym_coach.txt                    board 33b
+  glacier_waiting_caveman.txt             board 36 (placeholder on the board, not generated yet)
+  ec2_sleeping_singer.txt                 board 34c (placeholder on the board, not generated yet)
+  rds_pickle_grandma.txt                  board 35c (placeholder on the board, not generated yet)
   konbini_cloud_inventor_tiny_shop.txt    dev-bio.html (LoRAs: messy art style 0.8, rough 0.7)
   konbini_cloud_inventor.txt              dev-bio.html (first take, not used)
 No prompt yet: boards 10, 10b, 11, 12
