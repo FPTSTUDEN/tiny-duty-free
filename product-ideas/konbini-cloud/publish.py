@@ -1,13 +1,14 @@
 """Builds the copy of Konbini Cloud that goes online. Nothing here is changed.
    python publish.py <empty output folder>
 The lane (store-c.html) becomes the home page, the gallery becomes gallery.html, and PNGs become smaller WebPs."""
-import re, shutil, sys
+import re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
 
 src, out = Path(__file__).resolve().parent, Path(sys.argv[1]).resolve()
 if out.exists() and any(p.name != '.git' for p in out.iterdir()): sys.exit(f'{out} is not empty')
+if subprocess.run(['node', src / 'check_products.cjs']).returncode: sys.exit('Fix the packs above first.')
 PAGES = 'bento dev-bio dev-bio-b dev-bio-c flyer game index kitchen pairing shelf social store store-b store-c'.split()
 NAMES = {'index.html': 'gallery.html', 'store-c.html': 'index.html'}
 PNG = re.compile(r'''((?:assets|previews|mockups)/[^"'`)\s<>]*?)\.png''')
@@ -24,7 +25,7 @@ def picture(f):
     with Image.open(f) as im: im.convert('RGBA').save(to, 'WEBP', quality=88, method=4)
 
 for n in PAGES: text(src / f'{n}.html', out / NAMES.get(f'{n}.html', f'{n}.html'))
-text(src / 'backs.js', out / 'backs.js')
+for n in ('backs.js', 'products.js'): text(src / n, out / n)
 for f in (src / 'boards').rglob('*'):
     if f.suffix in ('.html', '.css'): text(f, out / f.relative_to(src))
 with ThreadPoolExecutor(4) as pool:

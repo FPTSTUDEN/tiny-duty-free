@@ -201,6 +201,28 @@ const BACKS = {
   how: ['Hand over your container: Java, Node, Go, Python, なんでも (anything).', '並んだ分だけ、動きます。|As many run as the queue needs.', 'The other microwaves sleep: z z z.', 'お客ゼロなら、0台。最初の人は少し待つ。|No one? All off. The first one waits a bit.'],
   more: ['2,000,000 回／月 無料|requests a month', '＋18万 vCPU秒 · 36万 GiB秒|180,000 vCPU-s and 360,000 GiB-s, request-based billing', '毎月リセット|RESETS MONTHLY'],
   fun: ['いらっしゃいませ！|Next, please!'] },
+'34c-ec2-karaoke': {
+  what: '好きな大きさの部屋を借りて、中は自由。|A karaoke house for code: rent a room in the size you need, and what you do inside is up to you.',
+  how: ['Pick a size, from a room for one to a party room.', 'Every room is its own sealed box. You never hear the neighbours: that is a virtual machine.', 'All the boxes sit in one big building, a shared computer.', 'Each room has its own clock, and you pay until you leave.'],
+  warn: ['「お時間です」の電話は、来ません。|No one calls to say time’s up. It runs until you stop it.', '中身は、ぜんぶ自分で管理。|What runs inside is yours to manage.'],
+  fun: ['延長中：05:42:17|still running', '4人用の部屋：猫、一匹|room for four: one cat'] },
+'35c-rds-pickle-bed': {
+  what: '毎日の世話は、おまかせ。|A pickle bed needs looking after every day, and so does a database. Here someone else does it.',
+  how: ['Everything has its own cell, in named columns and numbered rows.', 'You ask for what you want: one cucumber, please.', 'AWS makes the backups (控え), mends it (つぎ当て) and looks after the box.', 'You never touch the bed itself.'],
+  more: ['6種類から選べる|MySQL, PostgreSQL, MariaDB, Oracle, SQL Server or Db2'],
+  warn: ['止めても、7日で自動的に起きます。|Stop it, and it starts again after 7 days.', '予備はオプション。|The spare (standby) is optional.'],
+  fun: ['さわらなくて、よろしい。|Hands off. I’ve got it.', 'きゅうり、ください。|One cucumber, please.'] },
+'36-glacier-mammoth-meat': {
+  what: '安く、深く、凍らせる。|A bargain freezer for old files you have to keep and almost never open.',
+  how: ['Put the files in. They freeze.', 'Leave them there for months or years.', 'Need one? Ask for it, and wait for it to thaw.'],
+  more: ['12時間以内に解凍|to thaw (standard)', '急がないなら、48時間以内。|No rush? Bulk takes up to 48 hours.'],
+  warn: ['すぐ消しても、180日分は請求。|Billed for at least 180 days, even if deleted sooner.', '取り出しは別料金。|Taking files out costs extra.'],
+  fun: ['まだ？|Ready yet?', '安いには、理由がある。|There’s a reason it’s cheap.'] },
+'37-rekognition-probably-onigiri': {
+  what: 'これ、なに？に答えるAPI。|Show it a photo and it lists what it sees, with a score for how sure it is.',
+  how: ['Your app sends a photo.', 'It finds the things in it and names them.', 'Each name comes with a score: おにぎり 99%, おにぎり 98%, おにぎり 61%.', 'You decide how sure is sure enough.'],
+  warn: ['数字は「自信」。正解とは限らない。|The score is confidence, not proof.', '写真と点数はイメージ|Photo and scores are made up.'],
+  fun: ['にゃ？|Meow?'] },
 };
 
 /* One layout for every back. */

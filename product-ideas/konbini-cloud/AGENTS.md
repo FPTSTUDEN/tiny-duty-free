@@ -10,6 +10,7 @@ Rules for the whole project. Before using PixAI or the scripts in `image_gen_bro
 ## Boards
 
 - Finished boards are in `boards/`, unfinished ones in `boards/drafts/`, and ones a newer board replaced in `boards/archive/`. Previews use the same folders under `previews/`. Move boards; don't delete them.
+- Packs on sale are listed once, in `products.js`; the whole shop and the gallery read it. A finished board needs a line there and a back in `backs.js`. Then run `node check_products.cjs`, which scans `boards/` for anything missing.
 - Read `board_plan.md` before starting a board, and update it when one is done.
 - Check every free amount on the service's official site before printing it. Name the model or plan a number belongs to.
 

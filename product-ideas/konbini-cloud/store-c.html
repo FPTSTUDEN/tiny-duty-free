@@ -125,6 +125,7 @@ stilled();
 <button class="btn arrow" id="prev" aria-label="Previous shop">←</button><button class="where" id="where" aria-controls="map"></button><button class="btn arrow" id="next" aria-label="Next shop">→</button>
 <ul class="map" id="map"></ul></nav>
 <div class="sr" role="status" id="said"></div>
+<script src="products.js"></script>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = () => document.documentElement.classList.contains('still');
@@ -189,7 +190,7 @@ const PLACES = [
       + box(254, 298, 166, 302, '#ffe9b0') + bands(254, 330, 166) + many(3, (r) => many(4, (c) => box(254 + c * 41.5, 510 + r * 30, 41.5, 30, (r + c) % 2 ? '#8fdcd2' : '#e3f7f3'))) + `<path d="M262 400H316V510H262ZM358 400H412V510H358Z" fill="#14123a"/><path d="M268 410H310V500H268ZM364 410H406V500H364Z" fill="#ffdf2b"/><path d="M268 440H310M268 470H310M364 440H406M364 470H406" stroke="${I}" stroke-width="5"/>`
       + `<svg x="254" y="298" width="166" height="302" viewBox="254 298 166 302">${[[256, '-62px', 322], [338, '62px', 352]].map(([x, o, h]) => `<g class="door" style="--open:${o}">${ink(box(x, 300, 80, 298, '#dff6ffb0') + `<path d="M${h} 430V486"/>`, 6)}</g>`).join('')}</svg>` + ink(box(254, 298, 166, 302, 'none'), 7),
     html: `<b class="say dg" style="left:226px;top:54px;width:206px;font-size:max(27px,var(--t))" lang="en">Aisle one</b><span class="go" style="left:276px;top:104px;width:122px">${T('入る', 'Go in')}</span><span class="say stand" lang="en" style="left:10px;width:228px;bottom:-84px">Walk in and try six products.</span>` },
-  { id: 'store-b', href: 'store-b.html', x: 1494, w: 470, y: 82, b: 606, jp: '全商品', en: 'The whole shop', tip: 'All 35 packs, with a shopping cart.',
+  { id: 'store-b', href: 'store-b.html', x: 1494, w: 470, y: 82, b: 606, jp: '全商品', en: 'The whole shop', tip: `All ${PACKS.length} packs, with a shopping cart.`,
     art: () => ink(box(4, 200, 462, 402, '#fff1cf') + box(26, 86, 418, 118, '#fff1cf', 8), 7) + bands(30, 90, 410) + txt('全商品', 144, 188, 66)
       // one awning stripe for each section of the page
       + ink(many(10, (i) => `<path d="M${-6 + i * 48.2} 206h48.2V238a24.1 20 0 0 1-48.2 0Z" fill="${['#14123a', '#00a37a', '#ff5f9e', '#ffc93c', '#ee1c2e'][i % 5]}"/>`), 6)

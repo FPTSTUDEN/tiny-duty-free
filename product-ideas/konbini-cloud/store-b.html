@@ -58,7 +58,7 @@ nav.sec a{flex:none;background:var(--s);color:var(--t);border:3px solid var(--in
 @keyframes swing{25%{transform:rotate(3.5deg)}60%{transform:rotate(-2.5deg)}85%{transform:rotate(1deg)}}
 .hang .it:hover .pk{animation:swing .9s ease-in-out}
 .tag{position:relative;z-index:2;display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--ink);border-radius:6px;padding:2px 9px;margin:14px 0 9px;font-weight:900;font-size:14px;line-height:1.25;max-width:100%}.tag i{font:400 17px/1 'Dela Gothic One';color:#d92d4a}
-.peg .tag{margin:10px 0 18px}
+.peg .tag{margin:10px 0 18px;max-width:232px}
 .kind{flex:none}.tag .k{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500;font-size:13px}.label dd.kd{display:flex;align-items:center;gap:10px}
 .cell .gone{display:none}
 .cell.took .pk{visibility:hidden}.cell.took .gone{display:grid;place-content:center;text-align:center;position:absolute;inset:14px 0 8px;border:4px dashed var(--g);border-radius:12px;color:var(--g);font-weight:900;font-size:16px;padding:6px;z-index:3}.cell.took .it::before{z-index:0}.cell.took .tag{background:#ffe14d}
@@ -100,7 +100,7 @@ dialog[open]{display:grid}
 .back{transform:rotateY(180deg)}
 .label{pointer-events:auto;background:color-mix(in srgb,var(--c) 9%,#fff);border:7px solid var(--c);outline:4px solid var(--ink);border-radius:16px;width:min(100%,460px);max-height:100%;overflow:auto;padding:16px 18px;text-align:left;font-size:16px;line-height:1.4;font-weight:500}
 .label h2{font-size:25px}.label dl{margin:10px 0 0;border:3px solid var(--ink)}.label dl div{display:grid;grid-template-columns:96px minmax(0,1fr);border-top:2px solid var(--ink)}.label dl div:first-child{border:0}.label dt{background:color-mix(in srgb,var(--c) 22%,#fff);padding:7px 8px;font-weight:900;font-size:15px;border-right:2px solid var(--ink)}.label dd{margin:0;padding:7px 10px;font-weight:900;background:#fff}.label .e{font-size:14px}
-.label h3{font-size:16px;margin:14px 0 5px;border-bottom:3px solid var(--c)}.label ol,.label ul{margin:6px 0 0;padding-left:20px}.label li{margin-bottom:5px}.label .what{margin-top:8px}.label pre{margin:6px 0;padding:8px 10px;background:var(--ink);color:#fff;border-radius:8px;font:700 14px/1.45 Consolas,monospace;white-space:pre-wrap}.label table{width:100%;margin-top:8px;border-collapse:collapse;background:#fff;font-size:14px;text-align:center}.label th,.label td{border:2px solid var(--ink);padding:3px 2px;overflow-wrap:break-word}.label dd li{font-weight:500;font-size:15px}.label .code{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;gap:12px}.label svg{height:46px;width:170px}
+.label h3{font-size:16px;margin:14px 0 5px;border-bottom:3px solid var(--c)}.label ol,.label ul{margin:6px 0 0;padding-left:20px}.label li{margin-bottom:5px}.label .what{display:block;height:auto;padding:0;margin-top:8px}.label pre{margin:6px 0;padding:8px 10px;background:var(--ink);color:#fff;border-radius:8px;font:700 14px/1.45 Consolas,monospace;white-space:pre-wrap}.label table{width:100%;margin-top:8px;border-collapse:collapse;background:#fff;font-size:14px;text-align:center}.label th,.label td{border:2px solid var(--ink);padding:3px 2px;overflow-wrap:break-word}.label dd li{font-weight:500;font-size:15px}.label .code{display:flex;align-items:flex-end;justify-content:space-between;margin-top:12px;gap:12px}.label svg{height:46px;width:170px}
 .pill{display:inline-block;background:var(--ink);color:#ffd76a;border-radius:6px;padding:0 9px}.pill.no{background:#d8f3ea;color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:8px 12px 18px}.acts .btn{box-shadow:0 4px 0 #000}
 .paper{background:#fff;padding:22px 20px}.pay{background:#00a37a;border:6px solid var(--ink);border-radius:20px;margin:auto;width:min(620px,calc(100vw - 16px));max-height:calc(100dvh - 24px);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}.scroll{overflow:auto;padding:18px}.paper h2,.paper .c{text-align:center}.paper hr{border:0;border-top:3px dashed var(--ink);margin:12px 0}.paper li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:14px}.paper ul{list-style:none;margin:0;padding:0}.paper li img{width:52px;height:auto;border:2px solid var(--ink);border-radius:4px}.paper li button{min-height:44px;border:3px solid var(--ink);border-radius:9px;background:#fff;padding:2px 9px;font-size:14px}.paper .made{margin:6px 0 10px}.paper .tot{display:flex;justify-content:space-between;font:400 32px/1.2 'Dela Gothic One'}
@@ -126,93 +126,21 @@ stilled();
 <button class="btn sw" id="nocard" aria-pressed="false"><i aria-hidden="true"></i><span>カード忘れた<span class="e" lang="en">I forgot my card</span></span></button><button class="btn sw" id="motion" aria-pressed="true"><i aria-hidden="true"></i><span>動き<span class="e" lang="en">Animations</span></span></button><button class="btn go" id="lucky">おまかせ<span class="e" lang="en">Pick one for me</span></button></div>
 <section class="needs" aria-label="What do you need?"><h2>何が必要？<span class="e" lang="en">What do you need?</span></h2><div class="picks" id="picks"></div></section>
 <main id="shop"></main>
-<section class="till"><img src="assets/heat-it-up-clerk.png" alt=""><div><h2>袋、いりますか？</h2><p lang="en"><b>Do you need a bag?</b> It’s ¥0, like everything else. The receipt lists the free limits, so you can keep the useful part.</p><button class="btn go pays">レジへ<span class="e" lang="en">Checkout</span></button></div></section>
-<p class="fine" lang="en">A pretend shop. Nothing is for sale, and service names belong to their owners, who aren’t involved. Limits are as printed on the packs. For Workers, Turnstile, Vercel, Supabase, Netlify, Neon and GitHub Actions, they come from each company’s own site, checked on 30 December 2026. Free plans change, so check before you build.</p>
+<section class="till"><img src="assets/heat-it-up-clerk.png" alt=""><div><h2>袋、いりますか？</h2><p lang="en"><b>Do you need a bag?</b> It’s ¥0, and so is nearly everything else. The receipt lists the free limits, and what the paid packs charge, so you can keep the useful part.</p><button class="btn go pays">レジへ<span class="e" lang="en">Checkout</span></button></div></section>
+<p class="fine" lang="en">A pretend shop. Nothing is for sale, and service names belong to their owners, who aren’t involved. Limits are as printed on the packs. For Workers, Turnstile, Vercel, Supabase, Netlify, Neon and GitHub Actions, they come from each company’s own site, checked on 30 December 2026. The prices of the paid Amazon packs were checked on Amazon’s own pages on 2 January 2027. Plans and prices change, so check before you build.</p>
 <div class="finder" id="finder" hidden></div>
 <div class="bar"><div class="cart" id="cart"><button class="open" id="open"></button><div class="roll"><svg id="back" aria-hidden="true"></svg><div class="thumbs" id="thumbs"></div><svg id="front" aria-hidden="true"></svg><span class="n" id="n"></span><span class="sign in" aria-hidden="true">ここへ！<span class="e" lang="en">Drop it here</span></span><span class="sign out" aria-hidden="true">外で放すと棚へ<span class="e" lang="en">Drop outside: put back</span></span></div></div><button class="what" id="what"></button><button class="btn red pays">レジへ<span class="e" lang="en">Checkout</span></button></div>
 <p class="sr" id="say" role="status" lang="en"></p>
 <dialog id="dlg" aria-label="In your hand"></dialog>
+<script src="products.js"></script>
 <script src="backs.js"></script>
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-/* Services: [name, what jp, what en, free jp, free en, card (1 yes, 0 no, null = pack doesn't say), card note, small print].
-   From the boards. Checked on the owners' own sites, 2026-12-30: Workers, Turnstile, Vercel, Supabase, Netlify, Neon, GitHub Actions.
-   GitHub Actions: $12 of included use at $0.006 a minute on standard Linux is the 2,000 minutes on its pricing page. */
-const AWS = 'After 6 months: Paid plan, card on file.', CF = 'Cloudflare’s plan pages don’t mention a card.';
-const S = {
-  vercel: ['Vercel', '作ったものを、公開する。', 'Push your project and it goes live.', '月100 GB', '100 GB of traffic and 1M function calls a month.', null, 'Vercel’s sign-up page doesn’t mention a card.', 'Hobby plan: personal, non-commercial use only. Go over and it can be paused.'],
-  workers: ['Cloudflare Workers', '世界の街で、コードをすぐ動かす。', 'Runs your code in cities around the world, right away.', '1日10万回', '100,000 requests a day, 10 ms of CPU time each.', null, CF, 'The daily count resets at midnight UTC.'],
-  supabase: ['Supabase', '自分の行だけ見えるデータベース。', 'A database that shows people only their own rows.', '500 MB', '500 MB database, 5 GB out and 50,000 monthly users.', null, 'Supabase’s pricing page doesn’t say if you need a card.', 'Two free projects. They pause after a week idle.'],
-  netlify: ['Netlify', 'フォルダを落とすと、サイトになる。', 'Drop in a folder, get a live site.', '月300クレジット', '300 credits a month. Each production deploy uses 15.', null, 'Netlify’s pricing page doesn’t say if you need a card.', 'Out of credits? All your sites pause until the next billing cycle.'],
-  actions: ['GitHub Actions', 'テストと公開を、自動で。', 'Tests and ships your code by itself.', '月2,000分', '2,000 Linux minutes a month for private repos. Public repos are free.', 0, '', 'Without a card, it stops when the minutes run out. On ubuntu-slim, a job lasts up to 15 minutes.'],
-  neon: ['Neon', '使わない間は眠るデータベース。', 'A database that sleeps when idle and copies like a branch.', '1 GB', 'Per project: 1 GB, plus 5 GB out and 100 compute hours (CU-hours) a month.', 0, '', 'Sleeps after 5 idle minutes. Wakes in under a second.'],
-  r2: ['Cloudflare R2', 'ファイル置き場。出すのはタダ。', 'Keeps your files. Taking them out is free.', '月10 GB', '10 GB, about 1M writes and 10M reads a month.', 1, 'Payment details needed to start.', 'Extra use is billed.'],
-  gemini: ['Gemini API', '何でもまとめて聞けるAI。', 'One AI you can ask with text, photos, voice, video and files.', '無料枠あり', 'Free tier. No amount printed on the pack.', 0, '', 'Free-tier input is used to improve products, except in the EEA, UK and Switzerland.'],
-  groq: ['Groq API', 'オープンなAIを、爆速で。', 'Runs open AI models for your app, very fast.', '無料枠あり', 'Free tier. No amount printed on the pack.', 0, '', 'About 1,000 tokens a second with GPT-OSS 20B.'],
-  lambda: ['AWS Lambda', '呼ばれた時だけ動くコード。', 'Code that wakes when called and sleeps for free.', '月100万回', '1M requests and 400,000 GB-seconds a month.', 1, AWS, 'Up to 30 minutes per run.'],
-  dynamo: ['Amazon DynamoDB', '鍵ひとつで出るデータベース。', 'A database: one key, one record, fast.', '25 GB', '25 GB, plus 25 small writes and 25 reads a second.', 1, 'Free plan ends within 6 months. After that: Paid plan, card on file.', 'Provisioned mode, Standard, per Region.'],
-  sns: ['Amazon SNS', 'ひと声で、みんなに知らせる。', 'Say it once and everyone subscribed hears it.', '月100万回', '1M publishes, 100,000 HTTP/S and 1,000 emails a month.', 1, AWS, 'SMS is billed separately.'],
-  cloudfront: ['Amazon CloudFront', '近くの街から、すぐ届ける。', 'Keeps copies of your site close to visitors.', '月1 TB', '1 TB out and 10M requests a month.', 1, AWS, 'On the pay-as-you-go plan.'],
-  cognito: ['Amazon Cognito', 'ログイン係。', 'Handles sign-in for your app.', '月1万人', '10,000 monthly active users.', 1, AWS, '50 users via company login. SMS is extra.'],
-  step: ['AWS Step Functions', '順番と、失敗した時の段取り。', 'Runs steps in order, with a plan for failure.', '月4,000ステップ', '4,000 state transitions a month.', 1, AWS, 'Retries count too. Standard Workflows.'],
-  sqs: ['Amazon SQS', '仕事の順番待ち。', 'A queue where work waits its turn.', '月100万回', '1M requests a month.', 1, AWS, 'Messages keep 4 days, 14 at most.'],
-  watch: ['Amazon CloudWatch', 'アプリを見張って、鳴らす。', 'Watches your app and sounds the alarm.', '月5 GB', '5 GB of logs a month, 10 custom metrics, 10 alarms.', 1, AWS, 'Standard alarms.'],
-  sched: ['Amazon EventBridge Scheduler', '決めた時刻に、動かす。', 'Starts things on time, once or on repeat.', '月1,400万回', '14M invocations a month.', 1, AWS, 'Unused ones do not roll over.'],
-  xray: ['AWS X-Ray', 'どこが遅いか、骨まで見える。', 'Shows which part of a request is slow.', '月10万件', '100,000 traces recorded and 1M retrieved a month.', 1, AWS, 'Traces are kept 30 days.'],
-  run: ['Google Cloud Run', 'どんなコンテナも、動かす。', 'Runs any container, as many as the queue needs.', '月200万回', '2M requests, 180,000 vCPU-s and 360,000 GiB-s a month.', 1, 'Free tier needs a billing account.', 'At zero visitors it switches off, so the first one waits.'],
-  render: ['Render', 'コードを注ぐと、サーバーになる。', 'Give it your code and it runs it as a live server.', '月750時間', '750 free hours a month.', 0, '', 'Naps after 15 quiet minutes. Files don’t survive a nap.'],
-  fcm: ['Firebase Cloud Messaging', '離れた肩を、トントン。', 'Sends notifications to phones and browsers.', '送信無料', 'Free to send.', 0, '', 'Waits up to four weeks for an offline device.'],
-  resend: ['Resend', 'アプリからメールを送る。', 'Sends email from your app.', '月3,000通', '3,000 emails a month, up to 100 a day.', 0, '', 'The 101st today comes straight back.'],
-  sentry: ['Sentry', 'エラーの場所を、教える。', 'Finds the line where your app broke.', '月5,000エラー', '5,000 errors a month.', 0, '', 'One user.'],
-  turnstile: ['Cloudflare Turnstile', 'パズルなしで、人か確かめる。', 'Checks that visitors are human, without the puzzles.', '何回でも', 'Unlimited checks. Up to 20 widgets, 10 hostnames each.', null, CF, 'Shows a checkbox only if unsure.'],
-  mongo: ['MongoDB Atlas', '項目がバラバラでも探せる。', 'A database where every record can have different fields.', '512 MB', '512 MB, free forever.', 0, '', 'One free cluster per project.'],
-  convex: ['Convex', 'ひとつ呼べば、全員に届く。', 'Backend functions. Call one, and everyone’s screen updates.', '月100万回', '1M function calls a month and a 0.5 GB database.', null, '', 'Each button is a function you wrote.'],
-  oracle: ['Oracle Cloud', '雲の上の、自分のサーバー。', 'A whole Arm server of your own, in the cloud.', '2コア+12 GB', '2 Arm cores and 12 GB of memory.', 1, 'ID check only. No charge unless you upgrade.', 'Idle for 7 days? It may be taken back.'],
-};
-/* What kind of thing each service is: icon file: [jp, en, plain words jp, plain words en]. Generic icons of our own, no brand art. */
-const KINDS = {
-  site: ['サイト公開', 'Website hosting', 'サイトを置くと、みんなが見られる。', 'Puts your site online.'],
-  serverless: ['サーバーレス', 'Serverless', '呼ばれた時だけ、コードが動く。', 'Your code runs only when called. No server to look after.'],
-  server: ['サーバー', 'Server', 'コードを動かす、借りたコンピューター。', 'A rented computer that runs your code.'],
-  backend: ['バックエンド', 'App backend', 'アプリの裏方。関数とデータを預かる。', 'The behind-the-scenes half of an app: functions and data.'],
-  database: ['データベース', 'Database', '記録をしまって、すぐ探せる。', 'Keeps records and finds them again.'],
-  files: ['ファイル置き場', 'File storage', '写真や動画を、丸ごと預かる。', 'Keeps whole files, like photos and videos.'],
-  ai: ['AI API', 'AI API', 'アプリから、AIに聞ける。', 'Lets your app ask an AI.'],
-  cdn: ['近くから配信', 'Fast delivery (CDN)', '見る人の近くに、写しを置く。', 'Keeps copies near visitors, so pages load fast.'],
-  login: ['ログイン', 'Sign-in', '誰なのか、確かめる。', 'Checks who someone is.'],
-  bots: ['ロボット対策', 'Bot check', '人かロボットか、見分ける。', 'Tells people and robots apart.'],
-  notify: ['お知らせ', 'Notifications', '相手に、すぐ知らせる。', 'Tells people or programs that something happened.'],
-  email: ['メール送信', 'Email', 'アプリから、メールを送る。', 'Sends email from your app.'],
-  queue: ['順番待ち', 'Queue', '仕事を並ばせて、ひとつずつ。', 'Lines work up so nothing gets lost.'],
-  steps: ['段取り', 'Workflow', '決めた順番で、進める。', 'Runs steps in the right order.'],
-  clock: ['時間予約', 'Scheduler', '決めた時刻に、動かす。', 'Starts things at a set time.'],
-  ci: ['テストと公開', 'Test and ship (CI/CD)', 'コードを確かめて、送り出す。', 'Checks your code, then sends it out.'],
-  watch: ['見張り', 'Monitoring', 'おかしい時に、気づける。', 'Notices when something goes wrong.'],
-};
+/* Packs, services, kinds and shelves come from products.js. Standing packs go on the shelf, 'hang' ones on the hooks below. */
+const S = SERVICES, ALL = Object.fromEntries(PACKS.map((p) => [p.b, p]));
+const SHOP = SHELVES.map((f) => { const l = PACKS.filter((p) => p.shelf === f.id); return { ...f, rows: [l.filter((p) => p.k !== 'hang'), l.filter((p) => p.k === 'hang')].filter((r) => r.length) }; });
 const icon = (k, px) => `<img class="kind" src="assets/icons/${k}.svg" alt="" width="${px}" height="${px}" draggable="false">`;
-const KIND = { vercel: 'site', netlify: 'site', workers: 'serverless', lambda: 'serverless', run: 'serverless', render: 'server', oracle: 'server', convex: 'backend',
-  supabase: 'database', neon: 'database', dynamo: 'database', mongo: 'database', r2: 'files', gemini: 'ai', groq: 'ai', cloudfront: 'cdn', cognito: 'login', turnstile: 'bots',
-  sns: 'notify', fcm: 'notify', resend: 'email', sqs: 'queue', step: 'steps', sched: 'clock', actions: 'ci', watch: 'watch', xray: 'watch', sentry: 'watch' };
-/* Packs: board, service, shape, shelf height, colour, name jp, name en, board width, board height */
-const P = (b, s, k, h, c, jp, en, w = 680, hh = 1056) => ({ b, s, k, h, c, jp, en, w, hh });
-const SHOP = [
-  { id: 'cold', jp: '冷蔵', en: 'Cold case', s: '#14123a', t: '#fff', b: '#cfeaff', l: '#eef7ff', p: '#2b6ea3', g: '#14506f', rows: [
-    [P('05-anime-drink', 'workers', 'can', 330, '#ff8a2a', '0ms ドリンク', 'Cold-Start Energy Drink', 520, 920), P('02-energy-drink', 'workers', 'can', 300, '#ff6a13', '0ms ドリンク 旧缶', 'Cold-Start, classic can', 520, 920), P('09b-soda-ice', 'neon', 'bag', 330, '#0c4a75', 'ぐっすりソーダアイス', 'Scale-to-Zero Soda Ice', 440, 920), P('28-resend-letter-senbei', 'resend', 'bag', 300, '#8d6fd1', 'とどくせんべい', 'Letter Cracker', 680, 1060), P('14d-groq-one-second-wall', 'groq', 'bag', 330, '#ffdf2b', '早押しゼリー', 'Buzz-In Jelly', 680, 1176)],
-    [P('22b-cloudwatch-watched-milk', 'watch', 'hang', 350, '#2f63d8', '見てるよミルク', 'Watched Milk'), P('16d-dynamodb-tin-wall', 'dynamo', 'hang', 350, '#ffc93c', 'ダイナモ缶', 'Dynamo Tin', 680, 1106), P('24b-xray-see-through-saba', 'xray', 'hang', 350, '#f39a1f', '丸見え鯖', 'See-Through Saba'), P('18b-cloudfront-corn-soup', 'cloudfront', 'hang', 350, '#7fd6c2', '最寄りコーンスープ', 'Nearest Corn Soup')]] },
-  { id: 'meal', jp: 'お弁当・麺', en: 'Lunch and noodles', s: '#00a37a', t: '#fff', b: '#ffe2b8', l: '#fff6e4', p: '#b8642a', g: '#7a3a12', rows: [
-    [P('06-anime-bento', 'supabase', 'box', 235, '#3ecf8e', '行レベル弁当', 'Row-level Bento', 880, 640), P('03-bento', 'supabase', 'box', 215, '#0d3b2a', '行レベル弁当 並', 'Row-level Bento, regular', 880, 640), P('08b-build-ramen', 'actions', 'bag', 235, '#c8161d', '三分ビルド麺', '3-Minute Build Ramen', 880, 640), P('07b-drop-onigiri', 'netlify', 'bag', 270, '#2ec4b6', 'ドロップおにぎり', 'Netlify Drop Onigiri', 640, 800), P('26b-render-giant-cup', 'render', 'box', 320, '#6a4fd0', 'お湯だけサーバー', 'Just-Add-Water Server', 680, 1080)],
-    [P('23b-eventbridge-scheduler-ekiben', 'sched', 'hang', 350, '#f58f78', '定刻弁当', 'On-Time Ekiben'), P('15b-lambda-skewer', 'lambda', 'hang', 350, '#5b2f1d', 'ラムだ！串', 'Lamb-da Skewer', 640, 880), P('15e-lambda-counting-sheep', 'lambda', 'hang', 350, '#4a38b8', '羊が一串', 'Counting Lamb-da')]] },
-  { id: 'sweet', jp: 'お菓子', en: 'Sweets', s: '#ff5f9e', t: '#17272f', b: '#ffd9e6', l: '#fff3f7', p: '#a83467', g: '#8a2456', rows: [
-    [P('04-anime-chocolate', 'vercel', 'box', 310, '#8a2456', '個人開発チョコ', 'Personal Project Chocolate', 640, 880), P('01-chocolate', 'vercel', 'box', 290, '#3a1d12', '個人開発チョコ ビター', 'Personal Project, bitter', 640, 880), P('30-turnstile-no-pick-chocolate', 'turnstile', 'box', 330, '#33180c', '選ばないチョコ', 'No-Pick Chocolate', 680, 1060)],
-    [P('20c-step-functions-candy-machine', 'step', 'hang', 350, '#8fce3f', 'だんどり練り菓子', 'Step-by-Step Candy'), P('21c-sqs-leave-it-gummy', 'sqs', 'hang', 350, '#ffd23c', '置いといてグミ', 'Leave-It-There Gummy', 680, 1092), P('23-eventbridge-scheduler-calendar', 'sched', 'hang', 350, '#0f5a45', '時間ですチョコ', 'It’s-Time Chocolate')]] },
-  { id: 'daily', jp: '日用品', en: 'Everyday things', s: '#ffd23c', t: '#17272f', b: '#d6f1e6', l: '#f3fcf8', p: '#2f8f7a', g: '#0c5a49', rows: [
-    [P('08d-runner-warmer', 'actions', 'bag', 310, '#f04e1a', '使い捨てランナーカイロ', 'Single-Use Runner Warmer', 640, 880), P('13d-gemini-five-ink-pen', 'gemini', 'box', 330, '#23235c', '全部押しペン', 'Push-All Pen', 680, 1080), P('29b-sentry-push-it-back', 'sentry', 'box', 320, '#3a2a63', 'ここでしょ？', 'Found-It Plaster', 680, 1060)],
-    [P('19b-cognito-face-pass', 'cognito', 'hang', 350, '#1fa3ad', '顔パスパック', 'Face-Pass Mask'), P('11b-r2-free-exit-lockers', 'r2', 'hang', 350, '#ff7a1c', '出口無料ロッカー', 'Free-Exit Lockers'), P('17b-sns-party-popper', 'sns', 'hang', 350, '#6d1f57', '一斉クラッカー', 'Fan-Out Popper', 520, 920), P('17c-sns-party-popper', 'sns', 'hang', 330, '#35b9d6', '一斉クラッカー 大', 'Fan-Out Popper, party size', 920, 860)]] },
-  { id: 'denki', jp: '電気', en: 'Electronics', s: '#e8202f', t: '#fff', b: '#ffe14d', l: '#fff6bf', p: '#3a3f4b', g: '#7a4a00', rows: [
-    [P('31b-mongodb-junk-bag', 'mongo', 'bag', 340, '#12a08a', 'ジャンク袋', 'Junk-Parts Bag', 680, 1060), P('32b-convex-everyones-remote', 'convex', 'box', 340, '#c8202b', 'みんなのリモコン', 'Everyone’s Remote', 680, 1060), P('27b-firebase-far-away-tap', 'fcm', 'box', 320, '#e8562a', 'とんとん通知', 'Far-Away Tap', 680, 1060)],
-    [P('33b-oracle-armed-pc', 'oracle', 'hang', 350, '#ffcf24', '腕つきパソコン', 'PC with Arms'), P('25b-cloud-run-microwave-wall', 'run', 'hang', 350, '#3b57d6', '温めますか？', 'Shall I Heat It Up?')]] },
-];
-const ALL = Object.fromEntries(SHOP.flatMap((f) => f.rows.flat()).map((p) => [p.b, p]));
+const kindOf = (b) => S[ALL[b].s].kind, tagOf = (s) => s.price ? s.price[0] : '¥0', facts = (s) => s.price ? s.price.slice(1) : s.amount;
 const T = (jp, en) => `${jp}<span class="e" lang="en">${en}</span>`;
 const vars = (p) => `--w:${p.w};--hh:${p.hh};--h:${p.h};--c:${p.c}`;
 const pack = (p, alt = '', lazy = 1) => `<span class="pk" style="${vars(p)}"><img src="previews/front/${p.b}.png" alt="${alt}"${lazy ? ' loading="lazy"' : ''} width="${p.w}" height="${p.hh}" draggable="false"></span>`;
@@ -224,7 +152,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } ca
 
 $('#sec').innerHTML = SHOP.map((f) => `<a href="#${f.id}" style="--s:${f.s};--t:${f.t}">${f.jp}<span class="e" lang="en">${f.en}</span></a>`).join('');
 $('#shop').innerHTML = SHOP.map((f) => `<section class="fix" id="${f.id}" style="--s:${f.s};--t:${f.t};--b:${f.b};--l:${f.l};--p:${f.p}"><h2>${f.jp}<span class="e" lang="en">${f.en}</span></h2><div class="case">${f.rows.map((r) => { const peg = r[0].k === 'hang';
-  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s][5] ? ' card' : S[p.s][5] === null ? ' unk' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s][0]}">${pack(p)}<span class="nope">要カード</span><span class="ask">カード？<span class="e" lang="en">not stated</span></span><span class="gone">かごの中<span class="e" lang="en">in your cart</span></span></button><span class="tag">${icon(KIND[p.s], 40)}<span><b>${S[p.s][0]}</b><span class="k" lang="en">${KINDS[KIND[p.s]][1].replace(/ \(.*/, '')}<i>¥0</i></span></span></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
+  return `<div class="row ${peg ? 'peg' : 'stand'}" style="--g:${peg ? '#fff' : f.g}">${r.map((p) => `<div class="cell ${p.k}${S[p.s].card ? ' card' : S[p.s].card === null ? ' unk' : ''}" data-b="${p.b}"><button class="it" aria-label="${p.en}, ${S[p.s].name}">${pack(p)}<span class="nope">要カード</span><span class="ask">カード？<span class="e" lang="en">not stated</span></span><span class="gone">かごの中<span class="e" lang="en">in your cart</span></span></button><span class="tag">${icon(S[p.s].kind, 40)}<span><b>${S[p.s].name}</b><span class="k" lang="en">${KINDS[S[p.s].kind][1].replace(/ \(.*/, '')}<i>${tagOf(S[p.s])}</i></span></span></span></div>`).join('')}</div>`; }).join('')}</div></section>`).join('');
 
 /* ---------- what have you built? Kinds only, never brands. First match wins. ----------
    has('a', 'b'): any of these is in the cart. n('a', 'b'): how many different services of these kinds.
@@ -266,7 +194,7 @@ function shape(kinds) {
     twice: [...new Set(kinds)].filter((k) => n(k) > 1 && k !== 'serverless' && k !== 'server').map((k) => [k, n(k)]),
     next: ASKS.filter((a) => !has(a.k) && a.when(has)).map(({ k, ask }) => ({ k, ask })) };
 }
-const built = () => shape([...new Set(cart.map((b) => ALL[b].s))].map((s) => KIND[s]));
+const built = () => shape([...new Set(cart.map((b) => ALL[b].s))].map((s) => S[s].kind));
 
 /* ---------- the cart ---------- */
 const trolley = $('#cart'), roll = $('.roll', trolley); let floor = 0, span = [0, 0], tall = 0;
@@ -303,12 +231,12 @@ const sayer = $('#say'); let saying = 0;
 const say = (t) => { clearTimeout(saying); sayer.textContent = ''; saying = setTimeout(() => { (dlg.open ? dlg : document.body).append(sayer); saying = setTimeout(() => { sayer.textContent = t; }, 80); }, 40); };
 function change(b, on) {
   if (cart.includes(b) === on) return; cart = on ? [...cart, b] : cart.filter((x) => x !== b); sync();
-  say(`${S[ALL[b].s][0]} ${on ? 'added' : 'put back'}. ${cart.length ? built().en : 'The cart is empty'}.`);
+  say(`${S[ALL[b].s].name} ${on ? 'added' : 'put back'}. ${cart.length ? built().en : 'The cart is empty'}.`);
 }
 
 /* The panel: what you built, one missing piece, and everything in the cart */
 let nth = 0;
-const allCard = (k) => Object.values(ALL).filter((p) => KIND[p.s] === k).every((p) => S[p.s][5]);
+const allCard = (k) => Object.values(ALL).filter((p) => S[p.s].kind === k).every((p) => S[p.s].card);
 function askHtml() {
   const { next } = built(), a = next[nth % next.length];
   if (!a) return `<p>${T('全部そろった。もう買わなくていい。', 'You have everything. Stop shopping.')}</p>`;
@@ -322,7 +250,7 @@ function panel() {
     ${it.twice.length ? `<p>${T(`同じ役目がいくつか：${it.twice.map(([k, n]) => `${KINDS[k][0]}${n}つ`).join('、')}。ひとつで足りることが多い。`, `More than one doing the same job: ${it.twice.map(([k, n]) => `${kindName(k)} (${n})`).join(', ')}. One is usually enough.`)}</p>` : ''}
     ${cart.length ? `<p class="fineprint">${T('だいたいの形です。決めるのは、コードの書き方。', 'A likely shape, not proof. How you write the code decides.')}</p>` : ''}</div>
     <div class="ask1">${askHtml()}</div>
-    ${cart.length ? `<div class="paper"><ul>${cart.map((b) => { const p = ALL[b]; return `<li><img src="previews/front/${b}.png" alt=""><div><b>${p.jp}</b><span class="e" lang="en"><b>${S[p.s][0]}</b><br>${KINDS[KIND[p.s]][1]}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'Put back')}</button></li>`; }).join('')}</ul></div>` : ''}</div>
+    ${cart.length ? `<div class="paper"><ul>${cart.map((b) => { const p = ALL[b]; return `<li><img src="previews/front/${b}.png" alt=""><div><b>${p.jp}</b><span class="e" lang="en"><b>${S[p.s].name}</b><br>${KINDS[S[p.s].kind][1]}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'Put back')}</button></li>`; }).join('')}</ul></div>` : ''}</div>
     <div class="acts">${cart.length ? `<button class="btn red" data-till>${T('レジへ', 'Checkout')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
   $('[data-x]', dlg).onclick = () => dlg.close(); const t = $('[data-till]', dlg); if (t) t.onclick = till;
   $$('[data-b]', dlg).forEach((x, i) => x.onclick = () => { change(x.dataset.b, false); panel(); const l = $$('[data-b]', dlg); (l[Math.min(i, l.length - 1)] || $('[data-x]', dlg)).focus(); });
@@ -330,7 +258,7 @@ function panel() {
   if (!dlg.open) { dlg.showModal(); $('h2', dlg).focus(); } $('.scroll', dlg).scrollTop = was;
 }
 function show(k) { // the filter hides packs that need a card, so point at the first one even when it is filtered out
-  need = k; find(); const c = lit()[0] || $$('.cell').find((x) => KIND[ALL[x.dataset.b].s] === k); from = $('.it', c); dlg.close(); if (lit().length) step(); else hop(c);
+  need = k; find(); const c = lit()[0] || $$('.cell').find((x) => kindOf(x.dataset.b) === k); from = $('.it', c); dlg.close(); if (lit().length) step(); else hop(c);
 }
 trolley.onclick = () => { from = $('#open'); panel(); }; $('#what').onclick = () => { from = $('#what'); panel(); };
 addEventListener('resize', drawCart);
@@ -379,13 +307,13 @@ document.addEventListener('dragstart', (e) => { if (e.target.closest?.('.it,.car
 const dlg = $('#dlg'); let from = null;
 const calm = () => document.documentElement.classList.contains('still');
 function bars(s) { let x = 0, h = 7, o = ''; for (let i = 0; x < 164; i++) { h = (h * 31 + s.charCodeAt(i % s.length)) % 997; const w = 1 + h % 4; if (i % 2 === 0) o += `<path d="M${x + w / 2} 0V46" stroke="#17272f" stroke-width="${w}"/>`; x += w + 1; } return `<svg viewBox="0 0 170 46" aria-hidden="true">${o}</svg>`; }
-const cardHtml = (s) => s[5] ? `<span class="pill">要カード</span><span class="e" lang="en">Card needed. ${s[6]}</span>` : s[5] === 0 ? '<span class="pill no">カード不要</span><span class="e" lang="en">No card needed.</span>' : `記載なし<span class="e" lang="en">${s[6] || 'The pack doesn’t say.'}</span>`;
+const cardHtml = (s) => s.card ? `<span class="pill">要カード</span><span class="e" lang="en">Card needed. ${s.cardNote}</span>` : s.card === 0 ? '<span class="pill no">カード不要</span><span class="e" lang="en">No card needed.</span>' : `記載なし<span class="e" lang="en">${s.cardNote || 'The pack doesn’t say.'}</span>`;
 function hold(b) {
   const p = ALL[b], s = S[p.s], in_ = cart.includes(b), back = BACKS[b]; let turned = false;
   dlg.setAttribute('aria-label', `${p.en}, in your hand`);
   dlg.innerHTML = `<div class="hand"><div class="air"><div class="flip"><div class="face ${p.k}">${pack(p, `${p.en}: the front of the pack`, 0)}</div>
     <div class="face back" inert><div class="label" tabindex="0" style="--c:${p.c}"><h2>${p.jp}</h2><p><b lang="en">${p.en}</b></p>${backTop(back)}<dl>
-    <div><dt>${T('種類', 'kind')}</dt><dd class="kd">${icon(KIND[p.s], 46)}<span>${T(KINDS[KIND[p.s]][0], KINDS[KIND[p.s]][1])}</span></dd></div><div><dt>${T('名称', 'service')}</dt><dd lang="en">${s[0]}</dd></div><div><dt>${T('用途', 'what it does')}</dt><dd>${T(s[1], s[2])}</dd></div><div><dt>${T('内容量', 'free amount')}</dt><dd>${T(s[3], s[4])}${backMore(back)}</dd></div><div><dt>${T('カード', 'card')}</dt><dd>${cardHtml(s)}</dd></div><div><dt>${T('注意', 'small print')}</dt><dd><span class="e" lang="en">${s[7]}</span></dd></div></dl>${backEnd(back)}
+    <div><dt>${T('種類', 'kind')}</dt><dd class="kd">${icon(S[p.s].kind, 46)}<span>${T(KINDS[S[p.s].kind][0], KINDS[S[p.s].kind][1])}</span></dd></div><div><dt>${T('名称', 'service')}</dt><dd lang="en">${s.name}</dd></div><div><dt>${T('用途', 'what it does')}</dt><dd>${T(...s.use)}</dd></div><div><dt>${s.price ? T('料金', 'price') : T('内容量', 'free amount')}</dt><dd>${T(...facts(s))}${backMore(back)}</dd></div><div><dt>${T('カード', 'card')}</dt><dd>${cardHtml(s)}</dd></div><div><dt>${T('注意', 'small print')}</dt><dd><span class="e" lang="en">${s.print}</span></dd></div></dl>${backEnd(back)}
     <div class="code">${bars(p.b)}<a href="boards/${p.b}.html" target="_blank" rel="noopener" lang="en"><b>Open the packaging</b></a></div></div></div></div></div>
     <div class="acts"><button class="btn" data-turn></button><button class="btn go" data-take>${in_ ? T('棚に戻す', 'Take out of cart') : T('かごに入れる', 'Put in cart')}</button><button class="btn" data-x>${T('とじる', 'Close')}</button></div></div>`;
   const air = $('.air', dlg), flip = $('.flip', dlg), tb = $('[data-turn]', dlg), faces = $$('.face', dlg);
@@ -412,7 +340,7 @@ $('#motion').onclick = () => { motion = calm() ? 'on' : 'off'; try { localStorag
 less.addEventListener('change', moved); $('#motion').setAttribute('aria-pressed', !calm());
 /* ---------- what do you need? One kind at a time; works together with "I forgot my card" ---------- */
 let need = '', at = -1;
-const lit = () => { const off = document.body.classList.contains('nocard'); return $$('.cell').filter((c) => (!need || KIND[ALL[c.dataset.b].s] === need) && !(off && c.classList.contains('card'))); };
+const lit = () => { const off = document.body.classList.contains('nocard'); return $$('.cell').filter((c) => (!need || kindOf(c.dataset.b) === need) && !(off && c.classList.contains('card'))); };
 $('#picks').innerHTML = Object.keys(KINDS).map((k) => `<button data-k="${k}" aria-pressed="false" aria-label="${KINDS[k][1]}">${icon(k, 34)}<span lang="en">${kindName(k)}</span></button>`).join('');
 const packs = (n) => `${n} pack${n === 1 ? '' : 's'}`;
 function count(l, all) {
@@ -421,7 +349,7 @@ function count(l, all) {
   return `${packs(l.length)}${gone ? `, ${gone} more need${gone === 1 ? 's' : ''} a card` : ''}${maybe ? `. ${maybe} ${maybe === 1 ? 'doesn’t' : 'don’t'} say about cards` : ''}`;
 }
 function find() {
-  const f = $('#finder'), l = lit(), all = $$('.cell').filter((c) => KIND[ALL[c.dataset.b].s] === need).length; at = -1;
+  const f = $('#finder'), l = lit(), all = $$('.cell').filter((c) => kindOf(c.dataset.b) === need).length; at = -1;
   document.body.classList.toggle('need', !!need); $$('.cell').forEach((c) => c.classList.toggle('hit', !!need && l.includes(c)));
   $$('#picks button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === need)); f.hidden = !need; if (!need) { f.innerHTML = ''; return; }
   f.innerHTML = `${icon(need, 40)}<p role="status">${T(KINDS[need][0], `<b>${kindName(need)}:</b> ${count(l, all)}`)}</p><button data-next ${l.length ? '' : 'disabled'}>${T('次へ', 'Next')}</button><button data-clear aria-label="Show everything again">✕</button>`;
@@ -434,12 +362,18 @@ let last = '';
 $('#lucky').onclick = () => { let c = lit().filter((x) => !x.classList.contains('took')); if (c.length > 1) c = c.filter((x) => x.dataset.b !== last); if (!c.length) return; const x = c[Math.floor(Math.random() * c.length)]; last = x.dataset.b; $$('.pickme').forEach((y) => y.classList.remove('pickme')); x.scrollIntoView({ block: 'center' }); x.classList.add('pickme'); const it = $('.it', x); setTimeout(() => { if (dlg.open || drag) return; from = it; hold(last); x.classList.remove('pickme'); }, calm() ? 0 : 1700); };
 
 /* ---------- receipt ---------- */
-const cardLine = (s) => s[5] ? `Card needed. ${s[6]}` : s[5] === 0 ? 'No card needed.' : s[6] || 'Card: the pack doesn’t say.';
-const sum = () => { const need = [...new Set(cart.filter((b) => S[ALL[b].s][5]).map((b) => S[ALL[b].s][0]))]; return !cart.length ? 'Nothing. A disciplined shopper.' : need.length ? `Bring a card for: ${need.join(', ')}.` : 'No pack in here asks for a card.'; };
+const paid = () => [...new Set(cart.map((b) => S[ALL[b].s]).filter((s) => s.price))];
+const total = () => !paid().length ? '¥0' : cart.every((b) => S[ALL[b].s].price) ? '使った分' : '¥0＋使った分';
+const cardLine = (s) => s.card ? `Card needed. ${s.cardNote}` : s.card === 0 ? 'No card needed.' : s.cardNote || 'Card: the pack doesn’t say.';
+const sum = () => {
+  const names = (f) => [...new Set(cart.map((b) => S[ALL[b].s]).filter(f).map((s) => s.name))].join(', '), pay = names((s) => s.price), need = names((s) => s.card && !s.price);
+  if (!cart.length) return 'Nothing. A disciplined shopper.';
+  return [pay && `Bring a card and real money for: ${pay}.`, need && `Bring a card for: ${need}.`].filter(Boolean).join(' ') || 'No pack in here asks for a card.';
+};
 const madeEn = () => { const { en, term } = built(); return `You built: ${en}${term ? ` (${term[1]})` : ''}.`; };
 function till() {
   dlg.setAttribute('aria-label', 'Receipt');
-  dlg.innerHTML = `<div class="pay"><div class="scroll" tabindex="0" aria-label="Receipt"><div class="paper"><h2>コンビニクラウド</h2><p class="c" lang="en">Konbini Cloud, the whole shop</p><hr><ul>${cart.map((b) => { const p = ALL[b], s = S[p.s]; return `<li><img src="previews/front/${b}.png" alt=""><div><b>${p.jp}　¥0</b><span class="e" lang="en"><b>${s[0]}</b><br>${s[4]}<br>${cardLine(s)}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'put back')}</button></li>`; }).join('') || `<li style="display:block;text-align:center"><b>${T('何も入ってません。', 'There’s nothing in here yet.')}</b></li>`}</ul><hr><div class="tot"><span>合計</span><span>¥0</span></div>${cart.length ? `<p class="made"><b>${T(`できたもの：${built().jp}`, madeEn())}</b></p>` : ''}<p lang="en"><b>${sum()}</b></p></div></div>
+  dlg.innerHTML = `<div class="pay"><div class="scroll" tabindex="0" aria-label="Receipt"><div class="paper"><h2>コンビニクラウド</h2><p class="c" lang="en">Konbini Cloud, the whole shop</p><hr><ul>${cart.map((b) => { const p = ALL[b], s = S[p.s]; return `<li><img src="previews/front/${b}.png" alt=""><div><b>${p.jp}　${tagOf(s)}</b><span class="e" lang="en"><b>${s.name}</b><br>${facts(s)[1]}<br>${cardLine(s)}</span></div><button data-b="${b}" aria-label="Put back ${p.en}">${T('戻す', 'put back')}</button></li>`; }).join('') || `<li style="display:block;text-align:center"><b>${T('何も入ってません。', 'There’s nothing in here yet.')}</b></li>`}</ul><hr><div class="tot"><span>合計</span><span>${total()}</span></div>${cart.length ? `<p class="made"><b>${T(`できたもの：${built().jp}`, madeEn())}</b></p>` : ''}<p lang="en"><b>${sum()}</b></p></div></div>
   <div class="acts">${cart.length ? `<button class="btn go" data-save>${T('レシートを保存', 'Save receipt (PNG)')}</button>` : ''}<button class="btn" data-x>${T('お店にもどる', 'Back to the shop')}</button></div></div>`;
   $$('[data-b]', dlg).forEach((x) => x.onclick = () => { change(x.dataset.b, false); till(); $('[data-x]', dlg).focus(); });
   $('[data-x]', dlg).onclick = () => dlg.close(); const sv = $('[data-save]', dlg); if (sv) sv.onclick = () => png();
@@ -452,8 +386,8 @@ async function png() { // text only: a canvas holding local images cannot be sav
     const wrap = (t, f, lh) => { g.font = f; let l = ''; for (const w of t.split(' ')) { if (l && g.measureText(`${l} ${w}`).width > W - 80) { put(l, f); y += lh; l = w; } else l = l ? `${l} ${w}` : w; } put(l, f); y += lh; };
     const rule = () => { if (paint) { g.setLineDash([9, 6]); g.lineWidth = 3; g.beginPath(); g.moveTo(40, y - 14); g.lineTo(W - 40, y - 14); g.stroke(); } y += 24; };
     put('コンビニクラウド', `38px ${D}`, W / 2, 'center'); y += 34; put('Konbini Cloud, the whole shop', `500 19px ${Z}`, W / 2, 'center'); y += 40; rule();
-    for (const b of cart) { const p = ALL[b], s = S[p.s]; put('¥0', `900 23px ${Z}`, W - 40, 'right'); put(p.jp, `900 23px ${Z}`); y += 27; wrap(s[0], `900 18px ${Z}`, 25); wrap(s[4], `500 18px ${Z}`, 25); wrap(cardLine(s), `500 18px ${Z}`, 25); y += 16; }
-    rule(); y += 22; put('¥0', `42px ${D}`, W - 40, 'right'); put('合計', `42px ${D}`); y += 42; if (cart.length) { put(`できたもの：${built().jp}`, `900 23px ${Z}`); y += 27; wrap(madeEn(), `500 18px ${Z}`, 25); y += 10; } wrap(sum(), `900 19px ${Z}`, 27); y += 12; wrap('A pretend shop. Free plans change, so check before you build.', `500 16px ${Z}`, 23); return y + 16; };
+    for (const b of cart) { const p = ALL[b], s = S[p.s]; put(tagOf(s), `900 23px ${Z}`, W - 40, 'right'); put(p.jp, `900 23px ${Z}`); y += 27; wrap(s.name, `900 18px ${Z}`, 25); wrap(facts(s)[1], `500 18px ${Z}`, 25); wrap(cardLine(s), `500 18px ${Z}`, 25); y += 16; }
+    rule(); y += 22; put(total(), `42px ${D}`, W - 40, 'right'); put('合計', `42px ${D}`); y += 42; if (cart.length) { put(`できたもの：${built().jp}`, `900 23px ${Z}`); y += 27; wrap(madeEn(), `500 18px ${Z}`, 25); y += 10; } wrap(sum(), `900 19px ${Z}`, 27); y += 12; wrap('A pretend shop. Plans and prices change, so check before you build.', `500 16px ${Z}`, 23); return y + 16; };
   c.width = W; c.height = draw(false); g.fillStyle = '#fff'; g.fillRect(0, 0, W, c.height); g.fillStyle = g.strokeStyle = '#17272f'; draw(true);
   c.toBlob((bl) => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'konbini-cloud-receipt.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
 }
