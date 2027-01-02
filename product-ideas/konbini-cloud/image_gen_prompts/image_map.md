@@ -4,6 +4,9 @@ Which board each PixAI set belongs to, so later sessions only need to check new 
 
 | Set | Content | Board | Status |
 |---|---|---|---|
+| not noted | Hungry caveman with a hair dryer (2027-01-02) | 36 Glacier Deep Archive | **Image 3 used** as `assets/glacier-waiting-caveman.png` (fake speech bubble, dryer lettering and melting drip removed) |
+| not noted | Pickle grandma, palm raised (2027-01-02) | 35c RDS | **Image 1 used** as `assets/pickle-grandma.png` (cropped above a fake watermark; hem and feet drawn on the board) |
+| not noted | Office worker asleep with microphone and tambourine (2027-01-02) | 34c EC2 | **Image 1 used** as `assets/karaoke-sleeper.png` |
 | `eb6bed91` | Small nurse on tiptoe, pushing with both palms, seen from the side | 29b Sentry | **Image 2 used** as `assets/tiny-nurse.png` (cropped; shadow by the palms removed) |
 | `dfb49775` | Tiny strict gym coach shouting | 33b Oracle Cloud | **Image 3 used** as `assets/tiny-gym-coach.png` |
 | `4cdf88c6` | Parts collector with a magnifying glass | 31b MongoDB | **Image 3 used** as `assets/parts-collector.png` |
